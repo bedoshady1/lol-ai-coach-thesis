@@ -110,9 +110,12 @@ def make_report(req, stage):
         vocab = vocab_for(ver)
         brief = coach.make_brief(facts, insights, vocab, pick)
         stage(f"{model} is writing the report (this takes a minute)")
-        with LLM_LOCK:
-            res = coach.generate(brief, vocab, model, retries=2)
-        entry["llm"] = llm_view(res, brief, model)
+        try:
+            with LLM_LOCK:
+                res = coach.generate(brief, vocab, model, retries=2)
+            entry["llm"] = llm_view(res, brief, model)
+        except OSError:
+            notice = "The AI model could not be reached (is Ollama running?), so this is the rule-based report only."
     else:
         notice = "No AI model is running, so this is the rule-based report only."
     rid = uuid.uuid4().hex[:10]
