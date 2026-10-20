@@ -49,7 +49,7 @@ HARD RULES
 5. Suggest, do not order: use "consider", "try", "it may help". Never write "you must", "you have to", "always" or "never".
 6. Be encouraging and specific. Praise real strengths first. Be honest about problems without harshness.
 7. Do not count findings ("three things") and do not write numbers that are not in the brief. Say "one" only as a normal word.
-8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words, no numbers except the match line. Closing: at most 25 words, one encouraging sentence, no numbers.
+8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words and NO digits at all (name the champion and the result in words only). Closing: at most 25 words, one encouraging sentence, no digits.
 Return only JSON in the requested format."""
 
 
@@ -122,7 +122,7 @@ def make_brief(facts, insights, vocab, pick):
     me, opp = vocab.display(P["champion"]), vocab.display(L["champion"])
     context = (f"{me} ({'support' if P['role'] == 'UTILITY' else P['role'].lower()}), against {opp}. "
                f"{'Victory' if M['won'] else 'Defeat'}, {M['duration_min']} minutes. KDA {P['kills']}/{P['deaths']}/{P['assists']}.")
-    ctx_nums = {float(M["duration_min"]), float(P["kills"]), float(P["deaths"]), float(P["assists"])}
+    ctx_nums = {float(M["duration_min"]), float(round(M["duration_min"])), float(P["kills"]), float(P["deaths"]), float(P["assists"])}  # rounding the game length ("28-minute") is not an invention
     ctx_names = {me, opp}
     items, counters = [], {"G": 0, "C": 0, "T": 0, "B": 0}
     spec = [("good", "G", 3), ("ctx", "C", 3), ("tip", "T", 4), ("item", "B", 6)]

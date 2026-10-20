@@ -8,6 +8,7 @@ what is *selected and measured*, not LLM prose quality."""
 import json, re, html, pathlib
 from analyze import analyze, load
 from items import load_items
+import baseline_lookup
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "probe_output" / "raw"
@@ -68,8 +69,10 @@ def rules(f):
         add("good", "support", 9, "You healed your teammates for {player.heals_on_teammates} and shielded {player.shields_on_teammates} damage.")
     if S["deaths_rank_fewest"] <= 2 and P["deaths"] < S["mates_avg_deaths"]:
         add("good", "deaths", 9, "You died {player.deaths} times, fewer than your teammates' average of {summary.mates_avg_deaths}.")
-    if not supp and S["cs_gap_10"] < 0:
-        add("good", "cs", 7, "You were ahead of {lane_opponent.champion} in CS at minute {params.cp1}: {lane.cs_at_10_me} to {lane.cs_at_10_opp}.")
+    B = f.get("baseline")  # what is typical for this champion in this role, from Dataset v1 (baselines.py); None if the file is missing
+    cs = B["cs10"] if B else None
+    if not supp and cs and cs["pct_below"] >= 75:
+        add("good", "cs", 7, "At minute {params.cp1} you had {lane.cs_at_10_me} CS, more than {baseline.cs10.pct_below}% of {baseline.scope} in our ranked sample (middle player: {baseline.cs10.median}); {lane_opponent.champion} had {lane.cs_at_10_opp}.")
     if M["won"] and S["max_deficit"]["gold"] >= 2000:
         add("good", "comeback", 13, "Your team was {summary.max_deficit.gold} gold behind at minute {summary.max_deficit.min} and still won the game.")
     if S["obj_mine_took_part"] >= 2:
@@ -97,8 +100,8 @@ def rules(f):
         add("ctx", "early", S["swing_10_15"] / 1000 + 3, "At minute {params.cp1} your team was {team.gold_diff_at_10|abs} gold behind; by minute {params.cp2} it was {team.gold_diff_at_15|abs} behind.")
 
     # ---------------- advice (what to work on; self-focused) ----------------
-    if not supp and S["cs_gap_10"] >= 10:
-        add("tip", "cs", S["cs_gap_10"] / 2, "At minute {params.cp1} you had {lane.cs_at_10_me} CS to {lane_opponent.champion}'s {lane.cs_at_10_opp}, a gap of {summary.cs_gap_10}. Next game, check your CS at minute {params.cp1} and make closing that gap your one lane goal.", "Make your lane CS the number to track")
+    if not supp and cs and cs["pct_below"] <= 25:
+        add("tip", "cs", (100 - cs["pct_below"]) / 10, "At minute {params.cp1} you had {lane.cs_at_10_me} CS. The middle player among {baseline.scope} in our ranked sample had {baseline.cs10.median}, and only {baseline.cs10.pct_below}% had fewer than you; {lane_opponent.champion} had {lane.cs_at_10_opp}. Make this your one lane number next game.", "Make your lane CS the number to track")
     if S["deaths_alone"] >= 2:
         add("tip", "alone", 12 + S["deaths_alone"], "{summary.deaths_alone} of your {summary.deaths_total} deaths happened with no teammate within {params.r_near} map units (positions are interpolated between minute snapshots, so this is approximate). Before moving up, check where your nearest ally is.", "Stay within reach of your team")
     if S["deaths_deep"] >= 2:
@@ -115,31 +118,32 @@ def rules(f):
         add("tip", "gold", 6, "At minute {summary.max_unspent_min} you were holding {summary.max_unspent_gold} unspent gold. Recalling to spend it turns that gold into item power for the next fight.", "Spend your gold")
     # ---------------- item build checks ----------------
     I = f["items"]; Me, Op, Cmp, Rs = I["me"], I["opp"], I["compare"], I["resist"]
-    gap, d15, d20 = Cmp["first_item_gap_min"], Cmp["completed_by_15_gap"], Cmp["completed_by_20_gap"]
-    if Me["first_item_min"] is not None and Op["first_item_min"] is not None:
-        base = ("Your first completed item ({items.me.first_item_name}) came at minute {items.me.first_item_min}, against {lane_opponent.champion}'s "
-                "{items.opp.first_item_name} at minute {items.opp.first_item_min}. Completed items by minute {params.cp2}: {items.me.completed_by_15} to {items.opp.completed_by_15}; by minute {params.cp1b}: {items.me.completed_by_20} to {items.opp.completed_by_20}.")
-        behind = d15 < 0 or d20 < 0 or (gap is not None and gap >= 2 and d15 <= 0 and d20 <= 0)
-        ahead = not behind and (d15 > 0 or d20 > 0 or (gap is not None and gap <= -2))
-        if behind:
-            add("tip", "buildspeed", 4 + max(gap or 0, 0) * 2 + abs(min(d15, 0)) + abs(min(d20, 0)), base + " Getting a full item earlier gives you its stats for the fights in between.", "Complete your first item sooner")
-        elif ahead:
-            add("good", "buildspeed", 8, "You kept pace with or ahead of {lane_opponent.champion} on completed items: {items.me.completed_by_15} to {items.opp.completed_by_15} by minute {params.cp2} and {items.me.completed_by_20} to {items.opp.completed_by_20} by minute {params.cp1b}.")
-    if Cmp["boots_ahead_min"] is not None and Cmp["boots_ahead_min"] >= 3:
-        add("good", "boots", 4, "You bought boots at minute {items.me.boots_min}, {items.compare.boots_ahead_min} minutes before {lane_opponent.champion} (minute {items.opp.boots_min}).")
-    if Me["boots_min"] is None and Op["boots_min"] is not None:
-        add("tip", "boots", 6, "You did not buy boots this game; {lane_opponent.champion} bought theirs at minute {items.opp.boots_min}. Boots are cheap movement speed for every fight and rotation.", "Buy boots")
-    elif Cmp["boots_gap_min"] is not None and Cmp["boots_gap_min"] >= 3:
-        add("tip", "boots", 6, "Your first boots came at minute {items.me.boots_min}, against {lane_opponent.champion}'s at minute {items.opp.boots_min}. Boots are cheap movement speed for every fight and rotation.", "Buy boots earlier")
-    if Rs["dominant_share_pct"] >= I["params"]["resist_share"]:
-        if Rs["resist_matches"]:
-            add("good", "resist", 6, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}, and you ended the game with {items.resist.dominant_resist_name} {items.resist.dominant_resist_end}, above your {items.resist.other_resist_name} {items.resist.other_resist_end}.")
-        else:
-            add("tip", "resist", 12, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}, but you ended the game with {items.resist.dominant_resist_name} {items.resist.dominant_resist_end}, below your {items.resist.other_resist_name} {items.resist.other_resist_end}.", "Match your resistances to the damage you take")
-    if Rs["enemy_top_heal"] >= I["params"]["heal_high"] and not Me["final_has_grievous"] and P["heals_on_teammates"] + P["shields_on_teammates"] == 0:
-        add("tip", "antiheal", 8, "{items.resist.enemy_top_heal_champion} healed for {items.resist.enemy_top_heal} over the game, and none of your final items reduces enemy healing (Grievous Wounds). Consider one when an enemy champion out-sustains your damage.", "Consider anti-heal")
-    if supp and P["control_wards"] * 10 < M["duration_min"]:
-        add("tip", "control", 7, "Control wards placed: {player.control_wards} in a {match.duration_min}-minute game. They stay on the map until destroyed and reveal enemy wards, which keeps your team's vision safer.", "Place more control wards")
+    # Data-driven: each check compares the player with what is typical for the same champion in the same role in Dataset v1 (see baselines.py),
+    # instead of a threshold we picked by hand. Firing needs the player to be in the worse quarter (tips) or better quarter (strengths) of that group.
+    fi, c20, bt, rz = (B["first_item"], B["comp20"], B["boots"], B["resist"]) if B else (None, None, None, None)
+    if fi and fi["pct_below"] >= 75:
+        add("tip", "buildspeed", 4 + (fi["pct_below"] - 75) / 5 + (2 if c20 and c20["pct_below"] <= 25 else 0),
+            "Your first completed item ({items.me.first_item_name}) came at minute {items.me.first_item_min}; the middle player among {baseline.scope} had theirs at minute {baseline.first_item.median}, and only {baseline.first_item.pct_above}% were later than you. "
+            "By minute {params.cp1b} you had {items.me.completed_by_20} completed items to {lane_opponent.champion}'s {items.opp.completed_by_20}.", "Complete your first item sooner")
+    elif fi and fi["pct_below"] <= 25:
+        add("good", "buildspeed", 8, "Your first completed item ({items.me.first_item_name}) came at minute {items.me.first_item_min}, earlier than {baseline.first_item.pct_below}% of {baseline.scope} in our ranked sample (middle player: minute {baseline.first_item.median}).")
+    if bt and bt["pct_below"] <= 20:
+        add("good", "boots", 4, "You bought boots at minute {items.me.boots_min}, earlier than {baseline.boots.pct_below}% of {baseline.scope} in our ranked sample (middle player: minute {baseline.boots.median}).")
+    if Me["boots_min"] is None and B and B["no_boots_pct"] <= 25:
+        add("tip", "boots", 6, "You did not buy boots this game; only {baseline.no_boots_pct}% of {baseline.scope} in our ranked sample finished without them. Boots are cheap movement speed for every fight and rotation.", "Buy boots")
+    elif bt and bt["pct_below"] >= 80:
+        add("tip", "boots", 6, "Your first boots came at minute {items.me.boots_min}; the middle player among {baseline.scope} bought theirs at minute {baseline.boots.median}, and only {baseline.boots.pct_above}% were later than you. Boots are cheap movement speed for every fight.", "Buy boots earlier")
+    if rz and Rs["dominant_share_pct"] >= I["params"]["resist_share"]:
+        if rz["pct_below"] <= 25:
+            add("tip", "resist", 12, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}. You ended with {items.resist.dominant_resist_name} {baseline.resist.value}; the middle player among {baseline.scope} ended with {baseline.resist.median}, and only {baseline.resist.pct_below}% had less than you. Your {items.resist.other_resist_name} was {items.resist.other_resist_end}.", "Match your resistances to the damage you take")
+        elif rz["pct_below"] >= 70:
+            add("good", "resist", 6, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}, and you ended with {items.resist.dominant_resist_name} {baseline.resist.value}, more than {baseline.resist.pct_below}% of {baseline.scope} in our ranked sample (middle player: {baseline.resist.median}).")
+    # threshold = the 75th percentile of enemy top-healing over Dataset v1; in that data, damage dealers who owned an anti-heal item against such healing won slightly more often (research/rule_validity_2026-10-20.md; association only)
+    if B and B["enemy_heal"]["pct_below"] >= 75 and not Me["final_has_grievous"] and P["heals_on_teammates"] + P["shields_on_teammates"] == 0:
+        add("tip", "antiheal", 8, "{items.resist.enemy_top_heal_champion} healed for {items.resist.enemy_top_heal} over the game, more than {baseline.enemy_heal.pct_below}% of games in our ranked sample (middle game: {baseline.enemy_heal.median}), and none of your final items reduces healing (Grievous Wounds). Consider one when an enemy out-sustains your damage.", "Consider anti-heal")
+    cw = B["control_wards"] if B else None
+    if supp and cw and cw["pct_below"] <= 25:
+        add("tip", "control", 7, "You placed {player.control_wards} control wards in a {match.duration_min}-minute game; the middle player among {baseline.scope} placed {baseline.control_wards.median}, and only {baseline.control_wards.pct_below}% placed fewer. Control wards reveal enemy wards and keep your team's vision safer.", "Place more control wards")
     return out
 
 
@@ -172,6 +176,10 @@ def build_entry(mid, match, timeline, puuid, items_db, ddver):
     """One page entry (rule-based report + chart data) for a player in a match. Returns (entry, facts, insights)."""
     f = analyze(match, timeline, puuid, items_db)
     f["params"]["cp1b"] = 20  # second build checkpoint (minute), shown in item text
+    try:
+        f["baseline"] = baseline_lookup.context(f)
+    except FileNotFoundError:  # laptop without baselines.json: the data-driven checks simply do not fire
+        f["baseline"] = None
     f["items"]["data_dragon_version"] = ddver
     insights = classify_items(rules(f))
     used = []

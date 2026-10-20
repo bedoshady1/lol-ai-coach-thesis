@@ -8,6 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from analyze import analyze
 from items import load_items
 from engine import rules, pick, classify_items
+import baseline_lookup
 import coach
 
 ap = argparse.ArgumentParser()
@@ -55,6 +56,7 @@ for idx, mid in enumerate(sample):
             vocab = coach.Vocab(idb)
         f = analyze(m, t, p["puuid"], idb)
         f["params"]["cp1b"] = 20
+        f["baseline"] = baseline_lookup.context(f)  # data-driven checks (since 2026-10-20); the first 200-match run used the older hand-set rules
         ins = classify_items(rules(f))
         brief = coach.make_brief(f, ins, vocab, pick)
         res = coach.generate(brief, vocab, a.model, retries=a.retries, seed=a.seed + idx)
@@ -64,7 +66,7 @@ for idx, mid in enumerate(sample):
         first = res["attempts"][0]
         rec = {"match": mid, "champion": f["player"]["champion"], "role": f["player"]["role"], "items": len(brief["items"]),
                "first_ok": first["gate"]["ok"], "final_ok": not res["fallback"], "attempts": len(res["attempts"]),
-               "first_stats": first["gate"]["stats"], "first_violations": [{"type": v["type"]} for v in first["gate"]["violations"]],
+               "first_stats": first["gate"]["stats"], "first_violations": [{k: v.get(k) for k in ("type", "where", "detail")} for v in first["gate"]["violations"]],
                "tokens_per_s": first["stats"].get("tokens_per_s"), "seconds_first": first["stats"]["seconds"],
                "seconds_total": round(sum(x["stats"]["seconds"] for x in res["attempts"]), 1),
                "prompt_tokens": first["stats"].get("prompt_tokens"), "output_tokens": first["stats"].get("output_tokens"),

@@ -7,14 +7,18 @@ from engine import rules, pick, classify_items, RAW
 import coach
 
 seed = load(RAW / "league_entries_sample.json")[0]["puuid"]
-mid = "EUW1_7703819561"
-m = load(RAW / f"{mid}_match.json")
-db, _ = load_items(m["info"]["gameVersion"])
-facts = analyze(m, load(RAW / f"{mid}_timeline.json"), seed, db)
-facts["params"]["cp1b"] = 20
-ins = classify_items(rules(facts))
-vocab = coach.Vocab(db)
-brief = coach.make_brief(facts, ins, vocab, pick)
+import baseline_lookup
+for mid in ("EUW1_7703819561", "EUW1_7844667762", "EUW1_7866570035"):  # first demo game where at least one build check fires (they are data-driven now)
+    m = load(RAW / f"{mid}_match.json")
+    db, _ = load_items(m["info"]["gameVersion"])
+    facts = analyze(m, load(RAW / f"{mid}_timeline.json"), seed, db)
+    facts["params"]["cp1b"] = 20
+    facts["baseline"] = baseline_lookup.context(facts)  # the data-driven build checks need the baseline, as in engine.build_entry
+    ins = classify_items(rules(facts))
+    vocab = coach.Vocab(db)
+    brief = coach.make_brief(facts, ins, vocab, pick)
+    if any(i["id"].startswith("B") for i in brief["items"]):
+        break
 by = {i["id"]: i for i in brief["items"]}
 print("brief ids:", list(by))
 

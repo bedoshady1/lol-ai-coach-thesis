@@ -1,0 +1,149 @@
+{
+ "metrics": [
+  {
+   "metric": "cs10",
+   "rule": "CS at minute 10 (lane CS tip)",
+   "better_minus_worse_quartile_winrate_pts": 11.4,
+   "ci95": [
+    10.9,
+    12.0
+   ],
+   "champion_role_groups": 288,
+   "players_in_extreme_quartiles": 101432
+  },
+  {
+   "metric": "first_item_min",
+   "rule": "First completed item time (build-speed tip)",
+   "better_minus_worse_quartile_winrate_pts": 15.4,
+   "ci95": [
+    14.9,
+    16.0
+   ],
+   "champion_role_groups": 288,
+   "players_in_extreme_quartiles": 96964
+  },
+  {
+   "metric": "comp15",
+   "rule": "Completed items by minute 15 (build-speed tip)",
+   "better_minus_worse_quartile_winrate_pts": 12.2,
+   "ci95": [
+    11.2,
+    13.1
+   ],
+   "champion_role_groups": 63,
+   "players_in_extreme_quartiles": 47740
+  },
+  {
+   "metric": "comp20",
+   "rule": "Completed items by minute 20 (build-speed tip)",
+   "better_minus_worse_quartile_winrate_pts": 17.5,
+   "ci95": [
+    17.0,
+    18.1
+   ],
+   "champion_role_groups": 216,
+   "players_in_extreme_quartiles": 135596
+  },
+  {
+   "metric": "boots_min",
+   "rule": "Boots time (boots tip)",
+   "better_minus_worse_quartile_winrate_pts": 2.9,
+   "ci95": [
+    2.3,
+    3.5
+   ],
+   "champion_role_groups": 287,
+   "players_in_extreme_quartiles": 94201
+  },
+  {
+   "metric": "armor_end",
+   "rule": "Final armor (resist tip, physical-heavy games only: dom. share >= 60%)",
+   "better_minus_worse_quartile_winrate_pts": 22.5,
+   "ci95": [
+    21.5,
+    23.5
+   ],
+   "champion_role_groups": 220,
+   "players_in_extreme_quartiles": 43405
+  },
+  {
+   "metric": "mr_end",
+   "rule": "Final magic resist (resist tip, magic-heavy games only: dom. share >= 60%)",
+   "better_minus_worse_quartile_winrate_pts": 30.6,
+   "ci95": [
+    28.3,
+    32.9
+   ],
+   "champion_role_groups": 62,
+   "players_in_extreme_quartiles": 6206
+  },
+  {
+   "metric": "dominant_resist_gap",
+   "rule": "Resist match: resist vs the damage taken minus the other resist (dom. share >= 60%; less tied to total gold than final armor/MR)",
+   "better_minus_worse_quartile_winrate_pts": 13.7,
+   "ci95": [
+    12.6,
+    14.6
+   ],
+   "champion_role_groups": 237,
+   "players_in_extreme_quartiles": 50827
+  },
+  {
+   "metric": "control_wards",
+   "rule": "Control wards placed, supports only (control-ward tip)",
+   "better_minus_worse_quartile_winrate_pts": 9.5,
+   "ci95": [
+    8.3,
+    10.7
+   ],
+   "champion_role_groups": 52,
+   "players_in_extreme_quartiles": 22920
+  },
+  {
+   "metric": "vision_per_min",
+   "rule": "Vision score per minute, supports only",
+   "better_minus_worse_quartile_winrate_pts": 14.5,
+   "ci95": [
+    13.4,
+    15.7
+   ],
+   "champion_role_groups": 52,
+   "players_in_extreme_quartiles": 19107
+  }
+ ],
+ "antiheal": [
+  {
+   "condition": "enemy top healing above the median",
+   "threshold": 14916,
+   "with_minus_without_grievous_winrate_pts": 2.3,
+   "ci95": [
+    0.8,
+    3.8
+   ],
+   "share_with_grievous_pct": 16.9,
+   "players": 67169
+  },
+  {
+   "condition": "above the 75th percentile",
+   "threshold": 21176,
+   "with_minus_without_grievous_winrate_pts": 3.5,
+   "ci95": [
+    1.8,
+    5.2
+   ],
+   "share_with_grievous_pct": 20.4,
+   "players": 31741
+  },
+  {
+   "condition": "above the 90th percentile",
+   "threshold": 29212,
+   "with_minus_without_grievous_winrate_pts": 1.7,
+   "ci95": [
+    -0.9,
+    4.6
+   ],
+   "share_with_grievous_pct": 24.5,
+   "players": 9869
+  }
+ ]
+}
