@@ -1,0 +1,406 @@
+{
+ "info.endOfGameResult": [
+  "str"
+ ],
+ "info.frameInterval": [
+  "int"
+ ],
+ "info.frames[]": [
+  "list"
+ ],
+ "info.frames[].events[]": [
+  "list"
+ ],
+ "info.frames[].events[].actualStartTime": [
+  "int"
+ ],
+ "info.frames[].events[].afterId": [
+  "int"
+ ],
+ "info.frames[].events[].assistingParticipantIds[]": [
+  "int",
+  "list"
+ ],
+ "info.frames[].events[].beforeId": [
+  "int"
+ ],
+ "info.frames[].events[].bounty": [
+  "int"
+ ],
+ "info.frames[].events[].buildingType": [
+  "str"
+ ],
+ "info.frames[].events[].creatorId": [
+  "int"
+ ],
+ "info.frames[].events[].gameId": [
+  "int"
+ ],
+ "info.frames[].events[].goldGain": [
+  "int"
+ ],
+ "info.frames[].events[].itemId": [
+  "int"
+ ],
+ "info.frames[].events[].killStreakLength": [
+  "int"
+ ],
+ "info.frames[].events[].killType": [
+  "str"
+ ],
+ "info.frames[].events[].killerId": [
+  "int"
+ ],
+ "info.frames[].events[].killerTeamId": [
+  "int"
+ ],
+ "info.frames[].events[].laneType": [
+  "str"
+ ],
+ "info.frames[].events[].level": [
+  "int"
+ ],
+ "info.frames[].events[].levelUpType": [
+  "str"
+ ],
+ "info.frames[].events[].monsterSubType": [
+  "str"
+ ],
+ "info.frames[].events[].monsterType": [
+  "str"
+ ],
+ "info.frames[].events[].multiKillLength": [
+  "int"
+ ],
+ "info.frames[].events[].name": [
+  "str"
+ ],
+ "info.frames[].events[].participantId": [
+  "int"
+ ],
+ "info.frames[].events[].position.x": [
+  "int"
+ ],
+ "info.frames[].events[].position.y": [
+  "int"
+ ],
+ "info.frames[].events[].realTimestamp": [
+  "int"
+ ],
+ "info.frames[].events[].shutdownBounty": [
+  "int"
+ ],
+ "info.frames[].events[].skillSlot": [
+  "int"
+ ],
+ "info.frames[].events[].teamId": [
+  "int"
+ ],
+ "info.frames[].events[].timestamp": [
+  "int"
+ ],
+ "info.frames[].events[].towerType": [
+  "str"
+ ],
+ "info.frames[].events[].type": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageDealt[]": [
+  "list"
+ ],
+ "info.frames[].events[].victimDamageDealt[].basic": [
+  "bool"
+ ],
+ "info.frames[].events[].victimDamageDealt[].magicDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageDealt[].name": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageDealt[].participantId": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageDealt[].physicalDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageDealt[].spellName": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageDealt[].spellSlot": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageDealt[].trueDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageDealt[].type": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageReceived[]": [
+  "list"
+ ],
+ "info.frames[].events[].victimDamageReceived[].basic": [
+  "bool"
+ ],
+ "info.frames[].events[].victimDamageReceived[].magicDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageReceived[].name": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageReceived[].participantId": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageReceived[].physicalDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageReceived[].spellName": [
+  "str"
+ ],
+ "info.frames[].events[].victimDamageReceived[].spellSlot": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageReceived[].trueDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimDamageReceived[].type": [
+  "str"
+ ],
+ "info.frames[].events[].victimId": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[]": [
+  "list"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].basic": [
+  "bool"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].magicDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].name": [
+  "str"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].participantId": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].physicalDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].spellName": [
+  "str"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].spellSlot": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].trueDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageDealt[].type": [
+  "str"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[]": [
+  "list"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].basic": [
+  "bool"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].magicDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].name": [
+  "str"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].participantId": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].physicalDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].spellName": [
+  "str"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].spellSlot": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].trueDamage": [
+  "int"
+ ],
+ "info.frames[].events[].victimTeamfightDamageReceived[].type": [
+  "str"
+ ],
+ "info.frames[].events[].wardType": [
+  "str"
+ ],
+ "info.frames[].events[].winningTeam": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.abilityHaste": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.abilityPower": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.armor": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.armorPen": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.armorPenPercent": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.attackDamage": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.attackSpeed": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.bonusArmorPenPercent": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.bonusMagicPenPercent": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.ccReduction": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.cooldownReduction": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.health": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.healthMax": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.healthRegen": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.lifesteal": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.magicPen": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.magicPenPercent": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.magicResist": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.movementSpeed": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.omnivamp": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.physicalVamp": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.power": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.powerMax": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.powerRegen": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.championStats.spellVamp": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.currentGold": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.magicDamageDone": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.magicDamageDoneToChampions": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.magicDamageTaken": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.physicalDamageDone": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.physicalDamageDoneToChampions": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.physicalDamageTaken": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.totalDamageDone": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.totalDamageDoneToChampions": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.totalDamageTaken": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.trueDamageDone": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.trueDamageDoneToChampions": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.damageStats.trueDamageTaken": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.goldPerSecond": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.jungleMinionsKilled": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.level": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.minionsKilled": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.participantId": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.position.x": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.position.y": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.timeEnemySpentControlled": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.totalGold": [
+  "int"
+ ],
+ "info.frames[].participantFrames.{n}.xp": [
+  "int"
+ ],
+ "info.frames[].timestamp": [
+  "int"
+ ],
+ "info.gameId": [
+  "int"
+ ],
+ "info.participants[]": [
+  "list"
+ ],
+ "info.participants[].participantId": [
+  "int"
+ ],
+ "info.participants[].puuid": [
+  "str"
+ ],
+ "metadata.dataVersion": [
+  "str"
+ ],
+ "metadata.matchId": [
+  "str"
+ ],
+ "metadata.participants[]": [
+  "list",
+  "str"
+ ]
+}

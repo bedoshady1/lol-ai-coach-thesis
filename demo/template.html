@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Post-Match Coach - Demo</title>
+<style>
+:root{
+  --bg:#f6f5f2; --card:#fff; --ink:#1c1b19; --ink2:#55524c; --muted:#8a867d; --line:#e3e0d8; --grid:#ece9e2;
+  --blue:#2a6fdb; --orange:#d9730d; --good:#1f8a5b; --bad:#c2392b; --accent:#2a6fdb; --chip:#eef3fc;
+  --bandwin:rgba(31,138,91,.14); --bandloss:rgba(194,57,43,.14); --banddraw:rgba(120,120,120,.14); --map:#f1efe8;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141412; --card:#1d1c1a; --ink:#f1efe9; --ink2:#bdb9b0; --muted:#8c887f; --line:#33312d; --grid:#2a2926;
+  --blue:#6aa3ff; --orange:#f09a45; --good:#4fc08d; --bad:#ef7b6e; --accent:#6aa3ff; --chip:#222b3b; --map:#242320; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#141412; --card:#1d1c1a; --ink:#f1efe9; --ink2:#bdb9b0; --muted:#8c887f; --line:#33312d; --grid:#2a2926;
+  --blue:#6aa3ff; --orange:#f09a45; --good:#4fc08d; --bad:#ef7b6e; --accent:#6aa3ff; --chip:#222b3b; --map:#242320; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 clamp(16px,4vw,40px)}
+main{max-width:1000px;margin:0 auto;padding-block:28px 56px}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 12px;font-weight:650}
+.sub{color:var(--ink2);margin:0 0 18px}
+.banner{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink2);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tab{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;color:var(--ink2);cursor:pointer;text-align:left}
+.tab b{display:block;color:var(--ink);font-size:14px}
+.tab span{font-size:12px}
+.tab[aria-selected="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--chip);}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;letter-spacing:-.01em}
+.stat span{font-size:12.5px;color:var(--muted)}
+.result{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:650;background:var(--bad);color:#fff;vertical-align:middle;margin-left:8px}
+.result.win{background:var(--good)}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px}
+.step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+.step b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.step em{font-style:normal;color:var(--muted);font-size:12px}
+.chartwrap{position:relative}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 10px;border-radius:8px;line-height:1.4;white-space:nowrap;opacity:0;transition:opacity .08s;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:14px;vertical-align:middle;margin-right:5px}
+.legend svg{width:12px;height:12px;display:inline-block;vertical-align:-1px}
+.legend .sw{display:inline-block;width:14px;height:10px;vertical-align:-1px;margin-right:5px;border-radius:2px}
+.charts{display:grid;grid-template-columns:1fr;gap:14px}
+.title{font-weight:650;margin:0 0 2px}
+.note{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.report{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.report>*,.col>*{min-width:0}
+.col{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.enc{border-left:4px solid var(--good)} .ctx{border-left:4px solid var(--orange)} .adv{border-left:4px solid var(--accent)}
+.card h3{margin:0 0 8px;font-size:15px}
+.card ul{margin:0;padding-left:18px} .card li{margin:6px 0}
+.advice{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:a}
+.advice li{counter-increment:a;margin:0;padding-left:34px;position:relative}
+.advice li::before{content:counter(a);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.advice b{display:block}
+.bld{border-left:4px solid var(--orange)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.checks li{margin:0;padding-left:30px;position:relative}
+.checks li::before{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.checks li.good::before{content:"\2713";background:var(--good)} .checks li.warn::before{content:"!";background:var(--orange)}
+.checks b{display:block}
+.num{border-bottom:1.5px dotted var(--accent);cursor:help;font-weight:600}
+.num:focus,.num:hover{background:var(--chip);outline:none}
+#src{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9;max-width:92vw}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--good);font-weight:600}
+details{margin-top:10px} summary{cursor:pointer;color:var(--ink2);font-size:13.5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;max-height:340px;font-size:12px;line-height:1.45}
+.limits li{margin:6px 0;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right} th:first-child,td:first-child{text-align:left}
+.tablewrap{overflow-x:auto}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.mapgrid{grid-template-columns:1fr}}
+.mapbox{background:var(--map);border:1px solid var(--line);border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:99px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.moments{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.moments button{display:block;width:100%;text-align:left;background:var(--card);border:0;border-bottom:1px solid var(--line);padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.moments button:last-child{border-bottom:0}
+.moments button[aria-current="true"]{background:var(--chip)}
+.moments small{display:block;color:var(--muted);font-size:12px}
+.k{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;color:#fff}
+.k.fight{background:var(--accent)} .k.objective{background:var(--orange)} .k.death{background:var(--bad)}
+.defs{columns:2 300px;column-gap:28px;font-size:13px;color:var(--ink2)} .defs p{margin:0 0 8px;break-inside:avoid}
+.itemgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.itemgrid h4{margin:0 0 6px;font-size:13.5px}
+.itemgrid ol{margin:0;padding:0;list-style:none;font-size:13px}
+.itemgrid li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:3px 0}
+.itemgrid li span:first-child{color:var(--muted);min-width:46px}
+.itemgrid .fin{margin-top:8px;font-size:12.5px;color:var(--ink2)}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.stack div{display:grid;place-items:center;font-size:11px;color:#fff;font-weight:700;min-width:2px}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+.llm .lead{font-size:16px;margin:0 0 12px}.llmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}.llmgrid h3{margin:0 0 6px;font-size:14px}.llmgrid ul{margin:0;padding-left:18px}.llmgrid li{margin:6px 0}.appbar{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}.appbar a{color:var(--accent);text-decoration:none;font-weight:600}.warnbox{background:var(--chip);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
+footer{margin-top:36px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+__APPBAR__
+  <h1>AI Post-Match Coach <span style="color:var(--muted);font-weight:500">- demo</span></h1>
+  <p class="sub">Three real ranked games pulled from the Riot Match-V5 API. Each is turned into data-driven coaching, team context and encouragement.</p>
+  <div class="banner"><b>Honest status:</b> a prototype of the pipeline on <b>three</b> matches, not a result. Insights are <b>selected by rules from each match's own data</b> and worded with fixed templates. Every number is filled in from the data by code and checked automatically. An LLM would rephrase these facts in the thesis system, and whether this style of feedback improves players' experience is what the thesis study will measure. Player names are removed.</div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div id="view">
+  <h2>The match</h2>
+  <div class="card" id="head"></div>
+  <div class="stats" id="stats"></div>
+
+  <h2>How it works</h2>
+  <div class="pipeline">
+    <div class="step"><b>1 · Riot API</b>Match summary + minute-by-minute timeline<br><em>about 150 fields per player</em></div>
+    <div class="step"><b>2 · Signals</b>Gold, CS, deaths, objectives, team fights, positions<br><em>computed in code</em></div>
+    <div class="step"><b>3 · Rules pick insights</b>Only those the data supports<br><em>no per-match tuning</em></div>
+    <div class="step"><b>4 · Grounded text</b>Numbers are placeholders<br><em>an LLM rephrases next</em></div>
+    <div class="step"><b>5 · Grounding check</b>Every figure traced to a field<br><em>hover a dotted number</em></div>
+  </div>
+
+  <h2>What the data shows</h2>
+  <div class="charts">
+    <div class="card">
+      <p class="title">Team gold lead, team fights and key moments</p>
+      <p class="note">Above zero your team is ahead. Shaded bands are team fights (green: your team won, red: lost). Hover or tap for details.</p>
+      <div class="chartwrap" id="c1"></div>
+      <div class="legend" id="l1"></div>
+    </div>
+    <div class="card">
+      <p class="title" id="t2"></p><p class="note" id="n2"></p>
+      <div class="chartwrap" id="c2"></div><div class="legend" id="l2"></div>
+    </div>
+    <div class="card">
+      <p class="title">Distance to your nearest ally</p>
+      <p class="note">Map units at each minute snapshot (exact, not interpolated). Lower means closer to your team.</p>
+      <div class="chartwrap" id="c3"></div><div class="legend" id="l3"></div>
+    </div>
+  </div>
+  <details><summary>Table view of the chart data</summary><div class="tablewrap" id="table"></div></details>
+
+  <h2>Item build checks</h2>
+  <div class="card">
+    <p class="title">Build timeline: you vs your lane opponent</p>
+    <p class="note">Each marker is a completed item or boots purchase, from the match timeline. Hover a marker for its name.</p>
+    <div class="chartwrap" id="citem"></div>
+    <div class="legend" id="litem"></div>
+    <div class="itemgrid" id="itemlists"></div>
+    <p class="title" style="margin-top:16px">Damage you took vs your resistances</p>
+    <div id="resist"></div>
+  </div>
+
+  <h2>Where was everyone? Objectives, fights and deaths</h2>
+  <div class="card">
+    <div class="mapgrid">
+      <div>
+        <div class="mapbox"><svg id="map" viewBox="0 0 360 360" role="img" aria-label="Schematic map with player positions at the selected moment"></svg></div>
+        <div class="legend" id="lmap"></div>
+        <p class="note" id="mapnote"></p>
+      </div>
+      <div>
+        <div class="chips" id="chips"></div>
+        <div class="moments" id="moments"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="llmsec" hidden>
+  <h2>AI coach <span style="text-transform:none;letter-spacing:0;font-weight:500">- written by <span id="llmmodel"></span>, checked against the match data</span></h2>
+  <div class="card llm">
+    <p id="llmopen" class="lead"></p>
+    <div class="llmgrid">
+      <div id="llmgood"><h3>What went well</h3><ul></ul></div>
+      <div id="llmctx"><h3>Team context</h3><ul></ul></div>
+      <div id="llmtips"><h3>Things to work on</h3><ol class="advice"></ol></div>
+      <div id="llmbuild"><h3>Build checks</h3><ul></ul></div>
+    </div>
+    <p id="llmclose" class="lead" style="margin-top:12px"></p>
+    <div><span class="badge" id="llmgate"></span></div>
+    <details><summary>How this text is checked</summary><div class="note" id="llmhow"></div></details>
+  </div>
+  </div>
+
+  <h2 id="rulehead">Coach's report</h2>
+  <div class="report">
+    <div class="card enc"><h3>What you did well</h3><ul id="enc"></ul></div>
+    <div class="col">
+      <div class="card ctx"><h3>Team context</h3><ul id="ctx"></ul>
+        <p class="note" style="margin-top:10px">Context is limited to measurable team data, and always paired with advice about what you control.</p></div>
+      <div class="card adv"><h3>Things to work on</h3><ol class="advice" id="adv"></ol></div>
+    </div>
+    <div class="card bld"><h3>Build checks</h3><ul class="checks" id="build"></ul>
+      <p class="note" style="margin-top:8px">Compared with your lane opponent and the damage you actually took. Full timelines are in the item section above.</p></div>
+    <div><span class="badge">&#10003; <span id="ground"></span></span></div>
+  </div>
+
+  <h2>Definitions used</h2>
+  <div class="card defs" id="defs"></div>
+
+  <h2>What the LLM would receive</h2>
+  <details><summary>Compact summary (facts only, no raw match data)</summary><pre id="compact"></pre></details>
+
+  <h2>What this demo cannot do</h2>
+  <ul class="limits card" style="padding-left:34px">
+    <li><b>Positions are approximate.</b> The Timeline stores one position per player per minute. Positions at an objective, fight or death are interpolated between two snapshots, so "near" and "alone" are estimates. Exact positions exist only where the game records them (the victim at a kill, the monster at an objective).</li>
+    <li>It cannot tell whether a decision was <i>correct</i>, only what happened around it. Advice is framed as suggestions, which is our reading of Riot's "highlight, don't dictate" rule (not confirmed by Riot).</li>
+    <li>No chat text, no ping locations and nothing about mechanical skill. Wards have no positions in the events we saw.</li>
+    <li>Benchmarks here are within one match (lane opponent, teammates). A rank-based benchmark needs the larger dataset we are about to collect.</li>
+    <li>Whether encouragement raises enjoyment is a hypothesis: earlier work found it was valued and reduced tension but did not raise enjoyment in one session. Measuring it is the thesis study.</li>
+  </ul>
+  </div>
+  <footer>Data: Riot Games API, match <span id="mid"></span>. This product is not endorsed by Riot Games and does not reflect the views of Riot Games or anyone officially involved in producing or managing League of Legends.</footer>
+</main>
+<div id="src"></div>
+
+<script>
+const DATA = __DATA__;
+const $ = s => document.querySelector(s);
+const fmt = n => (n<0?"-":"")+Math.abs(Math.round(n)).toLocaleString("en-US");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MAPMAX = 14870;
+let cur = Math.min(Math.max(parseInt(location.hash.slice(1))||0,0),DATA.length-1), kindFilter = "all", selMoment = null;
+
+/* tabs */
+$("#tabs").innerHTML = DATA.map((d,i)=>`<button class="tab" role="tab" data-i="${i}"><b>${d.meta.player.champion}</b><span>${d.meta.match.won?"Victory":"Defeat"} · ${d.meta.player.role==="UTILITY"?"support":d.meta.player.role.toLowerCase()} · ${d.meta.match.duration_min} min</span></button>`).join("");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(b){cur=+b.dataset.i; selMoment=null; render();}});
+
+/* source tooltip for grounded numbers */
+const srcEl = $("#src");
+const showSrc = n => {srcEl.textContent="source: "+n.dataset.src; srcEl.style.opacity=1;};
+document.addEventListener("mouseover",e=>{const n=e.target.closest(".num"); if(n) showSrc(n);});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".num")) srcEl.style.opacity=0;});
+document.addEventListener("focusin",e=>{const n=e.target.closest(".num"); if(n) showSrc(n);});
+document.addEventListener("focusout",()=>srcEl.style.opacity=0);
+
+function drawLlm(D){
+  const L = D.llm, sec = $("#llmsec");
+  if(!L){ sec.hidden = true; $("#rulehead").textContent = "Coach's report"; return; }
+  sec.hidden = false;
+  $("#llmmodel").textContent = L.model;
+  const fill = (sel, items) => { $(sel+" "+(sel==="#llmtips"?"ol":"ul")).innerHTML = items.map(x=>typeof x==="string"?`<li>${x}</li>`:`<li><b>${x.title}</b>${x.html}</li>`).join("") || "<li>-</li>"; };
+  if(L.report){
+    $("#llmopen").innerHTML = L.report.opening; $("#llmclose").innerHTML = L.report.closing;
+    fill("#llmgood", L.report.went_well); fill("#llmctx", L.report.team_context); fill("#llmtips", L.report.work_on); fill("#llmbuild", L.report.build_checks);
+    $("#llmgate").textContent = `Checked: every number and name in this text matches the match data (passed on attempt ${L.attempt_ok} of ${L.attempts.length}).`;
+    $("#rulehead").textContent = "Rule-based version (same facts, fixed wording)";
+  } else {
+    $("#llmopen").textContent = "The AI text did not pass the checks, so the rule-based report below is shown instead."; $("#llmclose").textContent = "";
+    ["#llmgood","#llmctx","#llmtips","#llmbuild"].forEach(x=>fill(x,[]));
+    $("#llmgate").textContent = `Rejected after ${L.attempts.length} attempts. Nothing unverified is shown.`;
+    $("#rulehead").textContent = "Coach's report (rule-based)";
+  }
+  $("#llmhow").innerHTML = "Code selects the findings and computes every number. The model only rewords them. Then a checker verifies each sentence: every number must belong to the finding it cites, no champion or item name may appear that is not in that finding, no blaming or ordering words, and every finding must be covered. If a rule is broken the model gets the exact problem and one more try; after that the fixed-wording version is shown. Hover a dotted number to see which finding backs it."
+    + `<div style="margin-top:6px">Attempts: ${L.attempts.map((a,i)=>`#${i+1} ${a.ok?"passed":a.violations+" problem"+(a.violations===1?"":"s")} (${a.seconds}s${a.tps?", "+a.tps+" tokens/s":""})`).join(" · ")}</div>`;
+}
+function render(){
+  const D = DATA[cur], m = D.meta, p = m.player, C = D.chart, S = m.summary, supp = p.role==="UTILITY";
+  document.querySelectorAll(".tab").forEach((b,i)=>b.setAttribute("aria-selected", i===cur));
+  $("#head").innerHTML = `<b style="font-size:18px">${p.champion}</b> <span style="color:var(--ink2)">${supp?"support":p.role.toLowerCase()+" lane"} vs ${m.opp.champion}</span>
+    <span class="result ${m.match.won?"win":""}">${m.match.won?"Victory":"Defeat"}</span>
+    <div class="note" style="margin:6px 0 0">Ranked solo/duo · ${m.match.duration_min} min · patch ${m.match.patch.split(".").slice(0,2).join(".")}</div>`;
+  const stats = [[p.kda,"KDA (kills / deaths / assists)"],[S.kill_participation_pct+"%","kill participation"],
+    supp?[p.vision_score,`vision score (${p.wards_placed} wards placed)`]:[p.cs_total,`CS (${p.cs_per_min} per min)`],
+    (supp&&p.heals_on_teammates+p.shields_on_teammates>0)?[(p.heals_on_teammates+p.shields_on_teammates).toLocaleString("en-US"),"healing + shielding on allies"]:[p.damage_to_champs.toLocaleString("en-US"),"damage to champions"],
+    [S.fights_involved+" / "+S.fights_total,"team fights you were involved in"],[S.time_dead_pct+"%","of the game spent dead"]];
+  $("#stats").innerHTML = stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("#mid").textContent = m.match.id;
+  $("#enc").innerHTML = D.report.good.map(t=>`<li>${t}</li>`).join("");
+  $("#ctx").innerHTML = D.report.ctx.map(t=>`<li>${t}</li>`).join("");
+  $("#adv").innerHTML = D.report.tips.length ? D.report.tips.map(a=>`<li><b>${a.title}</b>${a.body}</li>`).join("") : "<li>No rule found a clear pattern to work on in this match.</li>";
+  $("#build").innerHTML = D.report.build.length ? D.report.build.map(b=>`<li class="${b.sign==="tip"?"warn":"good"}">${b.title?"<b>"+b.title+"</b>":""}${b.body}</li>`).join("") : "<li class='good'>No build issue stood out against your lane opponent or the damage you took.</li>";
+  drawLlm(D);
+  $("#ground").textContent = `Grounding check passed: all ${m.claims} figures in this report resolve to ${m.unique} fields in the compact summary. Hover a dotted number to see its source.`;
+  $("#compact").textContent = D.compact;
+  $("#defs").innerHTML = defs(m.params, C.items);
+  drawCharts(); drawItems(); drawMoments();
+}
+function drawItems(){
+  const D=DATA[cur], C=D.chart, I=C.items, dur=D.meta.match.duration_min, W=720, H=130, ml=70, mr=16;
+  const xs=t=>ml+(W-ml-mr)*t/dur;
+  let g="";
+  for(let t=0;t<=dur;t+=5) g+=`<line x1="${xs(t)}" x2="${xs(t)}" y1="14" y2="104" stroke="${css("--grid")}"/><text x="${xs(t)}" y="124" text-anchor="middle" font-size="11" fill="${css("--muted")}">${t}'</text>`;
+  [[I.me,"you","--blue",40],[I.opp,"opp.","--orange",84]].forEach(([b,l,col,y])=>{
+    g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="${css("--line")}" stroke-width="2"/><text x="${ml-10}" y="${y+4}" text-anchor="end" font-size="12" font-weight="600" fill="${css("--ink")}">${l}</text>`;
+    b.purchases.forEach(p=>{const x=xs(p.min);
+      g+= p.kind==="completed"
+        ? `<g><path d="M${x} ${y-9} L${x+9} ${y} L${x} ${y+9} L${x-9} ${y} Z" fill="${css(col)}" stroke="${css("--card")}" stroke-width="2"/><title>${p.min}': ${p.name} (${p.cost} gold)</title></g>`
+        : `<g><rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${css("--card")}" stroke="${css(col)}" stroke-width="2.2"/><title>${p.min}': ${p.name} (${p.cost} gold)</title></g>`;});
+  });
+  $("#citem").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Item purchase timeline, you versus your lane opponent">${g}</svg>`;
+  $("#litem").innerHTML=`<span><svg viewBox="0 0 12 12"><path d="M6 1L11 6 6 11 1 6Z" fill="var(--ink2)"/></svg> completed item</span><span><svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="var(--ink2)" stroke-width="1.8"/></svg> boots</span>`;
+  const list=(title,b)=>`<div><h4>${title}</h4><ol>${b.purchases.map(p=>`<li><span>${p.min.toFixed(1)}'</span><span>${p.name}${p.kind==="boots"?" (boots)":""}</span></li>`).join("")||"<li><span></span><span>none</span></li>"}</ol>
+    <div class="fin"><b>Final items:</b> ${b.final_items.join(", ")}<br>${b.first_back_min!==null?"First shopping trip after the start: minute "+b.first_back_min+". ":""}Control wards bought: ${b.control_wards_bought}. Purchases undone: ${b.undo_count}.</div></div>`;
+  $("#itemlists").innerHTML=list(`You (${C.champ})`,I.me)+list(`Opponent (${C.opp})`,I.opp);
+  const R=I.resist, col={physical:"--bad",magic:"--blue",true:"--muted"};
+  const bar=(share)=>`<div class="stack">${["physical","magic","true"].filter(k=>share[k]>0).map(k=>`<div style="width:${share[k]}%;background:${css(col[k])}" title="${k}: ${share[k]}%">${share[k]>=8?share[k]+"%":""}</div>`).join("")}</div>`;
+  $("#resist").innerHTML=`<div class="resgrid"><div><div class="note">Damage you took, by type</div>${bar(R.taken_share_pct)}<div class="legend"><span><span class="sw" style="background:var(--bad)"></span>physical</span><span><span class="sw" style="background:var(--blue)"></span>magic</span><span><span class="sw" style="background:var(--muted)"></span>true</span></div></div>
+    <div><div class="note">Damage the whole enemy team dealt to champions</div>${bar(R.enemy_dmg_share_pct)}</div>
+    <div class="stats" style="margin-top:0"><div class="stat"><b>${R.armor_end} / ${R.mr_end}</b><span>armor / magic resist at the end (${R.armor_15} / ${R.mr_15} at minute 15)</span></div><div class="stat"><b>${R.enemy_top_heal.toLocaleString("en-US")}</b><span>most healing by one enemy (${R.enemy_top_heal_champion})</span></div></div></div>`;
+}
+function defs(P, I){return `
+ <p><b>Completed item</b> = an item that cannot be upgraded further and costs at least ${I.params.completed_min_gold} gold (names and costs from Riot's Data Dragon, version ${I.data_dragon_version}). Purchases you undo in the shop are removed. Boots count at any tier.</p>
+ <p><b>Resistances</b> are read from the timeline's per-minute stats (armor, magic resist), so they include level, items and runes. "Dominant" damage = a type making up at least ${I.params.resist_share}% of the damage you took.</p>
+ <p><b>Anti-heal</b> flagged when one enemy healed at least ${I.params.heal_high.toLocaleString("en-US")} over the game and none of your final items reduces healing ("Wounds" in the item text). Skipped for players who healed or shielded allies.</p>`+`
+ <p><b>Near</b> = within ${P.r_near} map units (about a fifth of the map width is ${Math.round(MAPMAX/5)}). Used for allies near a death, players near an objective, presence at a fight.</p>
+ <p><b>Team fight</b> = a group of ${P.fight_min_kills}+ kills where each is within ${P.fight_gap_s} s and ${P.fight_link} map units of the previous one. You are <i>involved</i> if you got a kill or assist or died in it (exact); <i>nearby</i> or <i>away</i> is estimated from your interpolated position.</p>
+ <p><b>Deep in the enemy half</b> = past ${P.deep_pct}% of the way from your base corner to theirs (measured along the diagonal).</p>
+ <p><b>Enemy objective near a death</b> = an enemy dragon, herald, baron or grub kill within ${P.obj_window_s} s after (or 30 s before) it.</p>
+ <p><b>Away</b> from an objective or fight is only counted if you had not died in the ${P.dead_window_s} s before it (you may have been dead).</p>
+ <p><b>Biggest swing</b> = the ${P.swing_window_min}-minute window with the largest change in team gold lead.</p>
+ <p><b>Unspent gold</b> flagged from ${P.unspent_gold} gold held at a minute snapshot.</p>`;}
+
+/* ---------------- charts ---------------- */
+function chart(host, series, o){
+  const N=o.N, W=720, H=o.h||250, ml=54, mr=o.mr||18, mt=12, mb=30;
+  const xs=i=>ml+(W-ml-mr)*i/(N-1);
+  const all=series.flatMap(s=>s.v); let lo=Math.min(...all,o.zero?0:Infinity), hi=Math.max(...all,o.zero?0:-Infinity);
+  const raw=(hi-lo)||1, mag=Math.pow(10,Math.floor(Math.log10(raw/5))), r=raw/5/mag, step=(r<=1?1:r<=2?2:r<=5?5:10)*mag;
+  lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const ys=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
+  let g="";
+  (o.bands||[]).forEach(b=>{const x0=xs(Math.max(0,b.a-.15)), x1=xs(Math.min(N-1,b.b+.15)); g+=`<rect x="${x0}" y="${mt}" width="${Math.max(x1-x0,6)}" height="${H-mt-mb}" fill="${b.won?css("--bandwin"):b.lost?css("--bandloss"):css("--banddraw")}"/>`;});
+  for(let v=lo; v<=hi+1e-9; v+=step){const y=ys(v); g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="${css("--grid")}"/><text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${css("--muted")}">${fmt(v)}</text>`;}
+  for(let i=0;i<N;i+=5) g+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="${css("--muted")}">${i}'</text>`;
+  if(o.zero) g+=`<line x1="${ml}" x2="${W-mr}" y1="${ys(0)}" y2="${ys(0)}" stroke="${css("--ink2")}"/>`;
+  let lastLabelY=-99;
+  series.forEach(s=>{
+    const d=s.v.map((v,i)=>(i?"L":"M")+xs(i).toFixed(1)+" "+ys(v).toFixed(1)).join(" ");
+    g+=`<path d="${d}" fill="none" stroke="${css(s.color)}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" ${s.dash?'stroke-dasharray="5 4"':""}/>`;
+    if(s.label){let ly=ys(s.v[N-1])+4; if(Math.abs(ly-lastLabelY)<13) ly=lastLabelY+13; lastLabelY=ly;
+      g+=`<text x="${xs(N-1)+6}" y="${ly}" font-size="12" fill="${css("--ink")}" font-weight="600">${s.label}</text>`;}
+  });
+  if(o.markers){
+    o.deaths.forEach(t=>{const i=Math.min(Math.floor(t),N-1), x=xs(t<N?t:N-1), y=ys(series[0].v[i]);
+      g+=`<g stroke="${css("--bad")}" stroke-width="2.5" stroke-linecap="round"><line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}"/><line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}"/></g>`;});
+    o.objectives.forEach(ob=>{const x=xs(Math.min(ob.min,N-1)), y=H-mb-8;
+      g+=`<path d="M${x} ${y-5} L${x+5} ${y} L${x} ${y+5} L${x-5} ${y} Z" fill="${ob.mine?css("--good"):css("--card")}" stroke="${ob.mine?css("--good"):css("--orange")}" stroke-width="2"/>`;});
+  }
+  g+=`<line class="cur" x1="0" x2="0" y1="${mt}" y2="${H-mt-mb+mt}" stroke="${css("--ink2")}" stroke-dasharray="3 3" opacity="0"/>`;
+  g+=`<rect class="hit" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/>`;
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg><div class="tip"></div>`;
+  const svg=host.querySelector("svg"), tip=host.querySelector(".tip"), cursor=host.querySelector(".cur");
+  function move(ev){
+    const rc=svg.getBoundingClientRect(), cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-rc.left, sx=cx/rc.width*W;
+    const i=Math.max(0,Math.min(N-1,Math.round((sx-ml)/(W-ml-mr)*(N-1))));
+    cursor.setAttribute("x1",xs(i)); cursor.setAttribute("x2",xs(i)); cursor.setAttribute("opacity",1);
+    tip.innerHTML=`<b>Minute ${i}</b><br>`+series.map(s=>`${s.name}: ${fmt(s.v[i])}`).join("<br>")+(o.events?o.events(i):"");
+    tip.style.opacity=1; const left=xs(i)/W*rc.width; tip.style.left=Math.min(left+12,rc.width-tip.offsetWidth-4)+"px"; tip.style.top="6px";
+  }
+  const hit=host.querySelector(".hit");
+  hit.addEventListener("mousemove",move); hit.addEventListener("touchmove",move,{passive:true}); hit.addEventListener("touchstart",move,{passive:true});
+  hit.addEventListener("mouseleave",()=>{tip.style.opacity=0;cursor.setAttribute("opacity",0)});
+}
+function drawCharts(){
+  const D=DATA[cur], C=D.chart, S=C.series, N=S.minute.length, supp=C.role==="UTILITY";
+  const events = i => {
+    const out=[];
+    C.fights.forEach(f=>{if(i>=Math.floor(f.start_min)&&i<=Math.floor(f.end_min)) out.push(`Team fight (${f.team_kills}-${f.enemy_kills} kills): you ${f.status==="involved"?"were involved":f.status==="nearby"?"were close, not involved":f.status==="dead_earlier"?"had died shortly before":"were away"}`);});
+    C.deaths.forEach(d=>{if(Math.floor(d.min)===i) out.push("You died");});
+    C.objectives.forEach(o=>{if(Math.floor(o.min)===i) out.push((o.mine?"Your team took ":"Enemy took ")+o.what+(o.took_part?" (you took part)":` (you were ${fmt(o.dist)} units away)`));});
+    return out.length?"<br>"+out.join("<br>"):"";
+  };
+  chart($("#c1"),[{name:"Team gold lead",v:S.team_gold_diff,color:"--blue"}],{N,zero:true,markers:true,deaths:C.deaths.map(d=>d.min),objectives:C.objectives.filter(o=>!/tower/i.test(o.what)),
+    bands:C.fights.map(f=>({a:f.start_min,b:f.end_min,won:f.won,lost:f.lost})),events,aria:"Team gold lead by minute with team fights and key moments"});
+  $("#l1").innerHTML=`<span><i style="border-top:2.5px solid var(--blue)"></i>team gold lead</span><span><span class="sw" style="background:var(--bandwin)"></span>fight your team won</span><span><span class="sw" style="background:var(--bandloss)"></span>fight your team lost</span><span><b style="color:var(--bad)">&#10005;</b> your death</span><span><svg viewBox="0 0 12 12"><path d="M6 1L11 6 6 11 1 6Z" fill="var(--good)"/></svg> your team's objective</span><span><svg viewBox="0 0 12 12"><path d="M6 1L11 6 6 11 1 6Z" fill="var(--card)" stroke="var(--orange)" stroke-width="1.6"/></svg> enemy objective</span>`;
+  if(supp){
+    $("#t2").textContent="Wards placed: you vs your lane opponent"; $("#n2").textContent="Cumulative wards placed (vision is the support's main lever).";
+    chart($("#c2"),[{name:C.champ+" (you)",v:S.wards_me,color:"--blue",label:"you"},{name:C.opp+" (opponent)",v:S.wards_opp,color:"--orange",label:"opp."}],{N,mr:44,h:220,aria:"Wards placed by minute"});
+  } else {
+    $("#t2").textContent="Creep score (CS): you vs your lane opponent"; $("#n2").textContent="Minions and jungle monsters killed so far.";
+    chart($("#c2"),[{name:C.champ+" (you)",v:S.my_cs,color:"--blue",label:"you"},{name:C.opp+" (opponent)",v:S.opp_cs,color:"--orange",label:"opp."}],{N,mr:44,h:220,aria:"CS by minute"});
+  }
+  $("#l2").innerHTML=`<span><i style="border-top:2.5px solid var(--blue)"></i>${C.champ} (you)</span><span><i style="border-top:2.5px solid var(--orange)"></i>${C.opp} (lane opponent)</span>`;
+  chart($("#c3"),[{name:"You",v:S.iso_me,color:"--blue",label:"you"},{name:"Team average",v:S.iso_team,color:"--orange",dash:true,label:"team"}],{N,mr:44,h:220,aria:"Distance to nearest ally by minute"});
+  $("#l3").innerHTML=`<span><i style="border-top:2.5px solid var(--blue)"></i>you</span><span><i style="border-top:2.5px dashed var(--orange)"></i>team average</span>`;
+  $("#table").innerHTML="<table><tr><th>Minute</th><th>Team gold lead</th><th>"+(supp?"Your wards":"Your CS")+"</th><th>"+(supp?"Opp. wards":"Opp. CS")+"</th><th>Dist. to ally (you)</th><th>(team avg)</th></tr>"+
+    S.minute.map(i=>`<tr><td>${i}</td><td>${fmt(S.team_gold_diff[i])}</td><td>${supp?S.wards_me[i]:S.my_cs[i]}</td><td>${supp?S.wards_opp[i]:S.opp_cs[i]}</td><td>${fmt(S.iso_me[i])}</td><td>${fmt(S.iso_team[i])}</td></tr>`).join("")+"</table>";
+}
+
+/* ---------------- moments + map ---------------- */
+function drawMoments(){
+  const C=DATA[cur].chart, kinds=[["all","All"],["objective","Objectives"],["fight","Team fights"],["death","Your deaths"]];
+  $("#chips").innerHTML=kinds.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${kindFilter===k}">${l}</button>`).join("");
+  const list=C.moments.map((m,i)=>({m,i})).filter(x=>kindFilter==="all"||x.m.kind===kindFilter);
+  if(selMoment===null||!list.some(x=>x.i===selMoment)) selMoment=list.length?list[0].i:null;
+  $("#moments").innerHTML=list.map(({m,i})=>`<button data-i="${i}" ${i===selMoment?'aria-current="true"':""}><span class="k ${m.kind}">${m.kind==="objective"?"OBJ":m.kind==="fight"?"FIGHT":"DEATH"}</span><b>${m.min.toFixed(1)}'</b> ${m.label}<small>${m.note}${m.kind==="death"?"":" · you were "+fmt(m.my_dist)+" units away"} · ${m.allies_near} ally and ${m.enemies_near} enemy champions within range</small></button>`).join("")||"<div style='padding:12px;color:var(--muted)'>No moments of this kind.</div>";
+  drawMap();
+}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(b){kindFilter=b.dataset.k; drawMoments();}});
+$("#moments").addEventListener("click",e=>{const b=e.target.closest("button"); if(b){selMoment=+b.dataset.i; drawMoments();}});
+function drawMap(){
+  const D=DATA[cur], C=D.chart, R=D.meta.params.r_near, S=360, k=S/MAPMAX;
+  const X=x=>x*k, Y=y=>S-y*k;
+  let g=`<rect width="${S}" height="${S}" fill="none"/>`;
+  const line=(pts,col,w,dash)=>`<polyline points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="4 4"':""} stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=line([[0,MAPMAX],[MAPMAX,0]],css("--grid"),10);                        // river (schematic)
+  g+=line([[900,900],[900,13900],[13900,13900]],css("--line"),5);          // top lane (schematic)
+  g+=line([[900,900],[13900,900],[13900,13900]],css("--line"),5);          // bot lane (schematic)
+  g+=line([[900,900],[13900,13900]],css("--line"),5);                      // mid lane (schematic)
+  g+=`<circle cx="${X(900)}" cy="${Y(900)}" r="16" fill="${css("--blue")}" opacity=".18"/><circle cx="${X(13900)}" cy="${Y(13900)}" r="16" fill="${css("--orange")}" opacity=".18"/>`;
+  g+=`<text x="${X(900)}" y="${Y(900)+4}" text-anchor="middle" font-size="9" fill="${css("--muted")}">base</text><text x="${X(13900)}" y="${Y(13900)+4}" text-anchor="middle" font-size="9" fill="${css("--muted")}">base</text>`;
+  const m=selMoment!==null?C.moments[selMoment]:null;
+  if(m){
+    g+=`<circle cx="${X(m.at[0])}" cy="${Y(m.at[1])}" r="${R*k}" fill="${css("--bad")}" opacity=".07" stroke="${css("--bad")}" stroke-dasharray="3 3"/>`;
+    const myTeam=m.players.find(p=>p.me).team;
+    m.players.filter(p=>!p.me).forEach(p=>{const ally=p.team===myTeam, col=ally?css("--blue"):css("--orange");
+      g+=`<g><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="${col}" stroke="${css("--card")}" stroke-width="1.5"/><text x="${X(p.x)}" y="${Y(p.y)+3}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${p.champ.slice(0,2)}</text><title>${p.champ} (${ally?"ally":"enemy"})</title></g>`;});
+    const me=m.players.find(p=>p.me);
+    g+=`<g><circle cx="${X(me.x)}" cy="${Y(me.y)}" r="10" fill="${css("--blue")}" stroke="${css("--ink")}" stroke-width="2.5"/><text x="${X(me.x)}" y="${Y(me.y)+3.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">you</text></g>`;
+    const ex=X(m.at[0]), ey=Y(m.at[1]);
+    g+=`<path d="M${ex} ${ey-8} L${ex+8} ${ey} L${ex} ${ey+8} L${ex-8} ${ey} Z" fill="none" stroke="${css("--bad")}" stroke-width="2.5"/>`;
+  }
+  $("#map").innerHTML=g;
+  $("#lmap").innerHTML=`<span><span class="sw" style="background:var(--blue)"></span>you and allies</span><span><span class="sw" style="background:var(--orange)"></span>enemies</span><span><svg viewBox="0 0 12 12"><path d="M6 1L11 6 6 11 1 6Z" fill="none" stroke="var(--bad)" stroke-width="2"/></svg> the moment</span><span>dashed circle = "near" (${R} units)</span>`;
+  $("#mapnote").textContent=m?`Minute ${m.min.toFixed(1)}. ${m.kind==="death"?"Your position is exact (the kill event). Other players are interpolated between minute snapshots, so treat their dots as approximate.":"All positions are interpolated between minute snapshots (approximate); the diamond marks the event's recorded location."} Map is a schematic outline, not to scale.`:"";
+}
+render(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+"""Tuning-necessity test: run a local model over N random real matches and measure how faithful its RAW first attempt is.
+Resumable (appends to research/llm_eval/<model>.jsonl). Prints aggregates only; no player identifiers are stored.
+Usage: python demo/eval_llm.py --model qwen3:8b --n 100 [--seed 11] [--retries 2]
+Decision rule (PROPOSED, owner's thresholds not yet set): no tuning needed if first-attempt numbers verified >= 98% and
+unsupported names <= 2%; otherwise fix prompt/schema first, consider tuning only if it still fails."""
+import argparse, gzip, json, pathlib, random, sqlite3, statistics, sys, time, collections
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from analyze import analyze
+from items import load_items
+from engine import rules, pick, classify_items
+import coach
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--model", required=True)
+ap.add_argument("--n", type=int, default=100)
+ap.add_argument("--seed", type=int, default=11)
+ap.add_argument("--retries", type=int, default=2)
+ap.add_argument("--tag", default=None, help="file label (default: model name)")
+a = ap.parse_args()
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DS = ROOT / "dataset"
+OUT = ROOT / "research" / "llm_eval"
+OUT.mkdir(parents=True, exist_ok=True)
+tag = (a.tag or a.model).replace(":", "_").replace("/", "_")
+jf = OUT / f"{tag}.jsonl"
+done = {json.loads(l)["match"] for l in jf.read_text(encoding="utf-8").splitlines()} if jf.exists() else set()
+
+db = sqlite3.connect(f"file:{DS / 'state.db'}?mode=ro", uri=True)
+ids = [r[0] for r in db.execute("select match_id from matches where status='done'")]
+rng = random.Random(a.seed)
+sample = rng.sample(ids, a.n)
+ddcache, vocab_cache = {}, {}
+
+
+def items_for(version):
+    k = ".".join(version.split(".")[:2])
+    if k not in ddcache:
+        ddcache[k] = load_items(version)[0]
+    return ddcache[k]
+
+
+vocab = None
+t_start = time.time()
+for idx, mid in enumerate(sample):
+    # the participant is drawn for every sample slot so a resume stays deterministic
+    m = json.loads(gzip.open(DS / "raw" / f"{mid}.match.json.gz").read())
+    p = rng.choice(m["info"]["participants"])
+    if mid in done:
+        continue
+    t = json.loads(gzip.open(DS / "raw" / f"{mid}.timeline.json.gz").read())
+    try:
+        idb = items_for(m["info"]["gameVersion"])
+        if vocab is None:
+            vocab = coach.Vocab(idb)
+        f = analyze(m, t, p["puuid"], idb)
+        f["params"]["cp1b"] = 20
+        ins = classify_items(rules(f))
+        brief = coach.make_brief(f, ins, vocab, pick)
+        res = coach.generate(brief, vocab, a.model, retries=a.retries, seed=a.seed + idx)
+    except Exception as e:
+        rec = {"match": mid, "error": f"{type(e).__name__}: {str(e)[:100]}"}
+    else:
+        first = res["attempts"][0]
+        rec = {"match": mid, "champion": f["player"]["champion"], "role": f["player"]["role"], "items": len(brief["items"]),
+               "first_ok": first["gate"]["ok"], "final_ok": not res["fallback"], "attempts": len(res["attempts"]),
+               "first_stats": first["gate"]["stats"], "first_violations": [{"type": v["type"]} for v in first["gate"]["violations"]],
+               "tokens_per_s": first["stats"].get("tokens_per_s"), "seconds_first": first["stats"]["seconds"],
+               "seconds_total": round(sum(x["stats"]["seconds"] for x in res["attempts"]), 1),
+               "prompt_tokens": first["stats"].get("prompt_tokens"), "output_tokens": first["stats"].get("output_tokens"),
+               "brief": coach.brief_text(brief), "report": res["report"] or first.get("raw")}
+    with jf.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec) + "\n")
+    print(f"[{idx + 1}/{a.n}] {mid} {'ERR ' + rec['error'] if 'error' in rec else ('first_ok' if rec['first_ok'] else 'first_FAIL') + ' final_' + ('ok' if rec['final_ok'] else 'FALLBACK')} {rec.get('seconds_total', '')}s", flush=True)
+
+# ------------------------------------------------------------------ summary
+rows = [json.loads(l) for l in jf.read_text(encoding="utf-8").splitlines()]
+ok = [r for r in rows if "error" not in r]
+if ok:
+    n = len(ok)
+    nums, nbad = sum(r["first_stats"]["numbers"] for r in ok), sum(r["first_stats"]["numbers_bad"] for r in ok)
+    names, nmbad = sum(r["first_stats"]["names"] for r in ok), sum(r["first_stats"]["names_bad"] for r in ok)
+    vt = collections.Counter(v["type"] for r in ok for v in r["first_violations"])
+    print(f"\n=== {a.model}: {n} reports ({len(rows) - n} pipeline errors) ===")
+    print(f"first attempt passes the whole gate: {sum(r['first_ok'] for r in ok)}/{n} = {100 * sum(r['first_ok'] for r in ok) / n:.1f}%")
+    print(f"after up to {a.retries} retries: {sum(r['final_ok'] for r in ok)}/{n} = {100 * sum(r['final_ok'] for r in ok) / n:.1f}% (rest would show the templated text)")
+    print(f"numbers verified (first attempt): {nums - nbad}/{nums} = {100 * (nums - nbad) / max(nums, 1):.2f}%")
+    print(f"names verified (first attempt): {names - nmbad}/{names} = {100 * (names - nmbad) / max(names, 1):.2f}%  (unsupported {100 * nmbad / max(names, 1):.2f}%)")
+    print(f"first-attempt violation counts: {dict(vt)}")
+    print(f"mean coverage of findings (first attempt): {statistics.mean(r['first_stats'].get('coverage', 0) for r in ok):.3f}")
+    print(f"speed: {statistics.mean(r['tokens_per_s'] for r in ok if r['tokens_per_s']):.1f} tokens/s, {statistics.mean(r['seconds_first'] for r in ok):.1f} s per first attempt, "
+          f"{statistics.mean(r['prompt_tokens'] or 0 for r in ok):.0f} prompt tokens")
+    verdict = (100 * (nums - nbad) / max(nums, 1) >= 98) and (100 * nmbad / max(names, 1) <= 2)
+    print("decision rule (>= 98% numbers verified AND <= 2% unsupported names):", "MET -> no tuning needed for this model" if verdict else "NOT MET -> fix prompt/schema first; tuning only if it still fails")

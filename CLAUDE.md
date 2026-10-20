@@ -1,0 +1,1916 @@
+# CLAUDE.md — Bachelor Project Memory
+
+**Project:** Enhancing Gaming Experience Through AI Coaching (game: League of Legends) — thesis title confirmed on the Overleaf title page, per a separate Claude session's report (S-012)
+**Owner:** Bedo (Abdelrahman/Abdelrhman Shady) · German International University (GIU), Cairo — Year 3 CS/Data Science, expected grad. 2027
+**Supervisors:** Amal Abdelkarim, Youmna — named on the Overleaf title page. **Now confirmed directly (S-027, `V-OVL`):** the live `bachelor.tex` has `\supervisorOne = dr Amal Abdelkarim`, `\supervisorTwo = dr Youmna` (the `dr` prefix comes from the template; correctness of the titles and Youmna's surname still unverified). **Partially resolves OQ-1** — full names/titles and the calendar/deadlines part of OQ-1 still open.
+**File created:** 2026-09-19 (Session S-001) · **Last updated:** 2026-10-13 (S-030 — the S-029 draft was PUSHED into the live Overleaf project and compiled, see S-030; S-029 — attempt to fill the Overleaf template: full draft written and compile-tested locally, push to Overleaf blocked by a permission check, see S-029 and §29; S-028 — Scholar literature review on player-experience enhancement and measurement, §28; S-027 — Overleaf thesis template fully scanned in §27, adds OQ-19; S-024/S-025/S-026 — other session: D-009 in-game encouragement committed, PX instrument survey, metrics; S-023 — post-match committed, D-008; S-022 — owner's 4-part scope D-007; [R37] Koliçi read in full) · previously 2026-10-07 (S-021 — owner provided a real 24h dev key; this sandbox cannot reach Riot's API under any circumstance; the probe must run on the owner's machine)
+**Status:** Phase 0 — research + API feasibility + planning. No results exist yet. D-004 (game choice: League of Legends) is now treated as permanently closed per §24.
+**→ Editing the Overleaf thesis? Read §27 first** (full file map, placeholders, quirks, editing method, and the AI-declaration constraint in §27.7).
+**→ Player-experience literature (how PX is measured / enhanced, instrument candidates, gaps): §28 (S-028).** Treat every `V-SNIP` entry among [R59]–[R111] as a lead only.
+**→ New/resuming session: read §24 first**, then §23 for the research-pool summary behind it. §1–§22 are the full session-by-session research trail that supports both; do not delete or skip them.
+
+> **How to use this file.** Load it at the start of every session. It is the single source of truth for what we
+> know, what we tried, what failed, and where each fact came from. **Append to it at the end of every session**
+> (see §13). If something is not in this file, it has not been verified.
+
+---
+
+## 1. Working rules (from the owner — non-negotiable)
+
+1. **Never assume results or skip any kind of work.** If something has not been observed or read, it is marked *unverified*.
+2. **Every result must be backed by data**, especially anything coming from research papers (quote the number, the table/section, the dataset).
+3. **Always cite the resources used.** Each fact carries a source ID (`[S..]` official/web, `[R..]` research) and a verification level (§2).
+4. **Maintain this CLAUDE.md** as the project memory: research done, what we tried, what worked/failed, citations, documentation.
+
+Operating consequences we apply: (a) numeric claims from a paper are only used if the paper was read at `V-FULL`
+(or the number is in the abstract and flagged `V-ABS`); (b) our own calculations are labelled `V-CALC` with the arithmetic shown;
+(c) proposals/targets that are *our* design choices are labelled **PROPOSED**, never presented as findings.
+
+## 2. Verification levels (used on every fact)
+
+| Code | Meaning |
+|---|---|
+| `V-OFF` | Official Riot page fetched in full this session |
+| `V-FULL` | Paper full text read this session |
+| `V-ABS` | Only abstract / search-result excerpt seen (full text blocked or not fetched) |
+| `V-SEC` | Described by another source we read (not read directly) |
+| `V-SNIP` | Search-result snippet only; page could not be fetched (e.g. X/Twitter blocks bots) |
+| `V-COM` | Community/third-party documentation (not Riot-official) |
+| `V-CALC` | Our own calculation from cited numbers |
+| `V-OBS` | Observed in **our own** API probe (none yet — probe not run) |
+| `V-OVL` | Read directly from the owner's live Overleaf project in the editor (S-027, §27); a snapshot — re-read before editing |
+| `V-WEB` | (S-035) A **primary non-Riot page or public API fetched this session** (vendor page, leaderboard, Hugging Face API/cards, OpenRouter API). Stronger than `V-COM`/`V-SNIP`; still a snapshot of that day |
+
+---
+
+## 3. Project snapshot
+
+| Item | Value | Status |
+|---|---|---|
+| Topic | Enhancing game experience through AI coaching | given by owner |
+| Game | League of Legends (LoL) | given by owner — **final, D-004, §24** |
+| Planned first steps | topic research → Riot public API data check → timeline → SMART objectives | given by owner |
+| Supervisor / co-supervisor | ? | **OPEN (OQ-1)** |
+| Official deadlines / semester calendar | ? | **OPEN (OQ-1)** |
+| Solo or team | ? | **OPEN (OQ-2)** |
+| Thesis template / required structure | GIU `book`-class LaTeX template on Overleaf: title page, acknowledgments, abstract, ToC, Introduction, Background, (more chapters), Conclusion, Appendix (acronyms + list of figures), References — scanned in full, §27 (`V-OVL`). Any *additional* GIU-mandated structure/page limits: unknown | Template **known**; GIU rules still **OPEN (OQ-1)** |
+| Riot Developer Portal account / key | not yet confirmed | **OPEN (OQ-4)** |
+| Compute available (GPU?) | ? | **OPEN (OQ-5)** |
+
+---
+
+## 4. Session log
+
+### S-001 — 2026-09-19 — Research, Riot API check, timeline, SMART objectives
+
+**Tasks given:** (1) research the topic, (2) check Riot's public API keys/data for LoL and whether the data can feed a model, (3) timeline, (4) SMART objectives, (5) create this file.
+
+**What we did and how it went**
+
+| # | Action | Result |
+|---|---|---|
+| 1 | Fetched Riot Developer Portal docs (portal, general policies, LoL docs/game policy, API index) | ✅ full text obtained `V-OFF` |
+| 2 | Fetched Riot game-specific policy page | ✅ but it only links to the LoL docs page; header says *last updated Aug 21, 2026* `V-OFF` |
+| 3 | Tried to fetch DevRel X/Twitter posts (policy change Aug 2025, Spectator-V5 deactivation Oct 2025) | ❌ blocked (robots). Used search-result snippets only → `V-SNIP`. **Owner should open these manually and confirm.** |
+| 4 | Read in full: Hojaji 2025 [R01], Junior & Campelo 2023 [R02], Lee/Cho/Yoo 2026 LeagueBot [R03] | ✅ `V-FULL` |
+| 5 | Tried full text of Zhou et al. 2021 (ACM DL) | ❌ bot-blocked. Abstract only via search → `V-ABS` [R04] |
+| 6 | Tested whether the sandbox can call Riot API | ❌ blocked by sandbox egress proxy (`x-deny-reason: host_not_allowed` for `developer.riotgames.com` and `europe.api.riotgames.com`). **No live API call has been made by us.** |
+| 7 | Wrote `riot_api_probe.py` so the owner can record real API behaviour | ✅ tested **against mocked responses only** (unit + happy path + 403 + 429 + input validation + key-not-leaked check). Not tested against the real API. |
+| 8 | Drafted RQs, SMART objectives, timeline | ✅ drafts — need owner's real deadlines (OQ-1) |
+
+**Open observation:** the API index page (fetched 2026-09-19) still lists `spectator-v5` [S05] although Riot DevRel announced its deactivation in Oct 2025 [S07, `V-SNIP`]. Status is therefore **unverified** — resolve with the probe or the portal.
+
+---
+
+### S-002 — 2026-09-19 — Question: "what is the verdict on the API probe if I want live coaching?"
+
+| # | Action | Result |
+|---|---|---|
+| 1 | Checked what `riot_api_probe.py` covers | **Post-match endpoints only** (account-v1, match-v5, optional league-v4). It has not been run. **It cannot produce a verdict on live coaching.** |
+| 2 | Searched for current live-data/overlay policy; fetched official FAQ [S17] | ✅ Vanguard FAQ + key/messaging facts obtained `V-OFF`. No newer live-overlay policy text found beyond §6.4. |
+| 3 | Wrote and mock-tested `live_client_probe.py` | ✅ passes against a local mock only. **Not run against a real game client.** |
+| 4 | Corrected CLAUDE.md: key review time (community "~2 wks" → official "up to 3 wks"); contacting Riot (portal messaging deprecated → support site) | ✅ |
+
+**Verdict recorded (documentation-based, not observed):** see §6.5.
+
+---
+
+### S-004 — 2026-09-19 — Owner feedback on the proposal: reduce references, make SMART objectives visible, stretch timeline to 4 months
+
+**Task given:** "reduce the references and I don't see the SMART objectives, also stretch the timeline to be 4 months not 3."
+
+| # | Change | How |
+|---|---|---|
+| 1 | References 26 → **19** | Cut 4 weak/redundant citations: Watson et al. [R16] (redundant with Crafting Champions [R08] for coaching-practice context), Do et al. [R05] and Hodge et al. [R19] (both dropped from the prediction-landscape sentence — 2 strong, fully-read examples [R01, R02] make the point without them), Rijnders et al. [R07] (thin, dropped clause). Consolidated 4 separate Riot Developer Portal citations (docs/lol, docs/portal, policies/general, docs/faqs) into **one** merged reference, since they're the same source; no factual claim was removed, all now cite the merged entry. Verified afterward: every in-text `[n]` has a matching numbered reference and vice versa (19/19). |
+| 2 | SMART objectives made explicit | Section heading changed to "3. Expected Results — SMART Objectives"; added a sentence spelling out what makes each row Specific/Measurable/Achievable/Relevant/Time-bound, tied to the actual table columns and to RQ1–RQ3/G1–G5. (The objectives themselves, O1–O9, already existed — S-003's proposal had the SMART *content* but never the SMART *label*, which is what the owner flagged.) |
+| 3 | Timeline 12 weeks (3 months) → **16 weeks (4 months)** | Rebuilt the week-by-week table: added a 5th week to Month 1 (systematic review split across 2 weeks instead of 1; dataset now due Wk 5 not Wk 4) and a 4th month (Wk 13 ethics sign-off + recruitment as its own week; Wk 15 analysis split out from writing; Wk 16 kept as a dedicated consolidation/defense-prep/buffer week). Every objective's Due week re-checked against the row in the table whose Deliverable actually completes it (O1→Wk3, O2→Wk3, O3→Wk5, O4→Wk7, O5→Wk9, O6→Wk10, O7→Wk12, O8→Wk14, O9→Wk16) — caught and fixed one mismatch (O1 was left at the old Wk 2 by a script that errored before saving; found on the rendered PDF, not assumed correct). |
+| 4 | QA | docx-js syntax check; Word validator passed; rendered to PDF (now 6 pp.) and visually inspected every page; cross-checked cited vs. listed reference numbers (19/19 match) and that weeks 1–16 all appear exactly once in the table. |
+| 5 | Copy-edit fix (caught in S-005 while re-reading the rendered PDF, not assumed) | A stray semicolon left where the Do/Hodge clause was cut in change #1 joined two unrelated sentences ("...has elapsed; Coaching-oriented work is thinner."); corrected to a full stop. Re-rendered, still 6 pp. |
+
+**Not changed by this request (still open, still tracked above):** scope decision D-001/D-002 (post-game default), the placeholders (supervisor, term, ethics process), the 30-week planning-level timeline in §10 of this file — that is a *different* artifact (our own working plan for research/API/CLAUDE.md upkeep) from the proposal document's now-16-week plan (the formal deliverable, structured like the owner's example); the two are not yet reconciled and don't have to be identical, but the owner should decide if they want them aligned.
+
+---
+
+### S-003 — 2026-09-19 — Write the thesis proposal (structure copied from an example proposal); find and verify references
+
+**Task given:** "make a proposal and use some research papers for references, use google scholar and pull up some papers, follow this structure" (owner attached another student's proposal on an unrelated topic as the structure template: 1 Problem [scope, related work and gap, candidate gaps G1–Gn, research question] · 2 Solution Approach [staged pipeline + technology table] · 3 Expected Results [evaluation design + objectives table with measure and due week] · 4 Steps and Initial Time Plan [12-week table, risks, out of scope] · References).
+
+| # | Action | Result |
+|---|---|---|
+| 1 | Google Scholar | ❌ **Could not be queried directly** (the fetch tool only opens URLs already present in results). Substitute: web search across publisher, arXiv, Crossref, ACM/Springer/AAAI/PMLR/NeurIPS pages; every reference below was checked against such a record. |
+| 2 | Verified 14 additional references (sec. 5.3) | ✅ at abstract level or better; `V-` level per entry in §14 |
+| 3 | Read LoL-MDC [R11] in full (was `V-ABS`, authors missing) | ✅ upgraded to `V-FULL`; authors Kim, J., Lee, W., Park, J. |
+| 4 | Re-verified author lists for [R08] (via LeagueBot ref list + author page) and [R04] (Crossref) | ✅ [R04] = Nina Zhou, Matt Doerner, Lisa Ryan, Christopher Pierse (Electronic Arts), pp. 280–286; [R08] first author Hanbyeol Lee |
+| 5 | Built proposal (docx-js), auto-numbered citations, 26/26 references cited, validator passed, rendered and inspected | ✅ |
+| 6 | Removed from the proposal, on purpose | Spectator-V5 deactivation (only `V-SNIP`); "the API does not expose mechanical skill" (unverified until probe) — reworded to what [R01] documents |
+
+**Design choices made in the proposal (owner to confirm):** scope A post-game (D-002); 12-week format copied from the template (supersedes the 30-week placeholder in §10 only if the real calendar confirms it); objectives renumbered O1–O9 (vs O0–O6 in §9); candidate LLM pair = one local open-weight model + one hosted model (Claude Sonnet 5 suggested, owner may choose another); numeric targets marked * are proposals, not findings.
+
+---
+
+### S-006 — 2026-09-27 — Systematic gap-check: has this already been done (papers + commercial products)?
+
+**Task given:** "lets figure out the gap in all papers and ais done on league coaching to check if we could actually do it or if everything has already been done."
+
+**Method:** two parallel searches — (a) academic literature beyond §5.1, (b) direct inspection of every commercial LoL "AI coach" product findable by search, fetched at `V-OFF` (marketing/product pages read in full this session) rather than inferred from names. Full query-by-query log kept in the scratch search log (see file note in §14); summary below. This is **search-engine-level due diligence for an internal go/no-go decision, not yet the formal O2 systematic-review protocol** (no ACM DL / IEEE Xplore / Scopus pass with inclusion-exclusion criteria has been run — still owed before the thesis can assert "no prior work does X").
+
+**A. New academic reference investigated in full:**
+- **[R30] SIDO Performance Model, arXiv:2403.04873** `V-ABS` (HTML full-text fetch was rate-limited/429 mid-session and not retried per tool instruction; abstract obtained via the `/abs/` endpoint instead) — Bayesian hierarchical regression peer-performance-rating model on Riot API solo-queue data. **Numeric output only (a rating number), no natural-language coaching text generated.** Relevant only as prior art for our *peer-benchmark* design component, not for the coaching-generation/evaluation component.
+- **[R31] "Using Generative AI to Uncover What Drives Player Enjoyment", arXiv:2508.16596 / Springer** `V-ABS` — mines Steam/Meta Quest player *reviews* with a small language model (Phi-4) to find aggregate enjoyment drivers for developers. **Screened out**: not League of Legends, not individual coaching, not post-game feedback to a player.
+- **[S25] AWS re:Invent 2025 "GenAI Game Coach"** (dev.to writeup) `V-OFF` — Sony engineer's reference architecture (Bedrock/Nova Pro + Rekognition/Transcribe/Comprehend) analysing **Destiny 2** video clips. **Screened out**: different game, an unpublished proof-of-concept/reference architecture (not a product, not a paper), explicitly **no validation study**. Cost/latency figures given ($0.90 / 5-min clip, ~10 min processing) but not relevant to LoL.
+
+**B. Commercial "AI coach" product landscape — every entry below is from a page fetched in full this session (`V-OFF`) unless marked otherwise; none of them cite or link any independent/academic effectiveness evidence:**
+
+| Product | Timing | Data source | NL/LLM feedback? | Validation evidence | Source |
+|---|---|---|---|---|---|
+| **Baron Buff** | Live + post-game | Riot official match data (stated explicitly) | Not stated whether LLM; site says "AI turns them into clear guidance" | None — site explicitly disclaims win-rate promises | [S21] `V-OFF` |
+| **Hakko AI** | Live (primary) + post-match | **Screen capture** via proprietary VLM ("LynkSoul v1"), not Riot API | Yes — VLM-generated voice guidance | None (10M "registered users" claim, no study) | [S19] `V-OFF` |
+| **iTero.gg** | Live + post-game | Unspecified ("match history and champion pool") | Not claimed | None (one anecdotal testimonial only) | [S20] `V-OFF` |
+| **Questie AI** | Live | **Screen capture VLM**, explicitly "no API integration required" | Yes — GPT-5.4 / Claude Sonnet 4.6 / Gemini 3.1 Flash, voice chat | None (marketing metrics only: "50,000+ gamers", 4.8★) | [S22] `V-OFF` |
+| **LoL Sensei** | Live | Riot API + client data (explicitly *not* screen capture, *not* code injection) | Yes — "advanced AI models…natural language explanations" | None; product is in **closed beta, awaiting Riot's review** | [S23] `V-OFF` |
+| **Scoutr.gg** | Live | Hybrid: screen minimap reads (6 fps) + Riot **Live Client API** | Not claimed; local Piper TTS voice | None | [S26] `V-OFF` |
+| **AICoach.GG** | Post-game (per meta-description only) | Unverified — page was JS-rendered, only metadata retrieved | Unverified | Unverified | [S18] `V-SNIP` (full content not obtained — flag for re-check) |
+| **RiftCoach / STATUP.GG** | Unverified (marketing pages only, from S-003) | Unverified | Unverified | None | [S16] `V-SNIP`/`V-COM` (unchanged from S-003) |
+| **SenpAI.GG** (2021, LoL/Valorant/TFT — historical) | Live + post-game | Stats/game-state, explicitly **not** LLM-generated ("not through LLM-generated coaching") | **No** | None mentioned | [S27] `V-OFF` (via TechCrunch) |
+| **Mobalytics / Blitz.gg / Porofessor** (incumbents) | Pre-game / post-game only (no live coaching) | Riot API-derived stats | **No** — structured scores/heatmaps/timers, not generated language, confirmed per-product in a third-party comparison | None (not coaching products in our sense) | [S24] `V-OFF` |
+
+**C. Reading of the table (our synthesis, not a quote from any one source):**
+- Every LLM-based, natural-language commercial LoL coach we found (Questie AI, LoL Sensei, Hakko AI, arguably Baron Buff) is a **2024–2026 product**, confirming the earlier note in §5.1[R03] that this is a very recent wave — SenpAI.GG (2021) predates it and was explicitly *not* natural-language.
+- **None** of the ten products/comparisons above has any linked user study, effectiveness evaluation, hallucination/grounding measurement, or player-experience instrument (CORGIS/IMI/SUS/SDT) — all evidence is either absent or purely anecdotal (single testimonials, unaudited "win rate" screenshots).
+- **Split by data source**, which matters for our design and for Riot policy compliance: three products (Questie AI, Hakko AI, and partly iTero.gg/AICoach.GG) rely on **screen-capture VLMs**, sidestepping the Riot API and its policy limits entirely; two (LoL Sensei, Scoutr.gg) use the **Riot API/Live Client API directly**, same as our planned design; Baron Buff states official Riot match data without saying which endpoint.
+- **Not resolved:** whether the screen-capture products' live "power-spike"-style callouts (e.g. Scoutr's gank calls, Hakko's minimap alerts) conflict with Riot's Aug 2025 policy tightening on dictated/power-spike notifications [S06, still `V-SNIP`] — none of them mention Riot policy compliance explicitly except iTero.gg ("Fully Riot Compliant", unexplained) and LoL Sensei ("awaiting Riot's review"). This is a real open question, not resolved either way; it does not change our own scope (post-game, D-002).
+
+**D. Revised gap verdict — replaces §5.2 below.**
+
+**E. Failure logged:** `WebFetch https://arxiv.org/html/2403.04873` returned HTTP 429 (rate-limited); per the tool's own instruction we did not retry it and used `arxiv.org/abs/2403.04873` instead (succeeded). Told to the owner in the chat reply for this session.
+
+**Not done this session (owner to weigh whether needed before the systematic-review milestone, O2, Wk 3):** a formal database search (ACM DL/IEEE Xplore/Scopus) with documented inclusion/exclusion criteria; reading Action2Score (arXiv:2207.10297) and the eSports-extraction paper (arXiv:2407.11972) in full; re-fetching AICoach.GG through a renderer that executes JS.
+
+---
+
+### S-007 — 2026-09-30 — Route fork raised (League vs. Brawlhalla/CV); League gap re-confirmed
+
+**Task given:** owner named two things to confirm going forward: (1) settle the gap and decide League vs. "CV with Brawlhalla" as the route, (2) once decided, a ~20-paper literature review on that route plus "enhancement of gaming experience through AI coaching" generally. Owner explicitly said to start with the League gap.
+
+**Action:** re-confirmed the S-006 gap verdict (§5.2) against the current file — no new League/LoL research was re-run (nothing indicated the 2026-09-27 findings were stale after 3 days); the verdict was restated to the owner as-is, cited to [R01–R03, R30, S18–S27] as in S-006.
+
+**Decision point opened, not resolved (D-004, OQ-11):** the owner introduced a second candidate route — a computer-vision/screen-capture-based coach for **Brawlhalla** — as an alternative to the League/Riot-API route every finding in this file to date has been built around. **No research has been done on Brawlhalla, on platform-fighter coaching, or on CV/screen-capture coaching approaches as a category** (the closest this file has is the *observation*, not investigation, that some LoL products — Questie AI, Hakko AI — already use screen-capture VLMs instead of the Riot API, §5.3-S006-B). Nothing here should be read as a gap analysis for the Brawlhalla/CV route; that is unresearched pending owner confirmation to proceed.
+
+**Result:** League gap re-stated to owner in chat (not re-derived); Brawlhalla/CV route research not started this session, per the owner's own stated order of operations ("start by finding the gap... for league").
+
+---
+
+### S-013 — 2026-09-30 — Brawlhalla / fighting-game generalization scoping (new session, this file only attached)
+
+**Task given:** owner asked to "look for options regarding ai coaching for brawlhalla or fighting games similar to it and if the model could be generalized to fighting games in general of the same style," then confirmed ("yes update with these findings") to save the results here.
+
+**Action:** fresh Google Scholar searches (Chrome-connected) on Brawlhalla coaching/ML, fighting-game AI-coach/player-modeling, and platform-fighter data/replay analysis; one direct fetch of the official Brawlhalla Developer API docs; one search for existing open-source Melee/Slippi coaching tools (re-surfaced TheMAGI/[S33], already on record from §15/§20 — see correction below). Full detail, citations, and verification levels in new **§22**.
+
+**Result:** confirmed (again, independently) that no Brawlhalla-specific coaching research exists and that Brawlhalla's public API exposes aggregate stats only, no match/replay data — same conclusion as §15, now re-verified against live docs. Added four genuinely new references, [R55]–[R58] (`V-ABS`), on fighting-game player-skill modeling and genre-general coaching-design frameworks. **Self-correction during write-up:** this session's search re-found TheMAGI and initially logged it as a new finding at `V-OBS` — caught before saving that it is already registered as **[S33]** at the stronger `V-OFF` level (§15.6/§20.4-20.5); fixed to cite [S33] rather than duplicate it, per rule 1. Verdict: the coaching *architecture* could plausibly generalize to a data-rich platform fighter (Melee/Slippi being the one current example, per [S33]), but not to Brawlhalla itself, which is blocked purely on data access, independent of any modeling question. **Does not reopen D-004** (League remains the decided target); opens a new open question, **OQ-15** (also logged in §11), on whether to discuss generalizability in the thesis's future-work section. See §22 for full findings and citations.
+
+---
+
+### S-014 — 2026-10-02 — Final scope & gap confirmed, player-experience-centered
+
+**Task given:** owner confirmed, after reviewing the League-vs-Brawlhalla comparison laid out in chat: "okay then we are going with league lets solidate the exact scope and gap and our main focus should be on enhancing player experince." This both (a) permanently closes D-004 (no further reopening expected — this is the third time League has been confirmed: S-009, the merge in §21, and now here) and (b) formally corrects the gap-framing drift flagged earlier the same week (owner, 2026-09-30: "my focus is player experince not hallucinations").
+
+**Action:** wrote new **§24**, the final, consolidated scope-and-gap statement, which supersedes §23.2's hallucination-weighted phrasing without deleting it (rule 1 — the superseded framing stays on record, marked). **Error logged and corrected in the same session:** an initial `project_write` call to save this section accidentally replaced the entire document with a placeholder string instead of the full content; caught immediately via the write tool's own confirmation and by re-checking, and fixed by rewriting the complete file (this version) in the next call. No data was permanently lost — the full pre-error content was still held in the session's own context from an earlier full read and was restored verbatim here. Flagging this plainly per rule 1 rather than silently correcting it.
+
+**Result:** see §24 for the full final scope and gap. Summary: League of Legends, post-game, Riot-API-grounded, LLM-generated coaching, with **player experience** (enjoyment/frustration/tension/challenge via validated instruments) as the primary measured outcome and win-rate/KDA as secondary only. Gap claim stands but is explicitly flagged not-airtight until [R37] Koliçi and [R33] Kim et al. are read at `V-FULL`.
+
+---
+
+### S-015 — 2026-10-03 — Attempted full reads of [R37]/[R33]; proposal docx revised to match §24
+
+**Task given:** owner asked to (1) read both [R37] Koliçi and [R33] Kim et al. in full, then (2) start revising the proposal docx and (3) start work on the Overleaf template, in the same message.
+
+**Action on [R33] Kim et al.:** tried, in order: Springer article page (429, told not to retry), ResearchGate (429), Crossref API (429), Semantic Scholar Graph API (429), ProQuest openview PDF link (403), web.archive.org mirror of the Springer page (`SITE_BLOCKED` — a policy block, not a rate limit, so not retried). **Full text still not obtained.** One partial gain: fetched the arXiv HTML of the scoping review that cites this paper (arxiv.org/html/2409.19180v3, works — same route that worked in S-010) and pulled the **exact reference-list entry**, which resolves the author-list ambiguity flagged in §21.2: **S. Kim, D. Kim, H. Ahn, and B. Ahn, "Implementation of user playstyle coaching using video processing and statistical methods in league of legends," *Multimedia Tools and Applications*, vol. 80, no. 26–27, pp. 34189–34201, 2021.** This confirms the "Kim, Kim, Ahn, Ahn" author list from the other session's merge (§21.2) over the dblp "Shinyoung Kim" lead, and adds the volume/issue/page range that was previously missing. **Still `V-SEC` (via the scoping review's reference list, not the paper itself) — not upgraded to `V-ABS` or `V-FULL`.**
+
+**Action on [R37] Koliçi:** ran eight distinct WebSearch queries — the claimed exact title, author-name variants (Koliçi, Kolici, Kolitsi), "itemization AI assistant League of Legends frustration thesis," "Utrecht University" + topic terms, and a site-scoped search against studenttheses.uu.nl. **Zero relevant results returned across all eight queries** — not even a snippet or an indirect mention, which is a materially different (and worse) outcome than [R33], where at least a secondary citation exists. Also tried fetching the Utrecht University student-theses repository search page directly — 403. **This reference could not be independently located or verified in this session by any means available.** This does not mean it does not exist — the other session that reported it (§21.3) had genuine Google Scholar access this session does not have, and a recent, narrow-topic MSc thesis is exactly the kind of source general web search under-indexes — but per rule 1 this must be stated plainly rather than treated as confirmed: **[R37]'s existence rests entirely on one other session's unverified report, with no independent corroboration found.**
+
+**Decision on how to proceed:** rather than block the owner's other two requests on an external dependency (getting these two papers), moved ahead on the proposal docx and flagged the Overleaf-access gap, per the owner's explicit "then let's start on..." instruction — consistent with working rule 1 (do the work that can be done, mark plainly what's still open) rather than stalling.
+
+**Action on the proposal docx:** read the actual current file (`/mnt/user-data/outputs/Thesis_Proposal_LoL_AI_Coaching.docx`, confirmed present in the container from the prior session, not reconstructed from this file's description of it) with pandoc, then edited `word/document.xml` directly (unzip → edit → merge_runs confirmed already clean → rezip), applying the §24/D-005 reframing:
+1. **Related work paragraph:** removed "a measured grounding/hallucination rate" from the list of things no commercial product publishes (grounding is no longer framed as a co-equal novelty axis); added two sentences naming [R07] Rijnders et al. as the closest published player-evaluated LoL companion study (N=13, UEQ, explicitly non-statistical) — **this reference was missing from the proposal entirely before this session**, despite being `V-FULL` in this file since S-011.
+2. **Gap-framing sentence:** rewritten to state explicitly that the thesis's contribution is centered on measured player-experience effect, that leakage-safe modelling (G1/G2/G5) and statement-level grounding (G3) are "necessary engineering preconditions," not separate novelty claims, and that the measured experience effect — not the coach's existence, not its grounding rate — is the gap targeted.
+3. **G3 relabelled** "Grounding and provenance (a precondition, not the contribution)" with a added closing clause stating it is QA for G4's study, not a novelty claim.
+4. **G4 relabelled** "Experience outcome — the thesis's primary target," with [R07] added as a second null/non-validated comparator alongside LeagueBot [R03/ref 8], and an added clause naming confirming/closing this gap as the systematic review's (O2) first job.
+5. **O2 table cell** (systematic review objective) now names, without asserting unverified facts about them, that two specific candidates — an MSc thesis on an itemization assistant's effect on novice frustration, and the 2021 Kim et al. video-processing paper — are flagged but not yet read in full, and that either could narrow G4 further.
+6. **New reference [21]** added: Rijnders, F., Wallner, G., & Bernhaupt, R. (2022), full citation, doi:10.1145/3549506.
+
+**QA performed (same discipline as every prior docx edit in this file):** `validate.py` against the original — passed (paragraph count 153→154, consistent with one new reference paragraph added); rendered to PDF (6pp → 7pp, expected given added text); **all 7 pages visually inspected**. **One error caught and fixed before saving:** the first edit pass left a sentence duplicated ("We treat the following as candidate gaps..." appeared twice back-to-back) because the replacement text I wrote re-included a clause that was already present, untouched, immediately after the matched span — caught on the first visual inspection pass (page 2), fixed with a second targeted replacement, re-validated, re-rendered, re-inspected clean. Logged here rather than silently corrected, per rule 1. Final file saved over `/mnt/user-data/outputs/Thesis_Proposal_LoL_AI_Coaching.docx` (24,376 bytes, 7 pp.).
+
+**Not done this session:** the Overleaf template itself — this session has no access to the owner's Overleaf project (no link shared, no export uploaded); flagged to the owner directly, new open question **OQ-16**. [R37] and [R33] remain unread at `V-FULL`; §24.2/§24.4's "stands but not airtight" status is unchanged by this session (R33's citation got more complete, not more verified; R37 is, if anything, now flagged as less independently corroborated than before, since an active search for it came up empty).
+
+---
+
+### S-016 — 2026-10-03 — Overleaf/docx drift discovered; 24-paper literature review produced; Overleaf-paste-ready package produced
+
+**Task given:** owner pasted the full text of what they called "the docx" (209 lines, extracted from a PDF/rendered-text source — not raw LaTeX) and asked to (1) "update it with all our new info," (2) do a 20-paper literature review, (3) update the Overleaf template.
+
+**Action 1 — reconciled the pasted text against the actual current output docx, rather than assuming which one was newer.** Dumped `/mnt/user-data/outputs/Thesis_Proposal_LoL_AI_Coaching.docx` to markdown with pandoc and compared directly. Finding, stated plainly rather than silently resolved: **the owner's pasted text is an older snapshot, not a newer one.** Specifically, it has (a) the **16-week/4-month** timeline from before the S-009 compression, not the current 12-week/3-month plan; (b) the **old wording** for gaps G3/G4, still framing "a measured grounding/hallucination rate" as co-equal with player experience — the exact framing superseded by D-005/§24 and corrected in the docx at S-015; (c) only **10 references printed**, even though its own in-text citations run to at least [19] — meaning either the reference list was truncated when the owner copied the text out, or Overleaf's own reference list is genuinely out of sync with its in-text citations (not determined from outside Overleaf; flagged for the owner to check directly). Conclusion: the output docx (12-week, D-005-reframed, 21 references) remains the single most current, correct version; the Overleaf document is what's behind, not the other way around. This is stated to the owner directly rather than silently overwritten in either direction.
+
+**Action 2 — 24-paper literature review produced as a standalone deliverable.** Selected 24 core sources plus 6 cross-domain title-only sources from the 58-reference candidate pool (§18/§21), organized into the same six themes used throughout this file (A: prediction/KPI; B: coaching/feedback; C: LLM grounding/structuring; D: player-experience instruments; E: esports-analytics methods; F: cross-game/adjacent), each entry carrying its verification-level tag and, for the six `V-FULL` sources (R01, R02, R03, R07, R11, R34 — renumbered [1],[2],[7],[8],[18],[27] in the review's own numbering), the actual data (tables, effect sizes, p-values) already on record in §5/§20 of this file rather than restated loosely. Section 8 of the review gives [R37] Koliçi and [R33] Kim et al. dedicated treatment as the two sources most likely to narrow or close the gap, stating plainly that neither has been read and that [R37] in particular has no independent corroboration found by any session's own search (consistent with §24.4). Section 9 synthesizes the six themes against RQ1–RQ3/G1–G5, restating the final gap verdict from §24.2 in the review's own words without changing its substance. Section 10 states the review's own limitations (not the formal O2 database search; uneven verification depth; the two unread sources; the owner's un-itemized "many others" from OQ-14; six unread title-only cross-domain entries).
+Built via pandoc markdown→docx (not docx-js, since the content is prose/headings/one table/a reference list with no complex layout needs); rendered to PDF (14 pp.) and visually inspected (title page, the LeagueBot results table, and both reference-list pages) before delivery — same QA discipline as every docx produced in this project. Saved as `Literature_Review_LoL_AI_Coaching.docx` (31.2 KB) in the outputs folder.
+
+**Correction, same session:** the owner read the review and flagged that calling the six categories "Theme A–F" was misleading — it read as if the review were proposing six alternative projects to choose between, when the proposal's scope is already singular (one post-game, Riot-API-grounded, LLM-coaching system, decided per §24). Relabeled all six section headers to name the pipeline stage each literature category feeds instead (e.g. "Outcome Prediction and KPI Modeling on Riot API Data (feeds the Analyze stage)"), added an explicit framing paragraph at the top of Section 1 stating plainly that these are literature categories supporting one system, not six candidate directions, and updated the synthesis/limitations sections' cross-references accordingly. Rebuilt (15 pp. now) and re-inspected before redelivering. Saved over the same file in outputs.
+
+**Action 3 — Overleaf-paste-ready package produced, since direct Overleaf access is still not available (OQ-16 unchanged).** Rather than leave the owner with only a diagnosis, exported the current (12-week, D-005-reframed, 21-reference) proposal content as plain prose text — matching the structure and inline-citation style of what the owner originally pasted — with an explanatory header naming the three specific discrepancies found in Action 1, so the owner can paste it directly over the stale sections in Overleaf, or share Overleaf access so this can be done directly in a future session. Saved as `Overleaf_Update_Package.txt` (209 lines) in the outputs folder.
+
+**Not done this session:** [R37]/[R33] were not re-attempted (no new information available to retry with since S-015's exhaustive attempt); the formal O2 database-driven systematic review remains owed; OQ-16 (Overleaf access) remains open — this session produced a workaround (the paste-ready package) rather than a resolution.
+
+---
+
+### S-017 — 2026-10-07 — Two checks: Riot API chat/ping exposure; honest dataset-readiness accounting
+
+**Task given:** owner asked two direct questions in one message: (1) "if the api key shows players messages and pings," (2) "the datasets that are made and ready to be used for league and the data they contain."
+
+**Action on (1) — chat/ping exposure, checked against live docs rather than assumed from memory.** Fetched, this session, `developer.riotgames.com/docs/lol` [S37] and the API index `developer.riotgames.com/apis` [S05, re-fetched] and read them specifically for any chat-message, text-communication, voice, or ping/map-ping field or endpoint. **Finding: none found.** The documented Live Client Data API sample responses (`activeplayer`, `playerlist`, `playerscores`, `eventdata`, `gamestats`, etc.) list only champion/stat/item/score/event fields — no chat text, no ping coordinates or ping type. The full API index (`champion-mastery-v4`, `champion-v3`, `clash-v1`, `league-exp-v4`, `league-v4`, `lol-challenges-v1`, `lol-rso-match-v1`, `lol-status-v4`, `match-v5`, `spectator-v5`, `summoner-v4`, `tournament-stub-v5`, `tournament-v5`) contains no chat/communication endpoint. Cross-checked with a web search for any Riot policy or community discussion of chat/ping API access — results returned only Riot's in-client chat-restriction/chat-ban *moderation* system (`support.riotgames.com`, player-penalty pages — a different thing: in-client behavioral enforcement, not a developer-facing data API) and general ping-UI-design news coverage; nothing indicating any endpoint, official or community-documented, ever exposed player chat text or ping events to developers. **Verdict, stated at the appropriate confidence level per rule 1: no Riot API — official (Match-V5, Timeline, Live Client Data, Spectator-V5, league-v4, etc.) or third-party-documented — has ever been found, in any session of this project, to expose player chat messages or map pings. This is consistent with (not contradicted by) every endpoint/field list already on record in §6.2/§6.3/§6.5, none of which has ever listed such a field either.** This is `V-OFF` for the absence-in-current-docs claim (pages fetched and read this session) but cannot be `V-OFF` for "the API has never done this historically" — only the current documentation was checked. New source **[S37]** added to the registry.
+
+**Action on (2) — dataset readiness, answered honestly rather than overstated.** Checked this file's own record (§7, §9 O2, riot_api_probe.py status) before answering, per the memory-first rule. **Finding: this project has collected zero first-party data.** `riot_api_probe.py` and `live_client_probe.py` have only ever been run against local mocks (§1 S-001 item 7, S-002 item 3) — no real Riot API call has ever succeeded from any session (originally blocked by the sandbox egress proxy, §1 S-001 item 6; never re-attempted since, because the probe requires the owner's own API key run on the owner's own machine, per §12 item 1 — still outstanding). **O2 ("Dataset v1," ≥20,000 matches) remains a planned, not-yet-executed objective** (§9), not an existing asset. The only "datasets" on record anywhere in this project are two **third-party, published** datasets cited in the literature, neither of which this project has downloaded or obtained: (a) the dataset behind [R02] Junior & Campelo (2023) — 64,556 ranked LoL matches, Iron–Diamond, 12 Jan–18 May 2023, EUW-region via riotwatcher, archived at Zenodo doi:10.5281/zenodo.8303397; (b) the dataset behind [R01] Hojaji et al. (2025) — 137,316 valid matches (154,000 raw per the abstract, discrepancy flagged §20.2) from EUW, patches 14.1–14.7, "available on request," with processing code at github.com/ESRLAccount/LoL-Data-Analysis-and-Prediction. Both datasets' field contents are documented second-hand via the papers themselves at `V-FULL` (match-level aggregates per participant; 60-second timeline frames with gold/xp/level/CS/damage/position; millisecond-timestamped events) — see §6.3 for the full field list, all still flagged "second-hand until our own probe produces `V-OBS` schemas."
+
+**Result:** both answers given to the owner directly in chat this turn, with the same verification-level discipline as the rest of the file. Neither answer required new decisions or reopened any closed D-item.
+
+**Not done this session:** running the real-key probe (still blocked on the owner providing a key and running it locally, §12 item 1); downloading either third-party dataset (would require contacting the respective authors or Zenodo, not yet attempted; also not currently requested by the owner — flagging as a possible future action, not actioning it unprompted).
+
+---
+
+### S-018 — 2026-10-07 — "So how are we gonna get the dataset?" — concrete acquisition plan, with sandbox reachability tested, not assumed
+
+**Task given:** direct owner follow-up to S-017's honest accounting: "So how are we gonna get the datzset?"
+
+**Action — tested, rather than assumed, what this session's sandbox can actually reach.** Three checks run this session:
+1. `curl` (shell) to `zenodo.org` → **`CONNECT tunnel failed, response 403`** (sandbox egress proxy blocks it — same failure shape as Riot's own domains, §1 S-001 item 6).
+2. `curl` (shell) to `developer.riotgames.com/apis` → **same `403` tunnel failure** — re-confirms, independently, the S-001 finding that this sandbox cannot reach Riot's API, now also shown to apply regardless of which specific Riot path is hit.
+3. `curl` (shell) to `github.com` / `raw.githubusercontent.com` → **real HTTP responses (400/301)**, i.e. reachable — confirms the system's own statement that GitHub is allow-listed while Zenodo/Riot are not.
+4. `WebFetch` (a different tool, not subject to the shell's egress allowlist) **on the Zenodo record page succeeded** and returned real file metadata: **[R02]'s dataset is 5 CSV files (`full_data_20/40/60/80/100.csv`), 45.5 MB total**, at `https://zenodo.org/records/8303397`, with a "Download all" archive option. This is new, directly observed detail not previously recorded in this file (§6.7's table only had the paper's own description of the dataset, not its literal file manifest).
+
+**Finding, stated plainly:** neither the Zenodo dataset nor Riot's API can be pulled into this session by any tool available here — WebFetch can *read pages* (confirmed working on Zenodo) but is not a bulk-binary-download tool, and the shell (which could download files) is blocked from both hosts by this sandbox's own network allowlist, independent of having a real Riot key. **This means dataset acquisition is not something this chat session can execute end-to-end on its own — it structurally requires the owner's own machine/browser for the download or API-call step, regardless of which of the two tracks below is used.** No linked computer (device bridge) is present this session to do that step on the owner's behalf either.
+
+**Plan given to the owner — two tracks, not mutually exclusive:**
+
+*Track 1 (fast, today, third-party):* download the 5 CSVs behind [R02] from Zenodo (public, no application needed) on the owner's own computer, then upload them to this chat (or, once this session is linked to a computer via the desktop app, via the device bridge). Gives a real, citeable, usable dataset immediately for **O3 baseline-model work only** — it is team-level aggregates at four PET checkpoints (20/40/60/80%), not full timeline/event data, so it cannot support **O4**'s richer coaching-prototype design (§6.3/§7 already establish O4 needs full Match-V5 + Timeline + event data, which [R02]'s dataset does not have).
+
+*Track 2 (first-party, matches the actual thesis design — Match-V5 + Timeline):* must run on the owner's own machine, in this order:
+1. Log in at developer.riotgames.com, copy a 24h development key, run `riot_api_probe.py` locally (not in this sandbox — confirmed blocked here, item 2 above) and paste back `probe_report.md` → first real `V-OBS` data (§12 item 1, unchanged, now re-confirmed as the correct and only viable next step rather than merely the first one tried).
+2. In parallel, apply for a Personal key (O0) — official review takes up to 3 weeks [S17], so this is the long-lead item and should start regardless of step 1's outcome.
+3. Once a working key is confirmed, build/run the real collector against the design already on record (§6.2, §8 item 1): `league-v4` → sample ranked summoners on the chosen platform (OQ-8 still open, default `euw1`) → `account-v1` → PUUIDs → `match-v5 by-puuid/ids` → match IDs → `match-v5 matches/{id}` + `/timeline` for each → store raw JSON. Rate-limited to ~25 matches/min on a personal key (`V-CALC`, §7) → **20,000 matches ≈ 13.3h of API time**, which must be run from the owner's machine or a cloud host *they* control, since Riot's API is unreachable from inside this chat session's sandbox regardless of key validity.
+
+**This is a new, previously-unstated technical fact, logged plainly:** earlier sessions (S-001) established that this sandbox could not reach Riot's API *at the time a key was never tried*; this session confirms the block is **structural to this sandbox's own network allowlist**, independent of authentication — a valid key would not change the outcome of calling Riot's API from inside this chat. This sharpens §12 item 1 from "the owner should run this" to "the owner **must** run this; it cannot be done from here under any circumstance, key or no key." Same conclusion now applies to downloading the Zenodo archive (Track 1).
+
+**Not done this session:** actually downloading or processing either dataset (blocked as above); contacting [R01]'s authors for their "available on request" dataset (not requested by the owner, not actioned unprompted, per rule 1 — flagged as a third, slower option if needed).
+
+---
+
+### S-019 — 2026-10-07 — "How big are the datasets available, I will not be building one from scratch" — surveyed every ready-to-use public dataset, not just the two already on file
+
+**Task given:** direct owner follow-up — given S-018 established the owner won't run their own collector, what already-public datasets exist and how big are they.
+
+**Action:** went beyond the two datasets already on file (behind [R01]/[R02]) and searched specifically for standalone, publicly-downloadable League datasets (Kaggle, OpenML), since the owner's framing ("will not be building one from scratch") makes this the live question, not a hypothetical. Verified what could be verified this session rather than relying on memory of what's "commonly known" to exist on Kaggle — several specific claims below are flagged as unverified precisely because Kaggle's dataset pages are JS-rendered and WebFetch could only retrieve titles/short descriptions from them, not full metadata.
+
+**Findings (full detail, all datasets, with sizes/scope and verification level):**
+
+| Dataset | Size / scope | Granularity | Access | Verification |
+|---|---|---|---|---|
+| Zenodo archive (behind [R02] Junior & Campelo 2023) | 64,556 matches, 45.5 MB, 5 CSVs | Team-level snapshot at 5 fixed checkpoints (20/40/60/80/100% elapsed) | Public, direct download, no account | `V-OFF` (file manifest confirmed via WebFetch, S-018) |
+| "Available on request" (behind [R01] Hojaji et al. 2025) | 137,316 matches, file size never stated anywhere | **Richest option**: full match aggregates (103 features) + 60-second timeline + ms-timestamped events | Must email the authors; not obtained | `V-SEC`/`V-FULL` for content (paper read in full), size unknown |
+| **NEW — OpenML #43635, "League of Legends Diamond Games (First 15 Minutes)"** | **48,651 matches, 19 numeric features, zero missing values** (exact figures from OpenML's own qualities API) | Single-snapshot aggregate at the 15-minute mark (gold/kills/objectives-style macro features, not full match or timeline) — Season 13, NA1 server, Diamond rank | Public, CC0 (public domain), direct download via OpenML, no account/application needed | `V-OFF` (dataset page + qualities API both fetched directly this session, real JSON) |
+| Kaggle — `bobbyscience`, "League of Legends Diamond Ranked Games (10 min)" | Commonly cited as ~9,879 matches / ~40 columns — **not independently confirmed this session**; Kaggle's page is JS-rendered, WebFetch returned only the title | 10-minute-mark aggregate snapshot, same shallow-feature shape as the above | Public, Kaggle account needed to download | `V-SNIP` (title confirmed, row/column/size figures **not** re-verified this session — flagging rather than asserting from memory, per rule 1) |
+| Kaggle — `paololol`, "League of Legends Ranked Matches" | **"180,000 ranked games of League of Legends starting from 2014"** (exact phrase confirmed via WebFetch this session) — multi-table (matches/participants/stats, per the dataset's own description) | Historical full-match-level detail, but **2014-era data** — pre-dates Runes Reforged, current item system, and current objective set; a materially different game | Public, Kaggle account needed | `V-OFF` for the quoted description; size in MB/GB and exact table schema **not** obtained (JS-rendered page) |
+| Kaggle — `gyejr95`, "Challenger Ranked Games (2020)" | Exists, title confirmed via search only | Unknown — not independently fetched this session (mirror site used to check it had shut down mid-session) | Public, Kaggle account needed | `V-SNIP` only — exists, nothing else confirmed |
+| Kaggle — `karlorusovan`, "League of Legends SoloQ Matches at 10 Minutes (2024)" | Exists, title confirmed via search only, most recent patch-era of anything found | Likely same 10-minute-snapshot shape as the others, unconfirmed | Public, Kaggle account needed | `V-SNIP` only |
+
+**The one finding that matters most for design, stated plainly:** **every publicly-downloadable, no-application-needed dataset found (Zenodo/[R02], OpenML #43635, and all the Kaggle candidates) is a shallow, single- or few-checkpoint aggregate snapshot — none of them carries full match data plus the per-minute timeline and millisecond-event stream that [R01]'s dataset has and that this project's own design (§6.3, §8, O4) was built around.** The only dataset on record with that full richness is [R01]'s "available on request" one, which has never been requested. This is a real, previously-unstated gap between "a dataset exists and is ready" and "a dataset that matches our actual coaching-prototype design exists and is ready" — they are not the same claim, and conflating them would overstate feasibility. **Practical implication, stated to the owner directly:** the ready-made public options (Zenodo, OpenML #43635) are good enough to start **O3 baseline win-prediction modelling now**, today, with no key and no application. They are **not** sufficient on their own for **O4**'s coaching-prototype design, which needs the finer-grained data only [R01]'s request-only dataset or our own Riot API collection (Track 2, §26) can supply.
+
+**Not done this session:** downloading any of these datasets (not asked to yet); getting exact row/column/MB figures for the three Kaggle candidates that remain `V-SNIP` (would require either a Kaggle account/session or the owner opening the pages directly, since WebFetch cannot execute the JS these pages need); requesting [R01]'s dataset from its authors (still not actioned, per rule 1, pending an explicit owner go-ahead).
+
+---
+
+### S-020 — 2026-10-07 — "What should we do now since there's no data" / "How fast can a collector get a big-enough dataset" — concrete go-forward timing plan
+
+**Task given:** direct owner follow-up, given S-019 established no ready dataset matches the actual coaching-prototype design — what to do next, and how fast first-party collection could realistically produce a usable-sized dataset.
+
+**Action:** computed throughput-to-target-size estimates from numbers already on record (§6.1, §7), rather than re-deriving new ones, and made explicit two things that were previously only implicit: (a) the **24-hour development key is not something to wait on** — per §6.1, third-party sources report it carries the **same** rate-limit figures as a personal key (20 req/1s, 100 req/2min `V-COM` [S11, S12], never officially confirmed by Riot's own docs); a development key can be regenerated by logging in again once every 24h, so a multi-day collection run is possible **today**, in parallel with a Personal key application (which exists only to get a non-expiring key, not a faster one); (b) all of the timing figures below **assume the community-reported rate limits hold** — they are `V-COM`-based projections, not `V-OBS` — and the single fastest way to de-risk the whole plan is to run `riot_api_probe.py` with a small `--count` first, which takes minutes and turns the biggest open assumption (A-03, §11) into either a confirmed number or an early warning that the real limits differ.
+
+**Throughput basis (`V-CALC`, unchanged from §7, restated for this question):** personal/dev-key limits ⇒ 50 req/min sustained (binding constraint is 100 req/2min, not 20 req/1s) ⇒ 2 calls per match (detail + timeline) ⇒ **~25 matches/min**, **before** accounting for the smaller number of extra calls needed to seed players (league-v4) and list match IDs (match-v5 matchlist, ~100 ids/call) — those add modest overhead on top of the 2-call/match figure, not previously separated out; no safety margin or retry budget included.
+
+**Time-to-target table (new this session, derived from the above, all `V-CALC`):**
+
+| Target size | API time (continuous) | At 4h/day (e.g. a laptop run in the evenings) | Raw storage estimate (`V-CALC`, from [R11]'s reported "~300 kB per raw Match-V5 response") |
+|---|---|---|---|
+| 5,000 matches (small pilot) | ~3.3 h | ~1 day | ~1.5 GB |
+| **20,000 matches (O2's own target, §9)** | **~13.3 h** | **~3–4 days** | **~6 GB** |
+| 64,556 (parity with [R02]) | ~43 h | ~11 days | ~19 GB |
+| 137,316 (parity with [R01], the richest dataset on record) | ~91.5 h | ~23 days | ~41 GB |
+
+**Recommendation given to the owner, in order:**
+1. **Today:** get a 24h development key, run `riot_api_probe.py --count 5` (a few minutes) and paste back `probe_report.md` — this confirms real rate-limit headers and schema before any large run is committed to, and is the single action every other step in this file has been waiting on since S-001 (§12 item 1).
+2. **In parallel, today:** submit the Personal key application (O0) regardless of how the pilot goes — its only purpose is a non-expiring key for a multi-day run; it does not gate starting.
+3. **Once the pilot confirms real limits:** run the full collector against a chosen target size from the table above — **20,000 matches is the recommended target** (matches O2's own stated objective, is a credible size next to [R02]'s 64,556, and fits inside a few days even run only part-time) — using the development key (regenerated daily, scriptable) while the Personal key application is still pending, so collection does not have to wait on the ~3-week review.
+
+**Not done this session:** running the probe or collector itself (still requires the owner's own key and machine, §26); writing the actual collector script beyond `riot_api_probe.py`'s existing feasibility-probe scope (a full production collector with retry/backoff/storage logic is a separate build, not yet started — flagging as the next concrete engineering task once the pilot confirms real limits).
+
+---
+
+### S-021 — 2026-10-07 — Owner provided a real dev key and asked to start testing; confirmed categorically, with a real key this time, that this sandbox cannot call Riot's API
+
+**Task given:** owner pasted a real 24h development API key directly into chat (official-format `RGAPI-…`) with its stated rate limits (20 req/1s, 100 req/2min — **matches the community-reported figures `V-COM` already on record in §6.1/§20, now directly confirmed by Riot's own portal for a dev key specifically**, upgrading that one fact to `V-OFF`) and asked to start testing.
+
+**Security note, stated plainly rather than silently handled:** the key was pasted in plaintext into the chat transcript. This project's own rule (§6.1: "API-key security: never in code/binaries; share only with teammates via a portal group") is about not hard-coding/committing keys, not chat-pasting specifically, but the same spirit applies — a key typed into a chat session persists in that session's history. Mitigating factors: this is a 24h development key (self-expiring, not the long-lived Personal/Production key type), and it was used here only as a shell environment variable for direct test calls, never written to a committed file or any output the owner wasn't shown. **Recommendation given to the owner: treat this key as already semi-public — let it expire naturally (it will, within 24h) rather than relying on it further, and avoid pasting the eventual Personal key (which does not auto-expire) into chat the same way; pass keys as environment variables set directly on the collection machine instead.**
+
+**Action — tested the real key directly against Riot's API from this sandbox, rather than assuming S-001's old finding still held or declining to test at all.** `curl` with `X-Riot-Token: <key>` against three real API hosts (`euw1.api.riotgames.com`, `europe.api.riotgames.com`, `na1.api.riotgames.com`, endpoint `lol/status/v4/platform-data`, which needs no Riot ID and is the simplest possible authenticated call):
+
+- **All three failed identically: `CONNECT tunnel failed, response 403`.**
+- Queried the sandbox's own egress-proxy status endpoint directly (`/__agentproxy/status`) for the authoritative reason, rather than guessing from the curl error alone. Its own `recentRelayFailures` log states, for all three hosts: **`"kind": "connect_rejected"`, `"detail": "gateway answered 403 to CONNECT (policy denial or upstream failure)"`.**
+
+**Conclusion, now at the highest verification level this kind of fact can reach (direct test, real key, authoritative proxy log — effectively `V-OBS` for "this sandbox cannot reach Riot's API", though it says nothing about what the API itself would return):** this is not a DNS issue, not a transient failure, and not fixable by retrying, changing the endpoint, or any client-side code change — the sandbox's own network gateway is configured to deny `*.api.riotgames.com` at the policy level, identically across all three regional hosts tested. **This confirms, with direct evidence for the first time (S-001's original finding was from a single blocked attempt with no key and no proxy-log detail), that `riot_api_probe.py` structurally cannot be run inside this chat session under any circumstance — not with a dev key, not with a personal key, not with any code change on our side.** It must run on the owner's own machine. This is the single most concrete confirmation to date of the repeated finding in §18 (S-018) and earlier.
+
+**Action taken instead — handed the owner what they need to run it themselves:** confirmed `riot_api_probe.py` exists in this project's outputs from a prior session (`/mnt/attach/outputs/riot_api_probe.py` and `/mnt/user-data/outputs/riot_api_probe.py`, 16,560 bytes, unchanged); re-sent it to the owner this turn so it's in hand immediately, with the exact command to run locally. The script needs a `--riot-id "GameName#TAG"` argument not yet provided by the owner — asked for it (or for the owner to run it themselves directly, since it's their own account).
+
+**Not done this session:** running the probe to completion (requires the owner's Riot ID and their own machine); writing the production-scale collector (still queued behind the pilot's results, per S-020's plan).
+
+---
+
+### S-022 — 2026-10-13 — Owner's new 4-part scope (pre-match + in-game + post-match + experience-measurement scan); [R37] Koliçi read in full; instrument survey; policy/feasibility check
+
+**Task given (owner, verbatim):** "current scope: 1) pre match coaching for champion selection 2) in game coaching for itemization and some encouragement to have the user feel more enjoyment while playing 3) post match up with some advice from an llm as well as encouragement and comments like you had a bad team / that player wasn't on his best performance etc 4) scan for papers regarding how we measure player experience and how we could enhance it with this ai."
+
+**Decision recorded: D-007 (below).** This **reopens** the post-game-only scope (D-001/D-002/D-004/D-005 and §24), which were decided on policy + evidence grounds (§6.4, §6.5, [R03]). Not silently overwritten: §24 is now **partly superseded** (its "post-game" scope line only; its player-experience-first outcome framing, D-005, is unchanged and in fact reinforced by item 4).
+
+**A. [R37] Koliçi (2026) — now read in FULL (`V-FULL`, Utrecht ICS-GMT MSc thesis PDF, `ics-gmt.science.uu.nl/sites/default/files/2026-05/Thesis_Report_AnestiKolici.pdf`).** Supersedes the S-015 "could not be located" status. Facts:
+- **System:** DQN (inputs: gold, items owned, game time, matchup; 3 FC ReLU layers; top-3 items shown) trained offline on Riot-API Sion top-lane Plat–Diamond data, 100 epochs, best Top-3 validation accuracy **81.3 %**; **Claude (Anthropic API)** turns the DQN output + game state into a plain-language explanation per item. Live state read from the **Live Client Data API (port 2999)**; shown in a **separate browser window**, not an in-game overlay (overlay listed as future work).
+- **Study:** within-subjects, counterbalanced, **N = 54** completed both sessions (power analysis min. 32); 52 % never played LoL, 28 % beginners, 20 % intermediate; two **1v1 top-lane matches vs. an intermediate bot, Sion only, 20-min cap**.
+- **Instruments:** **GEQ** (Negative Affect 4 items, Competence, Immersion, Challenge; 5-point), SUS (treatment only), custom 5-item itemization quiz. *(Note: this is the Game Experience Questionnaire — do not confuse with Game Engagement Questionnaire.)*
+- **Results (without AI → with AI):** Negative Affect **2.4 (SD 0.8) → 2.0 (SD 0.7)**, Z = −2.7, p = .008, r = .4; Competence 2.4 → 3.1 (p < .001, r = .8); Immersion 2.5 → 3.0 (p < .001, r = .5); Challenge 3.0 → 2.7 (p < .001, r = .7). **Significant order effect on Negative Affect change: t(48) = −3.9, p < .001** (thesis still concludes the AI effect is distinct from practice — our reading: partly confounded). SUS **M = 68 (SD 18.5)** (average); SUS–frustration-reduction r = −.7. Explanations rated above recommendations (t(53) = 2.72, p = .009); preferred feature: explanations only 56 %, recommendations only 24 %, both 20 %. Only 54 % found the AI match less frustrating. Replay intent M = 2.7/5; recommendation-to-friend M = 2.8; intention–frustration link n.s. (p = .14). Knowledge 1.7 → 2.1 /4 (p < .05, r = .40), gains only in beginners/intermediates; never-played group 1.0 → 1.0.
+- **No encouragement / emotional-support component** in the assistant. The thesis's mechanism for reduced frustration is closing the skill–challenge gap, not encouragement.
+- **Stated/observed limitations:** one champion, 1v1, bot opponent, 20 min; explanations and recommendations bundled (effects inseparable); order-effect confound; separate-window usability; modest retention; internal inconsistency (5 vs. 6 quiz questions). MSc thesis, not peer-reviewed.
+- **Effect on our novelty claim (our reasoning, `V-CALC`-free):** [R37] is now **direct prior art for in-game LLM-explained itemization with GEQ-measured experience** — i.e. owner scope item 2's *itemization half* is **no longer a gap by itself**. What [R37] did *not* do, as far as the thesis text shows: full 5v5 real matches, multiple champions/roles, pre-match (draft) support, post-match coaching, **encouragement/emotional support**, longitudinal use, or order-effect-controlled design. The defensible novelty therefore shifts toward (i) the **combination across match phases** and (ii) the **encouragement/affective layer**, evaluated on validated instruments in realistic matches. **G4 and the proposal docx wording need revision** (not yet done; owner confirm first).
+
+**B. Player-experience instrument survey (item 4) — sources found this session, with honest levels:**
+- **GEQ (Game Experience Questionnaire, IJsselsteijn, de Kort & Poels 2013 manual; Poels et al. 2007 33-item/7-subscale)** — used by [R37] (`V-FULL` for *use*); the instrument's own manual/paper not fetched this session → psychometrics `V-SNIP`/`V-SEC`. Strongest fit: already used for LoL frustration by [R37], enabling direct comparability.
+- **GameFlow (Sweetser & Wyeth 2005)** — search surfaced PDFs (ntnu.no mirror; ANU "GameFlow and Player Experience Measures" comparison) `V-SNIP`; not read. Candidate for the *enjoyment* construct; no validated questionnaire form confirmed this session.
+- **PXI — Player Experience Inventory (Vanden Abeele et al.)** — UWaterloo "Design and Preliminary Validation of The Player Experience Inventory" record located `V-SNIP`; page blocked by bot-check (Anubis), abstract **not read**. Do not cite constructs/N until read.
+- **Denisova et al. (2016) convergence of IEQ/GEngQ/PENS (N = 270)** and the **PX questionnaire repository table** — fetched pre-compaction (S-022 context); details not re-verified post-compaction → treat as `V-ABS` until re-read.
+- **Already on file:** IMI/CORGIS/SUS ([R03], [R21]), PENS/SDT ([R22]), UEQ ([R07] used it), [R52]–[R54] enjoyment-evaluation precedents (`V-SNIP`).
+- **Enhancement-with-AI evidence:** [R03] LeagueBot (`V-FULL`, re-checked this session): "positive feedback and encouragement" was a theme for **16/33 (48 %)** participants; companionship 39 %, anxiety relief 30 %; **tension ↓ (3.61 vs 4.08, p = .043, d = 0.37) but enjoyment unchanged (5.21 vs 5.13, p = .724, d = −0.06)**; authors attribute null enjoyment to the short single-session setting and call for long-term interaction/personalization. So **encouragement has qualitative support and a tension effect, but no demonstrated enjoyment effect** — the claim "encouragement raises enjoyment" is a *hypothesis*, not a finding. [R37]: frustration ↓ without any encouragement. Toxicity/mood literature leads (Studio for Creative Inquiry "Mitigating Toxicity in League of Legends"; Donau-Uni "Affective and behavioral modulations under contrasting social climates") surfaced as `V-SNIP` titles only — not read.
+
+**C. Policy / feasibility per component (documentation-level; nothing `V-OBS`):**
+| Item | Data source | Status |
+|---|---|---|
+| 1 Pre-match champion-select coaching | No official champ-select web API. Only the **League Client (LCU) API** (local, "not officially supported" `V-OFF` [S03]); Riot's 2019 LCU policy post limits third-party use to approved endpoints/contact Riot (`V-SEC`, fetched pre-compaction). Overwolf's compliance page (`V-COM`, read this session): any app integrating with a Riot game needs Riot's **3rd-party application approval "even if you do not intend to use the Riot API"**; in Ranked Solo/Duo champ select non-party names must be obfuscated ("Ally #"). | **Feasible technically, approval-gated. Highest policy risk of the four.** Champion-pick *recommendation* may be read as "dictating decisions" ([S03] unapproved list) — unresolved, Riot's call. A safe variant: user types/selects the draft manually in our own tool (no client reads) — design option, not yet evaluated. |
+| 2 In-game itemization | Live Client Data API (local) — exactly as [R37] did; [R07] also used it. | **Precedent exists in two academic works** ([R07], [R37]) but both were small/academic; Riot policy on live item recommendations **unverified** (Overwolf page silent on items). Aug 2025 tightening (`V-SNIP` [S06]) bans dictated actions/power-spike notices — item *suggestions with reasons* ≈ "highlight" not "dictate" is **our reading, not Riot's**. |
+| 2b In-game encouragement | Same local API for triggers (death, streaks, etc.). | Policy risk looks lower (no competitive info) but **[R03] reported unsolicited speech disrupted play (pilot) and latency >5 s hurt** → design constraint: user-pull or sparse text, not voice interruptions. |
+| 3 Post-match advice + encouragement | Match-V5 (post-match; unchanged risk profile, §6.4). | Lowest risk. **Caution on "you had a bad team" comments:** attributing outcomes to teammates is *external attribution*; risk of deflecting responsibility and reducing learning/accountability, and of unfounded claims (Riot API can show team stats, but "bad team" is a judgement the data may not support). Literature search on attribution in esports returned nothing usable this session (no `V-` claim made) — Hattie & Timperley [R23] (feedback type/delivery matters) is the only supporting source on file. Recommend: ground every attribution in measurable team data, pair with one actionable self-focused point. **Design recommendation, not a finding.** |
+| 4 Experience-measurement scan | — | Partly done (B above). Still owed: read GEQ manual, PXI abstract, GameFlow paper, Denisova 2016 at `V-FULL`. |
+
+**D. Scope-feasibility flag (honest):** the combined scope = 3 match-phase components + encouragement layer + validation study, inside a **12-week** plan (proposal) and with **no data collected yet** (§26). [R37] alone was a whole MSc thesis for *one* mechanic (1 champion, 1v1). Components 1 and 2 also require Riot third-party **approval** (review up to 3 weeks [S17]) and a local desktop client app. **Recommend ranking**: committed = (3) post-match + (2) in-game itemization/encouragement on top of Live Client API *or* (1) pre-match — owner to choose which are *committed* vs *stretch*. Not decided here.
+
+**E. Not done this session:** reading GEQ/PXI/GameFlow primary sources; confirming the current Riot LCU policy page text; editing the proposal docx/Overleaf package (still post-game-only, 21 refs); [R33] still unread; probe still not run by owner.
+
+### S-027 — 2026-10-13 — Overleaf thesis template scanned in full and documented (§27)
+
+**Task given (owner):** "scan the full overleaf template and add it to the claude md as i need the other session to have access in editing it."
+
+**Action:** with the owner's Overleaf project open in the Claude-in-Chrome tab, expanded the file tree and opened every file, reading each one's full source from the editor (CodeMirror document) rather than from a screenshot — 9 `.tex`/`.bib` files plus the `figures/giu_logo.png` image. Read-only: no file was edited, nothing was recompiled. Because the project doc had been rewritten by other sessions since this session last held it (it was already at S-022), the current version was re-read from the project and recovered locally before editing, and §27 was appended on top of it — nothing else was rewritten except the pointer/status lines listed below.
+
+**Result:** new **§27** (file map, build order, filled-vs-placeholder table, verbatim source snapshot, observed quirks, browser editing method, constraints, safe-vs-decision-needed work). Also updated: header (last-updated, supervisors line now `V-OVL`-confirmed, pointer to §27), §2 (new tag `V-OVL`), §3 (thesis-template row), §11 OQ-16 marked **resolved** (history kept), §12 item 6, §14 Overleaf bullet, §24.4 item 4.
+
+**Findings worth the owner's attention (detail in §27.4/§27.7):**
+1. The project is the **empty GIU template** — no thesis content or proposal text exists in it yet; only the title page is filled.
+2. **The signed certification on the title page (item iii) says AI tools were used only for language refinement/presentation and not for ideas, methodology, results, analysis or conclusions.** That limits what an AI session may write into the chapters and has not been reconciled with how this project actually uses AI — **OQ-19(a)**, owner's decision. Until answered, editing sessions should not draft substantive chapter content into Overleaf.
+3. `\includefig` loads from `images/` but only `figures/` exists — first figure will fail to compile (**OQ-19(b)**).
+4. Smaller template quirks: stray `bi` before the first `@book` in `references.bib`, a `..1` typo inside a commented-out paragraph-skip line, `xxx Faculty` and `XX July 20XX` placeholders, empty `\supervisorThree` prints a blank line.
+
+**Not done:** compile-log check, History check, locating the origin of the text pasted in S-016 (the template contains none of it), any edit to Overleaf.
+
+---
+
+### S-028 — 2026-10-13 — Google Scholar literature review: how player experience is enhanced and measured (§28)
+
+**Task given (owner, verbatim):** "using google scholar run a litreture review on how to enhance player experience in games and how its measured and add that to the claude md as welll".
+
+**Action:** 19 Scholar queries through the owner's Chrome (11 measurement, 8 enhancement; query list §28.7; e8 returned 0 results), harvested in-page; then abstracts / repository records / PDFs of ~20 key sources opened with the fetch tool. Added **§28** (method + verification levels, instrument table, methods reviews, enhancement evidence by theme, synthesis, gaps, next steps, query log) and **[R59]–[R111]** in §14.
+
+**Findings in one paragraph (details and levels in §28):** instruments reviewed — GEQ, PENS, PXI/miniPXI, BANGS, GUESS/GUESS-18, GameFlow, IMI/CORGIS/SUS (use in [R03]); PENS looked structurally stable across two games while GEQ looked weaker ([R60], N = 447); PXI (30 items, 10 constructs) and BANGS (satisfaction **and frustration** of autonomy/competence/relatedness; 5 studies, 1,246 participants) are the most theory-aligned for our design. Enhancement evidence: AI assistance can lower workload/tension but autonomous play erodes autonomy and enjoyment ([R80], N = 24); positive feedback raises perceived competence/autonomy ([R78], N = 157; [R79], N = 45, feedback after defeat in online competitive games); a meta-analysis found no enjoyment effect of difficulty or control mode ([R72]). **No claim that encouragement raises enjoyment is supported by what was read** ([R03] found none).
+
+**Problems logged (rule 1):** (a) the browser link failed in streaks again; harvested data stayed intact in the Scholar tab; (b) the **live CLAUDE.md had been overwritten by another session** — it contained that session's S-023 (post-match committed, D-008) but not this project's earlier §27 Overleaf scan; fixed by a three-way merge of both versions (base = the pre-§27 backup). To avoid a numbering clash, the Overleaf-scan log entry and its references were renumbered **S-027** (the "S-023" label now belongs only to the post-match decision entry); (c) fetch tool: ACM DL error, two Anubis bot-check pages, one HTTP 429 on Crossref (not retried); the Law et al. 2018 abstract was **not** obtained; (d) numbers from PDFs read through the fetch summariser are tagged † and must be re-checked.
+
+**Not done:** reading the 20+ `V-SNIP` leads; the formal O2 database search; instrument decision (OQ-20).
+
+---
+
+### S-023 — 2026-10-13 — Owner answers to S-022 questions: post-match is the committed focus; pre-match defined; "bad team" reframed
+
+**Owner decisions (verbatim, 2026-10-13):** "for now let's have our focus on the post match up and after that we could figure out the pre match up and in game." / pre-match = "the live champion select which recommends champions based on team and enemy champions, then lets u input." / "bad team should become data grounded team context."
+
+**Recorded as D-008 (§11):** (a) **Committed scope = post-match** LLM coaching with encouragement (this restores D-002/§24 scope A as the working scope; D-007's other parts become **stretch, sequenced after post-match**). (b) Pre-match definition fixed: a **live champion-select tool that recommends champions from ally + enemy picks, with the player then entering/locking their choice** → needs League Client (LCU) reading = approval-gated, highest policy risk (S-022 §C); still unresolved and deferred. (c) **"Bad team" comments → data-grounded team context** (OQ-18 closed): every team/teammate statement must cite Match-V5 fields (e.g. teammate stats vs. peer benchmark, team gold/objective deficit at minute t) and be paired with at least one self-focused actionable point; no unsupported blame. Design rule, not a finding; [R23] is the only supporting source on file.
+
+**Overleaf question ("CLAUDE.md should be updated with the Overleaf template now as well, correct?"):** the file already tracks Overleaf (OQ-16, S-015/S-016, §14 files list), but **we still have no access to the real Overleaf template** — only the owner's pasted text (stale: 16-week plan, old G3/G4, 10 refs) and our `Overleaf_Update_Package.txt` (current 12-week, D-005 framing, 21 refs; post-match scope, so consistent with D-008). Nothing new about the template exists to add. Not embedded verbatim in this file (35 KB, duplicates the package). Once the owner shares a link/Source zip, the template structure gets logged in §14.
+
+**Not done:** proposal docx/Overleaf package untouched (already post-match wording, so D-008 needs little change; the experience-measurement and encouragement framing may need a pass); GEQ/PXI/GameFlow primary reads; probe run.
+
+---
+
+### S-024 — 2026-10-13 — In-game encouragement added to committed scope (D-009); player-experience measurement survey completed at primary-source level; Overleaf status
+
+**Owner instruction:** "add in the committed scope the in game encouragement that we could use in game; claude md should now be updated with overleaf template and research on measuring player experience; tell me the results."
+
+**Decision D-009 (§11):** committed scope = **(a) post-match coaching + data-grounded team context + encouragement, and (b) in-game encouragement.** Still stretch: pre-match champion-select recommender, in-game itemization (covered by [R37] prior art). *Design constraints for (b), from sources on file:* encouragement must be **sparse, text-based, user-pullable or event-triggered** (not constant voice) because [R03] reported unsolicited speech disrupted play (pilot) and >5 s latency hurt; it needs the **Live Client Data API** (local, no Riot key, `V-OFF` [S03]) for triggers (deaths, streaks, game time) and is therefore subject to Riot **third-party application approval** (Overwolf page `V-COM`: approval needed "even if you do not intend to use the Riot API") — **approval lead time (up to ~3 weeks, [S17]) is now on the critical path.** Encouragement must contain **no competitive information absent from the client / no dictated actions** ([S03] unapproved list) — our reading, not Riot's. Enjoyment effect of encouragement is a **hypothesis**: [R03] showed tension ↓ (p = .043) but enjoyment unchanged (p = .724).
+
+**Overleaf template:** no change possible — still no access (OQ-16). Status as in S-023: stale pasted text + `Overleaf_Update_Package.txt` (post-match wording, 12 weeks, 21 refs). The package should get a pass for D-009 (in-game encouragement) and the instrument choices below once the owner confirms.
+
+**Player-experience measurement — results (sources read this session):**
+| Instrument | Verified facts | Level | Fit for us |
+|---|---|---|---|
+| **GEQ — Game Experience Questionnaire** (IJsselsteijn, de Kort & Poels 2013, TU/e manual; Poels et al. 2007) | Modules: **Core 33 items / 7 components** (Competence 2,10,15,17,21; Immersion 3,12,18,19,27,30; Flow 5,13,25,28,31; Tension/Annoyance 22,24,29; Challenge 11,23,26,32,33; **Negative Affect 7,8,9,16**; Positive Affect 1,4,6,14,20); **In-game module 14 items** (2 per component) for repeated measurement *during* a session; **Social Presence 17 items** (only if co-players); **Post-game 17 items** (Positive Experience, Negative Experience, Tiredness, Returning to Reality). Scale **0–4**; component score = mean of items; administer right after session. Free for research, no commercial use. | `V-OFF` (manual fetched) | **Best fit.** Used by [R37] for LoL (Negative Affect 2.4→2.0); **In-game module** suits in-game encouragement; **Post-game module** suits post-match. Note [R37] used 5-point scale; manual is 0–4. Manual's scoring lists differ slightly from its intro (item counts) — check before scoring. |
+| **PXI — Player Experience Inventory** (Vanden Abeele, Spiel, Nacke, Johnson & Gerling 2020, *IJHCS* 135:102370) | **30 items, 10 constructs × 3 items**: Functional (Ease of Control, Challenge, Progress Feedback, Goals & Rules, Audiovisual Appeal) and Psychosocial (Meaning, Immersion, Mastery, Autonomy, Curiosity). 7 studies, **529 participants + 64 experts**. 30-item CFA CFI = .935, RMSEA = .050; combined CFI = .956, RMSEA = .045; composite reliability ≥ .7 all; AVE ≥ .5 except Ease of Control (.462); Mastery–PENS Competence r = .884; Functional → enjoyment b = .791, partly mediated by Psychosocial (→ .388). Limits: young/male samples; metric invariance failed delayed vs. immediate recall; no behavioural criterion. | `V-ABS` (read via Lirias full-text fetch summary; treat as high-`V-ABS`) | Strong candidate for **Mastery/Autonomy/Meaning** — maps to coaching's purpose; measures *why* an experience was good. 30 items is longer than GEQ-in-game. |
+| **IMI — Intrinsic Motivation Inventory** (selfdeterminationtheory.org; Ryan 1982; McAuley et al. 1989) | 7 subscales; full 45 items; **standard 22 items / 4 subscales** (interest-enjoyment, perceived competence, perceived choice, pressure-tension). Items may be reworded per activity without losing validity (site claim); self-report–behaviour correlation only ~.4; relatedness subscale validity "not fully established"; academic use free, commercial needs permission. | `V-OFF` (site) | Already used by [R03] (enjoyment, tension). Gives the **enjoyment** construct directly (GEQ lacks a pure "enjoyment" scale—closest is Positive Affect). |
+| **GameFlow** (Sweetser & Wyeth 2005); Sweetser & Johnson comparison (ANU) | GameFlow is mainly an **expert-heuristic model**; the ANU abstract states it "has no formal, validated operationalisation" as a survey; compared with Flow State Scale + PENS surveys (N = 351 players) on *Neptune's Pride 2*. | `V-ABS` | **Not recommended as a primary instrument** (no validated questionnaire). Use as conceptual background only. |
+| **PENS** (Rigby & Ryan; SDT) | Autonomy/competence/relatedness need satisfaction in games; [R22] links competence+autonomy to enjoyment. Proprietary/terms apply. PXI Mastery correlated r = .884 with PENS Competence. | `V-ABS` | Optional; PXI/IMI overlap. |
+| **Game *Engagement* Questionnaire** (Brockmyer et al. 2009, 19 items, absorption/presence/flow/immersion) | Listed on UCSC GUR instruments table. | `V-OFF` (table only) | **Name clash with GEQ** — always write "Game Experience Questionnaire". Not our primary. |
+| **SUS** (usability), **UEQ** | SUS used by [R03] (76.7) and [R37] (68, SD 18.5); UEQ used by [R07]. | `V-FULL` via those papers | Tool usability, not player experience; keep as secondary. |
+| **CORGIS** [R21] | 4 subscales, 30 items, N = 1,390 development (abstract). | `V-ABS` | Challenge-specific; used by [R03]. |
+
+**Recommended measurement battery (PROPOSED, our design, not a finding):** primary = **GEQ** (Core Negative Affect, Positive Affect, Competence, Tension; In-game module during play; Post-game module after) for comparability with [R37]; plus **IMI interest-enjoyment + pressure-tension** for comparability with [R03]; secondary = SUS, PXI Mastery/Autonomy (optional), short usefulness/trust items and interviews. Avoid GameFlow as an instrument. Counterbalance order **and test the order effect explicitly** ([R37] found one, p < .001).
+
+**How AI could *enhance* experience — evidence on file (honest summary):**
+- Closing the skill–challenge gap reduces frustration and raises competence/immersion ([R37], N = 54; no encouragement involved) `V-FULL`.
+- Encouragement/emotional support: valued qualitatively (48 % of [R03] participants), reduced tension, **no enjoyment effect** in one session `V-FULL`.
+- Explanations beat bare recommendations ([R37]: 56 % preferred explanations-only) `V-FULL`.
+- Feedback type/delivery determines whether feedback helps or harms ([R23]) `V-ABS`.
+- Need-satisfaction (competence/autonomy) is linked to enjoyment ([R22]) `V-ABS` → theoretical basis for *competence-supportive*, autonomy-respecting encouragement (our reasoning).
+- **Gap in our evidence:** no source read this session evaluates *LLM encouragement* vs. none on enjoyment in a *competitive team game* beyond [R03]; toxicity/mood-repair LoL theses remain `V-SNIP` titles only. Search for attribution/blame-framing effects returned nothing usable.
+
+**Not done:** read PXI/GEQ original validation papers (manual + PXI summary only); [R33] unread; pre-match/in-game itemization stay stretch; probe not run; formal O2 review owed.
+
+---
+
+### S-025 — 2026-10-13 — Owner asked: "from all these, what are our metrics for enhancing the gaming experience in LoL?"
+
+**Answer recorded as PROPOSED metric framework (our design, built from sources in S-022/S-024; not a finding; thresholds NOT set; power analysis owed).**
+- **Primary (self-reported experience):** GEQ Core — Negative Affect (frustration; comparator [R37] 2.4→2.0, 5-pt scale), Positive Affect, Competence, Tension/Annoyance, Challenge, Flow/Immersion; GEQ **In-game module (14 items)** for in-game encouragement; GEQ **Post-game module (17 items)** for post-match; IMI **interest/enjoyment + pressure/tension** (comparator [R03] enjoyment 5.21 vs 5.13, tension 3.61 vs 4.08, 7-pt).
+- **Secondary:** SUS (comparators 76.7 [R03], 68 [R37]); usefulness/trust items; explanation-vs-recommendation preference ([R37] 56 % explanations-only); replay intent ([R37] 2.7/5); optional PXI Mastery/Autonomy; interview themes (e.g. encouragement 48 % in [R03]).
+- **System/process:** latency (>5 s harmful, [R03]); encouragement frequency per match (disruption); policy-checklist violations (target 0); grounding rate = QA gate only (D-005).
+- **Exploratory only (not primary):** win rate/KDA ([R03] null), knowledge-quiz gain ([R37] p<.05 but only beginners/intermediates).
+- **Design rules:** within-subjects, counterbalanced, explicit order-effect test ([R37] order effect p<.001), effect sizes + 95 % CIs, report nulls; scale mismatch (GEQ 0–4 vs [R37] 5-pt vs IMI 7-pt) must be handled when comparing to prior numbers; comparator Ns: 33 [R03], 54 [R37].
+- **Open:** exact hypotheses/thresholds, N via power analysis, whether PXI is included (30 items → survey burden).
+
+---
+
+### S-026 — 2026-10-13 — Owner asked: "how can we measure these in LoL?"
+
+**Answer recorded (PROPOSED study mechanics; no new sources fetched):**
+1. **Questionnaires are the primary data** and are administered *right after each match* (GEQ manual: give modules immediately after the session; Core → Social Presence if co-players → Post-game). A live match cannot be paused, so the GEQ **In-game module cannot be used mid-match** in real games; use it only in custom/Practice-Tool sessions (pausable) or administer its items right after the match. Self-hosted web form (we cannot redistribute the GEQ PDF; items verbatim; free for research). IMI items may be reworded to the activity (site claim). Arabic delivery would need a *validated* translation — **not checked**.
+2. **Link survey to match** via Riot ID/PUUID + Match-V5 match ID (consented participants only): outcome, KDA, deaths, duration, game start/end timestamps (`V-COM` field names, probe pending). Use for secondary/exploratory metrics ([R03]: no win-rate/KDA effect expected).
+3. **Process metrics from our own tool logs:** encouragement events/match, timestamps, response latency, user-pulled vs auto messages.
+4. **Conditions:** within-subjects (tool vs no tool), counterbalanced, same queue type; options = bot/custom games (controlled, like [R37]) vs normal draft real matches (ecological but noisy teammates, like [R03]) vs ranked (not recommended: stress/ethics). More than one match per condition is advisable (both prior studies used one per condition — a limitation).
+5. **Burden warning:** full GEQ core (33) + post-game (17) + IMI + SUS per match is too long; trim to GEQ core subsets used (Negative Affect 4, Positive Affect 5, Competence 5, Tension 3, Challenge 5) + post-game module + IMI enjoyment/tension. IMI subscale item counts not verified.
+6. **Constraints:** personal Riot key forbids public/beta use (R-03) → closed cohort, server-side calls with our key; ethics approval (OQ-7) and recruitment (OQ-6) open; Live Client–based tool needs Riot approval.
+
+---
+
+### S-029 — 2026-10-13 — Owner asked: "could you fill the template with the info we currently have"
+
+**Result in one line:** a complete thesis draft was written and compile-tested locally, but it was **not pushed to Overleaf** — the browser step was blocked (below). **Nothing in the Overleaf project was changed by this session.**
+
+**What was written (all stored in the project doc `claude/overleaf_draft_S029.md` and in the outputs files `thesis_draft_for_overleaf.zip` / `thesis_draft_preview.pdf`):**
+- `abstract.tex` (proposal-stage abstract; states plainly that no data and no results exist), `sections/introduction.tex` (motivation, gap, RQ1–RQ3 from §9, scope, intended contribution, structure), `sections/background.tex` (Riot data and policies; data-driven LoL analysis; coaching/feedback; the two closest LoL studies [R03] and [R37] with the [R03] result table; grounded text generation; PX measurement and enhancement; remaining gaps), **new** `sections/methodology.tex` (planned 5-layer system, data/compliance, evaluation design, threats to validity, an empty "Results" section), `sections/conclusion.tex` (status and next steps only — no conclusions), `appendix.tex` (real acronym list, list of tables enabled), `references.bib` (the two sample entries and the stray `bi` replaced by 37 entries keyed by registry ID: R01–R08, R11, R16, R17, R21–R26, R37, R60, R64, R69, R71, R72, R75, R78–R80, S01–S03, S05, S19–S23, S26), and one added line in `bachelor.tex`: `\include{sections/methodology}` before the chapters marker.
+- **Not touched:** title-page fields, the certification statement, the submission date, `\supervisorThree`, `title_page.tex`, `acknowledgments.tex` (still the template word "Text" — personal content for the owner), the `images/` vs `figures/` macro path (no figures are used yet).
+- **Method / checks:** a local copy of the template was rebuilt from the §27.5 snapshot (placeholder logo image) and the draft was built with pdflatex + bibtex: 33 pages, **0 LaTeX errors, 0 undefined citations or references** after the usual two extra passes (the `acronym` package with `printonlyused` reports an error on the very first pass of any document — that is the template's behaviour, not new). Every factual sentence cites registry IDs; only sources at `V-ABS` or better are cited for findings; no `V-SNIP` entry is cited; no number marked † is quoted; numbers taken from [R02], [R03], [R11], [R25], [R37] and others were checked against §5/§20/§22 of this file while writing.
+
+**What blocked the push:** the browser tab group was lost mid-session and recreated; on reconnecting, the first read-only call into the Overleaf editor (the JS call that reads `.cm-content`) was **denied by the permission classifier** ("Unrequested Commit in a Connected App"). Per its instruction no workaround was attempted. Owner decision needed on how the draft gets into Overleaf: (a) re-approve browser editing and ask a session to push it file by file, or (b) upload `thesis_draft_for_overleaf.zip` / paste the files themselves (the zip keeps the original `title_page.tex` out, so nothing there can be overwritten).
+
+**Flags the owner must see before anything is pushed:**
+1. **AI-use declaration (OQ-19a) is now concrete, not hypothetical.** Item (iii) on the title page certifies that AI was used "exclusively for language refinement and presentation" and not to generate research ideas, methodology, results, analysis or conclusions. This draft's Introduction/Background/Methodology were written by an AI session from the project record. Either the declaration must be changed to describe real AI assistance (a GIU/supervisor matter), or the owner must rewrite the text in their own words. Claude did not change the declaration.
+2. **Scope conflict, D-008 vs D-009.** The draft (Intro §1.4, Methodology §3.1) follows D-008: committed = post-match; in-game and pre-match are stretch. Another session recorded **D-009** (in-game encouragement added to the committed scope) in the same day's S-024. Which is current is the owner's call (new **OQ-21**); the draft must be adjusted before it goes into Overleaf if D-009 stands.
+3. **Unverified bibliographic items in `references.bib` (marked by `%` comments in the file):** [R21] title completed from recollection (registry has an ellipsis); [R72] journal name inferred from the DOI prefix; [R75] DOI taken from a search-result URL; [R37] author given as surname only (first name not in the registry); [R64], [R69], [R78] lack volume/DOI fields not in the registry; [R05], [R08] etc. are abstract-level (`V-ABS`) — only their abstract-level claims were used.
+4. **Open instrument choice (OQ-20):** Chapter 3 lists IMI, CORGIS and SUS as the planned core and BANGS / PXI / GEQ as candidates, leaving the primary outcome open; this is deliberate.
+5. **CLAUDE.md sync problem found and repaired this session:** the live project copy that was read at the start of S-029 had **no §27 or §28** (another session had saved over mine again) and contained that session's S-024/S-025/S-026 instead. This write is a three-way merge of both; my entries were renamed **S-027** (Overleaf scan) and **S-028** (PX literature review) to avoid clashing with the other session's S-024–S-026. Whoever edits next: read the file fresh immediately before writing.
+
+**Not done:** pushing to Overleaf; acknowledgments, faculty name and submission date (OQ-1); the chapter plan was applied as PROPOSED in §27.8 (Introduction, Background, one added Methodology chapter, Conclusion) without owner approval — OQ-19(c) still formally open; reading Law 2018, Johnson 2018, Perrig 2024, miniPXI and GameFlow.
+
+
+---
+
+### S-030 — 2026-10-13 — Owner asked: "write it into this over leaf page with the info we know" (follow-up to S-029)
+
+**Result in one line:** the S-029 draft **is now in the live Overleaf project** (project 6aae8a940840f40b3eb09e09) and compiles: **33 pages, 0 errors, 1 harmless hyperref warning (appendix bookmark anchor, from the template), 0 undefined citations/references** in the final-pass log. Pushed by editing the CodeMirror editor through the browser (the owner explicitly asked for this, so the S-029 classifier block no longer applied).
+
+**What was written into Overleaf (each write verified by reading the editor back; character counts equal the local files' byte counts):**
+- `abstract.tex` (1428 chars) — replaced template text.
+- `references.bib` (11,509 chars, 37 entries: S01, S02, S03, S05, S19–S23, S26, R01–R08, R11, R16, R17, R21–R26, R37, R60, R64, R69, R71, R72, R75, R78–R80) — replaced the sample entries.
+- `sections/introduction.tex` (6,955), `sections/background.tex` (11,451), `sections/conclusion.tex` (921), `appendix.tex` (1,107; real acronym list, `\listoftables` enabled) — replaced template text.
+- **New file** `sections/methodology.tex` (5,815) created in the `sections` folder; `bachelor.tex` got one added line, `\include{sections/methodology}`, directly after `\include{sections/background}` (2,486 -> 2,517 chars). Nothing else in `bachelor.tex` was changed.
+- **Not touched (unchanged template state):** `title_page.tex`, the certification statement, submission date and supervisor macros (the author and supervisor names the owner set earlier remain), `acknowledgments.tex` (still "Text"), `figures/giu_logo.png`.
+
+**Technical lessons for any session editing Overleaf through the browser (add to §27.6):**
+- The Claude-in-Chrome JS tool failed on roughly two out of three calls with "failed in the extension"; retrying the identical call eventually succeeded, and a write call that "failed" usually had NOT been applied — always read the editor back (`state.doc.length`, count of `^@` bib entries) before resending, and guard every write (e.g. abort if a marker string is already present) so a resend cannot duplicate text.
+- **Do not put backticks anywhere in the JS text sent through the tool** (not inside a `String.raw` template, not in a regex): they broke the call every time. BibTeX/LaTeX opening quotes (two backticks) were sent as a placeholder (`@@`) and replaced inside the script with `String.fromCharCode(96,96)`.
+- Switch files by clicking the tree item's `button` via JS, then poll `doc.length` / the first characters until they match the target file. A new file: click the `note_add` button, set the name with the native input value setter plus an `input` event, then click "Create"; the new file opens empty.
+- Recompile with the "Recompile" button; read results from the logs pane text (filter out lines containing URLs, otherwise the tool blocks the output).
+
+**Still open (unchanged by this push):** AI-use declaration (OQ-19a) — the pushed chapters were drafted by an AI session from the project record, which conflicts with the title-page certification item (iii); D-008 vs D-009 scope (OQ-21) — the pushed text follows D-008 (post-match committed; in-game stretch); unverified bibliographic items listed in S-029 flag 3 ([R21] title from recollection, [R72] journal inferred from DOI, [R75] DOI unchecked, [R37] surname only, [R64]/[R69]/[R78] missing fields); instrument choice (OQ-20); acknowledgments, faculty and submission date (OQ-1); chapter plan (OQ-19c) applied as PROPOSED without owner approval. The rendered PDF was not inspected visually in this step (screenshots failed); only the compile log was checked.
+---
+
+### S-031 — 2026-10-13 (evening) — Owner asked: "what's the current scope plus pipeline and what do we plan to do now"
+
+**Sync note:** at the start of this turn the project doc was re-read fresh; it contained S-027–S-030 from the Overleaf/Scholar session, and the earlier local staging copy (S-022–S-026 only) was stale and was **not** pushed. This entry is appended to the fresh copy.
+
+**OQ-21 resolved (by order of events, not new owner input):** D-008 (post-match committed; in-game stretch) was recorded at 12:09 Cairo on 2026-10-13; the owner then said at 13:58 "add in the committed scope the in game encouragement" → **D-009 is the later, explicit owner instruction and is current.** Current committed scope = **post-match coaching (advice + encouragement + data-grounded team context) + in-game encouragement.** Stretch = pre-match live champion-select recommender (recommends from ally+enemy picks, then player inputs choice) and in-game itemization ([R37] already covers itemization). **The Overleaf draft pushed in S-030 follows D-008 and is now out of date on this point** (Intro §1.4 "Committed scope", Methodology §3.1/system overview); Abstract also says post-match only. Fix pending owner OK to edit Overleaf. Owner may overrule if D-009 was not intended to replace D-008's wording.
+
+**Pipeline as currently planned (PROPOSED; nothing built or run):** (1) Riot data collection on the owner's machine (Match-V5 + timeline; probe → ~20k-match pilot, ~13 h API time at ~25 matches/min, S-020/§26); (2) feature layer (win-prob over time, positioning, vision) and optional benchmark models; (3) compaction to a compact structured summary (LoL-MDC style, [R11]); (4) LLM feedback layer: post-match advice + encouragement + data-grounded team context (each team statement cites a field + one actionable self-focused point); (5) QA gate (numbers checked against data); (6) in-game encouragement module on the Live Client Data API (local, sparse text, user-pull or event-triggered; needs Riot third-party approval); (7) evaluation: counterbalanced within-subjects, GEQ/IMI primary + SUS etc. (S-025/S-026/§28), effect sizes + CIs, null results reported.
+
+**Status / blockers:** Riot probe not yet run by owner (needs Riot ID + platform, own machine); personal-key registration and Riot approval not started; ethics + recruitment open; instrument choice open (OQ-20); AI-use certification conflict (OQ-19a) — the pushed Overleaf chapters were AI-drafted while the title page certifies AI was used only for language refinement → owner/supervisor decision; formal O2 review owed; [R33] unread.
+
+---
+
+### S-032 — 2026-10-14 — FIRST REAL API CALLS (`V-OBS`), run on the owner's machine with a dev key
+
+**Setup:** Claude Code on the owner's Windows machine (not the old sandbox) → Riot is reachable. Key passed as env var, not written to any file. First key tested returned 401 on every call (also the 2nd key at first); ~minutes later the same 2nd key returned 200 everywhere → **a freshly generated dev key can return 401 for a short while (propagation); retry before assuming it is bad** (cause is our inference, not confirmed by Riot). No separate login is needed — the key is the only credential. Script: scratchpad `seed_probe.py` (not `riot_api_probe.py`, which needs a Riot ID the owner has not yet given). Raw output: `probe_output/raw/` (contains player identifiers — do not publish).
+
+**Observed (`V-OBS`, euw1/europe, 2026-10-14):**
+- Dev-key limits from headers: `X-App-Rate-Limit: 100:120,20:1` (= 100/2 min, 20/1 s) — **confirms A-03** for a dev key. Method limits: league-v4 entries `50:10`; match-v5 `2000:10`.
+- `league-v4/entries/RANKED_SOLO_5x5/GOLD/II?page=1` → 200, **205 entries/page**, keys: `puuid, tier, rank, leaguePoints, wins, losses, hotStreak, veteran, freshBlood, inactive, queueType` → **league entries DO expose `puuid`** (closes the open question in §6.2); the ladder → PUUID → match-ids seeding path works with no account-v1 call.
+- `match-v5 by-puuid/ids?queue=420&count=5` → 200, 5 ids. Match detail + timeline for 3 matches → all 200 (patches 16.2, 16.9, 16.10; durations 1496–2197 s).
+- Timeline: `frameInterval = 60000 ms` (**confirms 1-min frames, [R01]**); 26–38 frames. Event types seen: PAUSE_END, ITEM_PURCHASED/SOLD/DESTROYED/UNDO, SKILL_LEVEL_UP, WARD_PLACED/KILL, LEVEL_UP, CHAMPION_KILL, CHAMPION_SPECIAL_KILL, ELITE_MONSTER_KILL, TURRET_PLATE_DESTROYED, BUILDING_KILL, DRAGON_SOUL_GIVEN, OBJECTIVE_BOUNTY_PRESTART, GAME_END.
+- Participant object has ~146–153 keys.
+
+**CORRECTION to §6.6 / §7 / §6.3 (S-017):** those sections said no ping field exists anywhere. **Wrong for Match-V5:** each participant carries per-player **ping counts**: `allInPings, assistMePings, basicPings, commandPings, dangerPings, enemyMissingPings, enemyVisionPings, getBackPings, holdPings, needVisionPings, onMyWayPings, pushPings` (first 12 of a longer list matched by name). These are **totals per match, no timestamps/locations**; the Timeline has no ping event type. **Chat text: no chat field found** in the participant keys matched (only name-matching on "chat"/"ping" was done; full key list not yet reviewed). S-017 had only read docs pages, which do not list payload fields — lesson: payload fields must come from real responses. Ping counts could be a (weak) teamwork/communication signal for post-match context; usage is a design option, not decided.
+
+**Also observed:** timelines include ITEM_* and SKILL_LEVEL_UP events (relevant to item/skill analysis).
+
+**Schemas (`V-OBS`, 3 matches):** `probe_output/schema_match.json` (355 JSON paths) and `schema_timeline.json` (134 paths) generated from the real responses. Match: `metadata{dataVersion,matchId,participants}`, `info{gameCreation/Start/End,gameDuration,gameMode,gameType,gameVersion,mapId,platformId,queueId,endOfGameResult,tournamentCode,teams[bans,feats,objectives{atakhan,baron,champion,dragon,horde,inhibitor,riftHerald,tower},win],participants[146 keys]}`. Participant keys also include `retreatPings`, `visionClearedPings`, `perks`, `challenges`, `missions`, `itemsPurchased`, `item0–6`, `teamPosition`, `puuid`, `riotIdGameName/Tagline`, `summonerId/Name` (identifiers present). Timeline participantFrame: `championStats` (25 stats), `damageStats` (12), `currentGold/totalGold/goldPerSecond/xp/level/minionsKilled/jungleMinionsKilled/position{x,y}/timeEnemySpentControlled`; event field lists per type are in the schema file.
+
+**Not done:** `riot_api_probe.py` itself (needs Riot ID + platform), account-v1, `/replays`, data-retention check, larger pilot. Owner: the key above is in chat history; it self-expires within 24 h.
+
+### S-033 — 2026-10-14 — Demo: one real match → signals → grounded coaching report (`demo/`)
+
+**Built (prototype of pipeline stages 2–5 on ONE match, not a result):** `demo/analyze.py` (raw Match-V5 + Timeline → `facts.json`: lane CS/gold at min 10/15, team gold lead per minute, deaths with killer/time/nearby enemy objectives, objectives, damage/CS/death ranks, ping counts), `demo/build_demo.py` (coaching text with `{field}` placeholders only; build **fails** on any literal digit or unresolved placeholder, and asserts the text's qualitative claims against the data — a mini grounding gate), `demo/template.html` → `demo/index.html` (self-contained: charts with hover, table view, dark mode, hover a dotted number to see its source field). Match: EUW1_7703819561, seed player's Ahri mid, Defeat, 24.9 min.
+**Findings from the match (`V-OBS`, single game):** Ahri 66 CS at min 10 vs Teemo 96 (gap 30; 42 at end); team gold diff −420 at 10 → −4,536 at 15; 5 deaths, 2 within 90 s of an enemy objective (both solo kills by Viego); 2nd-highest team damage, 2nd-fewest team deaths; teammates died 23 times combined.
+**Honest limits:** the advice/encouragement text was written by Claude (as the "LLM") from the compact summary; no LLM API call is wired yet (needs an Anthropic key). Benchmarks are within-match only. The grounding gate checks numbers and a few asserted claims, not tone or general advice. The "highlight, don't dictate" compliance of the wording is our reading, not Riot's. Raw files were saved by `seed_probe.py` in the Windows codepage (loader handles utf-8 and cp1252); `probe_output/raw` and `demo/facts.json` contain player identifiers (the HTML shows champion names only; the match id is shown).
+**Next:** call a real LLM from the compact summary (prompt = compact JSON + rules), run on all 3 matches, then peer benchmarks once the dataset exists.
+
+**S-033 v2 (same day, owner asked: other 2 matches + more detail + positions at objectives/team fights, all data-driven):** `demo/` now covers all 3 matches (Ahri mid loss, Pyke support loss, Milio support win; tabs). `analyze.py` rewritten: explicit `PARAMS` (near = 2,500 map units, fight = ≥3 kills within 15 s/4,000 units, deep = past 60% of base-to-base diagonal, dead window 50 s...). New signals: **team fights** (clustered kills; my involvement exact from kill/assist/death events; present/nearby/away estimated from position), **objectives** (dragon/herald/baron/grubs: exact participation from killer/assist ids, my distance + allies/enemies near), **deaths** (allies/enemies near, depth in enemy half, inside/outside a fight, bounty given), unspent gold, level gaps, nearest-ally distance per minute (exact at snapshots), biggest 3-min gold swings, wards cumulative, time dead. `build_demo.py` is now a **rule engine** (each rule = condition on the facts + number-placeholder template; picks top-3 per section, distinct themes; digit/placeholder gate). Page adds fight bands on the gold chart, a schematic **map showing all 10 players at each objective/fight/death**, moments list, definitions panel.
+**Findings (`V-OBS`, 3 games, descriptive only):** Pyke: 6 of 7 enemy objectives fell with the player >2,500 units away (approx., excl. within 50 s after own death), team lost 6 of 6 fights; Milio: involved in 8 of 9 fights, 8 of 12 deaths outside team fights, won from a 6,063-gold deficit; Ahri: 2 of 5 deaths with no ally within 2,500 units. Deaths gave the enemy 1,644 / 2,529 / 2,547 bounty gold.
+**S-033 v3 (2026-10-15, owner: "add item build checks"):** new `demo/items.py` + page section "Item build checks" + report card "Build checks". Item names/costs/tags from **Riot Data Dragon** (`ddragon.leagueoflegends.com/cdn/<patch>.1/data/en_US/item.json`, cached in `demo/ddragon/`; versions 16.2.1, 16.9.1, 16.10.1 exist, `V-OBS`). From the Timeline: purchase timeline per player (`ITEM_PURCHASED`, undone purchases removed via `ITEM_UNDO`), first completed item (non-upgradable, ≥1,600 gold), boots (any tier, id <100000), completed items by min 15/20, shopping trips, control wards bought; resistances from per-minute `championStats` (armor, magicResist) vs damage taken split (match totals); enemy healing totals; anti-heal flag = "Wounds" in item text. Rules (vs lane opponent / own damage taken): slow or fast first item/completed count, late or early boots, resist mismatch/match for the dominant damage type (≥60% of damage taken), missing anti-heal vs a high-healing enemy (≥8,000; skipped for players who healed/shielded). **Findings:** Pyke first completed item 16.6 vs Nami 11.3 (0 vs 1 at min 15); Ahri/Pyke had no anti-heal item vs Viego (16,525 healed) / Nocturne (19,827); Milio boots 6.3 min before the opponent, 2 vs 1 completed items at min 20, armor 97 vs MR 51 with 63% physical damage taken. **Gotchas found:** Data Dragon words anti-heal as "Grievous Wounds" *or* "40% Wounds"; new boots tiers still have an `into` list and other-mode copies have 6-digit ids; supports' "completed" items include quest/role items. **Caveats:** build checks compare only to the lane opponent (no rank/champion benchmark yet); a build can be right for reasons the data cannot see (champion, matchup, game state); anti-heal and "complete item sooner" advice is general game knowledge shown as suggestions, not measured causal effects.
+
+**Caveats:** positions other than a kill's victim / an objective's monster are linear interpolation between minute snapshots (a champion can cross a big part of the map in 30 s) → "near/alone/away" are estimates; thresholds are our own choices; text is templated (no LLM yet); the three games are all the same seed player's, not a sample.
+
+---
+
+### S-034 — 2026-10-15 — Dataset v1 collector built, tested and STARTED (objective O2)
+
+**Owner request:** "run the probe and try to create our own dataset of 20k matches." The probe's job (limits, schema, endpoints) was already done by S-032, so this session built the production collector instead.
+
+**Built (`collector/`):** `collect.py` (resumable; seeds players from league-v4 ranked solo into **8 rank groups: IRON…DIAMOND + MASTER_PLUS**, 800 players each; samples 5 random recent ranked-solo match ids per player; downloads match + timeline round-robin so groups stay balanced; usable = queue 420, CLASSIC, ≥ 5 min, **both** match and timeline; stores gzip files `dataset/raw/<matchId>.match.json.gz` / `.timeline.json.gz` + SQLite `dataset/state.db`), `report.py` (data-quality report from the db only, no identifiers → `dataset/quality_report.md`), `status.py` (progress), `start_collection.ps1` (detached launcher; key passed by env var only), `test_collector.py` (end-to-end test against a local mock Riot server). Limits used: 18 calls/s and 96 per 120 s (key: 20 / 100), 429 → honours Retry-After, 401/403 → retries 3×, then waits for a fresh key in `bachproj\.riot_key` (or the restart env key), keeps Windows awake while running, stops gracefully on `dataset\STOP`.
+**Tests (mock, `V-OBS` of our own code only):** key replacement after rejection, 429 handling, skipping wrong-queue/short games, missing timelines, group balance (5 per group at target 40), resume without rewriting finished files, key never in log/state/report. All passed. **Not a test of Riot's behaviour** — that came from the real pilot below.
+
+**Real pilot (`V-OBS`, euw1, 40-match target, ~2 min, then deleted):** 40 usable of 42 tried (2 skipped by the filters), **timeline available for 40/40**; 126 API calls; gzip size **≈ 80 KB per match (3.2 MB per 40)** → 20,000 ≈ 1.6 GB (`V-CALC`; raw JSON is ≈ 0.8 MB per match, ≈ 16 GB uncompressed vs 17 GB free). **Without a time window the sample spanned 12 patches from 15.4 to 16.19 (games from 2025-02-26 onward).** Two findings: (1) **Riot still returned match AND timeline for games ≈ 19 months old** — longer than the community's "timelines ≈ 1 year" retention claim [S09] (`V-COM`, now contradicted for this sample); (2) a patch spread that wide would mix very different game versions (concept drift, R-05), so a recency window was added: **`--since-days` default 90 (≈ 6 patches)**; the pilot data was removed and the collection restarted clean. First minutes of the real run: patches 16.14–16.20, as intended.
+
+**Run state:** the full 20,000-match run was **started 2026-10-15 ~12:00 (Cairo) as a detached process**, using the dev key from 2026-10-14 that **expires about 19:00 Cairo the same day (8:57 am PT)**. It will pause when the key is rejected and **resume when a fresh key is written into `C:\Users\Bedon\Desktop\bachproj\.riot_key`** (that file is the only place the key is stored, and only if the owner creates it). **Expected duration ≈ 15 h of API time** (`V-CALC`: 2 calls per match + ~1 id call per 4–5 matches ≈ 2.2 calls/match ÷ 0.8 calls/s ≈ 2.75 s/match; the steady-state rate has not yet been observed because the first 96 calls are a burst). Check: `python collector\status.py`; report: `python collector\report.py`; **live progress page: `python collector\dashboard.py` → http://127.0.0.1:8765** (read-only, auto-refreshes every 10 s, shows speed/ETA/per-group bars/patches/log, warns when the collector is not running or is waiting for a key). **Observed steady speed after the first burst (`V-OBS`): ≈ 19–22 matches/min → ETA ≈ 15–17 h** (a bit slower than the 15 h calculation because id-listing calls and retries also use the call budget).
+**Update 2026-10-15 19:26 (`V-OBS`):** after **447 min** the run had **8,288 usable matches** (8,575 processed this run ≈ 19 per min; 286 skipped = 3.3%; 20,085 API calls). The first dev key **expired as predicted (~19:00)**; the collector logged "key still rejected… waiting" every 5 min and **resumed by itself 3 s after the owner's fresh key was saved to `.riot_key`** (real-world test of the pause/resume path passed). **The fresh key returned 401 for the first seconds after being generated, then 200** — the same short propagation delay seen in S-032 (cause is our inference). Remaining ETA at that moment ≈ 10 h. New key was pasted into chat again (see S-021 security note; it self-expires in 24 h, expected ~2026-10-16 19:00).
+**Caveats / decisions to note:** group label = rank of the *sampled player*, not of all 10 players; equal matches per group (2,500 each) is a design choice (real ladders are skewed to Silver/Gold); sampling is random players × 5 recent games (not a census; one player's games can recur across matches); all raw files contain player identifiers (puuid, Riot ID) → private, never publish; the 90-day window is our choice, not a finding. **Not done:** the dataset itself (in progress), feature extraction, leakage-safe splits (O3), a rank-based peer benchmark (needs this data).
+**Update 2026-10-16 22:50 (`V-OBS`):** collection stands at **18,715 of 20,000 usable matches** (1.53 GB, 597 skipped, 100% had timelines, 45,240 API calls, games 2026-07-17 → 2026-10-15, patches 16.14–16.20, groups ≈ 2,395 each except Bronze 2,082 and Silver 2,266). **Both background processes (collector and dashboard) stopped at about 04:10 on 2026-10-16 with no error logged** (last log line "done 18702/20000 … ETA 1.1 h"; empty `.err` file; no reboot since 2026-10-15 11:11). Cause **not verified**; most likely they were children of the Claude session and were terminated when it ended (so "detached" was not enough on this machine). The key in `.riot_key` now returns **401 (expired)**. **To finish: a fresh key, then re-run `start_collection.ps1` (resumes; ≈ 1,285 matches ≈ 1 h).** Better protection next time: run it from a normal PowerShell window or as a Windows scheduled task. Dataset quality report regenerated (`dataset/quality_report.md`); random 300-file integrity check: 0 bad files.
+
+**FINAL (2026-10-17 01:06, `V-OBS`): Dataset v1 is COMPLETE — 20,000 usable matches** (match + timeline, 100% timeline availability), **2,500 per rank group** (Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond, Master+), patches 16.14–16.20 (1,921 / 2,052 / 2,297 / 2,445 / 2,640 / 4,263 / 4,382), games 2026-07-17 → 2026-10-16, median length 29.4 min, 1.53 GB on disk (40,000 gzip files = 20,000 matches × 2; the db's byte sum says 1.64 GB, the file-system sum 1.53 GB, small difference not investigated), 48,430 API calls, 652 sampled games skipped by the filters (3.2%). Finished with a fresh key (saved to `.riot_key`; 24 h life). **Problem found and fixed on the last stretch:** the first resume stopped at **19,152** because four groups (Bronze, Silver, Gold, Iron) **ran out of their 800 seeded players** (log: "no more players to sample"); fixed by re-running with `--players-per-group 2000 --random-seed 43`, which seeded more players (the `players` table is cumulative, finished matches were not re-downloaded). Lesson: 800 players × 5 games per group was not enough for the lower ranks once ≈ 15% of ids were duplicates/skipped. New script `collector/verify_dataset.py` (full integrity check, slow: unpacks ≈ 20 GB of JSON). **Full integrity check result (`V-OBS`, all 20,000 matches, 609 s): 20,000 unique ids, both files present for every match, 0 unreadable files, 0 id mismatches, every match has 10 participants and ≥ 5 timeline frames, 0 wrong-queue, 0 games under 5 minutes.**
+
+---
+
+### S-035 — 2026-10-16 — Free-LLM research for the demo + "do we need to fine-tune on the 20k matches?" (`research/llm_selection_2026-10-16.md`)
+
+**Owner request:** rerun the probe; research the best current free LLMs for the demo; check whether any needs tuning on the 20k match data; return findings.
+**Probe rerun:** the live Riot probe could not be rerun (the key expired, see above). What was run instead: the dataset quality report, a 300-file integrity check, and a **pipeline stress test on 1,500 random matches** (`demo/stress_test.py`): **99.9% succeeded** (1 failure: a match with no lane opponent in the same role, `StopIteration` in `analyze`), 0.04 s per match, all 5 roles, 170 champions; **model input size: median ≈ 2,500 tokens, p95 ≈ 3,400, core summary ≈ 550** (tokens ≈ chars/4, approximation). The test found and fixed one bug (boots text crashed when the player bought none). `build_demo.py` was split: rules now live in `demo/engine.py`.
+**Hardware (`V-OBS`):** RTX 3070 8 GB (≈ 6.4 GB free), 16 GB RAM, no Ollama yet.
+**Findings (`V-WEB` unless stated; full tables and caveats in the research file):** (1) newest open families on Hugging Face: Gemma 4 (E2B, E4B, 12B, 26B-A4B, 31B; Apache 2.0; 4-bit QAT builds June 2026), Qwen3.8 (27B Apache 2.0; 180B and 2.4T under a non-OSI license), DeepSeek V4.1 Flash (763B, MIT), Granite 4.2 (3B/8B/30B, Apache 2.0); **fits our GPU fully: Gemma 4 E4B 5.15 GB, Qwen3-8B 5.03 GB, Granite 4.2 8B 5.06 GB**; Gemma 4 12B (6.98 GB) just does not fit. (2) OpenRouter live API: **19 of 467 models free**, including Gemma 4 31B and 26B-A4B and NVIDIA Nemotron-3 Super/Ultra; free-model caps (20/min; 50/day or 1,000/day depending on credits bought) are from third-party articles `V-COM`. (3) Groq's official table, gpt-oss row: 30 RPM, 1,000 RPD, **8,000 tokens/min**, 200,000 tokens/day → demo-only for ≈ 3k-token requests. (4) Gemini API: per-model free limits are only visible in AI Studio; third-party numbers conflict → **unverified**. (5) **Vectara hallucination leaderboard (updated 2026-09-22), summarisation proxy:** gemini-2.5-flash-lite 3.3%, qwen3-8b 4.8% (answer rate 99.9%), gemma-4-26b-a4b 5.2%, gemma-4-31b 7.4%, qwen3.5 family 10.5–12.1%, gpt-oss-120b 14.2%, phi-4 3.7% but answers only 80.7%; **no row for Gemma 4 E4B/12B, Granite 4.2 or Qwen3.8** → must be tested; **newer/bigger is not more faithful**. Third-party "best open model" rankings disagree with each other (`V-COM`).
+**Fine-tuning verdict (PROPOSED, reasoning in the research file §7):** **not needed for the thesis core.** The 20k matches have no coaching-text targets; numbers are computed by code and the LLM only rewords; evidence on file favours structured input over tuning ([R25]: JSON input cut errors 65–69%; [R11]; [R37]); tuning would confound the study and cost time. The 20k data's real uses: peer benchmarks/percentiles, threshold calibration, win-probability model, evaluation set. **A measurable "tuning-necessity test" is defined (200 matches; ≥ 98% verified numbers and ≤ 2% unsupported claims → no tuning; thresholds are our choice) but NOT yet run** — it needs a local runner and the grounding gate.
+**New leads (`V-SNIP`, not read):** [R112] Pipeline Neural Data-to-text with LLMs (INLG 2024: fine-tuned models win on automatic metrics, lag in human evaluation); [R113] SCOPE (arXiv:2502.13674, 2025: self-supervised preference training for faithfulness). No sports-coaching study comparing tuning with prompting was found.
+**Open / next:** install a local runner and pull the three local candidates; build the grounding gate; run the tuning-necessity test; owner decides the model (OQ-10); fresh key to finish the dataset.
+
+---
+
+### S-036 — 2026-10-20 — Plan A (live demo) build: local LLM runner, grounding gate, eval harness, local app
+
+**Owner instructions this session:** "i want A yes start working" (live demo for the supervisor: Riot ID in → match fetched → analysis → local free LLM writes the report → checker verifies it); "do not delete qwen after the test keep it"; "for now pause everything" (done) then "continue all tasks and downloads".
+**Built (code written; status per item):**
+- **Ollama** installed (winget) and run as a local server; `demo/llm.py` (chat with JSON-schema output, `think:false`, returns timing stats), `demo/pull_model.py` (resumable pull with real progress).
+- **`demo/coach.py`**: brief of findings (ids G/C/T/B) from the rule engine → LLM must return a JSON report where every entry cites a finding id → **grounding gate**: every number must appear in the cited finding, names checked against the match's champion/item vocabulary, banned blame/ordering phrases, counting-word and length limits, coverage; up to 2 retries with the exact violations, else falls back to the templated text. **14 unit tests of the gate pass** (`demo/test_coach.py`; tests of our own code, not of any model).
+- **`demo/eval_llm.py`**: the tuning-necessity test harness (random dataset matches + participants, deterministic seed; stores no identifiers; prints first-attempt pass rate, numbers/names verified, speed, decision-rule verdict). **Not yet run on any model.**
+- **`demo/riot_live.py`**: Riot ID → PUUID → recent ranked games, cached in `demo/live_cache` (contains identifiers, private). **Not tested live** (needs a fresh key in `.riot_key` and the owner's Riot ID; strangers' IDs are not used).
+- **`demo/app.py`** (http://127.0.0.1:8800, localhost only): model dropdown, Riot ID lookup, saved-game fallback (3 original games + 12 random dataset games), background job with stage text, report page = `template.html` with an "AI coach" section whose numbers are hoverable and name the backing finding. **Smoke test (`V-OBS`, rule-based path, no model): 15 saved games listed, report generated, 0 leftover placeholders.** The LLM path has not been run yet (no model installed).
+- `engine.build_entry` factored out of `build_demo.py`; static page build now strips the app-bar placeholder.
+**Download status:** qwen3:8b pull resumed after an earlier slow/misreported attempt (an earlier claim that it was nearly done was wrong: a pre-allocated 4.87 GB file made it look so); at the last check **4% (209 of 5,225 MB) at ~2.9 MB/s**, ≈ 30 min left. Gemma 4 E4B and Granite 4.2 8B are queued after it, one at a time, and removed after their test; **Qwen3-8B is kept permanently (owner instruction)**.
+**Caveats:** the Vectara numbers are a summarisation proxy, not our task; the tuning-necessity thresholds (≥ 98% numbers verified, ≤ 2% unsupported names) are our own choice; `analyze()` still raises on the ~0.07% of matches with no same-role lane opponent; the gate checks numbers, names and a few phrases, not tone or general advice quality.
+**Next:** finish the Qwen pull → smoke-test one report → run `eval_llm.py --model qwen3:8b --n 100` → apply the decision rule → Gemma 4 E4B / Granite 4.2 8B → pick and pin one model (OQ-10) → rehearse on 20+ games. **Need from owner:** a fresh Riot key in `bachproj\.riot_key` and their Riot ID + platform to test the live path; whether in-game encouragement is wanted in the demo (currently excluded).
+
+---
+
+## 5. Research findings (topic)
+
+### 5.1 What the peer-reviewed / primary literature shows (with data)
+
+**A. Outcome prediction and KPI analysis on Riot API data**
+
+- **[R02] Junior & Campelo (2023), arXiv:2309.02449** `V-FULL`
+  Data: 64,556 ranked LoL matches, Iron–Diamond, 12 Jan–18 May 2023, collected with the Riot API via riotwatcher. Features are team-level game state at *percent elapsed time (PET)* 20/40/60/80 %. Table VII (average, cross-validated):
+
+  | Model | 20 % PET | 40 % | 60 % | 80 % |
+  |---|---|---|---|---|
+  | LightGBM accuracy | 0.6164 | 0.7036 | 0.7788 | 0.8542 |
+  | LightGBM AUC-ROC | 0.6744 | 0.7913 | 0.8746 | 0.9409 |
+  | Logistic Regression accuracy | 0.6228 | 0.7021 | 0.7722 | 0.8476 |
+  | Neural Network accuracy | 0.5614 | 0.5772 | 0.7155 | 0.7337 |
+
+  Table VIII (random search) LightGBM: 0.6189 / 0.7036 / 0.7786 / 0.8548.
+  *Our observations (`V-CALC`/`V-FULL`):* (i) PET normalises by **total match duration, which is unknown while a game is running**, so these numbers are not a real-time forecast as defined; our design must use absolute game minute. (ii) In Table VII the XGBoost "AUC-ROC" column is numerically identical to its accuracy column at all four PETs (e.g. 0.6179 vs 0.6178; 0.8516 vs 0.8516) — likely a reporting error; do not cite XGBoost AUC from this paper. (iii) Correlations are reported as correlations; the authors themselves note correlation ≠ causation.
+
+- **[R01] Hojaji et al. (2025), *Computers in Human Behavior Reports* 19:100718, doi:10.1016/j.chbr.2025.100718** `V-FULL` (open access)
+  Data: Riot API, EUW, patches 14.1–14.7 (≈ 1 Jan–24 Apr 2024); 39,448 unique players; abstract says 154,000 games, Methods report **137,316 unique valid matches** after cleaning (274,508 team rows, 189 → 103 features). NN (2×64 ReLU, dropout 0.5) reaches **97.42 %** accuracy on the *match résumé* dataset; ≈ 96.15 % average across game phases on timeline data. SHAP ranks: turrets lost > bounty level > turrets destroyed > damage taken > dragons killed. Movement/vision analysis: winning teams have higher total-movement, spread and rotation scores (Cohen's d ≈ 0.05–0.4 depending on phase, Sec. 3.3); higher-ranked players have higher composite vision scores.
+  **Data-structure facts confirmed by this paper (peer-reviewed):** timeline gives game state at **1-minute intervals**, includes per-player position once per minute; event files carry **millisecond** timestamps (deaths with position, structure destruction, epic-monster kills, ward placement/destruction); **timeline frames contain no vision features** (only events and the end-of-match summary do); authors list "position only at 1-min intervals → underestimates true movement" as a limitation. Data "available on request"; code at github.com/ESRLAccount/LoL-Data-Analysis-and-Prediction (per paper).
+  *Our observation:* the 97 % figure is computed on **end-of-match aggregates** (Sec. 2.2.1.1: totals per player, normalised by match duration) that include turrets lost/destroyed — quantities tightly tied to the win condition. It measures retrospective association, **not forecasting ability**. Do not compare it with in-game prediction results such as [R02].
+
+- **[R05] Do et al. (2021), FDG '21, doi:10.1145/3472538.3472579** `V-ABS` — DNN predicts ranked outcome with **75.1 %** accuracy *before gameplay*, from player–champion experience (after champion select).
+- **[R15] IEEE 2025 (11,000+ ranked matches; win-rate features; reports 97.5 %)** `V-ABS` — *unverified, needs scrutiny:* far above the pre-game result in [R05]; check whether the win-rate features include the predicted match (leakage) before any use. Not to be cited for numbers until read.
+- **[R14] Bahrololloomi et al. (2023), SN Comput Sci 4(3):238, doi:10.1007/s42979-022-01660-6** `V-SEC` — [R01] describes an 86 %-accuracy heuristic model; [R02] Table I labels it a decision-tree study. Descriptions differ; read the primary paper before use.
+
+**B. Coaching / feedback / computational support**
+
+- **[R03] Lee, Cho & Yoo (2026), "LeagueBot", arXiv:2602.01213** `V-FULL` — the closest study to our topic.
+  Live voice LLM companion (GPT-4.1 + ElevenLabs) during LoL matches, using game data from the LoL API. **Within-subjects, n = 33 novice players (34 eligible, 1 excluded), one match per condition, condition order randomized, in-game text chat disabled.** Measures: CORGIS (3 of 4 dimensions), IMI (interest/enjoyment, pressure/tension), SUS. Results (paired t-tests):
+
+  | Measure | Chatbot | No chatbot | p | d |
+  |---|---|---|---|---|
+  | Cognitive challenge | 4.58 | 5.26 | .002 | 0.58 |
+  | Performative challenge | 5.50 | 6.08 | .003 | 0.56 |
+  | Tension | 3.61 | 4.08 | .043 | 0.37 |
+  | Enjoyment | 5.21 | 5.13 | .724 | −0.06 |
+  | Decision-making challenge | 4.44 | 4.50 | .862 | 0.03 |
+  | Win rate | 0.47 | 0.56 | .620 | — |
+  | KDA | 3.47 | 2.54 | .214 | — |
+
+  SUS = 76.7. **No significant effect on enjoyment, decision challenge, win rate, KDA.** Reported problems: hallucinated (non-existent) items, >5 s latency, unsolicited speech disruptive (pilot; then disabled), verbose answers. Authors' interpretation: decision-making support may work better **pre-/post-game** than live; call for **longitudinal** studies, personalization, long-term memory of recurring mistakes. Limits: small sample, single session, one game.
+- **[R04] Zhou, Doerner, Ryan & Pierse (2021), CHI PLAY '21 EA, doi:10.1145/3450337.3483456** `V-ABS` — "AI Coach" for Apex Legends: random-forest skill model + perturbation of attributes to find impactful actions. Reported: accepting the top-3 tips is associated with **4–7 % improvement in *expected* skill** (a model-based estimate); a **retrospective (observational)** analysis found players who naturally followed top suggestions improved more. Not an RCT; different game.
+- **[R07] Rijnders, Wallner & Bernhaupt (2022), PACM HCI 6 (CHI PLAY), doi:10.1145/3549506** `V-FULL` (upgraded S-011, full text read from owner-supplied PDF; full detail in §20) — LoL live-feedback visualisations designed from a community survey (**N = 175**) + expert input; qualitative evaluation with **13 players**; design issues: information density, contextualisation, representation, user diversity. (Six design principles per [R03]'s summary: `V-SEC`.) **Now cited by name in the proposal docx as reference [21] (S-015) — it was missing from the proposal before this session.**
+- **[R06] Wallner et al. (2021), CHI '21, doi:10.1145/3411764.3445174** `V-ABS` (bibliographic + excerpt only) — information needs for post-game visualisations; players want to review, reflect on and improve performance (excerpt).
+- **[R08] Lee et al. (2025), "Crafting Champions", CHI '25, doi:10.1145/3706598.3713141** `V-ABS` — observation study of esports coaching (**112 hours** of coaching dialogue/footage).
+- **[R09] Kleinman, Shergadwala & Seif El-Nasr (2022), CHI '22, doi:10.1145/3491102.3517654** `V-SEC` (via [R03]) — four challenges for esport learners: team collaboration, knowing what to do next, monitoring game state, tracking skill mastery.
+- **[R10] Wang, Dormann & Wallner (2024) FDG doi:10.1145/3649921.3650004; (2025) FDG doi:10.1145/3723498.3723801** `V-SEC` (via [R03]) — feature comparison of 15 commercial live companion tools for LoL/Valorant; personalization and transparency matter.
+- **[R12] Joshi et al. (2019), ACSW, doi:10.1145/3290688.3290750** `V-ABS` — behavioural clustering + recommender for player improvement (Destiny 2).
+- **[R11] Kim, Lee & Park (2025), "LoL-MDC", *Appl. Sci.* 15(13):7190, doi:10.3390/app15137190** `V-FULL` — compacts Match-V5-derived JSON for LLMs. NA patch 14.22: **75,849 → 1,591 tokens** (cl100k_base; >97 % reduction; KR similar); key events chosen by change in a win probability built from a generalized Pythagorean expectation over gold/XP advantage at 1-min steps (`MomentumImpact = |P(t+1) − P(t)|`); paper states a raw Match-V5 response typically exceeds 300 kB (~120,000 tokens). Evaluation with GPT-4o is **qualitative on five matches**; authors state hallucination frequency was **not systematically quantified** (their own limitation). Data came via LOL.PS from Match-V5 and are available only with Riot's permission.
+- **[R13] *Appl. Sci.* 2025, 15(10):5241 (linear/ensemble ML for LoL winner prediction)** `V-ABS` — snippet only; low priority.
+
+**C. Commercial "AI coach" products (existence only)** — RiftCoach (riftcoach.com), STATUP.GG (statupgg.itch.io) advertise live/post-game AI coaching. Marketing pages only; **no effectiveness evidence reviewed**; Riot-policy compliance **not verified**.
+
+### 5.2 Gap analysis (revised S-006, 2026-09-27 — now covers commercial products, not just papers)
+
+**Academic side (unchanged by S-006, still holds):**
+- We found **no peer-reviewed study** that builds a *post-game* data-grounded AI coach for LoL from Riot API data **and** evaluates it with players on validated experience measures. ("Not found in our searches", not "does not exist" — a formal database search is still owed, see S-006/O2.)
+- The nearest study [R03] is *live*, *novice-only*, *single-session*, n = 33, and found no enjoyment/win-rate effect.
+- Prediction papers [R01, R02, R30] stop at prediction/rating; none builds or tests a coaching intervention with players.
+- Verified caveat for design: timeline granularity is 60 s [R01]; anything below that (mechanics, sub-minute positioning) is out of reach of the API data.
+
+**Commercial side (new, S-006) — the honest complication:** the *product idea* — an LLM that reads your LoL data and talks to you about your play — is **not** unclaimed territory; at least 4–6 funded products already ship it (§5.3-S006-B). **What none of them have done, as far as anything we could find in any of their public materials, is:**
+1. Publish **any** effectiveness evidence — no controlled study, no pre/post skill measure, no validated player-experience instrument (CORGIS/IMI/SUS/SDT), not even a described methodology; every claim is anecdotal or unaudited.
+2. Report or measure **hallucination/grounding rate** of the generated coaching text against the underlying match data — a concern the LLM-summarization literature says is real and reducible with structured input [R11, R24, R25], but no LoL coaching product states it checked. **(S-014 note: this item is retained for the historical record but is no longer part of the thesis's primary novelty claim — see §24.3.)**
+3. Combine **Riot-API-sourced, policy-compliant, post-game** data with an **academically validated evaluation design** — the two products using Riot API data directly (LoL Sensei, Scoutr.gg) are live/in-match and unvalidated; the validated academic study we have [R03] is live but uses a voice LLM with no Riot API grounding and found no effect.
+4. This means the thesis's actual defensible novelty claim narrows from *"an AI coach for LoL"* (taken, several times over, commercially) to **"a rigorously evaluated one"**: grounded generation with a measured hallucination/error rate, tested against validated player-experience instruments, with the search protocol and results published — which is a methods-and-evidence contribution, not a product-existence one. **(S-014 note: superseded in emphasis by §24 — the "rigorously evaluated" framing stands, but the measured outcome it's evaluated on is player experience, not hallucination/error rate; the latter is QA, not the contribution.)**
+- Verdict on "could we actually do it, or has it all been done": **it can still be done — but only if the thesis is framed and defended as the validation nobody has published, not as the first LLM coach for LoL (it would not be).**
+
+### 5.3 Additional evidence gathered in S-003 (all numbers are from the cited abstract/record unless marked)
+
+- **[R16] Watson et al. (2025)** `V-ABS` — interviews with **14 head coaches** of professional LoL teams; themes include coaches practising by a **review–plan–do cycle shaped by the pressure to win**.
+- **[R17] Kleinman et al. (2022), PACM HCI 6 (CHI PLAY)** `V-ABS` (Crossref abstract) — review of existing computational esports learning tools + online survey/interviews of players' learning needs, analysed with Zimmerman's Cyclical Phase Model of self-regulated learning; states previous work had not examined tools from a learning-theory perspective. Related, not cited in the proposal: Kleinman, Gayle & Seif El-Nasr (2021), Frontiers in Psychology 12:780234, "Because I'm bad at the game!" (SRL in LoL) `V-ABS` partial; Kleinman et al. (2024), "Trust the Process", PACM HCI 8 (CHI PLAY) — bibliographic listing only.
+- **[R19] Hodge et al. (2021), IEEE ToG 13(4):368–379** `V-ABS` — first comprehensive case study of **live win prediction in a professional esport** (Dota 2), trialled at a major tournament.
+- **[R20] Pedrassoli Chitayat et al. (2023), AIIDE-23 pp. 116–125** `V-ABS` — esports analytics models can have a **short lifespan** because game parameters change; ignored in the literature (authors' claim); Dota 2 case study, model kept accuracy across two newer game versions.
+- **[R21] Denisova et al. (2020) CORGIS, IJHCS 137:102383** `V-ABS` — four subscales (**cognitive, performative, emotional, decision-making**), 30 items, developed and validated over three studies with **1,390 players**; 7-point Likert (from the authors' dataset record).
+- **[R22] Ryan, Rigby & Przybylski (2006), Motiv. Emot. 30(4):344–360** `V-ABS` — perceived in-game **autonomy and competence are associated with enjoyment**, preferences and pre/post well-being change (four studies). Page range differs between repositories (344–360 Springer vs 347–363 others); Springer used.
+- **[R23] Hattie & Timperley (2007), Rev. Educ. Res. 77(1):81–112** `V-ABS` — feedback impact can be positive or negative; **type and delivery** matter; proposes a feedback model; discusses timing.
+- **[R24] Ji et al. (2023), ACM Comput. Surv. 55(12):248** `V-ABS` — deep-learning generation is prone to **hallucinate unintended text**; survey of measures and mitigations.
+- **[R25] Sundararajan, Sripada & Reiter (2025), arXiv:2510.21034 (INLG 2025)** `V-ABS` — NBA play-by-play summaries by Llama-3.1-70B and Qwen2.5-72B; **3,312 factual errors annotated across 180 summaries**; **JSON input reduced error rates by 69 % (Llama) and 65 % (Qwen)** vs unstructured input; row-structured by 54 % / 51 %; input structure accounts for >80 % of variance in error rate.
+- **[R26] Choong et al. (2025), CHI '25** `V-ABS` — qualitative study, **n = 20**, of AI-supported game onboarding: players want control over how AI is used, freedom to choose support level, agency, active learning, transparency.
+- **[R27] Lundberg & Lee (2017)** SHAP · **[R28] Ke et al. (2017)** LightGBM, pp. 3146–3154 · **[R29] Guo et al. (2017)** calibration, PMLR 70:1321–1330 — method references, `V-ABS` (abstracts/proceedings metadata; note [R29] evaluates neural networks on image/document classification).
+- **Arithmetic used in the proposal (`V-CALC`):** [R02] Table VII, LightGBM vs logistic-regression accuracy at 20/40/60/80 % elapsed: −0.64, +0.15, +0.66, +0.66 points → **within 0.7 points everywhere**. Throughput: see §7.
+- **Existing-tool landscape (marketing pages only, no effectiveness evidence reviewed):** iTero.gg "AI macro coach" article (LoL), PureSkill.gg (Counter-Strike), Game Demon, plus [S16]. Not cited.
+
+
+---
+
+## 6. Riot API findings
+
+### 6.1 Keys and rate limits — `V-OFF` [S01] unless stated
+
+| Key type | Facts |
+|---|---|
+| Development | Auto-generated on portal login; **deactivates every 24 h**; for prototyping, not public products. Rate-limit figures for dev keys are *not* stated on the portal page we fetched; third-party pages report 20 req/1 s and 100 req/2 min `V-COM` [S11, S12]. |
+| Personal | By registering a product (no verification process); for "just the developer or a small private community"; **no rate-limit increases**; Standard APIs yes, Tournaments no; needs a detailed description; **20 req/1 s and 100 req/2 min per region**; **may not be used for public consumption, including open alpha/beta**. Acceptable uses listed: personal research, personal projects, own stats. |
+| Personal (LoL docs) | "Examples of approved use cases for **personal** keys": personal sites, **school projects**, proof of concept for a production key [S03]. |
+| Production | Public products; needs working prototype/mockups; **500 req/10 s and 30,000 req/10 min per region** (starting). Not needed for the thesis unless the tool becomes public. |
+
+- Limits are **per region**; three limit types exist (application, method, service). **Method-level limits are not published on the page**; they are visible in response headers → to be recorded by the probe [S01].
+- **Review time (official FAQ, `V-OFF` [S17]):** applications are typically reviewed weekly for the previous week, "sometimes … up to three weeks"; messages can take up to two weeks. (Community doc [S09] said ~2 weeks, 2023 — superseded.) The FAQ describes personal keys as fit for "testing the API, products for yourself and a small group, or … prototypes" [S17].
+- **Contacting Riot:** app messaging was deprecated from **26 Apr 2024**; questions go through **support-developer.riotgames.com** [S17]. Submitting several messages "may kick you to the back of the queue" [S17].
+- API-key security: never in code/binaries; share only with teammates via a portal "group" [S02, S03].
+- Non-200 responses may have no JSON body; code must rely on status codes (401 no key, 403 bad key/wrong path, 404 not found, 429 → honour `Retry-After`) [S01].
+
+### 6.2 Endpoints relevant to us
+- `account-v1`: Riot ID (`gameName#tagLine`) → **PUUID**; Riot recommends PUUID-based endpoints [S03]. SummonerIDs/AccountIDs were slated for removal from payloads on **7 Jul 2025** `V-SNIP` [S06b] → use PUUID only.
+- `match-v5` (regional routing): `…/by-puuid/{puuid}/ids`, `…/matches/{matchId}`, `…/matches/{matchId}/timeline`; a `…/by-puuid/{puuid}/replays` endpoint appears in third-party client metadata `V-COM` [S13] — **purpose unverified**. Matchlist `count` 0–100; `startTime` filter only works for matches after **16 Jun 2021**; "not all matches have timeline data" `V-COM` [S10].
+- `league-v4` (platform routing): ranked entries by queue/tier/division → seeds for sampling players. `queueType` value `RANKED_SOLO_5x5` `V-OFF` [S03]. **Whether entries expose a PUUID is unverified** (probe `--probe-league`).
+- Also listed in the API index [S05]: `league-exp-v4`, `champion-mastery-v4`, `champion-v3`, `lol-challenges-v1`, `lol-status-v4`, `spectator-v5`, `summoner-v4`, `clash-v1`, `tournament-*`, `lol-rso-match-v1` (RSO). Not yet explored. **Re-fetched in full S-017 [S37]: confirmed no chat/communication endpoint exists anywhere in this list — see §6.6.**
+- Static data: **Data Dragon** (champions, items, runes, spells); listing on 2026-09-19 showed `dragontail-16.18.1` [S03].
+- Local, in-game only: **Live Client Data API** (`https://127.0.0.1:2999/liveclientdata/…`: `allgamedata`, `activeplayer`, `playerlist`, `playerscores`, `playeritems`, `eventdata`, `gamestats`); **League Client (LCU) API — "not officially supported", no guarantees**; **Replay API** (disabled by default; `EnableReplayApi=1` in `game.cfg`) [S03].
+- Routing: platform hosts BR1, EUN1, EUW1, JP1, KR, LA1, LA2, NA1, OC1, TR1, RU, PH2, SG2, TH2, TW2, VN2; regional hosts AMERICAS, ASIA, EUROPE, SEA [S03]. **The official table lists no Middle-East/North-Africa platform.** Platform→region mapping used in our probe is the commonly used one and is *not* from the fetched text.
+- Retention (community, 2023) `V-COM` [S09]: matches ≈ 2 years, timelines ≈ 1 year; `.rofl` reverse-engineering is against the ToS. **Verify empirically; collect early.** **S-034 `V-OBS`: in a 40-match pilot, match and timeline were both returned for games from 2025-02-26 (≈ 19 months old) — longer than the 1-year timeline claim.**
+
+### 6.3 Data available for modelling
+**Match detail** (post-game; fields added in v5 per the "match-v5 changelog" gist [S08], last active Feb 2022; author unverified, see S08 entry): per-participant `championName`, `individualPosition`/`teamPosition` (use `teamPosition`), `champExperience`, `bountyLevel`, `timePlayed`, `totalTimeSpentDead`, `totalTimeCCDealt`, `totalHealsOnTeammates`, `objectivesStolen`, `spell1–4Casts`, `summoner1/2Casts`, `perks`, team champion-kill counts, `gameStartTimestamp`, surrender flags. **No chat-message or ping field is documented anywhere in this payload — confirmed again S-017, §6.6.**
+**Timeline** (frames every 60 s; `frameInterval` shown as 60000 ms in third-party examples `V-COM` [S14]; 1-min confirmed by [R01]):
+per-player frame: `championStats`, `damageStats`, `currentGold`, `totalGold`, `goldPerSecond`, `xp`, `level`, `minionsKilled`, `jungleMinionsKilled`, `position{x,y}`, `timeEnemySpentControlled` [S08; S15 `V-COM`].
+Events: `CHAMPION_KILL` (+ `bounty`, `killStreakLength`, `victimDamageDealt/Received`), `ELITE_MONSTER_KILL` (+`killerTeamId`), `CHAMPION_SPECIAL_KILL`, `TURRET_PLATE_DESTROYED`, `LEVEL_UP`, `PAUSE_START/END`, `GAME_END`, `CHAMPION_TRANSFORM`, `DRAGON_SOUL_GIVEN` [S08]; plus `BUILDING_KILL`, `ITEM_PURCHASED/SOLD`, `WARD_PLACED/WARD_KILL`, `SKILL_LEVEL_UP` `V-COM` [S14]. **No chat or ping event type appears in any event-type list this project has ever fetched, from any source, official or community (re-checked S-017, §6.6).**
+> **All field lists above are second-hand until the probe produces `schema_match.json` / `schema_timeline.json` (→ `V-OBS`).**
+
+### 6.4 Riot policies that constrain the design — `V-OFF` [S02, S03] unless stated
+- **Registration:** if the product serves players it must be registered with Riot, even if it uses no documented API; description must stay current. Must display the legal boilerplate ("… isn't endorsed by Riot Games …").
+- **Game integrity:** no information absent from the game client that gives a competitive edge; must not alter the game goal; no unfair advantage; should increase, not decrease, decision diversity; **may highlight important decisions and offer multiple choices but must not remove decisions**; **no alternatives to official ranking systems (e.g. MMR/ELO calculators)**; no analysing players deliberately hidden by the game.
+- **Unapproved use cases** [S03]: win rates for Augments/Arena items; **any game-session-specific information previously unknown to the player**; **apps that dictate player decisions**; public display of custom-queue history without opt-in.
+- **Aug 2025 tightening (patch 25.17)** `V-SNIP` [S06]: power-spike notifications, dictating player actions, tracking enemy ability/summoner-spell cooldowns "will no longer be approved".
+- **Oct 2025** `V-SNIP` [S07]: Spectator-V5 to be deactivated (anonymity changes); post-match APIs such as Match-V5 unaffected. (Index still lists spectator-v5 — see §4.)
+- Monetisation rules irrelevant to a thesis but note: free tier required; "transformative" content [S02].
+
+**Design implication (our reasoning, not a Riot statement):** a **post-game** coach built on Match-V5 data avoids the live-info and dictation restrictions; a **live** coach carries policy risk and, per [R03], showed no decision-challenge benefit. Decision D-001 (scope) is pending with the owner.
+
+### 6.5 Live coaching — feasibility verdict (S-002)
+
+**Status of evidence: documentation + literature only. Nothing here is `V-OBS` until `live_client_probe.py` is run.**
+
+| Question | Finding | Source / level |
+|---|---|---|
+| Does `riot_api_probe.py` test live data? | No — post-match endpoints only | our script |
+| Remote live route (Spectator-V5)? | Riot DevRel announced deactivation (Oct 2025); the API index still lists it on 2026-09-19 → **do not plan on it**; status unverified | [S07] `V-SNIP`, [S05] `V-OFF` |
+| Local live route (Live Client Data API)? | Officially documented: served by the game client at `https://127.0.0.1:2999/liveclientdata/*`, "only available locally for native applications". Doc examples call it with no API key | [S03] `V-OFF` |
+| Does it still work under Vanguard? | FAQ (April 2024 rollout): "overlays and internal tools using the API, game client, and in-game APIs should continue to function"; memory-reading tools stopped; LCU/in-game APIs are not owned by DevRel — no support or update guarantees | [S17] `V-OFF`, may be outdated |
+| What data does it expose? | Per the doc's samples: own stats/gold/abilities/runes; all players' champion, level, items, scores, summoner spells, runes, team, `isDead`, `respawnTimer`; event list; game mode/time/map. **No position, vision, chat, ping or cooldown fields appear in the sample responses (re-confirmed S-017, §6.6).** | [S03] samples `V-OFF`; real payload unverified |
+| Is a live coach *allowed*? | **Unresolved.** Unapproved: session-specific info "previously unknown to the player", "apps that dictate player decisions" [S03]; Aug 2025 snippet adds power-spike notices, dictated actions, enemy-cooldown tracking [S06]. Permitted: "highlight decisions that are important and give multiple choices" [S02]. Whether specific coaching messages fall on the "dictate" or "highlight" side is a judgement only Riot can make. Registration is required for any product serving players, even without the web API [S03] | `V-OFF` / `V-SNIP` |
+| Does live coaching help players? | The one study found [R03]: reduced cognitive challenge, performative challenge, tension; **no effect** on enjoyment, decision challenge, win rate, KDA; problems with >5 s latency, hallucinated items, unsolicited speech, verbosity; authors suggest decision support fits pre-/post-game better | `V-FULL` |
+
+**Verdict.** (1) A live coach is technically reachable only through the local Live Client Data API on the player's PC; data richness is likely scoreboard-level plus events (to be confirmed by the live probe). (2) The blocking risk is **policy**, not the API key: the game-client API needs no Riot key, so a personal key does not gate it, but Riot's product rules and registration still apply. (3) Evidence of benefit is thinner than for post-game feedback (one n = 33 single-session study, mostly null on outcomes). (4) Therefore live is a **higher-risk, lower-evidence** option than post-game; it is only justified if the owner's goal is specifically *in-match* experience, and then only after Riot answers a concrete written question.
+
+**Options for D-001 (owner decides):** A) post-game only; A+) post-game core + live module **only after** Riot's written answer and a clean live-probe result, framed as *information-on-request*, never dictated actions; C) live-first (not recommended on current evidence).
+
+### 6.6 Chat and ping data — explicitly checked, not exposed (S-017, 2026-10-07)
+
+**Question asked by owner:** "if the api key shows players messages and pings."
+
+**Answer: no.** This was re-verified directly against live Riot documentation this session (not just inferred from the field lists already on record in §6.2/§6.3/§6.5, though those are consistent with this finding and always have been):
+- Fetched `developer.riotgames.com/docs/lol` [S37] and `developer.riotgames.com/apis` [S05] in full this session and read specifically for chat/communication/ping content.
+- **No chat message field, no voice-chat field, and no ping (map-ping/command-ping) field or event type appears anywhere** — not in Match-V5's match-detail payload, not in the Timeline's per-frame or event data, not in the Live Client Data API's documented sample responses (`activeplayer`, `playerlist`, `playerscores`, `playeritems`, `eventdata`, `gamestats`), not in Spectator-V5, and not in any other endpoint in the full API index (`champion-mastery-v4`, `champion-v3`, `clash-v1`, `league-exp-v4`, `league-v4`, `lol-challenges-v1`, `lol-rso-match-v1`, `lol-status-v4`, `match-v5`, `spectator-v5`, `summoner-v4`, `tournament-stub-v5`, `tournament-v5`).
+- A supplementary web search for any Riot statement or community discussion of chat/ping API access surfaced only Riot's **in-client chat-restriction/chat-ban moderation system** (`support.riotgames.com/.../penalties/chat-restrictions`) — this is server-side behavioral enforcement against toxic chat, a completely different thing from a developer-facing data API, and does not expose chat content to third-party applications either.
+
+**Scope of this verdict:** this confirms the **documented, current (as of 2026-10-07) state of Riot's public developer-facing APIs**. It does not rule out (a) chat/ping data being readable through undocumented means such as local memory-reading (which Riot's own policy and Vanguard anti-cheat treat as against the rules — see §6.4/§6.5), or (b) some historical API version having exposed it before our observation window. Neither of those is relevant to this project's design, which only ever planned to use documented, policy-compliant endpoints — but stated for completeness per rule 1.
+
+**Implication for design:** this closes out a real, previously-unchecked gap in our own records (§6.2/§6.3/§6.5 listed every known field but had never explicitly confirmed chat/ping absence). It does not change any existing decision — the coaching design (§8, §24.1) was never planned to use chat or ping data, since neither has ever appeared in any field list this project has seen. New source **[S37]** added to §14.
+
+### 6.7 Dataset readiness — honest accounting (S-017, 2026-10-07)
+
+**Question asked by owner:** "the datasets that are made and ready to be used for league and the data they contain."
+
+**Answer: this project has not collected or obtained any dataset of its own. There is no first-party dataset "ready to use" right now.** Specifically:
+- `riot_api_probe.py` and `live_client_probe.py` (§14 "Files in this project") have **only ever run against local mocks**, both at creation (S-001 item 7, S-002 item 3) and in every session since. **No real Riot API call has ever succeeded from this project.** The sandbox's own egress proxy blocked the one attempt made from inside a Claude session (S-001 item 6: `x-deny-reason: host_not_allowed`); the scripts were written so the **owner** could run them locally with a real key, which has not yet happened (§12 item 1, still open).
+- **O2 ("Dataset v1," §9) — collecting ≥20,000 ranked matches with timelines — is a planned future objective, due Wk 4 of the current 12-week plan, not something that exists yet.** No matches have been collected, no schema has been generated from real responses, and every field list in §6.2/§6.3 is still "second-hand until the probe produces `V-OBS` schemas" — exactly as flagged throughout this file.
+- The only datasets with any standing in this project are **two third-party, published datasets cited in the literature** — neither downloaded or held by this project:
+
+  | Dataset | Behind which paper | Size | Scope | Access | What it contains |
+  |---|---|---|---|---|---|
+  | Zenodo archive, doi:10.5281/zenodo.8303397 | [R02] Junior & Campelo (2023) `V-FULL` | 64,556 ranked matches | Iron–Diamond, EUW region, 12 Jan–18 May 2023, collected via riotwatcher | Public Zenodo DOI — could be downloaded directly, **not yet attempted by this project** | Team-level game state at four fixed elapsed-time checkpoints (20/40/60/80% of match duration) — gold/XP/kill-type features used for their win-prediction models (Table VII/VIII, §5.1) |
+  | "Available on request" + processing code at github.com/ESRLAccount/LoL-Data-Analysis-and-Prediction | [R01] Hojaji et al. (2025) `V-FULL` | 137,316 valid matches (154,000 raw per abstract — discrepancy flagged §20.2, unresolved) | EUW region, patches 14.1–14.7 (≈Jan–Apr 2024), 39,448 unique players | Requires contacting the authors — **not yet attempted by this project** | Match-level aggregates per participant (103 features after cleaning) **plus** full timeline data: 60-second frames (gold/xp/level/CS/damage/position per player) and millisecond-timestamped events (kills, objectives, wards) — this is the richest field-level description on record in this file (§6.3) |
+
+- **Field-level content of what *our own* collector (once run) would produce** is documented second-hand from Riot's own API schema (§6.3) and from these two papers' methods sections, but has never been directly observed by this project (`V-OBS` status is reserved for that and has never been reached — see §2).
+
+**Bottom line for the owner:** if "ready to use" means something sitting in this project right now that can be loaded and modeled on immediately — no, nothing like that exists yet. The fastest path to real data is either (a) running `riot_api_probe.py`/a proper collector with your own Riot API key (§12 item 1, the single most-repeated outstanding action item in this file), or (b) requesting the [R01] Hojaji et al. dataset directly from its authors or downloading the [R02] Junior & Campelo Zenodo archive, both of which are public/requestable third-party resources, not ours.
+
+---
+
+## 7. Data usability assessment (can the data feed a model?)
+
+| Capability needed | What the data offers | Evidence | Status |
+|---|---|---|---|
+| Outcome model at minute *t* | 60 s frames: gold, xp, level, CS, damage, position, champion stats; events with ms timestamps | [R01] (1-min frames, ms events); [R02] shows models on Riot-API aggregates reach 0.62–0.85 accuracy by PET | Plausible; **probe + our own leakage-safe evaluation pending** |
+| Player benchmark vs peers (rank/role/champion) | Match aggregates + timeline; rank via league endpoints | [R01] uses rank tiers Iron–Challenger with the same data | Plausible; needs rank retrieval check |
+| Key-moment detection (win-prob swings, objective/kill events) | Events + frame state | Event types listed [S08, S14] | Depends on probe |
+| Positioning / map-movement insight | 1 position per player per minute | [R01] does exactly this and lists the 1-min limit | **Coarse only** |
+| Vision-control insight | Ward events + match-level vision score; **no vision in frames** | [R01] | Partial |
+| Mechanical skill (aim, skillshots, APM) | **Not in API** | [R01] limitation; [R03] prompt forbids mechanical commentary | ❌ out of scope |
+| Chat / ping content | **Not in any documented API** (confirmed S-017, §6.6) | [S03], [S05], [S37] | ❌ out of scope |
+| Live/real-time coaching | Local Live Client Data API only; Spectator-V5 status unclear | [S03], [S05], [S07] | ⚠ policy-risky |
+| Large-scale sampling | Throughput below (`V-CALC`) | [S01] | Feasible on paper |
+| Historical depth | Community claims 2 y / 1 y | [S09] `V-COM` | **Verify** |
+
+**Throughput (`V-CALC`, from [S01] personal-key limit only):** 100 req / 2 min = 50 req/min; 2 requests per match (detail + timeline) → **25 matches/min = 1,500/h = 36,000 per 24 h per region**, *if only the application limit binds and there are no retries*. 20,000 matches ≈ 13.3 h; 64,556 (size of [R02]) ≈ 43 h; 137,316 (size of [R01]) ≈ 91.5 h. Match-ID listing calls and method-level limits are extra → probe must record headers. Storage sizing: 20,000 matches × ~30 frames × 10 players ≈ 6 million participant-frame rows (assumes ~30-min median game: [R02] EDA reports median 30.01 min).
+
+---
+
+## 8. Candidate approach (HYPOTHESES — not decisions, not results)
+
+1. **Data layer:** collector with rate limiting → raw JSON store → tabular tables (`matches`, `participants`, `frames`, `events`); patch/version kept as a field.
+2. **Model layer (to be evaluated, not assumed to work):** (a) win-probability at minute *t* using only information ≤ *t*, time-based train/test split by patch window, calibration reported; (b) peer-benchmark model for per-player metrics conditioned on rank/role/champion; (c) key-moment detection from win-probability swings and events; (d) SHAP-style attribution for *why* a metric matters (as in [R01]); note [R04] used model perturbation to rank actions but its causal reading is limited.
+3. **Feedback layer:** structured findings → LLM renders natural language **only from supplied data** (compact input format like [R11]); automated grounding check; concise "conclusion-first" style (lesson from [R03]).
+4. **Evaluation layer:** within-subjects (as [R03]) or longer pre/post; IMI, CORGIS, SUS (validated instruments used in [R03]); add usefulness/trust items and interviews. Other instruments (e.g. GEQ, PENS) — **not yet sourced; do not cite until verified.**
+
+---
+
+## 9. Research questions & SMART objectives (PROPOSED — for owner approval)
+
+**Draft RQs**
+- **RQ1 (feasibility):** Which coaching-relevant signals can be derived from Riot API post-match data (match + timeline), and what are its resolution limits?
+- **RQ2 (modelling):** How well can outcome and per-player performance benchmarks be modelled from information available up to minute *t*, when evaluated leakage-safely across time/patches?
+- **RQ3 (experience):** Does data-grounded post-game AI coaching change players' perceived challenge, tension, enjoyment and perceived usefulness relative to no coaching? **(S-014: this is now the thesis's primary RQ — see §24.)**
+
+> Week numbers are relative to project start (W1). **Every numeric target marked PROPOSED must be re-justified after the probe (§12) and once real deadlines are known (OQ-1).**
+
+| ID | Objective (Specific) | Measurable acceptance criteria | Achievable / Relevant (evidence) | Time-bound |
+|---|---|---|---|---|
+| **O0** Compliance & access | Register the thesis as a Riot Developer Portal product (personal/school-project category), apply for a personal key, and write a policy checklist from [S02, S03, S06]. Ask Riot (**one** ticket on support-developer.riotgames.com; replies can take up to 2 weeks [S17]) whether a small closed user study — and, if chosen, a live in-game feature — fits. | Portal status = registered; key application submitted; checklist file in repo; Riot's answer stored in §11. | Personal keys list "school projects" as approved [S03]; personal keys forbid public/beta use [S01] → question is necessary. | Register + apply **W1**; checklist **W3**; Riot ticket sent by **W3**, answer expected by **W6** |
+| **O1** Evidence base | Complete a documented review of (a) LoL/MOBA outcome prediction & KPIs, (b) esports coaching/feedback & computational support, (c) player-experience measurement. | **≥ 30 sources** (PROPOSED) logged in §14 with verification level; every numeric claim used in the thesis comes from a source read at `V-FULL` or flagged; search log in §12 complete enough to defend any novelty claim. | 15 sources already logged in S-001 (7 read in full or abstract with numbers: R01–R05, R07, R11). | **W8** |
+| **O2** Dataset v1 | Collect and validate ranked Summoner's Rift matches with timelines from one platform, ≥ 2 patches, stratified by rank tier. | **≥ 20,000 matches** (PROPOSED; between-source comparators: 64,556 [R02], 137,316 [R01]; ≈ 13 h API time `V-CALC`); data-quality report: % with timeline, % dropped, matches per tier, patch distribution; data dictionary generated from real responses (`V-OBS`). | Feasible at documented limits if probe confirms headers and timeline availability. | **W8** |
+| **O3** Baseline models | Deliver a reproducible, leakage-safe evaluation of outcome models at fixed minutes *t* ∈ {5, 10, 15, 20, 25} using only data ≤ *t*. | Time-based split (train earliest patches, test latest); accuracy, ROC-AUC, Brier score + calibration curve, 95 % bootstrap CIs; ≥ 3 model families incl. logistic-regression baseline; a claim of "better than baseline" only if paired-bootstrap CI excludes 0; one-command rebuild from raw data. | [R02] reports LightGBM ≈ logistic regression at most PETs (Table VII) → gains are not guaranteed; we report whatever we find. | **W13** |
+| **O4** Coaching prototype | Build a post-game coaching prototype: input Riot ID + last *K* matches (K to be set from data availability); output ≤ 3 prioritised, evidence-linked coaching points per match (metric, player value, peer benchmark, direction/size) plus natural-language text. | (a) **100 %** of numeric statements traceable to data fields via automated check on ≥ 100 generated outputs + manual audit of a sample (PROPOSED sizes) — **QA gate, not the research contribution (S-014, §24.3)**; (b) **0** violations against the O0 policy checklist (no live info, no MMR/ELO-style rating, no dictated actions); (c) latency and cost per report measured and reported. | Hallucination was a reported failure in [R03]; grounding check addresses it. Policy path chosen per §6.4 (D-001). | **W22** |
+| **O5** Experience evaluation | Run an ethics-approved user study with LoL players comparing coaching feedback vs control on validated measures. **Primary objective of the thesis (S-014).** | **N ≥ 20** (PROPOSED — final N from a power analysis; comparator n = 33 in [R03]); IMI (enjoyment, tension), CORGIS subscales, SUS, usefulness/trust items, semi-structured interviews; counterbalanced within-subjects; effect sizes + 95 % CIs; **null results reported**; no "improved" claim unless CI excludes 0. | [R03] found no enjoyment effect after one session → design should include a longer/pre-post component; needs recruitment + ethics (OQ-6, OQ-7). | Ethics submitted **W16**; study complete **W26** |
+| **O6** Documentation & traceability | Keep this file and the repo audit-ready. | CLAUDE.md updated at the end of **every** session; each thesis claim mapped to a registry ID (§14); at submission **100 %** of numeric claims traceable (checklist audit). | Owner rule #4. | Continuous; audit **W29** |
+
+---
+
+## 10. Draft timeline
+
+> **ASSUMPTION A-01 (placeholder):** 30 weeks total. Replace with the real GIU calendar (OQ-1); phase lengths rescale proportionally.
+> **Front-loaded on purpose:** Riot key processing (up to 3 weeks, official FAQ [S17]), possible data-retention limits (`V-COM`), and ethics approval are the long-lead items.
+
+```
+                                                 1         2         3
+                                        123456789012345678901234567890
+P0  Setup & scoping                     ██····························  W1-W2
+P1  Literature review                   ████████······················  W1-W8
+P2  Riot access + API probe             ███···························  W1-W3
+P3  Data collection + pipeline          ··██████······················  W3-W8
+P4  EDA + leakage-safe baselines        ·······██████·················  W8-W13
+P5  Coaching engine (model+feedback)    ···········██████████·········  W12-W21
+P6  Prototype UI + policy review        ·················█████········  W18-W22
+P7  Ethics + study design + pilot       ···············███████········  W16-W22
+P8  Main user study                     ·····················█████····  W22-W26
+P9  Analysis                            ·························███··  W26-W28
+P10 Writing (full draft ~W24)           ·······██████████████████████·  W8-W29
+P11 Defense prep + buffer               ····························██  W29-W30
+Milestones (◆)                            ◆    ◆    ◆        ◆   ◆ ◆ ◆
+```
+
+| Milestone | Week | Gate (must be true to proceed) |
+|---|---|---|
+| **M1** | W3 | Probe run; real response headers, schema and timeline availability logged (`V-OBS`); scope decision D-001 made; portal registration + key application submitted |
+| **M2** | W8 | Dataset v1 + data-quality report; literature review synthesis (O1, O2) |
+| **M3** | W13 | Leakage-safe baseline report (O3); go/no-go on modelling approach for coaching engine |
+| **M4** | W22 | Prototype freeze; policy checklist passed (O4); ethics approval in hand |
+| **M5** | W26 | User study data collection complete (O5) |
+| **M6** | W28 | Analysis complete; all claims mapped to registry IDs |
+| **M7** | W30 | Final thesis + defense materials |
+
+**Phase deliverables**
+P0 scope note + repo skeleton · P1 review protocol, screening log, synthesis · P2 probe report, policy checklist · P3 collector, schema, dataset v1 · P4 EDA notebook, baseline report · P5 benchmark models, key-moment detector, feedback generator + grounding checker · P6 prototype, compliance review · P7 ethics application, protocol, pilot results · P8 study data · P9 statistics, qualitative coding · P10 thesis chapters · P11 slides, rehearsal.
+
+---
+
+## 11. Decisions log and open questions
+
+**Decisions**
+| ID | Decision | Date | Basis |
+|---|---|---|---|
+| D-000 | Project rules adopted (§1) | 2026-09-19 | Owner instruction |
+| D-002 | Proposal drafted with **scope A (post-game)**, objectives O1–O9 | 2026-09-19 | Default pending D-001; changes needed in §1 Scope, stage 5 policy checklist and O1 if owner chooses B/C |
+| D-003 | Proposal timeline stretched from 12 weeks (3 months) to **16 weeks (4 months)**; references trimmed **26 → 19** (4 cut, 4 Riot-portal citations merged into 1) | 2026-09-19 | Owner request (S-004); does not change §10's separate 30-week working-plan placeholder (A-01) |
+| D-001 | **PENDING — scope:** (A) post-game coach [suggested default], (B) pre-game/champion-select support, (C) live in-game companion | — | Evidence for A: §6.4 policy restrictions; [R03] authors' interpretation that decision support suits pre/post-game; 60 s data granularity [R01]. Owner decides. |
+| D-004 | **DECIDED AND FINAL: League.** Riot-API, data-grounded post-game coach (scope A, D-002). Melee/Slippi and Brawlhalla/CV (§15, §22) not pursued. Re-confirmed 2026-09-30 (S-013, after the generalization check) and 2026-10-02 (S-014, final). | 2026-09-30, reaffirmed 2026-10-02 | Owner's explicit instruction, 2026-09-30: "okay so we could work on league." Reaffirmed 2026-10-02: "okay then we are going with league." |
+| D-005 | **Primary outcome = player experience, not hallucination/grounding rate.** Grounding checking remains an engineering QA gate (O4) only. | 2026-10-02 | Owner's explicit correction, 2026-09-30: "my focus is player experince not hallucinations"; confirmed again 2026-10-02. See §24. |
+| D-007 | **Scope expanded to 4 parts (owner, 2026-10-13): (1) pre-match champion-select coaching, (2) in-game itemization + encouragement, (3) post-match LLM advice + encouragement/comments, (4) player-experience measurement/enhancement literature scan.** Partly supersedes D-001/D-002/D-004's "post-game only" scope line and §24's scope line; D-005 (player experience = primary outcome) unchanged. Which parts are committed vs. stretch is **OPEN (OQ-17)**. | 2026-10-13 | Owner's explicit message; implications in S-022 (policy: LCU/Live Client approval-gated; novelty: [R37] covers in-game itemization; feasibility: 12-week plan). |
+| D-008 | **Committed scope = post-match coaching (LLM advice + encouragement + data-grounded team context).** Pre-match (live champion-select recommender, input after) and in-game itemization/encouragement are stretch, sequenced afterwards. Resolves OQ-17 in part and OQ-18. | 2026-10-13 | Owner's explicit reply to S-022; see S-023. |
+| D-009 | **In-game encouragement added to the committed scope** (alongside post-match coaching + data-grounded team context + encouragement). Pre-match champion-select recommender and in-game itemization remain stretch. Introduces Riot third-party-approval lead time and Live Client API dependency as critical-path items. | 2026-10-13 | Owner instruction; design constraints and risks in S-024. |
+| D-006 | **Proposal docx revised to match D-005** (player-experience-first gap framing; [R07] Rijnders et al. added by name as reference [21]; O2 flags [R37]/[R33] as unread priority candidates). | 2026-10-03 | Owner instruction, 2026-10-03: "read both of those papers then lets start on the proposal docx and working on the overleaf template as well." See S-015. |
+
+**Open questions (owner input needed)**
+- **OQ-1** *(partially resolved S-012)* Supervisors named — **Amal Abdelkarim, Youmna** (per owner's Overleaf title page, via a separate session, `V-SEC` — not yet independently confirmed in this file's own sessions). Still open: GIU thesis calendar/deadlines, required structure/template, supervisors' full titles/roles.
+- **OQ-2** Solo or team? (Riot key sharing requires a portal group [S02].)
+- **OQ-3** Scope A/B/C (D-001).
+- **OQ-4** Do you have a Riot account + Developer Portal login? Which platform is your own account on?
+- **OQ-5** Compute available (GPU/cloud budget)?
+- **OQ-6** User-study recruitment: how will LoL players be reached; in-person or remote?
+- **OQ-7** GIU ethics/IRB process and lead time.
+- **OQ-9** Fill the yellow placeholders in the proposal: supervisor, term, whether the project really is 12 weeks, ethics-approval process and lead time.
+- **OQ-10** Owner confirms LLM choice (local model after hardware check; hosted model — Claude Sonnet 5 was suggested) and cost cap. **S-035 update:** hardware checked (RTX 3070 8 GB / 16 GB RAM); free options researched in `research/llm_selection_2026-10-16.md`. PROPOSED: develop and evaluate on a local model (first candidates Gemma 4 E4B, Qwen3-8B, Granite 4.2 8B), hosted free models (Gemma 4 31B on OpenRouter, Gemini 2.5 Flash-Lite) only as a quality ceiling; **no fine-tuning unless the tuning-necessity test fails**. Owner still decides.
+- **OQ-8** Which platform routing value do we sample? (Placeholder A-02: `euw1`, because [R01] used EUW; the official table has no MENA platform [S03].)
+- **OQ-11** *(CLOSED, D-004)* League (Riot API, data-grounded) vs. Brawlhalla (computer-vision/screen-capture-based coach). Decided: League, final as of S-014.
+- **OQ-12** (new, S-008) Brawlhalla's actual Terms of Service position on reverse-engineering replay files or extracting Training-mode frame data — moot now that D-004 is final; kept for the record.
+- **OQ-13** Is the dodge/skillshot-trainer live-coaching tool (§16) an *additional* deliverable or should it *replace* part of the post-game scope? Owner to decide before it's added to the proposal.
+- **OQ-14** Owner's remaining "many others" Google Scholar finds (§19) — which additional papers, beyond [R33], did the owner find? Still wanted, not blocking.
+- **OQ-17** (S-022) Under D-007, which of the 3 match-phase components are *committed* and which *stretch*, given the 12-week plan, Riot approval lead time, and that [R37] already covers in-game itemization? Also: is the pre-match component a live champion-select reader (LCU, approval-gated) or a manual-input tool?
+- **OQ-18** *(RESOLVED S-023, D-008)* "Bad team" comments → data-grounded team context.
+- **OQ-20** (S-028) **Which player-experience instruments and which primary outcome for O5?** Proposed in §28.4: keep IMI + CORGIS + SUS (comparable with [R03]) and add exactly one of BANGS / PXI(miniPXI) / GEQ; choose one pre-registered primary measure (enjoyment is only a hypothesis — [R03] found no enjoyment change). Owner decision needed after the Law et al. 2018 GEQ paper and the PXI/miniPXI papers are read (§28.5).
+- **OQ-21** *(RESOLVED S-031 by event order: D-009 is current; Overleaf draft needs updating — owner OK pending)* **D-008 or D-009?** The Overleaf draft assumes post-match only is committed (D-008); the other session's D-009 adds in-game encouragement. Owner to say which is current, then the draft's Intro §1.4 and Methodology §3.1 are adjusted. Also: the draft is now in Overleaf (S-030) following D-008 and would be edited there if D-009 stands.
+- **OQ-15** (S-013) Should the thesis's future-work/limitations section discuss generalizability of the coaching architecture to other (fighting) games, citing [R55]–[R58] and [S33]/TheMAGI? Does not reopen D-004. Not yet answered.
+- **OQ-16** *(RESOLVED S-027, 2026-10-13 — access obtained via Claude-in-Chrome on the owner's signed-in Chrome; the whole template is scanned and documented in §27. The text below is the earlier history, kept per rule 1. Still true: a session with no browser tools cannot edit Overleaf.)* (new, S-015; status update S-016) **Overleaf access.** Owner asked to "work on the Overleaf template as well," but this session still has no access to the owner's Overleaf project — no link has been shared, and no export (zip of `.tex` source, or a PDF) has been uploaded. **S-016: confirmed, by direct comparison, that the Overleaf content the owner pasted has drifted from the proposal docx** (old 16-week timeline, old G3/G4 wording, only 10 of its references visibly printed) — this is no longer just a hypothetical access gap, there is now a known, specific sync problem to fix once access exists. Needed before any Overleaf work can start: either (a) the Overleaf project share link with edit access, (b) a "Download → Source" zip export uploaded here, or (c) the owner pastes `Overleaf_Update_Package.txt` (produced S-016) over the stale sections themselves. See S-015, S-016.
+
+**Risk & assumption register**
+
+| ID | Item | Mitigation |
+|---|---|---|
+| R-01 | Riot API/policy changes fast (SummonerIDs removed Jul 2025; policy tightened Aug 2025; Spectator-V5 Oct 2025; game-specific policy page updated 21 Aug 2026) | Re-check portal weekly; log dates; PUUID-only design |
+| R-02 | Personal-key approval delay (weekly review, up to 3 wks, official FAQ [S17]) | Use 24 h development key meanwhile; apply W1 |
+| R-03 | Personal key forbids public use incl. open alpha/beta [S01]; user study might be judged "public" | Server-side calls with our key only; closed cohort; DevRel confirmation (O0) |
+| R-04 | Leakage / inflated accuracy in literature (97 % figures: [R01] retrospective; [R15] unverified) | Minute-*t*-only features; time-based splits; report calibration |
+| R-05 | Concept drift across patches (≈ every 2 weeks per [R01]) | Store patch; test on later patches |
+| R-06 | LLM hallucination (reported in [R03]) | Data-grounded prompts, grounding checker, human audit — QA only, not the research contribution (D-005) |
+| R-07 | Recruitment / ethics lead time | Start ethics prep W16 or earlier |
+| R-08 | Skill-rating features could resemble MMR/ELO alternatives (prohibited [S03]) | Present behaviours/metrics, never a rating; checklist item |
+| R-09 | Data retention limits (community: timelines ~1 y) | Collect early; verify with probe |
+| R-10 | Several sources verified only at abstract/snippet level | Upgrade to `V-FULL` before using numbers; owner to open X posts manually |
+| A-01 | Timeline length is a placeholder: 30 weeks in §10, **12 weeks in the proposal (copied from the example's format)** | Replace both with the real calendar (OQ-1, OQ-9) |
+| A-02 | Sampling platform `euw1` is a placeholder | Decide OQ-8 |
+| A-03 | Documented rate limits equal what our key gets | Verify from response headers (probe) |
+
+---
+
+## 12. What we still need to run / verify (next actions)
+
+**Immediate (owner):**
+0. *(only if live coaching stays on the table)* During a **Practice Tool / bot game** on your PC run `python live_client_probe.py --duration 180 --interval 1.0` and paste `live_probe_output/live_probe_report.md` → tells us what the local API really exposes, its latency and update rate.
+1. **Log in at developer.riotgames.com, copy the development key, then run (single highest-priority outstanding action, flagged again S-017):**
+   `export RIOT_API_KEY=… && python riot_api_probe.py --riot-id "Name#TAG" --platform <yours> --count 5 --probe-league --try-replays`
+   and paste `probe_output/probe_report.md` into the chat → we log real results as `V-OBS` here. *(Script tested on mocks only. This is the only thing that turns §6.2/§6.3's "second-hand" field lists into our own verified data, and the only path to O2/"Dataset v1" existing at all — see §6.7.)*
+2. Register the product (O0) and apply for a personal key; send **one** consolidated question to support-developer.riotgames.com (user study scope + live feature, if wanted).
+3. Answer OQ-1 … OQ-8.
+4. Manually open the two DevRel X posts (Aug 30 2025 policy; Oct 17 2025 Spectator-V5) and confirm wording, or find the same text on the DevRel blog.
+5. **(S-014, top priority — attempted S-015, still unresolved)** Get [R37] Koliçi (2026, MSc thesis, Utrecht University) and [R33] Kim et al. (2021, *Multimedia Tools and Applications* 80(26–27):34189–34201, doi:10.1007/s11042-020-09413-4) read in full — upload PDFs here, or confirm if a browser/Scholar-connected session can fetch them. **[R37] in particular could not be independently located at all in S-015 (zero search hits across eight queries) — worth double-checking the title/author spelling against whatever surfaced it originally**, since this file cannot currently verify it exists beyond one other session's report. These remain what stands between "gap claim stands" and "gap claim settled" (§24.4).
+6. **(S-015; RESOLVED S-027 — see §27; remaining owner input is OQ-19)** Share Overleaf access — project link (edit permission) or a Source-export zip upload — so the Overleaf template work the owner asked for (OQ-16) can start.
+
+**Next research pass (Claude):**
+- **Source the primary references for the instruments the proposal names but does not cite directly:** IMI (interest/enjoyment, pressure/tension) and SUS — currently cited only as "used in [R03]". Then GEQ/PENS if wanted.
+- Upgrade the ten S-003 references still at `V-ABS` to `V-FULL` before any number from them is quoted in the thesis body (proposal quotes only abstract-level numbers).
+- Systematic review (O2): **S-006 (2026-09-27) did a search-engine-level go/no-go pass covering both papers and commercial products (see §5.2, §5.3-S006) — this is not yet the formal, database-driven protocol (ACM DL/IEEE Xplore/Scopus, documented inclusion/exclusion criteria) that O2 and the proposal's "no novelty claim until then" promise require.** That formal pass is still owed before submission.
+- Proposal gap statement (G1–G5) — **done, S-015**: revised to lead with player-experience framing per §24, [R07] added by name. Still pending: once [R37]/[R33] are read, a further revision pass may be needed depending on what they show.
+- Read at `V-FULL`: [R37] (top priority, S-014, attempted and failed S-015), [R33] (top priority, S-014, attempted and failed S-015 — author list upgraded to `V-SEC` via secondary citation only), [R04] (via author copy/arXiv if available), [R05], [R07] (done, S-011), [R06], [R08], [R09], [R14], [R15].
+- Systematic search log (databases, strings, dates, hit counts) for defending novelty.
+- Source and verify measurement instruments beyond IMI/CORGIS/SUS (e.g. GEQ, PENS) before proposing them. **(S-028: first pass done — see §28; still to read: [R59] Law 2018, [R61] Johnson 2018, [R65]/[R66] miniPXI & PXI independent validation, [R70] GameFlow.)**
+- Explainability / counterfactual-advice literature; skill-learning literature in MOBAs (e.g. Aung et al. 2018, "Predicting skill learning outcomes in a large, longitudinal MOBA dataset", seen only in another paper's reference list, not yet read).
+- Check Riot DevRel blog (riotgames.com/en/DevRel) for official versions of the policy/API announcements.
+
+---
+
+## 13. Session protocol (how Claude updates this file)
+
+At the end of each session append to §4 (Session log): date, tasks, actions, results, failures. Add new sources to §14 with a verification level; move facts from `V-ABS/V-SNIP/V-COM` to `V-FULL/V-OFF/V-OBS` when verified. Record decisions in §11. Never delete failed attempts — mark them. Never write a number without its source ID.
+
+---
+
+## 14. Reference registry
+
+### Official Riot / web sources (accessed 2026-09-19 unless noted)
+- **[S01]** Riot Developer Portal — Developer Portal docs (API keys, rate limiting, product registration). https://developer.riotgames.com/docs/portal — `V-OFF`
+- **[S02]** Riot Developer Portal — General Policies (last updated May 29, 2025). https://developer.riotgames.com/policies/general — `V-OFF`
+- **[S03]** Riot Developer Portal — League of Legends docs (developer API policy, game policy, routing, Data Dragon, Live Client Data API, LCU, Replay API). https://developer.riotgames.com/docs/lol — `V-OFF`
+- **[S04]** Riot Developer Portal — Game Specific policies (last updated Aug 21, 2026; links to [S03]). https://developer.riotgames.com/policies/game-specific — `V-OFF`
+- **[S05]** Riot Developer Portal — API index (match-v5, spectator-v5, league-v4, …). https://developer.riotgames.com/apis — `V-OFF` (re-fetched in full S-017, confirmed unchanged list, no chat/communication endpoint — §6.6)
+- **[S06]** Riot Games DevRel on X, 30 Aug 2025 (policy adjustments alongside patch 25.17). https://x.com/RiotGamesDevRel/status/1961628936665964578 — `V-SNIP` (fetch blocked)
+- **[S06b]** Riot Games DevRel on X (removal of SummonerIDs/AccountIDs from payloads on 7 Jul 2025), seen in a profile-page snippet. https://x.com/RiotGamesDevRel — `V-SNIP`
+- **[S07]** Riot Games DevRel on X, 17 Oct 2025 (Spectator-V5 deactivation; post-match APIs unaffected). https://x.com/RiotGamesDevRel/status/1979263978787246391 — `V-SNIP` (fetch blocked)
+- **[S08]** GitHub gist "match-v5 changelog" by user *RiotTuxedo* (name matches the sample account in Riot's own docs; **authorship not verified**), last active Feb 9 2022. https://gist.github.com/RiotTuxedo/758ee4d88693b768a880ece93cd78663 — `V-COM` (read in full)
+- **[S09]** Riot API Libraries Documentation (community, WxWatch), Sept 25 2023 PDF: https://app.readthedocs.org/projects/riot-api-libraries/downloads/pdf/latest/ — `V-COM`, may be outdated
+- **[S10]** RiotWatcher docs, MatchApiV5 (third-party wrapper): https://riot-watcher.readthedocs.io/en/latest/riotwatcher/LeagueOfLegends/MatchApiV5.html — `V-COM`
+- **[S11]** Apify "Teamfight Tactics MCP Server" page (key-type summary): https://apify.com/mrbridge/teamfight-tactics-mcp-server---ai-game-analysis — `V-COM`
+- **[S12]** PyPI `new-destiny` 0.1.8 (rate-limit description): https://pypi.org/project/new-destiny/0.1.8/ — `V-COM`
+- **[S13]** `riven` crate endpoint metadata (lists match-v5 `replays`): https://docs.rs/crate/riven/latest/source/src/meta.rs — `V-COM`
+- **[S14]** Timeline example/event list (third-party): https://www.mintlify.com/mangeloni30/agent-lol/api/timeline — `V-COM`
+- **[S15]** Go/Rust client struct definitions for `ParticipantFrame` (third-party): https://pkg.go.dev/github.com/Gustavo-Feijo/leago/api/lol/match ; https://docs.rs/crate/riot-api/latest/source/src/models/league/lol_match/timeline_participant.rs — `V-COM`
+- **[S16]** RiftCoach: https://www.riftcoach.com/ ; STATUP.GG: https://statupgg.itch.io/statupgg — marketing pages only
+- **[S17]** Riot Developer Portal — FAQs (review times, personal vs production keys, app-messaging deprecation, Vanguard). https://developer.riotgames.com/docs/faqs — `V-OFF` (fetched 2026-09-19; Vanguard section written for the April 2024 rollout, so it may be outdated)
+- **[S18]** AICoach.GG. https://www.aicoach.gg/ — `V-SNIP` (page is JS-rendered; only meta-description retrieved, fetched 2026-09-27)
+- **[S19]** HakkoAI blog, "Your League of Legends AI Coach". https://www.hakko.ai/blog/article/lol-ai-coach/ — `V-OFF` (fetched 2026-09-27)
+- **[S20]** iTero.gg. https://www.itero.gg/ — `V-OFF` (fetched 2026-09-27; supersedes the S-003 mention at V-SNIP)
+- **[S21]** Baron Buff — About. https://baronbuff.com/about/ — `V-OFF` (fetched 2026-09-27)
+- **[S22]** Questie AI — League of Legends. https://www.questie.ai/gaming-ai/league-of-legends — `V-OFF` (fetched 2026-09-27)
+- **[S23]** LoL Sensei. https://www.lolsensei.com/en/ — `V-OFF` (fetched 2026-09-27)
+- **[S24]** buildzcrank.com, "Mobalytics vs Blitz vs Porofessor: Best LoL App 2026". https://buildzcrank.com/en/blog/mobalytics-vs-blitz-vs-porofessor/ — `V-OFF` (third-party comparison, fetched 2026-09-27)
+- **[S25]** dev.to (kazuya_dev), "AWS re:Invent 2025 GenAI Game Coach: Real-Time Gameplay Feedback (DEV201)". https://dev.to/kazuya_dev/aws-reinvent-2025-genai-game-coach-real-time-gameplay-feedback-dev201-4bmk — `V-OFF` (fetched 2026-09-27; Destiny 2 reference architecture, not a LoL product, screened out)
+- **[S26]** Scoutr.gg. https://scoutr.gg/ — `V-OFF` (fetched 2026-09-27)
+- **[S27]** TechCrunch, "SenpAI.GG wants to be your AI-powered video game coach" (2021). https://techcrunch.com/2021/08/06/senpai-gg-wants-to-be-your-ai-powered-video-game-coach — `V-OFF` (fetched 2026-09-27; historical/pre-LLM-era product)
+- **[S37]** Riot Developer Portal — League of Legends docs, re-fetched specifically to check for chat/ping fields. https://developer.riotgames.com/docs/lol — `V-OFF` (fetched 2026-10-07, S-017). Confirms no chat-message, voice-chat, or map-ping field or endpoint anywhere in the documented Live Client Data API sample responses or the full API index. See §6.6.
+
+- **[S38]** OpenRouter public models API. https://openrouter.ai/api/v1/models — `V-WEB` (queried live 2026-10-16: 467 models, 19 free). OpenRouter limits page https://openrouter.ai/docs/api/reference/limits — `V-WEB` (table values blank in our fetch; numeric caps from third-party articles, `V-COM`).
+- **[S39]** Hugging Face model API and cards (sizes, licenses, GGUF file sizes) for Gemma 4, Qwen3/3.5/3.6/3.8, gpt-oss, Granite 4.2, DeepSeek V4.1, Phi-4. https://huggingface.co/api/models — `V-WEB` (2026-10-16).
+- **[S40]** Vectara hallucination leaderboard (HHEM; 108 models; "Last updated on September 22, 2026"). https://github.com/vectara/hallucination-leaderboard — `V-WEB`. Measures hallucination when summarising documents: a **proxy** for our task, not the task.
+- **[S41]** Groq rate limits. https://console.groq.com/docs/rate-limits — `V-WEB` (gpt-oss row read from the table cells: 30 RPM / 1K RPD / 8K TPM / 200K TPD).
+- **[S42]** Google Gemini API rate limits. https://ai.google.dev/gemini-api/docs/rate-limits — `V-WEB` for the model list; **free-tier numbers not on the page we could read (AI Studio only)**.
+- **[S43]** Third-party "best open-weight LLM 2026" rankings and free-tier blog posts (Hugging Face community blog, benchlm, costbench, etc.) — `V-COM`/`V-SNIP`; they disagree with each other, used for orientation only.
+
+### Research papers
+- **[R112]** Pipeline Neural Data-to-text with Large Language Models. INLG 2024 (aclanthology 2024.inlg-main.27) — `V-SNIP` (search snippet: fine-tuned models win automatic metrics, lag in human evaluation; not read).
+- **[R113]** SCOPE: A Self-supervised Framework for Improving Faithfulness in Conditional Text Generation. arXiv:2502.13674 (2025) — `V-SNIP` (not read).
+- **[R01]** Hojaji, F., McIlroy, R.E., Dupuy, A., Pedroni, G., Toth, A.J., Campbell, M.J. (2025). Deep learning techniques for identifying KPIs in League of Legends: Win prediction, map navigation, and vision control. *Computers in Human Behavior Reports*, 19, 100718. doi:10.1016/j.chbr.2025.100718 — `V-FULL` (Results/Discussion/Conclusion re-read in full S-011 from owner-supplied PDF; additional detail in §20)
+- **[R02]** Junior, J.B.S., Campelo, C.E.C. (2023). League of Legends: Real-Time Result Prediction. arXiv:2309.02449 (doi:10.21528/cbic2023-161). Dataset: doi:10.5281/zenodo.8303397 — `V-FULL`
+- **[R03]** Lee, J., Cho, I., Yoo, Y. (2026). LeagueBot: A Voice LLM Companion of Cognitive and Emotional Support for Novice Players in Competitive Games. arXiv:2602.01213 — `V-FULL`
+- **[R04]** Zhou, N., Doerner, M., Ryan, L., & Pierse, C. (2021) [authors/pages confirmed via Crossref in S-003]. AI Coach for Battle Royale Games. *CHI PLAY '21 Extended Abstracts*, 280–286. doi:10.1145/3450337.3483456 — `V-ABS`
+- **[R05]** Do, T.D., Wang, S.I., Yu, D.S., McMillian, M.G., McMahan, R.P. (2021). Using Machine Learning to Predict Game Outcomes Based on Player-Champion Experience in League of Legends. *FDG '21*. doi:10.1145/3472538.3472579 — `V-ABS`
+- **[R06]** Wallner, G., van Wijland, M., Bernhaupt, R., Kriglstein, S. (2021). What Players Want: Information Needs of Players on Post-Game Visualizations. *CHI '21*, Art. 330. doi:10.1145/3411764.3445174 — `V-ABS`
+- **[R07]** Rijnders, F., Wallner, G., Bernhaupt, R. (2022). Live Feedback for Training Through Real-Time Data Visualizations: A Case Study with League of Legends. *PACM HCI* 6 (CHI PLAY), Art. 243. doi:10.1145/3549506 — `V-FULL` (upgraded S-011, full text read from owner-supplied PDF; full detail in §20). **Now cited by name in the proposal docx as reference [21] (S-015).**
+- **[R08]** Lee, H., Kleinman, E., Kim, N., Park, S., Harteveld, C., Lee, B. (2025). Crafting Champions: An Observation Study of Esports Coaching Processes. *CHI '25*. doi:10.1145/3706598.3713141 — `V-ABS`
+- **[R09]** Kleinman, E., Shergadwala, M.N., Seif El-Nasr, M. (2022). Kills, Deaths, and (Computational) Assists: Identifying Opportunities for Computational Support in Esport Learning. *CHI '22*. doi:10.1145/3491102.3517654 — `V-SEC`
+- **[R10]** Wang, L., Dormann, C., Wallner, G. (2024). A Feature Comparison Study of Live Companion Tools for Esports Games. *FDG '24*. doi:10.1145/3649921.3650004 · (2025). Player Perception Matters: Insights into the Use of Esports Live Companion Tools. *FDG '25*. doi:10.1145/3723498.3723801 — `V-SEC`
+- **[R11]** Kim, J., Lee, W., & Park, J. (2025). Structured summarization of League of Legends match data optimized for large language model input (LoL-MDC). *Applied Sciences*, 15(13), 7190. doi:10.3390/app15137190 — `V-FULL`
+- **[R12]** Joshi, R., et al. (2019). A Team Based Player Versus Player Recommender Systems Framework For Player Improvement. *ACSW '19*. doi:10.1145/3290688.3290750 — `V-ABS`
+- **[R13]** Applications of Linear and Ensemble-Based Machine Learning for Predicting Winning Teams in League of Legends. *Applied Sciences* 2025, 15(10), 5241. https://www.mdpi.com/2076-3417/15/10/5241 — `V-ABS`
+- **[R14]** Bahrololloomi, F., Klonowski, F., Sauer, S., Horst, R., Dörner, R. (2023). E-sports player performance metrics for predicting the outcome of League of Legends matches considering player roles. *SN Computer Science* 4(3):238. doi:10.1007/s42979-022-01660-6 — `V-SEC`
+- **[R15]** Predicting League of Legends Match Outcomes Through Machine Learning Models Using Past Match Player Performance. IEEE conference publication (2025). https://ieeexplore.ieee.org/iel8/10927738/10928172/10928259.pdf — `V-ABS`, flagged for leakage check
+- **[R16]** Watson, M., Smith, D., Fenton, J., Pedraza-Ramirez, I., Laborde, S., & Cronin, C. (2025). Introducing esports coaching to sport coaching (not as sport coaching). *Sports Coaching Review*, 14(2), 263–282. doi:10.1080/21640629.2022.2123960 — `V-ABS`
+- **[R17]** Kleinman, E., Habibi, R., Yao, Y., Gayle, C., & Seif El-Nasr, M. (2022). "A time and phase for everything": Towards a self-regulated learning perspective on computational support for esports. *PACM HCI* 6(CHI PLAY), 1–27. doi:10.1145/3549481 — `V-ABS`
+- **[R18]** Kleinman, E., Gayle, C., & Seif El-Nasr, M. (2021). "Because I'm bad at the game!" A microanalytic study of self-regulated learning in League of Legends. *Frontiers in Psychology*, 12, 780234. doi:10.3389/fpsyg.2021.780234 — `V-ABS` (partial); not cited in proposal
+- **[R19]** Hodge, V. J., Devlin, S. M., Sephton, N. J., Block, F. O., Cowling, P. I., & Drachen, A. (2021). Win prediction in multi-player esports: Live professional match prediction. *IEEE Trans. Games*, 13(4), 368–379. doi:10.1109/TG.2019.2948469 — `V-ABS`
+- **[R20]** Pedrassoli Chitayat, A., Block, F., Walker, J., & Drachen, A. (2023). Beyond the meta: Leveraging game design parameters for patch-agnostic esport analytics. *AIIDE-23*, 116–125. doi:10.1609/aiide.v19i1.27507 — `V-ABS`
+- **[R21]** Denisova, A., Cairns, P., Guckelsberger, C., & Zendle, D. (2020). Measuring perceived challenge in digital games: … (CORGIS). *Int. J. Hum.-Comput. Stud.*, 137, 102383. doi:10.1016/j.ijhcs.2019.102383 — `V-ABS`
+- **[R22]** Ryan, R. M., Rigby, C. S., & Przybylski, A. (2006). The motivational pull of video games: A self-determination theory approach. *Motivation and Emotion*, 30(4), 344–360. doi:10.1007/s11031-006-9051-8 — `V-ABS`
+- **[R23]** Hattie, J., & Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112. doi:10.3102/003465430298487 — `V-ABS`
+- **[R24]** Ji, Z., et al. (2023). Survey of hallucination in natural language generation. *ACM Computing Surveys*, 55(12), Art. 248. doi:10.1145/3571730 — `V-ABS`
+- **[R25]** Sundararajan, B., Sripada, S., & Reiter, E. (2025). Input matters: Evaluating input structure's impact on LLM summaries of sports play-by-play. arXiv:2510.21034 (INLG 2025) — `V-ABS`
+- **[R26]** Choong, L., Cmentowski, S., Kukshinov, E., Tu, J., & Nacke, L. E. (2025). Support autonomy: Exploring player perspectives on AI-supported onboarding in video games. *CHI '25*. doi:10.1145/3706598.3713576 — `V-ABS`
+- **[R27]** Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *NIPS 30*. arXiv:1705.07874 — `V-ABS`
+- **[R28]** Ke, G., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. *NIPS 30*, 3146–3154 — `V-ABS`
+- **[R29]** Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On calibration of modern neural networks. *ICML*, PMLR 70:1321–1330 — `V-ABS`
+- **[R30]** Zhang, A. X., & Naidu, P. (2024). The SIDO Performance Model for League of Legends. arXiv:2403.04873 — `V-ABS` (HTML full text was rate-limited/429 this session and not retried; abstract confirmed via the `/abs/` page and a separate search result showing the title/authors)
+- **[R31]** Using Generative AI to Uncover What Drives Player Enjoyment in PC and VR Games. arXiv:2508.16596 / *Multimedia Tools and Applications* doi:10.1007/s11042-026-21207-8 — `V-ABS`; screened out, not coaching-related (see S-006)
+- **[R32]** Enhancing Player Enjoyment with a Two-Tier DRL and LLM-Based Agent System for Fighting Games. arXiv:2504.07425 — `V-ABS`. Street Fighter II; LLM selects/adapts NPC opponent difficulty/style for enjoyment, does **not** generate coaching feedback text for the human player — a different problem from ours. Reports "small-scale user study" (size/instruments not given at abstract level) and skill-execution gains of 64.36–156.36% vs. baseline (method for that % not verified — needs `V-FULL` before citing).
+
+### Brawlhalla / CV-route sources (S-008, 2026-09-30)
+- **[S28]** Brawlhalla Developer API (v1). https://dev.brawlhalla.com/ — `V-OFF`. No API key required for v1; 2000 req/5 min, "will not be raised on request." **Aggregate player/legend stats and rankings only** (games, wins, damage dealt/taken, KOs, weapon-time) — confirmed via [S29] endpoint schema. No match history, timeline, replay, or frame-level data exposed.
+- **[S29]** Brawlhalla Developer API — GetPlayerStats endpoint schema. https://dev.brawlhalla.com/v1/endpoints/player/getplayerstats/ — `V-OFF`
+- **[S30]** Official Brawlhalla Wiki — Training. https://brawlhalla.wiki.gg/wiki/Training — `V-OFF`. Documents "Power Viewer" (per-move frame/damage/force data) and "Frame Step" as **on-screen, manual visual tools only** — no export, log file, overlay API, or data feed described.
+- **[S31]** `itselectroz/brawlhalla-replay-reader` (GitHub, NPM package). https://github.com/itselectroz/brawlhalla-replay-reader — `V-OFF`. Unofficial, reverse-engineered `.replay` parser. Extracts match metadata, player/legend/costume selections, death events, and **raw timestamped input bitmaps** — explicitly does **not** extract per-frame positions, damage, move identity, or hitbox data. Low activity: 10 stars, 13 commits, no documented file-format spec.
+- **[S32]** `ByronZurita/BrawlHub` — Brawlhalla API Documentation.md (community). https://github.com/ByronZurita/BrawlHub/blob/main/Brawlhalla%20API%20Documentation.md — `V-OFF`. Confirms [S28]'s scope (player stats, leaderboards, clans, static legend data); no frame/hitbox/replay content.
+- **[S33]** `Bloodshed-Rain/TheMAGI` (GitHub, MIT licence). https://github.com/Bloodshed-Rain/TheMAGI — `V-OFF`. **"Local-first AI coaching for Super Smash Bros. Melee from Slippi .slp replays."** Closest existing product to our thesis concept, for a *sibling* platform fighter, not Brawlhalla. Parses fully structured frame-level Slippi replay data (no CV) into stats (neutral-game conversion rates, L-cancel rate, wavedash/dash-dance execution, recovery/edgeguard/DI patterns) and generates **optional LLM coaching feedback** (dashboards, "Oracle" chat, practice plans; multiple provider back-ends incl. local model). 9 stars, 256 commits, active. **No user study, validation, or coaching-quality evaluation found** — same unvalidated-product pattern as League's commercial coaches (§5.3-S006-B).
+- **[S34]** `bkarimi94/Melee-Coach` (GitHub). https://github.com/bkarimi94/Melee-Coach — `V-OFF`. Second Slippi-based Melee coaching tool; **rule-based, not LLM** ("predefined rules" on measurable stats). Explicitly a semester-long software-engineering course project; 0 stars, 5 commits, early-stage. No validation.
+- **[S35]** Flexhalla — Brawlhalla combo training & stats tracker. https://flexhalla.com/ — `V-OFF`. Brawlhalla-specific, third-party (not Blue Mammoth-affiliated), stats-based "AI-powered weakness detection," not narrative LLM coaching. No replay/live analysis, no validation evidence.
+- **[S36]** Roboflow Universe — "Brawlhalla IA" object-detection model by user *Brawl AI*. https://universe.roboflow.com/brawl-ai/brawlhalla-ia — `V-OFF`. Hobbyist project; 166 training images, 6 classes (Weapon/LabelP1/Map/oobp1/P1/P2 — i.e. player/weapon/map bounding boxes only, **no hitbox or frame-window detection**); reports 98.4% mAP@50. Shows basic CV recognition on Brawlhalla footage is feasible at small scale; does **not** show frame-data/hitbox extraction is solved — nothing found does that for any game.
+- Screened, not pursued further: `Tiger767/ML-Brawlhalla` (RL bot that *plays* 1v1, not a coaching tool — same "adjacent, not competing" pattern as the Melee bot-playing papers below); community Brawlhalla stats sites (stats.brawlhalla.fr, brawltools.com) — aggregate stats only, same ceiling as [S28].
+- Melee bot-*playing* research (adjacent, not coaching, not evaluated with players): Firoiu, Whitney & Tenenbaum (2017), "Beating the World's Best at Super Smash Bros. with Deep Reinforcement Learning," arXiv:1702.06230 `V-ABS`; "Nintendo Super Smash Bros. Melee: An 'Untouchable' Agent," arXiv:1712.03280 `V-ABS`.
+
+### Fighting-game generalization sources (S-013, 2026-09-30)
+- **[R55]** Bakkes, Spronck & van Lankveld (2012). Player behavioural modelling for video games. *Entertainment Computing*, Elsevier. `V-ABS`. Key caution: player models built for one game genre/context do not transfer well to another without substantial re-engineering.
+- **[R56]** Konečný (2016). Thesis on player skill measurement in fighting games. `V-ABS`. Proposes a 7-dimension genre-general skill model (distance estimation, muscle memory, reaction time, space control, timing precision, aggressiveness, decision-making).
+- **[R57]** Martinez-Arias et al. (2026). "Live Coaches" design framework for game-coaching systems (liveness × coachness axes). `V-ABS`.
+- **[R58]** Tavares et al. (2025). Skill/performance modeling in a combat-sport or fighting-game-adjacent context. `V-ABS` (domain specifics unconfirmed — needs full read before citing).
+
+### Player-experience sources (S-028, 2026-10-13 — Google Scholar review, §28). Existing entries reused: [R03], [R07], [R21], [R22], [R23], [R26], [R31], [R37], [R47], [R52]–[R54]. `V-SNIP` = Scholar listing only (cited-by = 2026-10-13 snapshot; "…" = truncated by Scholar). Nothing about findings may be cited from `V-SNIP` entries.
+- **[R59]** Law, E. L.-C., Brühlmann, F., & Mekler, E. D. (2018). Systematic review and validation of the Game Experience Questionnaire (GEQ) — implications for citation and reporting practice. *CHI PLAY '18*, 257–270. doi:10.1145/3242671.3242683 — `V-SNIP` (bibliographic data confirmed on ITU/FHNW/Basel repository records; **abstract not obtained**). Cited by 241.
+- **[R60]** Brühlmann, F., & Schmid, G.-M. (2015). How to measure the game experience? Analysis of the factor structure of two questionnaires. *CHI EA '15*. doi:10.1145/2702613.2732831 — `V-ABS` (edoc.unibas.ch). N = 447, two games, PENS and GEQ; PENS structure consistent/invariant across games, GEQ weaker.
+- **[R61]** Johnson, D., Gardner, M. J., & Perry, R. (2018). Validation of two game experience scales: the Player Experience of Need Satisfaction (PENS) and Game Experience Questionnaire (GEQ). *Int. J. Hum.-Comput. Stud.* — `V-SNIP` (cited by 329).
+- **[R62]** IJsselsteijn, W. et al. (2008). Measuring the experience of digital game enjoyment. *Proc. Measuring Behavior* — `V-SNIP` (cited by 268; authors beyond first not shown).
+- **[R63]** Poels, K., de Kort, Y., & IJsselsteijn, W. (2007). D3.3: Game Experience Questionnaire: development of a self-report measure to assess the player experience of digital games (deliverable) — `V-SNIP` (cited by 246; full author list not confirmed). Already referenced as the GEQ source in S-022.
+- **[R64]** Vanden Abeele, V., Spiel, K., Nacke, L., Johnson, D., & Gerling, K. (2020). Development and validation of the Player Experience Inventory: a scale to measure player experiences at the level of functional and psychosocial consequences. *Int. J. Hum.-Comput. Stud.*, 135, 102370 — `V-FULL†` (KU Leuven repository PDF via summariser; † numbers to re-check). Cited by 524.
+- **[R65]** Haider, A., Harteveld, C., Johnson, D., Birk, M. V., et al. (2022). miniPXI: development and validation of an eleven-item measure of the Player Experience Inventory. *Proc. ACM (2022; venue truncated)* — `V-SNIP` (cited by 93).
+- **[R66]** Perrig, S. A. C., Scharowski, N., Brühlmann, F., et al. (2024). Independent validation of the Player Experience Inventory: findings from a large set of video game players. *Proc. ACM (2024; venue truncated)* — `V-SNIP` (cited by 14).
+- **[R67]** Phan, M. H., Keebler, J. R., & Chaparro, B. S. (2016). The development and validation of the Game User Experience Satisfaction Scale (GUESS). *Human Factors*, 58(8), 1217–1247 — `V-ABS` (ERAU record). 9 subscales; EFA N = 629; CFA N = 729; >450 titles.
+- **[R68]** Keebler, J. R., Shelstad, W. J., Smith, D. C., Chaparro, B. S., & Phan, M. H. (2020). Validation of the GUESS-18: a short version of the Game User Experience Satisfaction Scale. *J. Usability Studies* — `V-SNIP` (first three authors per listing "Keebler, Shelstad, Smith…"; remaining authors from the ERAU record not re-checked) (cited by 157).
+- **[R69]** Ballou, N., Denisova, A., Ryan, R., Rigby, C. S., & Deterding, S. (2024). The Basic Needs in Games Scale (BANGS): a new tool for investigating positive and negative video game experiences. *Int. J. Hum.-Comput. Stud.*, 103289 — `V-ABS` (White Rose eprint 212508). 5 studies, 1,246 participants. *(Last author initial as shown on the page: "C. S. Deterding"; Scholar lists "Ballou N" first.)*
+- **[R70]** Sweetser, P., & Wyeth, P. (2005). GameFlow: a model for evaluating player enjoyment in games. *Computers in Entertainment* — `V-SNIP` (cited by 3,969). Related: Sweetser (2012) revisiting GameFlow with detailed heuristics; Sweetser (2020) *GameFlow 2020: 15 years of a model of player enjoyment* — `V-SNIP`.
+- **[R71]** Mekler, E. D., Bopp, J. A., Tuch, A. N., & Opwis, K. (2014). A systematic review of quantitative studies on the enjoyment of digital entertainment games. *CHI '14*. doi:10.1145/2556288.2557078 — `V-ABS` (edoc.unibas.ch). 87 studies.
+- **[R72]** Caroux, L., & Pujol, M. (2023/2024). Player enjoyment in video games: a systematic review and meta-analysis of the effects of game design choices. *Int. J. … (journal title not on the page read; Scholar: "International Journal…")* doi:10.1080/10447318.2023.2210880 — `V-ABS` (CLLE lab page; journal title not on that page). Year: online 2023, Scholar 2024.
+- **[R73]** The convergence of player experience questionnaires. *CHI PLAY '16*, 33–37 — `V-ABS` (York repository; authors not shown on the page — dataset credit names Denisova & Cairns, **unconfirmed as paper authors**). IEQ, Game Engagement Questionnaire, PENS; N = 270.
+- **[R74]** Brockmyer, J. H., et al. (2009). The development of the Game Engagement Questionnaire: a measure of engagement in video game-playing. *J. Exp. Soc. Psychol.* (venue truncated in the listing) — `V-SNIP` (cited by 1,592).
+- **[R75]** Rashed, A., Shirmohammadi, S., Amer, I., & Hefeeda, M. (2025). A review of player engagement estimation in video games: challenges and opportunities. *ACM TOMM*, 21(7). doi:10.1145/3722116 (DOI taken from a search-result URL, not checked) — `V-ABS` (HBKU record).
+- **[R76]** Mandryk, R. L., Inkpen, K. M., & Calvert, T. W. (2006). Using psychophysiological techniques to measure user experience with entertainment technologies. *Behaviour & Information Technology*. doi:10.1080/01449290500331156 — `V-SNIP` (cited by 778).
+- **[R77]** Peng, W., Lin, J.-H., Pfeiffer, K. A., & Winn, B. (2012). Need satisfaction supportive game features as motivational determinants: an experimental study of a self-determination theory guided exergame. *Media Psychology* — `V-ABS` (NCCU repository; author list from Scholar "W Peng" + search results, not re-checked on page).
+- **[R78]** Burgers, C., Eden, A., van Engelenburg, M. D., & Buningh, S. (2015). How feedback boosts motivation and play in a brain-training game. *Computers in Human Behavior* — `V-FULL†` (VU repository PDF via summariser). Cited by 451.
+- **[R79]** Yoshioka, T., Narumi, T., Yang, C.-L., & Kuzuoka, H. (2025). Understanding the impact of feedback on players' motivation when experiencing defeat in online competitive games. *ACM Trans. Appl. Percept.*, 22(4). doi:10.1145/3757063 — `V-ABS` (Crossref record).
+- **[R80]** Zhang, T., Zhao, X., & Simeone, A. L. (2026). "What can I do for you": how should AI companions provide assistance to players in virtual reality games. arXiv:2609.13727 — `V-ABS` (arXiv abstract page). N = 24.
+- **[R81]** Fu, S., Zhang, Y., Li, C., & Jiang, R. (2026). Can AI-powered non-player characters improve players' subjective well-being in virtual world games? A mixed-methods approach. *Information Technology & People*. doi:10.1108/itp-09-2025-1365 — `V-ABS`. 20 interviews + 326 valid survey responses.
+- **[R82]** Emmerich, K., et al. (2018). I'm glad you are on my side: how to design compelling game companions. *CHI PLAY '18* — `V-SNIP` (cited by 84; co-authors not confirmed).
+- **[R83]** Zohaib, M. (2018). Dynamic difficulty adjustment (DDA) in computer games: a review. *Adv. Hum.-Comput. Interact.* — `V-SNIP` (cited by 457).
+- **[R84]** Mortazavi, F., Moradi, H., & Vahabie, A.-H. (2024). Dynamic difficulty adjustment approaches in video games: a systematic literature review. *Multimedia Tools and Applications* — `V-SNIP` (cited by 111).
+- **[R85]** Paraschos, P. D., & Koulouriotis, D. E. (2023). Game difficulty adaptation and experience personalization: a literature review. *Int. J. of Human …* (truncated; Taylor & Francis) — `V-SNIP` (cited by 129).
+- **[R86]** Choong, L., et al. (2024). Using AI-supported onboarding systems in video games to improve player experience — `V-SNIP`.
+- **[R87]** Czerwonka, S., et al. (2022). The impact of tutorial design on the novice gaming experience — `V-SNIP`.
+- **[R88]** Zsila, Á., Shabahang, R., Aruguete, M. S., et al. (2022). Toxic behaviors in online multiplayer games: prevalence, perception, risk factors of victimization, and psychological consequences. *Aggressive Behavior* — `V-SNIP` (cited by 141).
+- **[R89]** Märtens, M., et al. (2015). Toxicity detection in multiplayer online games. (venue truncated in listing: "Support for Games…") — `V-SNIP` (cited by 193).
+- **[R90]** de Mesquita Neto, J. A., & Becker, K. (2018). Relating conversational topics and toxic behavior effects in a MOBA game. *Entertainment Computing* — `V-SNIP` (cited by 83).
+- **[R91]** Kordyaka, B., et al. (2023). The cycle of toxicity: exploring relationships between personality and player roles… *Proc. ACM …* — `V-SNIP` (cited by 76). Also Kordyaka et al. (2026) *Designed for hostility?…* and Sun et al. (2026) systematic review of toxic behaviour in game-mediated social interaction — `V-SNIP`.
+- **[R92]** Deterding, S. (2016). Contextual autonomy support in video game play: a grounded theory. *Proc. 2016 (venue truncated)* — `V-SNIP` (cited by 131).
+- **[R93]** Uysal, A. (2016). Self-determination theory in digital games. In *Gamer psychology and behavior* — `V-SNIP`.
+- **[R94]** Moller, A. C., et al. (2026). Competition and digital game design: a self-determination theory perspective. *Interacting with Computers* — `V-SNIP`.
+- **[R95]** Siemens, J. C., et al. (2015). Level up! The role of progress feedback type for encouraging intrinsic motivation… (venue truncated in listing: "Journal of interactive…") — `V-SNIP` (cited by 116).
+- **[R96]** Lyons, E. J. (2015). Cultivating engagement and enjoyment in exergames using feedback, challenge, and rewards. *Games for Health Journal* — `V-SNIP` (cited by 241).
+- **[R97]** Phillips, C., et al. (2018). The impact of rewards and trait reward responsiveness on player motivation. (proceedings; venue truncated in listing: "…on computer-human…") — `V-SNIP`.
+- **[R98]** Wolterink, M., & Bakkes, S. (2021). Towards explainable prediction of player frustration in video games. *FDG* — `V-SNIP`.
+- **[R99]** Melhárt, D., et al. (2018). Towards a comprehensive model of mediating frustration in videogames. *Game Studies* — `V-SNIP`.
+- **[R100]** Gris, G., et al. (2021). Assessment measures in game-based learning research: a systematic review. (venue truncated: "Journal of Serious Gam…") — `V-SNIP`.
+- **[R101]** Perttula, A., et al. (2017). Flow experience in game-based learning — a systematic literature review. (venue truncated: "…of Serious Games") — `V-SNIP`.
+- **[R102]** Schaffer, O., et al. (2019). Digital game enjoyment: a literature review — `V-SNIP`.
+- **[R103]** Rebhi, M., et al. (2023). Reliability and validity of the Arabic version of the Game Experience Questionnaire. *JMIR Formative Research* — `V-SNIP`.
+- **[R104]** Siqueira, E. S., Fleury, M. C., Lamar, M. V., Drachen, A., et al. (2023). An automated approach to estimate player experience in game events from psychophysiological data. *Multimedia Tools and Applications* — `V-SNIP`.
+- **[R105]** Nacke, L. E. (2015). Games user research and physiological game evaluation. In *Game user experience evaluation*, Springer — `V-SNIP`.
+- **[R106]** Wiemeyer, J., Nacke, L., Moser, C., et al. (2016). Player experience. In *Serious games: foundations, concepts and practice*, Springer — `V-SNIP` (cited by 186).
+- **[R107]** Aung, M. T. (2022). Investigating the non-disruptive measurement of immersive player experience. PhD thesis, White Rose eTheses — `V-SNIP`.
+- **[R108]** McAllister, G., Mirza-Babaei, P., & Avent, J. (2013). Improving gameplay with game metrics and player metrics. In *Game analytics: maximizing the value of player data*, Springer — `V-SNIP`.
+- **[R109]** Pretty, E. J., et al. (2024). A case for personalized non-player character companion design. *Int. J. …* (venue truncated in listing) — `V-SNIP` (cited by 45).
+- **[R110]** Khan, N., et al. (2024). The role of AI chatbots in revolutionizing gaming experiences — a survey. *VFAST Trans.* — `V-SNIP`.
+- **[R111]** Wei, W., et al. (2026). F.A.C.U.L.: language-based interaction with AI companions in gaming. *AAAI* (arXiv:2511.13112) — `V-SNIP` (identity confirmed via search result titles only).
+
+### Files in this project
+- `CLAUDE.md` — this file
+- `riot_api_probe.py` — **post-match** web-API feasibility probe (tested on mocks only; run with real key to obtain `V-OBS` data). **Still never run against the real API as of S-017 — see §6.7.**
+- `Thesis_Proposal_LoL_AI_Coaching.docx` — research proposal (7 pp. incl. 21 references as of S-015), structure mirrors the example proposal the owner supplied; scope A (D-002), 12-week/3-month timeline (D-003/S-009 compression) and SMART-labelled objectives. **Player-experience-first gap framing applied S-015 per §24/D-005/D-006**; [R07] Rijnders et al. added as reference [21]; O2 cell flags [R37]/[R33] as pending priority reads. Yellow-shaded text = placeholders to fill (§11 OQ-9).
+- `live_client_probe.py` — **live/in-game** local-API probe, no Riot key needed (tested against a local mock server only; run during a Practice Tool / bot game to obtain `V-OBS` data)
+- `search_log.md` (session scratchpad, S-006) — query-by-query log of the 2026-09-27 gap-check (21 queries/fetches, what was screened in/out); not copied into this file verbatim, summarized in the S-006 session-log entry above. Re-derive or ask Claude to reproduce it if needed for the thesis's methodology section.
+- **Overleaf thesis project** — https://www.overleaf.com/project/6aae8a940840f40b3eb09e09 (`[Template] Bachelor Thesis (3)`). **Fully scanned S-027 — file map, verbatim source snapshot, placeholders, quirks and editing method are in §27.** It is the empty GIU thesis template with the title-page fields filled in; it holds no thesis content yet. *(Earlier note, S-015/S-016, kept for the record: the owner's thesis write-up was not accessible from those sessions (OQ-16, now resolved) — no link or export has been shared yet. **S-016 finding: confirmed drifted from the proposal docx** — still has the pre-S-009 16-week timeline and the pre-S-015 G3/G4 wording, and only 10 of its own cited references are visibly printed in what the owner pasted. See S-016 and `Overleaf_Update_Package.txt`. The drifted text came from the owner's paste, not from this template project, which contains no proposal content — §27.1.)*
+- `Literature_Review_LoL_AI_Coaching.docx` — standalone 24-paper (+6 title-only) literature review, themed A–F, verification-level tagged throughout, produced S-016. Not the formal O2 systematic review (still owed) — a structured synthesis of the strongest candidates from the 58-reference pool.
+- `Overleaf_Update_Package.txt` — plain-prose export of the current (12-week, D-005-reframed, 21-ref) proposal content, formatted to match what the owner pasted, for manual paste-over into Overleaf; produced S-016 as a workaround for OQ-16.
+
+---
+
+## 15. Brawlhalla / CV route investigation (S-008, 2026-09-30)
+
+**Task:** owner asked to gap-check the alternative route — "CV with Brawlhalla," prompted by the observation that Brawlhalla's in-game Training mode "shows all frames." Goal: put a comparable gap verdict next to League's (§5.2/§5.3-S006) so D-004 can actually be decided. ~17 queries/fetches this session; not yet copied to a separate scratch log (small enough to summarize directly here).
+
+### 15.1 The core finding: what the Training-mode "frames" actually are, and why that matters
+
+The owner's instinct — "the training tool shows all frames, maybe we could utilize that" — does **not** point to an already-exportable data source. Checked directly against the official wiki [S30]: Training mode's **Power Viewer** (per-move frame/damage/force data) and **Frame Step** (frame-by-frame scrubbing) are **on-screen, manual, human-read visual tools**. There is no log file, export button, overlay API, or data feed documented anywhere. To get that information into code, there are only two paths: (a) read the screen while in Training mode (genuine computer vision / OCR), or (b) reverse-engineer the frame-data values out of the game's own files/memory (a separate, harder, ToS-riskier project than either CV or the official API).
+
+This matters because it changes what "the CV route" would actually have to build. It is not "point a camera at frame data that already exists as text" — it's "build the frame-data extraction from nothing," since nothing public currently does this for Brawlhalla.
+
+### 15.2 Brawlhalla's data landscape — thinner than League's on every axis that matters for our design
+
+| Source | What it gives | Verdict |
+|---|---|---|
+| Official Developer API [S28, S29] | Aggregate player/legend stats only: games, wins, damage dealt/taken, KOs, weapon-time, rank | **No match history, no timeline, no replay, no frame data.** Weaker than Riot's match-v5+timeline by a wide margin — there is nothing here to build a per-match, data-grounded coach on. |
+| Unofficial replay parser [S31, S32] | Match metadata, legend/costume picks, death events, **raw timestamped input bitmaps** | Reverse-engineered, low-activity (10 stars), undocumented format. Gives *inputs*, not positions/hitboxes/move-identity — a real but thin signal (could detect e.g. input mashing patterns, not "you threw an unsafe attack"). |
+| Training mode Power Viewer/Frame Step [S30] | Full frame/damage/force/hitbox data, **but on-screen only** | Not programmatically accessible without CV or reverse engineering (§15.1). |
+| Community CV [S36] | A hobbyist object detector (player/weapon/map boxes, 98.4% mAP, 166 images) | Proves basic detection is feasible; proves nothing about hitbox/frame-window extraction, which nobody has built. |
+
+**Compare to League:** an official, Riot-sanctioned, documented, per-match timeline API at 60 s granularity with millisecond-precision events [R01, S01–S05] — the entire foundation §5–§7 of this file is built on. Brawlhalla has no equivalent. This is the single biggest technical fact this session surfaced, and it argues against Brawlhalla on data-access grounds alone, independent of the novelty question below.
+
+### 15.3 The closer comparison is actually Melee (Slippi), not Brawlhalla — and it's already been built there, unvalidated
+
+Super Smash Bros. Melee, a sibling platform fighter, has **Slippi**: a mature, community-standard replay format that *does* give fully structured, frame-perfect data (positions, inputs, tech execution) with no CV needed at all. On top of it:
+
+- **[S33] TheMAGI** — open-source, actively developed (256 commits), **does almost exactly what our thesis proposes**: parses Slippi replays into rich stats and generates optional **LLM coaching feedback** (dashboards, a chat "Oracle," practice plans). **No user study or validation evidence found** — same gap shape as Baron Buff/Questie AI in League (§5.3-S006-B).
+- **[S34] Melee-Coach** — a second, smaller, rule-based (non-LLM) Slippi coaching tool; an early-stage course project, essentially inactive.
+
+**Implication for D-004:** if the actual goal is "structured, data-grounded coaching for a platform fighter" (as opposed to League specifically), **Melee/Slippi is the stronger technical choice over Brawlhalla** — and the novelty gap there is the *same shape* as League's: not "build it," but "validate it, with measured grounding/hallucination rate and a real player study against validated instruments," since TheMAGI already builds it and doesn't validate it.
+
+### 15.4 Academic literature: no fighting-game coaching study found, in any direction
+
+No peer-reviewed study was found that builds a coaching tool (LLM or otherwise) for any platform fighter (Brawlhalla, Melee, Smash Ultimate, or generic) and evaluates it with players — the same absence as League (§5.2). The nearest hit, **[R32]** (Street Fighter II, Two-Tier DRL+LLM), solves a different problem: the LLM there picks *NPC opponent difficulty/style* for enjoyment, not player-facing coaching feedback; abstract-level only, "small-scale user study" undetailed. The Melee bot-playing papers (arXiv:1702.06230, arXiv:1712.03280) build superhuman RL agents — adjacent, not coaching, exactly like League's win-prediction papers are adjacent to League's coaching gap.
+
+### 15.5 Verdict — three real options, ranked by what each actually requires
+
+1. **Stay on League.** Richest official data, an already-drafted proposal, a fully cited literature base (§5), and a clean, narrow, already-identified gap ("validate it"). Lowest execution risk for a ~4-month bachelor timeline.
+2. **Switch to Melee/Slippi** (not Brawlhalla) if the appeal is "platform fighter, not MOBA." Technically the *better* platform-fighter choice than Brawlhalla — Slippi gives CV-free, frame-perfect structured data, matching League's rigor. But TheMAGI [S33] already exists and is a closer, more direct competitor than anything found on the League side (open-source, actively developed, LLM-based, unvalidated) — the novelty argument would need to explicitly out-position it, and a systematic review would need to cover it as primary prior art, not a footnote.
+3. **Genuinely CV-based Brawlhalla route** (reading the Training-mode display or live gameplay to reconstruct frame/hitbox data). This is real, undone, greenfield work — nobody has built it (§15.1, §15.2). It is also the highest-risk option: no existing dataset, no existing pipeline, no prior art to build on or benchmark against, and the CV/frame-reconstruction engineering alone (before any coaching or evaluation work) is a substantial project on its own — scope risk for a single bachelor thesis on a ~16-week plan (§10/proposal). Official API data [S28] cannot substitute for this — it's aggregate-only.
+
+**Decided — see §15.7 and D-004 (§11).**
+
+### 15.7 D-004 decided: League (S-009, 2026-09-30; reaffirmed S-013, S-014)
+
+Owner picked League. Melee/Slippi and Brawlhalla/CV routes (§15.1–§15.5) are not being pursued; kept in the file as a record of what was checked and why, per rule 1 (never delete a considered-and-rejected option, mark it).
+
+---
+
+## 16. Live-coaching-via-standalone-training-tool investigation (S-009, 2026-09-30)
+
+**Task:** owner proposed a way to get *live* coaching back in scope despite the policy/evidence reasons the proposal currently restricts to post-game (§1 Scope; [R03]; Riot policy [S03]): build a small, standalone tool where the player walks around and dodges randomly-fired skillshots, with AI coaching live inside that tool — not inside a real ranked/normal match.
+
+**Finding — the tool category already exists, well-populated, with zero AI coaching in it.** Found five live, free, standalone LoL skillshot/dodge trainers, all browser-based mini-games that recreate LoL-style mechanics independently of the real client: GAPLESS Dodge Trainer (gapless.gg/training/lol-dodge) `V-OFF`, LoL Dodge Game (loldodgegame.com) `V-OFF`, JASSTrainer, eloascend.com LoL Mechanics Trainer, invocateur.fr (found via search, not all individually fetched — flag for follow-up). Both fetched in full: score/reflex-time metrics only, **no AI-generated feedback of any kind**, no validation studies. A related but different-goal project, `jerryqin1/lol-skillshot-dodger` (course project), trains an RL agent to *dodge* skillshots itself — a bot that plays, not a coach for a human, same "adjacent not competing" pattern as the win-prediction papers.
+
+**Finding — this sidesteps the Riot policy question the proposal currently restricts around, cleanly.** The existing dodge trainers explicitly state they do not connect to the LoL client or call Riot's API (`loltrainer.app`, a related fan tool: *"does not interact with the League of Legends client in any way... does not read game memory, hook into processes, or provide real-time information during matches"* `V-OFF`). Riot's live-coaching restrictions we've cited throughout this file (dictate-vs-highlight, live/session-specific info, the Aug 2025 tightening, the Mar 2025 enemy-ultimate-alert ban) all govern use of Riot's **API/client data** [S01–S06]; checked directly: the Mar 2025 restriction explicitly targets "any application that provides information about opponents" via apps using Riot's API, with API-key deactivation as the enforcement mechanism (Softonic summary of a Riot DevRel post) `V-SEC`. A standalone tool that recreates LoL-style mechanics from scratch and never calls the Riot API or reads the live client would not be bound by that policy at all — **it's a different legal/technical surface, not an exception being carved out of the existing one.** The separate question is Riot's IP/Fan Content Policy for using LoL's look-and-feel (champion abilities, art) in an independent tool — not checked in depth this session, but the existing dodge trainers and `loltrainer.app` already operate this way and cite Riot's Fan Content Policy, so there's a working precedent to follow, not an open legal question we're first to face.
+
+**Verdict:** this is a genuinely novel, low-risk addition — nobody has put AI coaching into this already-common tool category. It would let the thesis reintroduce a live-coaching component (currently explicitly out of scope, see proposal §1/§4) **without** touching Riot's API policy restrictions or repeating LeagueBot's [R03] confound of coaching inside a real, high-stakes ranked match. **Not yet added to the proposal or the timeline** — this needs an owner decision (OQ-13) on whether it's an additional deliverable on top of the post-game coach (scope creep risk against the compressed 12-week plan, §17) or a replacement for part of it.
+
+---
+
+## 17. Proposal revision log (S-009, 2026-09-30)
+
+Owner asked to (a) add the narrowed S-006 gap framing into the proposal, (b) compress the timeline from 16 weeks/4 months back to 12 weeks/3 months. `build_proposal.js` no longer exists in this container (confirmed missing, checked before editing — not assumed); edited the compiled `.docx` directly instead: unzipped, ran `merge_runs.py`, edited `word/document.xml`, validated (`validate.py` — passed, "All validations PASSED!"), rebuilt to PDF, **visually inspected all 6 pages** before saving over the file in outputs (same discipline as the S-004 error that was only caught by rendering, not by "the script ran").
+
+**Changes made:**
+1. **Related work and gap** (§1 of the proposal): added one sentence naming the commercial landscape ("several LLM-based coaching apps for LoL already ship... but none publishes a controlled study, a measured grounding/hallucination rate, or an evaluation against validated player-experience instruments") and reframed the gap lead-in: *"Building a post-game LLM coach for LoL is therefore not, by itself, novel — it has been done academically at least once [8] and commercially several times over [20]... That combination — not the existence of a coach — is the gap this thesis targets."* **G4** revised to add: *"no commercial LoL coaching product publishes any player-experience evaluation at all."* New reference **[20]** added (LoL Sensei/Baron Buff/Questie AI, bundled — same sources as [S23]/[S21]/[S22] in this file's registry). **(S-014 note: this wording still led with hallucination/grounding rate — superseded, revised S-015 per §24, see §17a below.)**
+2. **Timeline**: rebuilt 16-week/4-month table → **12-week/3-month table**. Compression method: systematic review merged from 2 weeks to 1 (search+screening+completion combined, now Wk2); ethics-sign-off-and-recruitment folded into the interface/pilot week (now Wk10) instead of its own week; analysis folded into the final writing week (now Wk12) instead of its own week; the former dedicated buffer week removed. SMART objectives' Due column re-mapped accordingly (O1/O2→Wk2, O3→Wk4, O4→Wk6, O5→Wk8, O6→Wk9, O7→Wk10, O8→Wk11, O9→Wk12). **Added an explicit new sentence to the Risks paragraph** flagging that this compression removes the slack around ethics/recruitment/the study itself, and naming the existing fallback (smaller pilot + expert-player panel) as the first response if it slips.
+3. Not changed: RQ1–RQ3, the 5-stage pipeline, the technology table, the deliverables list, G1/G2/G3/G5 (only G4 touched).
+
+**Files:** `/mnt/user-data/outputs/Thesis_Proposal_LoL_AI_Coaching.docx` replaced in place (23.6 KB, 6 pp. at the time). Working files (`unpacked/`, intermediate `proposal.docx`/`proposal_v2.docx`/PDFs) are in the session's scratch/working directory, not the project outputs.
+
+### 17a. Proposal revision log addendum (S-015, 2026-10-03)
+
+See the S-015 session-log entry in §4 for full detail. Summary: the gap-framing sentence, G3, and G4 were reworded to make player experience the thesis's explicit primary target and grounding an explicit QA precondition (D-005/D-006); reference [21] (Rijnders et al. [R07]) was added — it had been cut from the proposal back in S-004 and never reinstated, so this session is also the first time it appears in the proposal at all; the O2 table cell was updated to name [R37]/[R33] as pending priority reads. File grew from 6pp/23.6KB to 7pp/24.4KB. One mid-edit duplication bug was caught on visual inspection and fixed before saving (see §4 S-015).
+
+---
+
+## 18. Literature review — starting list (S-009, 2026-09-30)
+
+Owner asked to start the ~20-paper literature review for League + "enhancement of gaming experience through AI coaching." **We already had most of this** from S-001/S-003/S-006 (29 references, R01–R29) plus 3 more surfaced during the Brawlhalla detour (R30–R32) that are off the League data-route but on-topic for the broader "AI coaching + game experience" theme. Organized by theme below — this is the *candidate pool*, not yet the formal O2 database search (ACM DL/IEEE Xplore/Scopus with inclusion/exclusion criteria), which is still owed and tracked in §12.
+
+**A — Prediction/KPI on Riot API data (7):** R01 `V-FULL`, R02 `V-FULL`, R05 `V-ABS`, R13 `V-ABS`, R14 `V-SEC`, R15 `V-ABS` (leakage flag), R30 `V-ABS` (SIDO, off-League but same data family).
+**B — Coaching/feedback/computational support (12):** R03 `V-FULL`, R04 `V-ABS`, R06 `V-ABS`, R07 `V-FULL` (upgraded S-011), R08 `V-ABS`, R09 `V-SEC`, R10 `V-SEC`, R12 `V-ABS`, R16 `V-ABS`, R17 `V-ABS`, R18 `V-ABS`, R26 `V-ABS`.
+**C — LLM grounding/data-structuring (3):** R11 `V-FULL`, R24 `V-ABS`, R25 `V-ABS`.
+**D — Player-experience measurement instruments (3):** R21 `V-ABS`, R22 `V-ABS`, R23 `V-ABS`.
+**E — Esports-analytics methods (6):** R19 `V-ABS`, R20 `V-ABS`, R27 `V-ABS`, R28 `V-ABS`, R29 `V-ABS`, R34 `V-FULL` (new S-011, highlight detection — see §20).
+**F — Adjacent, cross-game AI-coaching/enjoyment (2):** R31 `V-ABS`, R32 `V-ABS`.
+
+**Total: 33 candidates** (32 + R34 added S-011; R33 is a provisional stub at `V-SEC`, not yet counted as a full candidate), well above ~20 — the review can either use all of them or the owner can ask to trim to the strongest ~20 (drop weakest per theme, e.g. some of E's method-only refs). **6 are now `V-FULL`** (R01, R02, R03, R07, R11, R34) after S-011; the rest are abstract/secondhand level. Per rule 2, none of their numbers can be quoted in the thesis body beyond what the proposal already cites at abstract level until upgraded.
+
+**Next action proposed:** read R04, R05, R06, R08 next (Theme B, all `V-ABS`, all central to the coaching-gap argument), since they carry the most weight in G3/G4's claims. R07 is done (S-011). **(S-014: superseded in priority by [R37]/[R33] — see §12, §24.4. S-015: both attempted, neither obtained — see §4 S-015.)**
+
+---
+
+## 19. CORRECTION — missed paper found by owner (S-010, 2026-09-30)
+
+**What happened:** owner asked directly "are you sure you checked Google Scholar... I found this paper" and supplied: Kim et al. (?), **"Implementation of user playstyle coaching using video processing and statistical methods in league of legends,"** *Multimedia Tools and Applications*, doi:10.1007/s11042-020-09413-4 (2020) — https://link.springer.com/article/10.1007/s11042-020-09413-4 — and said they found "many others" too.
+
+**This is a real, on-topic paper this project's searches (S-001 through S-006) never surfaced.** Confirmed genuine via a WebSearch title/DOI match (not fabricated by the owner) and via a secondary citation: a 2024 scoping review, "Esports Training, Periodization, and Software" (arXiv:2409.19180 / MDPI *Applied Sciences* 14(22):10354), cites it as reference [69] in its section on post-game review/visualization tools, quoting the review's framing: *"Post-game reviews can be crucial in understanding the pain points in performance; leveraging this information by experienced players and coaches should be the ultimate goal [69]."* `V-SEC` (via the scoping review) — **this is genuinely thin**; title, DOI, and one sentence of secondhand context, nothing more. **(S-015: the full, exact reference-list citation for this entry — including the author list and volume/issue/pages — was obtained from the same scoping review; see the updated [R33] entry below and the S-015 session-log entry. Still `V-SEC`, not upgraded further.)**
+
+**Why I missed it, honestly:** §5.1/§5.3/S-006's searches were WebSearch queries built around LLM-era vocabulary ("LLM coaching," "AI coach," "post-match coaching," product names) — this paper is from 2020, predates the LLM-coaching wave, and uses different terminology ("playstyle coaching," "video processing and statistical methods"). **This is direct, concrete evidence for why O2's formal systematic review (ACM DL/IEEE Xplore/Scopus with real inclusion/exclusion criteria, not ad hoc web search) is not optional busywork — it is the thing that catches exactly this kind of miss.**
+
+**Attempted to read it in full this session — blocked, not skipped:** direct fetches were tried, in order, against link.springer.com/article (429), researchgate.net (429), dl.acm.org/doi/abs (403), dblp.org (robots.txt disallowed), proquest.com openview (403), api.crossref.org (429), api.semanticscholar.org (429). **Not read at `V-FULL` or even `V-ABS` yet — only the title/DOI and the one secondhand sentence above are verified.**
+
+**New reference stub:** **[R33]** (author list confirmed S-015, see below) Kim, S., Kim, D., Ahn, H., & Ahn, B. (2021). Implementation of user playstyle coaching using video processing and statistical methods in league of legends. *Multimedia Tools and Applications*, 80(26–27), 34189–34201. doi:10.1007/s11042-020-09413-4 — `V-SEC` (full reference-list entry obtained S-015 from the scoping review's bibliography, arxiv.org/html/2409.19180v3; the paper's own abstract/body still not read; **not yet V-ABS or V-FULL**; top priority, §24.4, attempted again S-015, still unread).
+
+**[R34]** Valero Martínez, R., Diaz, C.O., Sanchez-Riera, J. (2025). Real-Time Game Highlight Detection for Data-Driven League of Legends Coaching. *7th International Workshop on Data Engineering and Analytics (WDEA 2025)*. Open access, CC BY 4.0 — `V-FULL` (read in full S-011 from an owner-supplied PDF; full detail in §20). **Not a coaching-feedback paper** — a multimodal (broadcast video + caster audio) highlight/key-moment *detector* for LoL esports VODs; no LLM, no natural-language feedback, no player study.
+
+- **OQ-14** Owner's "many others" — which additional papers did the owner find via Google Scholar? Needed before the gap claim can be considered fully checked.
+
+---
+
+## 20. Full reads of three owner-uploaded papers (S-011, 2026-09-30)
+
+**Task given:** in direct response to the S-010 correction (§19), owner uploaded three PDFs and separately asked to "find a way for you to access google scholar or fix the issue of not finding papers." **None of the three is the paper originally cited in S-010** ([R33]) — that paper is still completely unread; the owner sent *additional*, different papers.
+
+All three PDFs were read **in full** (every page, not just abstract/intro) per rule 1. Two map to existing registry entries; one is new.
+
+### 20.1 [R07] Rijnders, Wallner & Bernhaupt (2022) — upgraded `V-ABS` → `V-FULL`
+
+Full text read from the owner-supplied PDF (`3549506.pdf`, 23 pp.):
+
+- **Community survey, N = 175**, spread across all skill levels: Gold 28.6%, Silver 21.1%, Platinum 18.3%, Bronze 13.7%, Diamond 10.3%, 2 Challenger/Grandmaster/Iron combined, 8 below level 30/no rank. 89 (50.9%) interested in a physical learning device, 27 (15.4%) not interested, 12 (6.9%) maybe.
+- **Expert interview**: a performance coach for a Belgian-League esports team, advised against rank-based goals and opponent-comparison metrics.
+- **Prototype scope**: three live-feedback metrics only — CS per minute, champion "power level" (Mobalytics-derived), itemization recommendations. Excluded vision score and team-fight effectivity.
+- **Data source**: Riot's Live Client Data API (local, no key) — confirms this is the standard route for live LoL companions.
+- **Two prototypes, N=13 between-subjects** (6 physical, 7 digital), UEQ + semi-structured interviews, thematic coding.
+- **UEQ results**: all six dimensions positive for both prototypes; authors explicitly **refuse statistical significance testing**, report numbers as "indicative only."
+- **Explicit policy statement**: "it is important to adhere to the terms of service... situational awareness should not depend on data that is otherwise not accessible to the player." Independent confirmation of our dictate-vs-highlight framing.
+- **Confirmed: no LLM, no generative natural-language feedback** — templated/rule-based text.
+- **Net effect on gap claim**: strengthens it. Closest published, player-evaluated LoL live-companion study — not LLM, not statistically validated. **Now named in the proposal's gap paragraph as reference [21] (S-015).**
+
+### 20.2 [R01] Hojaji et al. (2025) — deeper read, new detail
+
+Full text read from the owner-supplied PDF (14 pp.). Key new facts: full SHAP top-10 predictor list; exact movement/rotation/ward statistics with t-values/p/d; 40-minute analysis cutoff; an unresolved numbers discrepancy (154,000 vs. 137,316 matches — flagged, not resolved); ~12 new comparator citations for Theme A, not yet pulled into R-numbers. No change to the gap verdict — remains prediction/KPI-only, no coaching intervention.
+
+### 20.3 [R34] Valero Martínez, Diaz & Sanchez-Riera (2025) — new paper, `V-FULL`
+
+Multimodal (optical flow + MFCC-CNN audio) LoL esports-broadcast highlight detector. Precision 0.6178/Recall 0.7519/F1 0.6783 on 12 Worlds 2023 matches. **Not a coaching paper** — no effect on the gap claim. Filed as Theme E.
+
+### 20.4 Overall verdict for this session
+
+None of these three is [R33]. The §19 "suspect, not settled" flag on the gap claim stands. [R07] is now a stronger, specific comparator (named in the proposal's gap paragraph, S-015).
+
+### 20.5 Google Scholar access — attempted and resolved as **not available in this session**
+
+Tried, in order: Claude in Chrome (not connected), desktop built-in browser (not connected), direct Scholar fetch (`ROBOTS_DISALLOWED`), WebSearch + WebFetch on 4 new candidate URLs (ProQuest 403, ResearchGate 429, Semantic Scholar search `ROBOTS_DISALLOWED`). **Conclusion:** no working fix from inside a non-browser session; needs either the owner uploading PDFs directly, or a session with genuine browser/Scholar access (which is what later produced §21's merge and §22's generalization check). **(S-015: re-confirmed — same blockers reproduced on a fresh attempt, plus a new one, web.archive.org, which returned `SITE_BLOCKED`, a policy block rather than a rate limit.)**
+
+---
+
+## 21. Merge — a second Claude session's independent Google Scholar literature review (S-012, 2026-09-30)
+
+**What happened:** a **separate Claude session**, with real Google Scholar access, wrote its own independent memory file to this project. Read in full via `mcp__memory__memory_read`. This section merges what it found, reconciles conflicts, flags what's new.
+
+**Housekeeping note:** the project has two separate "CLAUDE.md"-shaped artifacts — this doc (rigorous, verification-tagged) and the other session's memory file (26 papers, no full-text reads, no verification tagging). This doc is canonical.
+
+### 21.1 Conflicts reconciled
+
+1. **League vs. Brawlhalla (D-004).** The other session called it open; this file already had it decided (owner's words, 2026-09-30). **D-004 stands decided** — the other session simply lacked this conversation's context.
+2. **Thesis framing/scope.** Consistent — "build a system and measure its effect on gaming experience." Reinforcing, not new.
+3. **Thesis title.** Updated to match the owner's Overleaf doc: "Enhancing Gaming Experience Through AI Coaching."
+
+### 21.2 Cross-validation
+
+Real Scholar access independently re-found [R01], [R02], [R05], [R07], [R08], [R11], [R34] — meaningful independent confirmation these are the key papers in this space. **Possible match, not confirmed:** the other session's "Kim, Kim, Ahn, Ahn (2021)" entry is very likely the same paper as [R33] (same title/journal, different author list/year) — not treated as confirmed-identical until read. **(S-015: this author list — Kim, Kim, Ahn, Ahn — is now independently confirmed via a third source, the scoping review's reference list; see [R33]'s updated entry in §19/§14. Still not the paper itself.)**
+
+### 21.3 Genuinely new leads, `V-SNIP`
+
+**Highest priority:** **[R37] Koliçi (2026)**, MSc thesis, Utrecht University, "Reducing Frustration in New and Novice Players in Competitive Games: An AI assistant for League of Legends Itemization." Two 1v1 LoL matches per participant, with/without an AI itemization assistant; found **frustration reduction**. **The single most gap-relevant paper found across both sessions** — LoL-specific, AI-coaching, player experience as primary outcome. **Top priority next read, now formally so per §24. (S-015: eight independent WebSearch queries for this exact title/author in a non-browser session returned zero results — see §4 S-015. This does not disprove the reference, since the other session had genuine Scholar access and a niche MSc thesis is easily missed by general search, but it means this file still has no independent corroboration of it beyond the one report.)**
+
+Other new leads, all `V-SNIP`, unread beyond abstract/snippet:
+- **[R35]** Kleinman et al. (2026), coach adoption-friction study.
+- **[R36]** Lee et al. (2024), expert input-behavior characterization, CHI.
+- **[R38]** Błaszczyk & Szajerman (2023), champion recommendation ML.
+- **[R39]** Smit (2019), item-recommendation thesis (also in R01's own reference list).
+- **[R40]–[R42]** grouped low-priority prediction papers (Chowdhury/Ahsan/Barraclough 2025; Hitar-García et al. 2022; Lafrance & Grewal 2026).
+- **[R43]** Shalma et al. (2026), AI Coach for Valorant.
+- **[R44]** Pallonetto et al. (2025), robotic esports coaching (Furhat robot).
+- **[R45]** Shergadwala & El-Nasr (2021), esports theory-of-mind agents.
+- **[R46]** AgentCoach — LLM motor-skill coaching (2026).
+- **[R47]** ExInCOACH — RL+LLM game onboarding (2026).
+- **[R48]** BounceCoach — basketball dribble LLM coaching (2026).
+- **[R49]** D3QN+LLM gameplay-analysis coaching (2025).
+- **[R50]** 3D CNN+LLM game coaching (2026).
+- **[R51]** Table-tennis multimodal LLM coaching, PLOS ONE (2025).
+- **[R52]** Yannakakis & Hallam (2009), player satisfaction modeling review.
+- **[R53]** Yannakakis & Hallam (2007), GameFlow enjoyment model.
+- **[R54]** Demediuk et al. (2019), MCTS difficulty adjustment vs. player enjoyment, ACM ACSW.
+
+**Synthesis (cross-domain cluster R46–R51):** the "structured-data-in → LLM-feedback-out" pattern is being actively published 2025–2026 across several domains; none target LoL, none use gaming experience as the measured outcome. Adds cross-domain weight to this file's gap framing.
+
+### 21.4 Net effect
+
+Gap claim still not resolved, sharper priority list: **[R37] → [R33] → R04/R05/R06/R08**. Candidate pool now ~54 references (R01–R54). Verification depth, not discovery, is the bottleneck.
+
+## 22. Brawlhalla / fighting-game generalization investigation (S-013, 2026-09-30)
+
+**Trigger:** owner asked whether the coaching model could generalize to Brawlhalla or fighting games in general. **Additive to, does not reopen, D-004.**
+
+### 22.1 Brawlhalla-specific coaching: academic void (confirmed again)
+
+No paper combining "Brawlhalla" with "coaching"/"AI assistant"/"machine learning" found across five search phrasings (`V-SNIP`, absence as the finding). Brawlhalla's public Developer API re-checked live (`V-OFF`): aggregate stats only, no match-level/frame/replay/timeline data. Matches §15's conclusion, now independently re-confirmed.
+
+### 22.2 Fighting-game AI literature: two streams, neither is "coaching" as this thesis defines it
+
+- **Stream A — bot-training/agent-vs-agent** (dominates search results): RL agents that play, not coach. Out of scope.
+- **Stream B — player modeling/skill assessment:** [R55] Bakkes et al. (2012) — cross-genre player models don't transfer well, key skeptical counterpoint. [R56] Konečný (2016) — 7-dimension genre-general fighting-game skill model. [R57] Martinez-Arias et al. (2026) — "Live Coaches" liveness/coachness design framework. [R58] Tavares et al. (2025) — domain unconfirmed, needs full read.
+
+### 22.3 The real obstacle is data access, not concept
+
+Melee/Slippi has League-grade structured data; Brawlhalla does not. TheMAGI ([S33], already on record, re-confirmed not duplicated) remains the closest outside prior art — structured replay → LLM → feedback — with no player-experience validation, same gap shape as League's commercial coaches.
+
+### 22.4 Generalization verdict
+
+Generalization is conditional on the target game's data-access layer, not on the coaching concept. A Slippi-equivalent platform fighter could host the same architecture; Brawlhalla itself cannot, for data reasons alone, independent of novelty. **No change to D-004.** New open question OQ-15 (discuss in future-work section?) — not yet answered, non-blocking.
+
+---
+
+## 23. Scope & gap summary as of S-013 (superseded in part by §24 — kept for the record)
+
+This section was the pre-S-014 consolidated summary. **§24 is now the current, final version** — read it first. This section is retained per rule 1 (never delete, mark superseded) because it still holds the full candidate-pool breakdown and priority-read list that §24 references rather than repeats.
+
+### 23.3 What the literature review has and still needs (unchanged by §24, still current)
+
+- **Candidate pool: 58 numbered references (R01–R58)**, organized by theme in §18 (A–F) plus §21/§22 additions. Exceeds the owner's original "~20 papers" target on breadth.
+- **Verification depth is the actual bottleneck, not discovery:** only **6 references are `V-FULL`** — [R01], [R02], [R03], [R07], [R11], [R34]. Everything else is `V-ABS`/`V-SEC`/`V-SNIP` and cannot be cited with specific numbers in the thesis text until upgraded.
+- **Priority read order (current, per §24.4; attempted and still outstanding per S-015):**
+  1. **[R37] Koliçi (2026)** — top priority; attempted S-015, zero search hits, no independent corroboration found.
+  2. **[R33] Kim et al. playstyle-coaching** — attempted S-015; author list and full reference-list citation now confirmed via a third source (the scoping review), but the paper's own text remains unreachable from this session (all major hosts 429/403/blocked).
+  3. **R04, R05, R06, R08** — Theme B, central to the coaching-gap argument.
+  4. **[R35]** (coach-adoption-friction paper) — design-rationale value, not gap-critical.
+  5. [R55]–[R58] — lower priority, relevant only to the optional OQ-15 generalization discussion.
+- **Formal systematic review still owed (O2, since S-006):** everything to date is search-engine/Scholar-level due diligence, not the documented ACM DL/IEEE Xplore/Scopus pass the proposal's "no novelty claim until then" promise requires.
+- **Known tooling constraint, reconfirmed S-015:** this file's non-browser sessions cannot fetch most publisher hosts (429/403/robots/site-blocked, across three separate sessions now — S-010, S-011's access-check, S-015). Full-text reads succeeded only via owner-uploaded PDFs (§20) or a browser/Scholar-connected session (§21, §22). **Whoever does the priority reads should either have browser/Scholar access or ask the owner to upload PDFs for [R37] and [R33] specifically — this is now the single most-repeated blocker in the project's history and the owner should treat it as structural, not a one-off.**
+
+### 23.4 Open items that do NOT block the literature review
+
+OQ-1, OQ-2, OQ-4–OQ-10, OQ-13, OQ-14, OQ-15, OQ-16 — all administrative/owner-decision items, none change what to read next. See §11 for current status of each.
+
+---
+
+## 24. FINAL CONFIRMED SCOPE & GAP — player-experience-centered (S-014, 2026-10-02)
+
+**→ Read this section first.** It is the current, final statement of scope and gap, superseding the hallucination-weighted framing in §5.2 point 2/4, §17 change 1, and §23's earlier emphasis, without deleting any of them (rule 1 — superseded framing stays on record, marked).
+
+**Trigger:** owner confirmed, 2026-10-02: "okay then we are going with league lets solidate the exact scope and gap and our main focus should be on enhancing player experince." This permanently closes D-004 (third independent confirmation — S-009, the §21 merge, and here) and formally locks in the correction raised 2026-09-30 ("my focus is player experince not hallucinations") as D-005.
+
+### 24.1 Final scope
+
+- **Game:** League of Legends. D-004, final.
+- **System, end to end:**
+  1. **Data layer** — Riot Match-V5 + Timeline API, **post-game only** (§6.5 verdict: live carries policy risk and thinner evidence of benefit).
+  2. **Feature layer** — KPI categories already validated in the literature: win-probability signal, map positioning/movement, vision control, standard combat stats ([R01]'s SHAP-ranked predictors as the reference set), rather than inventing new features.
+  3. **Compaction layer** — structure-summarize match+timeline data to an LLM-sized input, following [R11] LoL-MDC's method (>97% token reduction demonstrated there).
+  4. **Feedback layer** — LLM generates personalized, natural-language, post-game coaching text from the structured input, with an automated grounding/hallucination check as an **engineering QA gate** (§24.3), not a research contribution.
+  5. **Evaluation layer** — player study, with-vs-without coaching, within-subjects (per [R03]'s design), measuring **player experience**.
+- **Primary outcome (what the thesis is defended on):** gaming experience — enjoyment, frustration, tension, perceived challenge — via validated instruments: IMI, CORGIS, SUS (all used by [R03]/[R21]); GameFlow [R53] as a candidate addition; PENS/GEQ still unsourced (§12).
+- **Secondary outcome only:** win-rate, KDA, skill-delta. Reported if measured, but the thesis is not defended on them — [R03] already shows win-rate/KDA can be null while other effects are real, so leading with them would be a weaker claim.
+
+### 24.2 Final gap statement
+
+No published work combines (a) Riot-API-sourced, post-game match/timeline data, (b) LLM-generated, personalized, natural-language coaching feedback, and (c) a measured effect on players' **gaming experience** (enjoyment, frustration, tension, challenge) using validated instruments, with results — including null results — reported.
+
+Evidence, synthesized from the full research trail (§5, §19–§23):
+- **Commercial products** (Baron Buff, Hakko AI, Questie AI, LoL Sensei, Scoutr.gg, iTero.gg) ship LLM-based LoL coaching but publish **zero** player-experience evidence.
+- **[R03] LeagueBot** — closest academic study measuring experience directly — live, LLM-based, n=33, found **no** enjoyment effect.
+- **[R07] Rijnders et al.** — live, player-evaluated (N=13, UEQ) — not LLM-generated, authors explicitly declined to claim statistical validation. **Now cited by name in the proposal (S-015).**
+- **[R37] Koliçi (2026)** — closest hit on the exact claimed combination: frustration as primary outcome, found a real reduction — but scoped to one mechanic (itemization), two 1v1 test matches. **Still unread past the other session's secondhand report — top-priority next read. S-015: actively searched for and not found; no independent corroboration exists in this file beyond the original report.**
+- **[R33] Kim et al. (2021)** — the paper that triggered the S-010 correction — remains **completely unread**; its citation details (author list, volume/pages) are now fully confirmed via a third-party bibliography (S-015), but not its content.
+
+**Status: gap claim stands, but is not airtight until [R37] and [R33] are read at `V-FULL`.** Stated as the current best verdict per rule 1, not a settled fact. **S-015 update: a genuine attempt was made to close this gap and did not succeed — both papers remain unread, and [R37] now additionally carries a flag that it could not be independently located at all by this session's tools.** This status is unchanged in substance, but the attempt and its outcome are now on record.
+
+### 24.3 The reframing this section locks in (D-005)
+
+Earlier sections (§5.2 point 2/4, §17) define novelty partly around "a measured grounding/hallucination rate" as co-equal with player-experience measurement. **Superseded:** hallucination/grounding checking is necessary engineering hygiene — you cannot ethically run a player-experience study on a coach that fabricates stats — but it is not what the thesis is *about* and not part of the novelty claim. The novelty claim, stated once, plainly:
+
+> **The first post-game, Riot-API-grounded, LLM-generated LoL coaching system whose effect on player experience is measured against validated instruments, with results — positive or null — reported.**
+
+**S-015: this reframing has now been carried into the proposal document itself** (§17a) — it was previously a project-memory-only decision; the formal deliverable now matches it.
+
+### 24.4 What still blocks calling this fully settled
+
+1. **[R37] Koliçi (2026)** and **[R33] Kim et al.** need full-text reads — same tooling blocker as §20.5/§23.3: non-browser sessions here can't fetch most publisher/thesis-repository hosts; needs owner-uploaded PDFs or a browser/Scholar-connected session. **S-015 made a genuine, documented attempt (eight searches for R37, seven fetch attempts for R33) and did not succeed — this is now a three-times-confirmed structural blocker (S-010, S-011 access-check, S-015), not a one-off.**
+2. **Proposal docx** — **done, S-015.** Gap paragraph, G3, G4 now carry the player-experience-first wording from §24.2–24.3; [R07]-by-name citation added as reference [21].
+3. **Formal systematic review (O2)**, owed since S-006, still not done.
+4. **Overleaf template** — **access now obtained and the template scanned, S-027 (§27); OQ-16 resolved. Remaining: OQ-19 (AI declaration, path fix, chapter plan).** Earlier text: **blocker, S-015 (OQ-16).** Owner asked to start this work but no Overleaf access (link or export) has been shared with this session yet.
+5. **OQ-14** (owner's remaining Scholar finds) and **OQ-15** (fighting-game generalizability in future work) remain open, non-blocking.
+
+**Next concrete step:** (a) owner to share Overleaf access (link or Source-export zip) so that work can start; (b) owner to upload PDFs for [R37] and [R33], or confirm whether a browser/Scholar-connected session exists anywhere that could fetch them — three sessions in a row have now hit the same wall on non-browser fetching of academic publisher hosts.
+
+---
+
+## 25. Riot API chat/ping check and dataset-readiness accounting (S-017, 2026-10-07)
+
+**→ See §6.6 (chat/ping) and §6.7 (dataset readiness) for the full detail; this entry is the pointer for anyone scanning the session log.** Owner asked two direct checks: (1) does the API key/API expose player chat messages or pings — answer: **no, confirmed against live docs, new source [S37]**; (2) what datasets exist and are ready to use for League — answer: **none first-party; only two third-party published datasets are on record (behind [R01]/[R02]), neither obtained; O2 "Dataset v1" remains a planned, not-yet-executed objective.** Neither answer changes any existing decision (D-001–D-006) or reopens any closed item. Both answers close out long-standing, previously-unchecked gaps in this file's own records — §6.2/§6.3/§6.5 had never explicitly confirmed chat/ping absence, and §7/§9's "dataset" status had never been stated this plainly in one place before.
+
+---
+
+## 26. Dataset acquisition — concrete plan and a new structural finding (S-018, 2026-10-07)
+
+**→ See the S-018 session-log entry in §4 for full method and detail; this is the pointer section.** Owner asked directly how the dataset will actually be obtained. Tested (not assumed) this session: this sandbox's shell is blocked from reaching **both** Zenodo and Riot's API (`CONNECT tunnel failed, 403`, same failure shape for both hosts) while GitHub is reachable — confirming the system's documented allowlist behavior empirically rather than taking it on faith. `WebFetch` (a separate tool) *can* read the Zenodo record page and confirmed its real file manifest (5 CSVs, 45.5 MB, PET 20/40/60/80/100%) but cannot bulk-download binaries.
+
+**New structural fact, not previously stated this plainly:** a valid Riot API key would **not** let this chat session call the Riot API — the block is this sandbox's own network allowlist, unrelated to authentication. The same is true for downloading the Zenodo archive. **Both tracks below require the owner's own machine or browser; neither can be completed by this session acting alone**, with or without a linked computer (none is linked this session).
+
+**Track 1 (fast, third-party, today):** owner downloads [R02]'s 5 CSVs from Zenodo (zenodo.org/records/8303397, public, no application) and uploads them here. Usable now for O3 baseline work; **not** sufficient for O4 (needs full Match-V5+Timeline, which this dataset doesn't have — only PET-checkpoint aggregates).
+
+**Track 2 (first-party, matches the actual design, slower):** owner gets a dev key → runs `riot_api_probe.py` **locally, on their own machine** → pastes back `probe_report.md` (first `V-OBS` data) → applies for a Personal key in parallel (up to 3 weeks review, [S17]) → once granted, runs the full collector (league-v4 → account-v1 → match-v5 ids → match-v5 detail+timeline) from their own machine, at the already-calculated throughput of ~25 matches/min (`V-CALC`, §7; 20,000 matches ≈ 13.3h).
+
+**Not yet actioned (flagged, not started, per rule 1):** contacting [R01]'s authors for their "available on request" dataset — a third, slower option, not requested by the owner.
+
+---
+
+## 27. Overleaf thesis template — full scan and editing guide (S-027, 2026-10-13)
+
+**Purpose:** give any session (including one that has no browser of its own) the complete, verified picture of the owner's Overleaf thesis project so it can be edited correctly. **This resolves OQ-16 (Overleaf access).** Everything below was read directly from the live editor in the owner's signed-in Chrome via Claude-in-Chrome on 2026-10-13 — verification tag `V-OVL` (new, see §2). **Nothing in the Overleaf project was modified by this scan** (only file-tree clicks and read-only reads).
+
+> **Before editing anything, re-read the live file.** The source blocks in §27.5 are a snapshot from 2026-10-13; the owner or another session may have changed the project since. Treat §27.5 as a map of what exists, not as text to paste back.
+
+### 27.1 Which project, and how to reach it
+
+| Item | Value |
+|---|---|
+| Overleaf project title | `[Template] Bachelor Thesis (3)` |
+| URL | https://www.overleaf.com/project/6aae8a940840f40b3eb09e09 |
+| Document class / template | `book`, 12pt, A4; German International University (GIU) bachelor-thesis template (GIU logo + "German International University" on the title page) |
+| Compiled output at scan time | 18 pages (viewer showed "1 / 18"); title page rendered with the correct title, author and both supervisors |
+| Access that worked | **Claude-in-Chrome** driving the owner's own signed-in Chrome tab on the project page. No share link or zip export was needed. A session without browser tools cannot edit this project; it would need the owner to paste edits or upload a Source zip. |
+| What this project is **not** | It is the empty thesis *template*. It contains **no proposal text, no literature review and no thesis content** — only the title-page fields plus placeholder chapters. The "Overleaf drifted from the proposal docx" finding in S-016 was about text the owner pasted from somewhere else; **that text's source was not located in this project** (S-016's claim is unaffected, just not re-checked here). |
+
+### 27.2 File tree (9 source files + 1 image)
+
+```
+bachelor.tex            ← main file; preamble, macros, \include chain
+title_page.tex          ← cover page (printed twice), certification statement
+acknowledgments.tex     ← placeholder ("Text")
+abstract.tex            ← placeholder ("Abstact" — typo in the template)
+sections/
+    introduction.tex    ← sample text demonstrating \section, \ac, \cite, \ref
+    background.tex      ← placeholder ("Background")
+    conclusion.tex      ← placeholder ("Conclusion")
+appendix.tex            ← acronym list (\acro entries) + list of figures
+references.bib          ← two sample entries (citeKey1, citeKey2)
+figures/
+    giu_logo.png        ← used by the title page
+```
+
+**Build order (from `bachelor.tex`):** title page → acknowledgments → abstract → table of contents → `sections/introduction` → `sections/background` → *(`% add more chapters here` marker)* → `sections/conclusion` → appendix → `\bibliographystyle{plain}` + `\bibliography{references}`. Roman page numbers up to the table of contents, Arabic afterwards. Chapters are pulled in with `\include{...}` (so each starts on a new page; no `.tex` extension in the argument).
+
+### 27.3 Fields that are filled vs. still placeholders (all in `bachelor.tex` unless noted)
+
+| Macro / field | Current value at scan | State |
+|---|---|---|
+| `\titleOfThesisOne` | `Enhancing Gaming Experience Through AI Coaching` | **Filled** (S-012 session, owner-approved) |
+| `\authorOfThesis` | `Abdelrhman Shady` | **Filled** |
+| `\supervisorOne` | `dr Amal Abdelkarim` | **Filled** — note the template's `dr ` prefix; whether it is the correct title is unverified (OQ-1) |
+| `\supervisorTwo` | `dr Youmna` | **Filled** — same caveat; **surname not given anywhere in the project** (OQ-1) |
+| `\supervisorThree` | *(empty)* | Intentionally empty (owner named two supervisors). It still prints as a blank line on the title page. |
+| `\submissionDay` / `\submissionMonth` / `\submissionYear` | `XX` / `July` / `20XX` | **Placeholders** — real date depends on the GIU calendar (OQ-1) |
+| `\typeOfThesis` | `Bachelor Thesis` | Filled (template default) |
+| Faculty line (`title_page.tex`) | `xxx Faculty` | **Placeholder** — faculty name not recorded anywhere in this file |
+| `abstract.tex`, `acknowledgments.tex`, `background.tex`, `conclusion.tex` | one-word placeholders | **Empty** |
+| `sections/introduction.tex` | template demo text (`Section Name`, `Another Section`) | **Sample content to replace** |
+| `references.bib` | Campbell 1954 (`citeKey1`), Wenkang 2004 (`citeKey2`) | **Sample entries to replace** |
+| `appendix.tex` acronyms | `AC`, `AC2` (dummy) | **Sample entries to replace** |
+
+### 27.4 Observations an editing session must know (all `V-OVL`; none was changed)
+
+1. **Image path mismatch.** The helper macros `\includefig` / `\includefigWSC` (and the `.eps` variants) load images from `images/<name>`, but the project has **no `images/` folder** — only `figures/` (which the title page uses directly as `figures/giu_logo.png`). The first figure added through `\includefig` will fail to compile unless an `images/` folder is created or the macro path is changed to `figures/`. Not yet decided which (OQ-19).
+2. **Stray characters in `references.bib`.** The file begins `bi@book{citeKey1,` — two stray letters (`bi`) before the first `@`. BibTeX ignores text outside entries, so this is probably harmless, but it is untidy. It was present when first read; the scan only clicked and read, so this scan did not introduce it. Origin unknown.
+3. **Paragraph spacing:** the *active* setting is `\setlength\parskip{.5\baselineskip plus .2\baselineskip minus .4\baselineskip}`. Two alternatives sit above/below it as comments; one of the commented lines contains `\@minus ..1\baselineskip` (double dot), harmless because it is commented out.
+4. **`abstract.tex` placeholder says "Abstact"** (typo in the template, not in our text).
+5. **Title page is emitted twice** (`\titlePage`, a blank page, `\titlePage` again) followed by a one-page certification statement. This is how the template is built; do not "fix" it without asking.
+6. **Hard-coded PDF metadata:** `\pdfinfo` carries `CreationDate (D:20090707085533)` and an empty `Keywords ()` — cosmetic template leftovers; Title/Author are wired to the macros.
+7. **Acronyms:** package `acronym` with `printonlyused`; acronyms are defined in `appendix.tex` inside an `acronym` environment (`\acro{key}[SHORT]{Long form}`) and used in text with `\ac{key}` (first use expands), `\acf{key}` (full form). The appendix also adds "List of Abbreviations" and "List of Figures" to the table of contents; the "List of Tables" lines are commented out.
+8. **Bibliography:** `\bibliographystyle{plain}` — numeric citations `[n]`, alphabetical by author. Our registry IDs are `[R..]`/`[S..]`; **PROPOSED convention (owner to confirm): use the registry ID itself as the BibTeX key** (`R01`, `R37`, `S03` …) so every in-text `\cite{R37}` traces one-to-one to this file's registry (rule 3). Not applied yet.
+9. **Packages loaded:** fullpage[headings], setspace, graphicx, float, subfig, array, multirow, booktabs, appendix, hyperref (black links, blue citations), acronym, algorithmic, algorithm, ifpdf. `geometry`, `fancyhdr`, `xtab`, `graphics` are commented out. `subfig`, `algorithmic`/`algorithm` are available if the thesis needs sub-figures or pseudocode.
+
+### 27.5 Verbatim source snapshot (2026-10-13) — for orientation only, re-read live before editing
+
+**`bachelor.tex`** (2,486 characters at scan):
+```latex
+\documentclass[12pt, a4paper]{book}%, oneside
+
+\usepackage[headings]{fullpage}
+\usepackage{setspace}
+
+% \usepackage[top=1.5cm,right=1.5cm,bottom=1.5cm,left=1.5cm]{geometry}
+% \usepackage{fancyhdr}
+% \setlength{\headheight}{20pt} 
+% \usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subfig}
+\usepackage{array}
+% \usepackage{xtab}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{appendix}
+\usepackage[pdfborder={0 0 0}, colorlinks=true, linkcolor=black, citecolor=blue]{hyperref}
+\usepackage[printonlyused]{acronym}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{ifpdf}
+% \setlength{\parindent}{0pt}
+
+\newcommand{\submissionDay}{XX}
+\newcommand{\submissionMonth}{July}
+\newcommand{\submissionYear}{20XX}
+\newcommand{\submissionDate}{\submissionDay~\submissionMonth,~\submissionYear}
+\newcommand{\typeOfThesis}{Bachelor Thesis}
+
+\newcommand{\titleOfThesisOne}{Enhancing Gaming Experience Through AI Coaching}
+
+\newcommand{\authorOfThesis}{Abdelrhman Shady}
+\newcommand{\supervisorOne}{dr Amal Abdelkarim}
+\newcommand{\supervisorTwo}{dr Youmna}
+\newcommand{\supervisorThree}{}
+
+\newcommand{\includefig}[4]{
+    \begin{figure}[ht]
+     \centering
+      \includegraphics[width=#1\textwidth]{images/#2}
+      \caption{#3}
+      \label{#4}
+    \end{figure}
+}
+
+\newcommand{\includefigWSC}[5]{
+    \begin{figure}[ht]
+     \centering
+      \includegraphics[width=#1\textwidth]{images/#2}
+      \caption[#3]{#4}
+      \label{#5}
+    \end{figure}
+}
+
+\newcommand{\includeeps}[4]{
+\includefig{#1}{#2.eps}{#3}{#4}
+}
+
+\newcommand{\includeepsWSC}[5]{
+\includefigWSC{#1}{#2.eps}{#3}{#4}{#5}
+}
+
+
+\ifpdf
+\pdfinfo {
+	/Author (\authorOfThesis)
+	/Title (\titleOfThesisOne)
+	/Subject (\typeOfThesis)
+	/Keywords ()
+	/CreationDate (D:20090707085533)
+}
+\fi
+
+\begin{document}
+% \overfullrule=5pt
+\pagestyle{plain}
+\pagenumbering{Roman}
+
+\include{title_page}
+
+\include{acknowledgments}
+
+\include{abstract}
+\tableofcontents
+% \addcontentsline{toc}{chapter}{Contents}
+\clearpage 
+
+\pagestyle{headings}
+\pagenumbering{arabic}
+
+% \setlength\parskip{15pt}
+\setlength\parskip{.5\baselineskip plus .2\baselineskip
+	minus .4\baselineskip}
+% \setlength\parskip{.5\baselineskip \@plus .1\baselineskip \@minus ..1\baselineskip}
+
+
+\include{sections/introduction}
+\include{sections/background}
+
+% add more chapters here
+
+\include{sections/conclusion}
+\include{appendix}
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+\addcontentsline{toc}{chapter}{References}
+
+\end{document}
+```
+
+**`title_page.tex`** (1,592 characters):
+```latex
+\newcommand{\titlePage}{
+
+\thispagestyle{empty}
+\begin{center}
+	\includegraphics[width=3.5cm]{figures/giu_logo.png}\\[2mm]
+	\textbf{German International University}\\[2mm]
+		\textbf{xxx Faculty}\\[1mm]
+
+	
+	\vspace{2cm}
+	\doublespacing
+	{\Huge \textbf{\titleOfThesisOne}}\\
+	\singlespacing
+	\vspace{2cm}
+	{\large \textbf{\typeOfThesis}}\\
+	
+	\vfill
+	\parbox{1cm}{
+  		\begin{large}
+    			\begin{tabbing}
+       			Author: \hspace{2cm}  
+        			\=\authorOfThesis\\[2mm]
+      			Supervisors: 
+        			\>\supervisorOne\\[2mm]
+				\>\supervisorTwo\\[2mm]
+				\>\supervisorThree\\[2mm]
+      			Submission Date: 
+        			\>\submissionDate\\
+    			\end{tabbing}
+  		\end{large}
+	}\\
+\end{center}
+\clearpage
+}
+%++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\titlePage
+\thispagestyle{empty}\ \clearpage
+\titlePage
+%++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+\thispagestyle{empty}
+This is to certify that:
+\begin{itemize}
+\item[(i)] the thesis comprises only my original work toward the Bachelor Degree
+\item[(ii)] due acknowledgement has been made in the text to all other material used
+\item[(iii)] Artificial intelligence tools were used exclusively for language refinement and presentation purposes. No AI tools were used to generate research ideas, methodology, results, analysis, or conclusions. The author remains fully responsible for all content of this thesis 
+\end{itemize}
+
+\vspace{2cm}
+\begin{flushright}
+\rule[0mm]{6cm}{0.2mm}\\
+\authorOfThesis\\
+\submissionDay~\submissionMonth,~\submissionYear\\
+\end{flushright}
+\clearpage
+```
+
+**`abstract.tex`:**
+```latex
+\chapter*{Abstract}
+% \addcontentsline{toc}{chapter}{Abstract}
+\label{chap:abstract}
+Abstact
+```
+
+**`acknowledgments.tex`:**
+```latex
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\label{chap:ack}
+Text
+```
+
+**`sections/introduction.tex`:**
+```latex
+\chapter{Introduction}
+\label{chap:intro}
+
+\section{Section Name} \label{sec:s1}
+Some sample text with an \ac{ac}, some citation \cite{citeKey1}, and some more \ac{ac2}.
+
+\section{Another Section}
+Reference to Section \ref{sec:s1}, and reuse of \ac{ac} nad \ac{ac2} with also full use of \acf{ac2}.
+```
+
+**`sections/background.tex`:**
+```latex
+\chapter{Background}\label{chap:background}
+  Background
+```
+
+**`sections/conclusion.tex`:**
+```latex
+\chapter{Conclusion}\label{chap:concl}
+
+Conclusion
+```
+
+**`appendix.tex`:**
+```latex
+\appendix
+\renewcommand{\appendixtocname}{Appendix}
+\renewcommand{\appendixpagename}{\appendixtocname}
+\addappheadtotoc
+\setboolean{@twoside}{false}
+\appendixpage
+
+\chapter{Lists}
+\addcontentsline{toc}{section}{List of Abbreviations}
+\begin{acronym}[\hspace{3cm}]
+  \acro{ac}[AC]{Acronym Without Citation}
+  \acro{ac2}[AC2]{Acronym With Citation \cite{citeKey2}}
+\end{acronym}
+\clearpage
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+% \listoftables
+% \addcontentsline{toc}{section}{List of Tables}
+```
+
+**`references.bib`** (336 characters — note the stray `bi` on the first line, §27.4 item 2):
+```bibtex
+bi@book{citeKey1,
+  title={{Form and style in thesis writing}},
+  author={Campbell, W.G.},
+  year={1954},
+  publisher={Houghton Mifflin}
+}
+
+@article{citeKey2,
+  title={{An analysis of the current state of English majors' BA thesis writing [J]}},
+  author={Wenkang, S.},
+  journal={Foreign Language World},
+  volume={3},
+  year={2004}
+}
+```
+
+*(Whitespace such as trailing spaces and tab/space mixes may differ from the live files, so this is a reading aid, not a byte-exact copy. **Check performed:** each block above was compared with the live editor content after stripping all whitespace (FNV-1a hash + length); all 9 files matched. A first draft of `bachelor.tex` had dropped two comment/spacing lines and was corrected after this check.)*
+
+### 27.6 How to read and edit this project from a browser session (what was actually done)
+
+**Reading (verified 2026-10-13):**
+1. Open the project URL in the Claude-in-Chrome tab. File-tree entries are `[role=treeitem]` nodes; folders (`figures`, `sections`) must be expanded by clicking before their files show.
+2. Click a file in the tree to open it, wait ~1.5 s, then read the whole source with the JS tool: `document.querySelector('.cm-content').cmView.view.state.doc.toString()`.
+3. **The JS tool truncates long output at roughly 1,000–1,500 characters** (it prints `[TRUNCATED]`). Store the string in a window variable and print it in slices (`window.__x.slice(a, b)`); check the reported `length` against the sum of the slices.
+4. The visible-text tools (`get_page_text`) only see the lines currently rendered by the editor, not the whole file — use the CodeMirror route above.
+
+**Editing (verified method from S-012, title-page fields):** click the target line in the editor, select the text with Home/End and shift+Home, type the replacement, then press `ctrl+Enter` to recompile and **check the rendered PDF**. Not tested this session: programmatic edits through the CodeMirror view's `dispatch`; if tried, verify the compiled PDF afterwards as with any other edit. **Always re-read the changed region after typing** — editors can auto-insert closing braces, and an unbalanced `{` breaks the whole compile.
+
+**Safety:** Overleaf has a **History** button (top bar) that keeps earlier versions; look there before and after any large edit. Make one change at a time and recompile after each, so a compile error points at one edit.
+
+### 27.7 Constraints that apply to whoever edits (decisions already made, plus one that needs the owner)
+
+- **Rules §1 apply to thesis text, not just to this file.** Every factual or numeric claim written into a `.tex` chapter must come from a source at an adequate verification level (rule 2) and carry its citation (rule 3). Our own design choices are labelled as proposals, never as findings. **No results exist yet** (Status line, top of file) — the Results/Evaluation chapters must stay empty or clearly marked as planned until data exists.
+- **Do not change the title-page fields, the certification statement, or the submission date without the owner's explicit say.** `\supervisorThree` stays empty.
+- **Open item — the AI-use declaration (OQ-19).** `title_page.tex` item (iii) certifies that *"Artificial intelligence tools were used exclusively for language refinement and presentation purposes. No AI tools were used to generate research ideas, methodology, results, analysis, or conclusions."* This sits in the owner's own thesis, and it **limits what an AI session may write into the chapters** (anything beyond wording and presentation of the owner's own content would contradict the signed statement), while the owner's thesis itself is *about* an AI coaching system built with AI help. Which of these applies is the owner's decision and has not been made: (a) keep the declaration and have sessions limit themselves to language refinement/formatting/LaTeX mechanics of text the owner supplies; or (b) the owner rewrites the declaration to describe the real AI use (this is also a GIU/supervisor matter, not only ours). **Until the owner answers, an editing session should not draft substantive chapter content into Overleaf**; it can safely do the mechanical items in §27.8 (1–4) and prepare text outside Overleaf for the owner's review.
+
+### 27.8 Safe mechanical work available now vs. work that needs a decision
+
+**Mechanical, low-risk (no new claims; do on request):** (1) create the `images/` folder or point `\includefig` at `figures/` (OQ-19 sub-point 1); (2) remove the stray `bi` in `references.bib`; (3) replace the two sample `.bib` entries with real ones using registry-ID keys (only entries whose full citation is in §14; **do not add [R37]/[R33]-style entries beyond what §14 records**); (4) replace sample acronyms/introduction demo text with empty structured headings once the owner confirms the chapter plan.
+
+**Needs an owner decision first:** the chapter plan (PROPOSED mapping, not decided: Introduction ← proposal §1 problem/gap/RQs and §24; Background ← literature §5/§18/§24 plus Riot API and policy facts §6; further chapters ← system design §8/§24.1, evaluation design §9 O5; Results ← empty until data exists; Conclusion ← empty); the AI-declaration question above; the real submission date, faculty name and supervisors' titles (OQ-1); whether the thesis scope follows D-007's four parts (OQ-17) — the Introduction/Background should not be written until that is settled.
+
+**New open questions from this scan:** **OQ-19** — (a) AI-declaration handling (§27.7); (b) `images/` vs `figures/` path fix (§27.4 item 1); (c) approve the chapter plan and the registry-ID BibTeX-key convention (§27.4 item 8, §27.8). Not yet answered by the owner.
+
+**Not done this session:** compiling or testing any change (nothing was changed); reading the Overleaf compile log for warnings (not opened); checking the project's History for earlier versions; locating the source of the text pasted in S-016.
+
+---
+
+## 28. Player experience (PX) — how it is enhanced and how it is measured: Google Scholar literature review (S-028, 2026-10-13)
+
+**Why this section exists.** Owner request, 2026-10-13: *"using google scholar run a litreture review on how to enhance player experience in games and how its measured and add that to the claude md as welll."* This implements D-007 item 4 and supports the primary outcome (D-005: player experience) and objective O5 (§9). It is a **scoped literature review, not the formal O2 systematic review** (no database protocol, no inclusion/exclusion criteria, no dual screening).
+
+### 28.1 Method, and exactly how far each fact was verified
+
+- **Search:** 19 Google Scholar queries run through the owner's signed-in Chrome (first results page, up to 10 hits each), harvested in-page and read as title / authors / year / venue / "cited by" / snippet. Eleven queries on **measurement** (m1–m11) and eight on **enhancement** (e1–e8). Query strings are in §28.7. **e8 ("AI assistant frustration novice players competitive games") returned 0 results** — no evidence is claimed from it. Scholar "cited by" counts are a **2026-10-13 snapshot** and only a rough prominence signal.
+- **Reading:** after the Scholar pass, abstracts / repository records / PDFs of the ~20 most relevant sources were opened with the fetch tool. Levels used (§2 plus two refinements for this section):
+  - `V-ABS` — abstract or repository record read this session (via the fetch tool, which returns a model-written summary; counts, N and p-values quoted below are exactly as that summary reported them).
+  - `V-FULL†` — the paper's PDF was fetched, but through the same summariser. Numbers marked † should be **re-checked against the PDF before they enter the thesis text**.
+  - `V-SNIP` — appears only as a Scholar listing (title, authors, year, venue, cited-by, snippet). **Existence and bibliographic identity only; nothing about its findings is claimed.** Scholar truncates some titles and venues; truncation is marked "…".
+- **Not read (so nothing is claimed about their content):** the abstract/body of Law et al. 2018 (GEQ), Johnson et al. 2018 (PENS+GEQ), Sweetser & Wyeth 2005 (GameFlow), the DDA reviews, Choong 2024/2025 beyond what is already in [R26], Emmerich et al. 2018, the toxicity papers, Mandryk 2006, and all other `V-SNIP` entries in §14.
+- **Fetch problems this session:** the Springer/ACM pages for Law 2018 gave bibliographic data only (abstract absent; ACM DL fetch errored); two UWaterloo pages were bot-check (Anubis) pages; Crossref returned HTTP 429 and was not retried. The Law 2018 abstract should be read from the open-access PDF (DOI 10.1145/3242671.3242683) or its PsyArXiv preprint.
+- **Acronym trap:** **GEQ** is used for two different instruments — the **Game Experience Questionnaire** (Poels, de Kort & IJsselsteijn; used by [R37] Koliçi) and the **Game Engagement Questionnaire** (Brockmyer et al. 2009, [R74]; compared with PENS and IEQ in [R73]). Always write the full name.
+
+### 28.2 How player experience is measured — instruments
+
+| Instrument | What it measures | What was actually read | Level | Fit for our O5 (our reasoning — PROPOSED) |
+|---|---|---|---|---|
+| **IMI** (Intrinsic Motivation Inventory), 12-item form | interest/enjoyment, pressure/tension | used by [R03] in LoL (enjoyment, tension) — `V-FULL` for *use*; the IMI primary source was **not read this session** | use `V-FULL`; psychometrics unverified | Same game and same subscales as the closest study → direct comparability. Keep. |
+| **CORGIS** [R21] | cognitive / performative / decision-making (/ emotional) challenge | [R21] abstract (S-003); [R03] used 3 of 4 subscales, dropped *emotional* as irrelevant | `V-ABS` / `V-FULL` for use | Keep for comparability; measures *challenge*, not enjoyment. |
+| **SUS** | perceived usability | [R03] (mean 76.7), [R37] (mean 68, SD 18.5) | `V-FULL` | Usability of the coach, not PX. Keep as a secondary. |
+| **GEQ — Game Experience Questionnaire** [R62][R63] | full subscale list **not re-verified this session**; [R37] used four subscales: negative affect, competence, immersion, challenge (5-point) | used by [R37] (negative affect 2.4→2.0, N = 54, §4 S-022). [R60]: N = 447, two games, PENS + GEQ — **PENS factor structure consistent and invariant across games; GEQ showed weaknesses meeting the same consistency/invariance requirements.** [R59] Law, Brühlmann & Mekler 2018 is a *systematic review and validation* with "implications for citation and reporting practice" — **abstract not read; its findings are unknown to us.** [R61] Johnson, Gardner & Perry 2018 validates PENS and GEQ — listing only. [R103] Arabic GEQ validation (JMIR Formative 2023) — listing only. | [R60] `V-ABS`; others `V-SNIP` | Gives direct comparability with [R37], but the psychometric concern in [R60] means the GEQ should not be the sole instrument; read [R59] first. |
+| **PENS** (Player Experience of Need Satisfaction) [R22][R61] | in-game autonomy and competence (further subscales not verified this session) | [R22] (S-003 abstract): perceived autonomy and competence are associated with enjoyment; [R60]: PENS factor structure stable across two games (N = 447); [R73]: IEQ, Game Engagement Questionnaire and PENS show "considerable convergence" in a 270-response survey | `V-ABS` | Good theory fit with an encouragement/non-dictation design (autonomy, competence). |
+| **PXI** — Player Experience Inventory [R64] | 10 constructs × 3 items = 30 items. Functional: Ease of Control, Challenge, Progress Feedback, Goals & Rules, Audiovisual Appeal. Psychosocial: Meaning, Mastery, Immersion, Autonomy, Curiosity | Means-End-theory scale; 64 experts over two iterations; validation across several studies (summary reports 529 participants combined). Combined-data fit CFI = .956, RMSEA = .045†; composite reliability ≥ .70 for all reported constructs†; AVE ≥ .50 except Ease of Control (.462)†; configural invariance held, metric invariance did not when immediate-recall data were included†; functional consequences predicted enjoyment (b = 0.791), partly mediated by psychosocial consequences†. Authors' limits: predominantly young adult male samples; criterion validity relied on other self-report scales. | `V-FULL†` | Broad, theory-based, now with independent validation ([R66] listing) and an 11-item short form ([R65] miniPXI). Strong candidate for a post-session PX profile. |
+| **BANGS** — Basic Needs in Games Scale [R69] | satisfaction **and frustration** of autonomy, competence, relatedness (six subscales) | Five studies, 1,246 unique participants; results "supported the theorized structure" with discriminant/convergent/criterion validity and measurement invariance across single and multiple sessions; **lower reliability for autonomy frustration; relatedness satisfaction unexpectedly not correlated with relatedness frustration**. | `V-ABS` | Only instrument found that measures *frustration* as a first-class construct on the SDT needs, matches our "frustration / non-dictation" concerns and works across repeated sessions. Newest (2024) → little independent replication yet. |
+| **GUESS / GUESS-18** [R67][R68] | 9 factors: Usability/Playability, Narratives, Play Engrossment, Enjoyment, Creative Freedom, Audio Aesthetics, Personal Gratification, Social Connectivity, Visual Aesthetics | [R67]: EFA N = 629, CFA N = 729, based on >450 game titles; item count / reliabilities not obtained. [R68] 18-item short form — listing only. | [R67] `V-ABS`; [R68] `V-SNIP` | Most subscales (audio, visual, narrative, creative freedom) are irrelevant to a *coaching overlay*; low fit. |
+| **GameFlow** [R70] | enjoyment heuristics/criteria | Scholar lists the original (2005, cited by 3,969), a 2012 revisit with detailed heuristics and a 2020 "15 years" paper. **Whether it is a questionnaire or an evaluation heuristic set was not confirmed.** | `V-SNIP` | Unclear; do not cite as an instrument until read. |
+| **Game Engagement Questionnaire** [R74] | engagement (absorption, flow, presence, immersion) | Scholar listing (cited by 1,592); venue truncated "Journal of experimenta…". | `V-SNIP` | Not Game *Experience* Questionnaire — see acronym trap. |
+| **UEQ** | pragmatic/hedonic UX | used by [R07] (N = 13, authors declined significance testing) | `V-FULL` for use | Product UX, not game PX. |
+
+**Measurement-methods reviews and the objective/behavioural side**
+
+- **[R71] Mekler, Bopp, Tuch & Opwis (2014), CHI** `V-ABS`: systematic review of **87 quantitative studies** on game enjoyment; asks how enjoyment is operationalised and measured and how it relates to flow, presence, immersion. Their reading: enjoyment is the positive cognitive and affective appraisal of a game, may depend partly on need/value support, is "distinct from flow" (it can occur without challenge or cognitive involvement) and may be best seen as the *valence* of PX. *(Scholar's snippet for the same paper reports 17 studies evaluating a particular game and 15 developing/comparing assessment methods — `V-SNIP`; the two descriptions were not reconciled.)*
+- **[R72] Caroux & Pujol (IJHCI; online 28 May 2023 per the HAL/lab record, listed by Scholar as 2024)** `V-ABS`: review + meta-analysis of which **design choices affect enjoyment**. Among the design factors tested, **only the presence of background music had a significant effect on enjoyment; difficulty and control mode, although studied more often, did not.** Multiplayer features were studied less. They recommend **standardised enjoyment scales, multidimensional measures and physiological measures**. Study/participant counts and effect sizes were **not** available on the page read.
+- **[R75] Rashed, Shirmohammadi, Amer & Hefeeda (2025), ACM TOMM 21(7)** `V-ABS`: review of **player-engagement estimation** — engagement as cognitive, emotional and behavioural; a taxonomy of modalities (**physiological signals, observable behaviours, gameplay data**), ground-truth establishment and modelling methods; named challenges: representative subjective studies and reliable ground truth.
+- Further measurement leads, `V-SNIP` only: Mandryk, Inkpen & Calvert (2006) *Using psychophysiological techniques to measure user experience with entertainment technologies* (*Behaviour & Information Technology*, cited by 778) [R76]; Siqueira et al. (2023) automated PX estimation from psychophysiological data [R104]; Nacke (2015) games user research & physiological evaluation [R105]; Wiemeyer et al. (2016) *Player experience* chapter [R106]; Aung (2022) non-disruptive measurement of immersive PX, White Rose thesis [R107]; McAllister et al. (2013) game & player metrics [R108]; frustration modelling — Wolterink & Bakkes (2021) explainable prediction of player frustration [R98], Melhárt et al. (2018) model of mediating frustration [R99]; assessment reviews — Gris (2021) game-based-learning assessment measures [R100], Perttula et al. (2017) flow in GBL [R101], Schaffer & Fang (2019) digital game enjoyment review [R102] *(author list of the last not confirmed)*.
+
+**What the measurement literature supports, in one paragraph (our synthesis, not a finding).** There is no single agreed instrument: the sources we read are validation studies of different questionnaires built on different theories (needs/SDT, means-end, satisfaction factors) and two reviews ([R71], [R72]) that call for clearer operationalisation and standardised/multidimensional measurement. PENS looked structurally stable across two games ([R60]); the GEQ looked less so ([R60]); PXI and BANGS are newer, theory-grounded and report acceptable fit and reliability in their own abstracts but have less independent replication on record in what we read ([R66] is such a replication but only as a listing). Behavioural and physiological estimation exists ([R75]) but needs ground-truth subjective data to be interpretable — so questionnaires remain the primary measure for a bachelor-scale study.
+
+### 28.3 How player experience can be enhanced — what the evidence says
+
+**A. AI companions / assistance during play**
+- **[R03] LeagueBot (LoL, voice LLM, N = 33 novices, within-subjects)** `V-FULL` — already in §5.1; re-confirmed this session: cognitive challenge 4.58 vs 5.26 (p = .002, d = 0.58), performative challenge 5.50 vs 6.08 (p = .003, d = 0.56), **tension 3.61 vs 4.08 (p = .043, d = 0.37), enjoyment 5.21 vs 5.13 (p = .724, d = −0.06)**; win rate / KDA / game time n.s.; qualitative "positive feedback and encouragement" theme 48 %, companionship 39 %, anxiety relief 30 %; SUS 76.7; limits: single short session, one game. The system answered on demand; proactive speech was switched off after the pilot.
+- **[R80] Zhang, Zhao & Simeone (2026), arXiv:2609.13727** `V-ABS`: VR puzzle game with an AI companion in four modes (none / command-based / discussion-based / autonomous play), within-subjects, **N = 24**. AI assistance reduced workload; **autonomous play gave the lowest workload but substantially reduced challenge, autonomy, immersion and enjoyment**; players judged companions as tool / teammate / integrated character; four player types with different expectations. *Relevance (our reading):* help that takes over play erodes the experience — consistent with [R26] (players want control over AI support) and with Riot's "highlight, don't dictate" rule (§6.4). Different game (VR puzzle), small N.
+- **[R81] Fu, Zhang, Li & Jiang (2026), *Information Technology & People*, doi:10.1108/itp-09-2025-1365** `V-ABS`: 20 interviews + survey with **326 valid responses** on AI-powered NPCs in virtual-world games; four affordances (interactivity, emotional support, aesthetics, narrative); interactivity and emotional support drive social identification, aesthetics and narrative drive game identification; both feed **subjective well-being**. Virtual-world (non-competitive) games; survey/self-report, correlational model.
+- Leads, `V-SNIP`: Emmerich et al. (2018) *I'm glad you are on my side: How to design compelling game companions* (CHI PLAY, cited by 84) [R82]; Pretty et al. (2024) personalised NPC companion design [R109]; Khan et al. (2024) AI chatbots in gaming survey [R110]; Wei et al. (2026) F.A.C.U.L. language-based AI companions (AAAI) [R111].
+
+**B. Onboarding / tutoring**
+- [R26] Choong et al. (CHI 2025, n = 20, `V-ABS`, §5.3): players want control, choice of support level, transparency. Companion papers `V-SNIP`: Choong et al. (2024) *Using AI-supported onboarding systems in video games to improve player experience* [R86]; Czerwonka (2022) *The impact of tutorial design on the novice gaming experience* [R87]; ExInCOACH [R47] (Hua et al. 2026, *Information Fusion*, listing).
+
+**C. Difficulty adaptation (DDA)**
+- Several reviews exist, all `V-SNIP`: Zohaib (2018, *Adv. Hum.-Comput. Interact.*, cited by 457) [R83]; Mortazavi, Moradi & Vahabie (2024, *Multimed. Tools Appl.*) [R84]; Paraschos & Koulouriotis (2023, *IJHCI*) [R85]; also Seyderhelm (2021), Lopes (2022), Fisher (2025) (listing only). **We did not read what they conclude about enjoyment.** Note the counter-signal in [R72]: in a meta-analysis, game *difficulty* showed **no** significant effect on enjoyment. So "adaptive difficulty improves enjoyment" must not be asserted from this review. DDA is also not what our coach does (it changes advice, not game difficulty) — relevance is as a PX-design analogue only.
+
+**D. Need satisfaction (SDT) as the design mechanism**
+- **[R77] Peng, Lin, Pfeiffer & Winn (2012), *Media Psychology*** `V-ABS`: 2 × 2 experiment (autonomy-supportive features on/off × competence-supportive features on/off) in an exergame. Manipulated features produced the corresponding need satisfaction; both had main effects on most motivation/engagement outcomes (enjoyment, motivation for future play, effort, self-efficacy, likelihood to recommend, rating), and need satisfaction **mediated** the effects. N not on the page read. Exergame, not competitive.
+- [R22] Ryan, Rigby & Przybylski (2006): autonomy and competence associated with enjoyment (abstract level, S-003). The Australian repository record (this session) gives *Motivation and Emotion* 30(4), **pp. 347–363** (our §14 [R22] says 344–360 from Springer; discrepancy unresolved).
+- Leads `V-SNIP`: Deterding (2016) *Contextual autonomy support in video game play: a grounded theory* [R92]; Uysal (2016) SDT in digital games [R93]; Moller et al. (2026) *Competition and digital game design: a self-determination theory perspective* (*Interacting with Computers*) [R94].
+
+**E. Feedback, praise and encouragement — the evidence closest to our post-match "encouragement" component**
+- **[R79] Yoshioka, Narumi, Yang & Kuzuoka (2025), *ACM Trans. Appl. Percept.* 22(4)** `V-ABS` (Crossref abstract): losing in online competitive games can cause frustration and lower self-evaluation; a **virtual agent gave feedback after a loss**; controlled experiment, **N = 45**, three conditions — no feedback / praise of the player's good moves / praise of player *and* opponent emphasising social connection. **Both feedback conditions increased perceived competence, autonomy, intrinsic motivation and intention to play again versus no feedback.** *Caveats:* a single lab experiment, a virtual agent rather than an LLM coach, and the game used is not stated in the abstract we read.
+- **[R78] Burgers, Eden, van Engelenburg & Buningh (2015), *Computers in Human Behavior*** `V-FULL†`: online 2 (positive/negative valence) × 3 (descriptive/comparative/evaluative) between-subjects experiment, **N = 157**, a memory game with **false** feedback. Positive feedback raised perceived competence (F(1,151) = 21.66, p < .001) and autonomy (F(1,151) = 7.60, p < .01); positive feedback's effect on intrinsic motivation was mediated by competence and autonomy (direct effect negative); **38.2 %** wanted to replay immediately and **42.0 %** were willing to play in the coming week; negative feedback made *immediate* replay more likely, comparative feedback made it less likely, evaluative feedback increased willingness to play in the coming week; no main effect of feedback *type* on need satisfaction or motivation, no valence × type interaction. Authors' conclusion: negative feedback may help short-term repair of poor performance, whereas positive feedback is "more powerful in fostering long-term motivation and play." Flag: the summary noted the abstract and the body differ on whether comparative feedback reduced *future* or *immediate* play — check the PDF. Sample 69.4 % female, mean age 32; a casual memory game — generalisation to competitive LoL players is **not** shown.
+- [R03]: encouragement was valued qualitatively (48 %) and tension fell, but **enjoyment did not change**; [R37] reduced negative affect with **no** encouragement component. [R23] Hattie & Timperley: feedback type and delivery matter (abstract level).
+- Leads, `V-SNIP`: Siemens et al. (2015) *Level up! progress feedback type for intrinsic motivation* [R95]; Lyons (2015) feedback/challenge/rewards in exergames [R96]; Phillips et al. (2018) rewards and reward responsiveness [R97].
+
+**F. Social climate and toxicity (known PX driver in MOBAs)**
+- `V-SNIP` titles only: Märtens et al. (2015) *Toxicity detection in multiplayer online games* [R89]; Zsila et al. (2022, *Aggressive Behavior*) *Toxic behaviors in online multiplayer games: prevalence, perception, risk factors of victimization, and psychological consequences* [R88]; de Mesquita Neto & Becker (2018) *Relating conversational topics and toxic behavior effects in a MOBA game* [R90]; Kordyaka et al. (2023) *The cycle of toxicity…* [R91]; Kordyaka et al. (2026) *Designed for hostility?*; Sun et al. (2026) systematic review of toxic behaviour. **We read none of their findings.** *Design consequence we can state without them:* Riot's APIs expose **no chat or ping data** (`V-OFF`, §6.6, S-017), so a Match-V5-based coach can neither measure nor moderate toxicity — a post-match coach can only offer **data-grounded team context** (D-008).
+
+**G. LLM + PX analytics (not coaching):** Dutta et al. (2026) mining PX trends from game reviews with LLMs (listing, cited by 5) — already analogous to [R31]; not relevant to a player-facing coach.
+
+### 28.4 Synthesis — what this means for our study (our reasoning; **PROPOSED, not findings**)
+
+1. **What is established vs. only hypothesised.** Established in what we read: (a) AI assistance can reduce workload/challenge/tension ([R03], [R80]); (b) assistance that *takes over* reduces autonomy, challenge, immersion, enjoyment ([R80]); (c) praise/positive feedback raises perceived competence and autonomy in lab settings ([R78], [R79]); (d) need satisfaction mediates feature effects on enjoyment in an exergame ([R77]). **Not established:** that encouragement or coaching raises *enjoyment* in competitive games — [R03] found no enjoyment change after a single session; [R72]'s meta-analysis found no enjoyment effect of difficulty or control mode. The thesis should therefore register **enjoyment as a hypothesis, with tension/frustration/competence/autonomy as co-primary or secondary outcomes** (final choice: OQ-20).
+2. **Instrument set for O5 (PROPOSED).** (i) *Keep* IMI (enjoyment, tension), CORGIS and SUS — same as [R03], giving a like-for-like comparison with the only published LoL experience study. (ii) *Add exactly one* theory-based instrument that captures needs and frustration: **BANGS** (frustration is first-class; works over repeated sessions; [R69]) or **PXI/miniPXI** (broader PX profile; independent validation exists per [R66] listing) — or **GEQ** if comparability with [R37] matters more than psychometric robustness (see [R60] caution). (iii) Record **intention to play again / return behaviour** as a behavioural secondary, as [R78] and [R79] did for motivation. (iv) Pre-register which single measure is primary, to limit the multiple-comparisons problem from running 4–5 instruments.
+3. **Design mechanisms the literature points to (hypotheses to test, not claims):** support *competence* (specific, data-grounded praise of what the player did well, as in [R79]); support *autonomy* (offer choices / suggestions, never take over or dictate — [R80], [R26], and Riot's rule §6.4); pair positive framing with honest, actionable critique (positive feedback for long-term motivation vs. negative for short-term repair — [R78]); keep outputs concise ([R03] verbosity problem).
+4. **Gaps these queries leave open (stated as "not found in these 19 Scholar queries", not "does not exist"):** (G-PX1) a post-match, LLM-generated, data-grounded coaching intervention in League of Legends evaluated on validated PX instruments — the live/in-game LoL experience studies are [R03] and [R37]; the closest encouragement experiment ([R79]) is a virtual-agent lab study of unspecified game and N = 45; (G-PX2) longer-than-one-session effects (every PX study we read on LoL is single-session; [R03] itself calls for longitudinal work); (G-PX3) no instrument for *perceived coaching quality / trust* surfaced in these results (SUS covers usability only); (G-PX4) no study of **attribution-style** comments ("your team underperformed") on experience surfaced; D-008 already constrains this to data-grounded statements.
+5. **Risks to flag to the owner:** the instrument literature is unsettled (see §28.2 paragraph); most enhancement evidence comes from non-competitive or non-LoL settings; all evidence here is `V-ABS` or weaker except [R03], [R37] and the † items — **no numbers from §28 may be quoted in the thesis without re-checking against the paper.**
+
+### 28.5 Next steps for this review (not done)
+
+1. Read Law, Brühlmann & Mekler 2018 [R59] (open-access PDF/PsyArXiv) and Johnson et al. 2018 [R61]; confirm GEQ subscales and what is wrong with citation/reporting practice.
+2. Read Perrig et al. 2024 [R66] and Haider et al. 2022 [R65] (PXI independent validation; miniPXI) and decide PXI vs. BANGS vs. GEQ (OQ-20).
+3. Read GameFlow [R70] to decide whether it is usable as an instrument.
+4. Open one DDA review ([R83] or [R84]) for what it says about enjoyment, and Choong 2024/2025 [R86][R26] for the autonomy findings.
+5. Re-check † numbers ([R64], [R78]) in the PDFs; reconcile [R22] page range; find the game used in [R79].
+6. Optionally search ACM DL / Scopus with the same strings as part of O2.
+
+### 28.6 Candidate ranking for citing in the thesis background (PROPOSED)
+
+Strongest for the Background chapter right now (read at abstract or better): [R03], [R37], [R64], [R69], [R67], [R71], [R72], [R75], [R77], [R78], [R79], [R80], [R60]. Everything marked `V-SNIP` in §14 is **leads only** and may not be cited for findings.
+
+### 28.7 Scholar query log (all run 2026-10-13)
+
+m1 `player experience questionnaire validation video games` · m2 `"game experience questionnaire" GEQ validation` · m3 `"player experience inventory" PXI` · m4 `GameFlow model player enjoyment evaluation` · m5 `"intrinsic motivation inventory" video games player experience` · m6 `"player experience of need satisfaction" PENS` · m7 `"game engagement questionnaire" OR "user engagement scale" video games` · m8 `"game user experience satisfaction scale" GUESS` · m9 `measuring player experience review methods questionnaires physiological telemetry` · m10 `frustration video games measurement player experience` · m11 `systematic review player experience measurement instruments games` · e1 `dynamic difficulty adjustment player experience review` · e2 `AI companion agent enhance player experience games user study` · e3 `adaptive feedback onboarding tutorial player experience games` · e4 `toxicity social experience online multiplayer games player experience MOBA` · e5 `large language model game coaching player enjoyment` · e6 `self-determination theory video games design player motivation enjoyment` · e7 `encouragement praise positive feedback video games motivation enjoyment` · e8 `AI assistant frustration novice players competitive games` (0 results).
+**Notable e5 hits already on file:** [R03] LeagueBot, [R47] ExInCOACH, [R37] Koliçi. m5/m6/m7 were read at listing level only; IMI and PENS primary sources were not opened.
+
+---
+
+## 29. Overleaf thesis draft (S-029, 2026-10-13) — pointer
+
+The complete draft thesis text (abstract, Introduction, Background, planned Methodology, Conclusion-status, acronyms, `references.bib` keyed by registry ID) is stored verbatim in the project doc **`claude/overleaf_draft_S029.md`** (one fenced block per file) and was compile-tested locally (33 pp., no errors). **It was pushed into the live Overleaf project later the same day (S-030)**; the history of why it was first blocked is in S-029 for why and for the five flags (AI declaration, D-008/D-009 scope conflict, unverified bib items, instrument choice, CLAUDE.md sync). Before pushing: re-read the live Overleaf files (§27.6), resolve OQ-19(a) and OQ-21, keep title page / certification / dates untouched.

@@ -1,0 +1,1076 @@
+{
+ "info.endOfGameResult": [
+  "str"
+ ],
+ "info.gameCreation": [
+  "int"
+ ],
+ "info.gameDuration": [
+  "int"
+ ],
+ "info.gameEndTimestamp": [
+  "int"
+ ],
+ "info.gameId": [
+  "int"
+ ],
+ "info.gameMode": [
+  "str"
+ ],
+ "info.gameName": [
+  "str"
+ ],
+ "info.gameStartTimestamp": [
+  "int"
+ ],
+ "info.gameType": [
+  "str"
+ ],
+ "info.gameVersion": [
+  "str"
+ ],
+ "info.mapId": [
+  "int"
+ ],
+ "info.participants[]": [
+  "list"
+ ],
+ "info.participants[].PlayerBehavior.PlayerBehavior_IsHeroInCombat": [
+  "int"
+ ],
+ "info.participants[].PlayerScore0": [
+  "int"
+ ],
+ "info.participants[].PlayerScore1": [
+  "int"
+ ],
+ "info.participants[].PlayerScore10": [
+  "int"
+ ],
+ "info.participants[].PlayerScore11": [
+  "int"
+ ],
+ "info.participants[].PlayerScore2": [
+  "int"
+ ],
+ "info.participants[].PlayerScore3": [
+  "int"
+ ],
+ "info.participants[].PlayerScore4": [
+  "int"
+ ],
+ "info.participants[].PlayerScore5": [
+  "int"
+ ],
+ "info.participants[].PlayerScore6": [
+  "int"
+ ],
+ "info.participants[].PlayerScore7": [
+  "int"
+ ],
+ "info.participants[].PlayerScore8": [
+  "int"
+ ],
+ "info.participants[].PlayerScore9": [
+  "int"
+ ],
+ "info.participants[].allInPings": [
+  "int"
+ ],
+ "info.participants[].assistMePings": [
+  "int"
+ ],
+ "info.participants[].assists": [
+  "int"
+ ],
+ "info.participants[].baronKills": [
+  "int"
+ ],
+ "info.participants[].basicPings": [
+  "int"
+ ],
+ "info.participants[].causedGameEndFromIGNBSurrender": [
+  "bool"
+ ],
+ "info.participants[].challenges.12AssistStreakCount": [
+  "int"
+ ],
+ "info.participants[].challenges.HealFromMapSources": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.InfernalScalePickup": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_DefeatAatrox": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_DefeatBriar": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_DefeatMiniBosses": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_EvolveWeapon": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_Have3Passives": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_KillEnemy": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_PickupGold": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_ReachLevel50": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_Survive15Min": [
+  "int"
+ ],
+ "info.participants[].challenges.SWARM_WinWith5EvolvedWeapons": [
+  "int"
+ ],
+ "info.participants[].challenges.abilityUses": [
+  "int"
+ ],
+ "info.participants[].challenges.acesBefore15Minutes": [
+  "int"
+ ],
+ "info.participants[].challenges.alliedJungleMonsterKills": [
+  "int"
+ ],
+ "info.participants[].challenges.baronBuffGoldAdvantageOverThreshold": [
+  "int"
+ ],
+ "info.participants[].challenges.baronTakedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.blastConeOppositeOpponentCount": [
+  "int"
+ ],
+ "info.participants[].challenges.bountyGold": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.buffsStolen": [
+  "int"
+ ],
+ "info.participants[].challenges.completeSupportQuestInTime": [
+  "int"
+ ],
+ "info.participants[].challenges.controlWardTimeCoverageInRiverOrEnemyHalf": [
+  "float"
+ ],
+ "info.participants[].challenges.controlWardsPlaced": [
+  "int"
+ ],
+ "info.participants[].challenges.damagePerMinute": [
+  "float"
+ ],
+ "info.participants[].challenges.damageTakenOnTeamPercentage": [
+  "float"
+ ],
+ "info.participants[].challenges.dancedWithRiftHerald": [
+  "int"
+ ],
+ "info.participants[].challenges.deathsByEnemyChamps": [
+  "int"
+ ],
+ "info.participants[].challenges.dodgeSkillShotsSmallWindow": [
+  "int"
+ ],
+ "info.participants[].challenges.doubleAces": [
+  "int"
+ ],
+ "info.participants[].challenges.dragonTakedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.earliestBaron": [
+  "float"
+ ],
+ "info.participants[].challenges.earliestDragonTakedown": [
+  "float"
+ ],
+ "info.participants[].challenges.earlyLaningPhaseGoldExpAdvantage": [
+  "int"
+ ],
+ "info.participants[].challenges.effectiveHealAndShielding": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.elderDragonKillsWithOpposingSoul": [
+  "int"
+ ],
+ "info.participants[].challenges.elderDragonMultikills": [
+  "int"
+ ],
+ "info.participants[].challenges.enemyChampionImmobilizations": [
+  "int"
+ ],
+ "info.participants[].challenges.enemyJungleMonsterKills": [
+  "int"
+ ],
+ "info.participants[].challenges.epicMonsterKillsNearEnemyJungler": [
+  "int"
+ ],
+ "info.participants[].challenges.epicMonsterKillsWithin30SecondsOfSpawn": [
+  "int"
+ ],
+ "info.participants[].challenges.epicMonsterSteals": [
+  "int"
+ ],
+ "info.participants[].challenges.epicMonsterStolenWithoutSmite": [
+  "int"
+ ],
+ "info.participants[].challenges.fasterSupportQuestCompletion": [
+  "int"
+ ],
+ "info.participants[].challenges.fastestLegendary": [
+  "float"
+ ],
+ "info.participants[].challenges.firstTurretKilled": [
+  "int"
+ ],
+ "info.participants[].challenges.firstTurretKilledTime": [
+  "float"
+ ],
+ "info.participants[].challenges.fistBumpParticipation": [
+  "int"
+ ],
+ "info.participants[].challenges.flawlessAces": [
+  "int"
+ ],
+ "info.participants[].challenges.fullTeamTakedown": [
+  "int"
+ ],
+ "info.participants[].challenges.gameLength": [
+  "float"
+ ],
+ "info.participants[].challenges.getTakedownsInAllLanesEarlyJungleAsLaner": [
+  "int"
+ ],
+ "info.participants[].challenges.goldPerMinute": [
+  "float"
+ ],
+ "info.participants[].challenges.hadOpenNexus": [
+  "int"
+ ],
+ "info.participants[].challenges.highestChampionDamage": [
+  "int"
+ ],
+ "info.participants[].challenges.highestCrowdControlScore": [
+  "int"
+ ],
+ "info.participants[].challenges.highestWardKills": [
+  "int"
+ ],
+ "info.participants[].challenges.immobilizeAndKillWithAlly": [
+  "int"
+ ],
+ "info.participants[].challenges.initialBuffCount": [
+  "int"
+ ],
+ "info.participants[].challenges.initialCrabCount": [
+  "int"
+ ],
+ "info.participants[].challenges.jungleCsBefore10Minutes": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.junglerKillsEarlyJungle": [
+  "int"
+ ],
+ "info.participants[].challenges.junglerTakedownsNearDamagedEpicMonster": [
+  "int"
+ ],
+ "info.participants[].challenges.kTurretsDestroyedBeforePlatesFall": [
+  "int"
+ ],
+ "info.participants[].challenges.kda": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.killAfterHiddenWithAlly": [
+  "int"
+ ],
+ "info.participants[].challenges.killParticipation": [
+  "float"
+ ],
+ "info.participants[].challenges.killedChampTookFullTeamDamageSurvived": [
+  "int"
+ ],
+ "info.participants[].challenges.killingSprees": [
+  "int"
+ ],
+ "info.participants[].challenges.killsNearEnemyTurret": [
+  "int"
+ ],
+ "info.participants[].challenges.killsOnLanersEarlyJungleAsJungler": [
+  "int"
+ ],
+ "info.participants[].challenges.killsOnOtherLanesEarlyJungleAsLaner": [
+  "int"
+ ],
+ "info.participants[].challenges.killsOnRecentlyHealedByAramPack": [
+  "int"
+ ],
+ "info.participants[].challenges.killsUnderOwnTurret": [
+  "int"
+ ],
+ "info.participants[].challenges.killsWithHelpFromEpicMonster": [
+  "int"
+ ],
+ "info.participants[].challenges.knockEnemyIntoTeamAndKill": [
+  "int"
+ ],
+ "info.participants[].challenges.landSkillShotsEarlyGame": [
+  "int"
+ ],
+ "info.participants[].challenges.laneMinionsFirst10Minutes": [
+  "int"
+ ],
+ "info.participants[].challenges.laningPhaseGoldExpAdvantage": [
+  "int"
+ ],
+ "info.participants[].challenges.legendaryCount": [
+  "int"
+ ],
+ "info.participants[].challenges.legendaryItemUsed[]": [
+  "int",
+  "list"
+ ],
+ "info.participants[].challenges.lostAnInhibitor": [
+  "int"
+ ],
+ "info.participants[].challenges.maxCsAdvantageOnLaneOpponent": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.maxKillDeficit": [
+  "int"
+ ],
+ "info.participants[].challenges.maxLevelLeadLaneOpponent": [
+  "int"
+ ],
+ "info.participants[].challenges.mejaisFullStackInTime": [
+  "int"
+ ],
+ "info.participants[].challenges.moreEnemyJungleThanOpponent": [
+  "float",
+  "int"
+ ],
+ "info.participants[].challenges.multiKillOneSpell": [
+  "int"
+ ],
+ "info.participants[].challenges.multiTurretRiftHeraldCount": [
+  "int"
+ ],
+ "info.participants[].challenges.multikills": [
+  "int"
+ ],
+ "info.participants[].challenges.multikillsAfterAggressiveFlash": [
+  "int"
+ ],
+ "info.participants[].challenges.outerTurretExecutesBefore10Minutes": [
+  "int"
+ ],
+ "info.participants[].challenges.outnumberedKills": [
+  "int"
+ ],
+ "info.participants[].challenges.outnumberedNexusKill": [
+  "int"
+ ],
+ "info.participants[].challenges.perfectDragonSoulsTaken": [
+  "int"
+ ],
+ "info.participants[].challenges.perfectGame": [
+  "int"
+ ],
+ "info.participants[].challenges.pickKillWithAlly": [
+  "int"
+ ],
+ "info.participants[].challenges.playedChampSelectPosition": [
+  "int"
+ ],
+ "info.participants[].challenges.poroExplosions": [
+  "int"
+ ],
+ "info.participants[].challenges.quickCleanse": [
+  "int"
+ ],
+ "info.participants[].challenges.quickFirstTurret": [
+  "int"
+ ],
+ "info.participants[].challenges.quickSoloKills": [
+  "int"
+ ],
+ "info.participants[].challenges.riftHeraldTakedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.saveAllyFromDeath": [
+  "int"
+ ],
+ "info.participants[].challenges.scuttleCrabKills": [
+  "int"
+ ],
+ "info.participants[].challenges.shortestTimeToAceFromFirstTakedown": [
+  "float"
+ ],
+ "info.participants[].challenges.skillshotsDodged": [
+  "int"
+ ],
+ "info.participants[].challenges.skillshotsHit": [
+  "int"
+ ],
+ "info.participants[].challenges.snowballsHit": [
+  "int"
+ ],
+ "info.participants[].challenges.soloBaronKills": [
+  "int"
+ ],
+ "info.participants[].challenges.soloKills": [
+  "int"
+ ],
+ "info.participants[].challenges.soloTurretsLategame": [
+  "int"
+ ],
+ "info.participants[].challenges.stealthWardsPlaced": [
+  "int"
+ ],
+ "info.participants[].challenges.survivedSingleDigitHpCount": [
+  "int"
+ ],
+ "info.participants[].challenges.survivedThreeImmobilizesInFight": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownOnFirstTurret": [
+  "int"
+ ],
+ "info.participants[].challenges.takedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownsAfterGainingLevelAdvantage": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownsBeforeJungleMinionSpawn": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownsFirstXMinutes": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownsInAlcove": [
+  "int"
+ ],
+ "info.participants[].challenges.takedownsInEnemyFountain": [
+  "int"
+ ],
+ "info.participants[].challenges.teamBaronKills": [
+  "int"
+ ],
+ "info.participants[].challenges.teamDamagePercentage": [
+  "float"
+ ],
+ "info.participants[].challenges.teamElderDragonKills": [
+  "int"
+ ],
+ "info.participants[].challenges.teamRiftHeraldKills": [
+  "int"
+ ],
+ "info.participants[].challenges.tookLargeDamageSurvived": [
+  "int"
+ ],
+ "info.participants[].challenges.turretPlatesTaken": [
+  "int"
+ ],
+ "info.participants[].challenges.turretTakedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.turretsTakenWithRiftHerald": [
+  "int"
+ ],
+ "info.participants[].challenges.twentyMinionsIn3SecondsCount": [
+  "int"
+ ],
+ "info.participants[].challenges.twoWardsOneSweeperCount": [
+  "int"
+ ],
+ "info.participants[].challenges.unseenRecalls": [
+  "int"
+ ],
+ "info.participants[].challenges.visionScoreAdvantageLaneOpponent": [
+  "float"
+ ],
+ "info.participants[].challenges.visionScorePerMinute": [
+  "float"
+ ],
+ "info.participants[].challenges.voidMonsterKill": [
+  "int"
+ ],
+ "info.participants[].challenges.wardTakedowns": [
+  "int"
+ ],
+ "info.participants[].challenges.wardTakedownsBefore20M": [
+  "int"
+ ],
+ "info.participants[].challenges.wardsGuarded": [
+  "int"
+ ],
+ "info.participants[].champExperience": [
+  "int"
+ ],
+ "info.participants[].champLevel": [
+  "int"
+ ],
+ "info.participants[].championId": [
+  "int"
+ ],
+ "info.participants[].championName": [
+  "str"
+ ],
+ "info.participants[].championTransform": [
+  "int"
+ ],
+ "info.participants[].commandPings": [
+  "int"
+ ],
+ "info.participants[].consumablesPurchased": [
+  "int"
+ ],
+ "info.participants[].damageDealtToBuildings": [
+  "int"
+ ],
+ "info.participants[].damageDealtToEpicMonsters": [
+  "int"
+ ],
+ "info.participants[].damageDealtToObjectives": [
+  "int"
+ ],
+ "info.participants[].damageDealtToTurrets": [
+  "int"
+ ],
+ "info.participants[].damageSelfMitigated": [
+  "int"
+ ],
+ "info.participants[].dangerPings": [
+  "int"
+ ],
+ "info.participants[].deaths": [
+  "int"
+ ],
+ "info.participants[].detectorWardsPlaced": [
+  "int"
+ ],
+ "info.participants[].doubleKills": [
+  "int"
+ ],
+ "info.participants[].dragonKills": [
+  "int"
+ ],
+ "info.participants[].eligibleForProgression": [
+  "bool"
+ ],
+ "info.participants[].enemyMissingPings": [
+  "int"
+ ],
+ "info.participants[].enemyVisionPings": [
+  "int"
+ ],
+ "info.participants[].firstBloodAssist": [
+  "bool"
+ ],
+ "info.participants[].firstBloodKill": [
+  "bool"
+ ],
+ "info.participants[].firstTowerAssist": [
+  "bool"
+ ],
+ "info.participants[].firstTowerKill": [
+  "bool"
+ ],
+ "info.participants[].gameEndedInEarlySurrender": [
+  "bool"
+ ],
+ "info.participants[].gameEndedInIGNBSurrender": [
+  "bool"
+ ],
+ "info.participants[].gameEndedInSurrender": [
+  "bool"
+ ],
+ "info.participants[].getBackPings": [
+  "int"
+ ],
+ "info.participants[].goldEarned": [
+  "int"
+ ],
+ "info.participants[].goldSpent": [
+  "int"
+ ],
+ "info.participants[].holdPings": [
+  "int"
+ ],
+ "info.participants[].individualPosition": [
+  "str"
+ ],
+ "info.participants[].inhibitorKills": [
+  "int"
+ ],
+ "info.participants[].inhibitorTakedowns": [
+  "int"
+ ],
+ "info.participants[].inhibitorsLost": [
+  "int"
+ ],
+ "info.participants[].item0": [
+  "int"
+ ],
+ "info.participants[].item1": [
+  "int"
+ ],
+ "info.participants[].item2": [
+  "int"
+ ],
+ "info.participants[].item3": [
+  "int"
+ ],
+ "info.participants[].item4": [
+  "int"
+ ],
+ "info.participants[].item5": [
+  "int"
+ ],
+ "info.participants[].item6": [
+  "int"
+ ],
+ "info.participants[].itemsPurchased": [
+  "int"
+ ],
+ "info.participants[].killingSprees": [
+  "int"
+ ],
+ "info.participants[].kills": [
+  "int"
+ ],
+ "info.participants[].lane": [
+  "str"
+ ],
+ "info.participants[].largestCriticalStrike": [
+  "int"
+ ],
+ "info.participants[].largestKillingSpree": [
+  "int"
+ ],
+ "info.participants[].largestMultiKill": [
+  "int"
+ ],
+ "info.participants[].longestTimeSpentLiving": [
+  "int"
+ ],
+ "info.participants[].magicDamageDealt": [
+  "int"
+ ],
+ "info.participants[].magicDamageDealtToChampions": [
+  "int"
+ ],
+ "info.participants[].magicDamageTaken": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore0": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore1": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore10": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore11": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore2": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore3": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore4": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore5": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore6": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore7": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore8": [
+  "int"
+ ],
+ "info.participants[].missions.playerScore9": [
+  "int"
+ ],
+ "info.participants[].needVisionPings": [
+  "int"
+ ],
+ "info.participants[].neutralMinionsKilled": [
+  "int"
+ ],
+ "info.participants[].nexusKills": [
+  "int"
+ ],
+ "info.participants[].nexusLost": [
+  "int"
+ ],
+ "info.participants[].nexusTakedowns": [
+  "int"
+ ],
+ "info.participants[].objectivesStolen": [
+  "int"
+ ],
+ "info.participants[].objectivesStolenAssists": [
+  "int"
+ ],
+ "info.participants[].onMyWayPings": [
+  "int"
+ ],
+ "info.participants[].participantId": [
+  "int"
+ ],
+ "info.participants[].pentaKills": [
+  "int"
+ ],
+ "info.participants[].perks.statPerks.defense": [
+  "int"
+ ],
+ "info.participants[].perks.statPerks.flex": [
+  "int"
+ ],
+ "info.participants[].perks.statPerks.offense": [
+  "int"
+ ],
+ "info.participants[].perks.styles[]": [
+  "list"
+ ],
+ "info.participants[].perks.styles[].description": [
+  "str"
+ ],
+ "info.participants[].perks.styles[].selections[]": [
+  "list"
+ ],
+ "info.participants[].perks.styles[].selections[].perk": [
+  "int"
+ ],
+ "info.participants[].perks.styles[].selections[].var1": [
+  "int"
+ ],
+ "info.participants[].perks.styles[].selections[].var2": [
+  "int"
+ ],
+ "info.participants[].perks.styles[].selections[].var3": [
+  "int"
+ ],
+ "info.participants[].perks.styles[].style": [
+  "int"
+ ],
+ "info.participants[].physicalDamageDealt": [
+  "int"
+ ],
+ "info.participants[].physicalDamageDealtToChampions": [
+  "int"
+ ],
+ "info.participants[].physicalDamageTaken": [
+  "int"
+ ],
+ "info.participants[].placement": [
+  "int"
+ ],
+ "info.participants[].playerAugment1": [
+  "int"
+ ],
+ "info.participants[].playerAugment2": [
+  "int"
+ ],
+ "info.participants[].playerAugment3": [
+  "int"
+ ],
+ "info.participants[].playerAugment4": [
+  "int"
+ ],
+ "info.participants[].playerAugment5": [
+  "int"
+ ],
+ "info.participants[].playerAugment6": [
+  "int"
+ ],
+ "info.participants[].playerSubteamId": [
+  "int"
+ ],
+ "info.participants[].profileIcon": [
+  "int"
+ ],
+ "info.participants[].pushPings": [
+  "int"
+ ],
+ "info.participants[].puuid": [
+  "str"
+ ],
+ "info.participants[].quadraKills": [
+  "int"
+ ],
+ "info.participants[].retreatPings": [
+  "int"
+ ],
+ "info.participants[].riotIdGameName": [
+  "str"
+ ],
+ "info.participants[].riotIdTagline": [
+  "str"
+ ],
+ "info.participants[].role": [
+  "str"
+ ],
+ "info.participants[].roleBoundItem": [
+  "int"
+ ],
+ "info.participants[].sightWardsBoughtInGame": [
+  "int"
+ ],
+ "info.participants[].spell1Casts": [
+  "int"
+ ],
+ "info.participants[].spell2Casts": [
+  "int"
+ ],
+ "info.participants[].spell3Casts": [
+  "int"
+ ],
+ "info.participants[].spell4Casts": [
+  "int"
+ ],
+ "info.participants[].subteamPlacement": [
+  "int"
+ ],
+ "info.participants[].summoner1Casts": [
+  "int"
+ ],
+ "info.participants[].summoner1Id": [
+  "int"
+ ],
+ "info.participants[].summoner2Casts": [
+  "int"
+ ],
+ "info.participants[].summoner2Id": [
+  "int"
+ ],
+ "info.participants[].summonerId": [
+  "str"
+ ],
+ "info.participants[].summonerLevel": [
+  "int"
+ ],
+ "info.participants[].summonerName": [
+  "str"
+ ],
+ "info.participants[].teamEarlySurrendered": [
+  "bool"
+ ],
+ "info.participants[].teamIGNBSurrendered": [
+  "bool"
+ ],
+ "info.participants[].teamId": [
+  "int"
+ ],
+ "info.participants[].teamPosition": [
+  "str"
+ ],
+ "info.participants[].timeCCingOthers": [
+  "int"
+ ],
+ "info.participants[].timePlayed": [
+  "int"
+ ],
+ "info.participants[].totalAllyJungleMinionsKilled": [
+  "int"
+ ],
+ "info.participants[].totalDamageDealt": [
+  "int"
+ ],
+ "info.participants[].totalDamageDealtToChampions": [
+  "int"
+ ],
+ "info.participants[].totalDamageShieldedOnTeammates": [
+  "int"
+ ],
+ "info.participants[].totalDamageTaken": [
+  "int"
+ ],
+ "info.participants[].totalEnemyJungleMinionsKilled": [
+  "int"
+ ],
+ "info.participants[].totalHeal": [
+  "int"
+ ],
+ "info.participants[].totalHealsOnTeammates": [
+  "int"
+ ],
+ "info.participants[].totalMinionsKilled": [
+  "int"
+ ],
+ "info.participants[].totalTimeCCDealt": [
+  "int"
+ ],
+ "info.participants[].totalTimeSpentDead": [
+  "int"
+ ],
+ "info.participants[].totalUnitsHealed": [
+  "int"
+ ],
+ "info.participants[].tripleKills": [
+  "int"
+ ],
+ "info.participants[].trueDamageDealt": [
+  "int"
+ ],
+ "info.participants[].trueDamageDealtToChampions": [
+  "int"
+ ],
+ "info.participants[].trueDamageTaken": [
+  "int"
+ ],
+ "info.participants[].turretKills": [
+  "int"
+ ],
+ "info.participants[].turretTakedowns": [
+  "int"
+ ],
+ "info.participants[].turretsLost": [
+  "int"
+ ],
+ "info.participants[].unrealKills": [
+  "int"
+ ],
+ "info.participants[].visionClearedPings": [
+  "int"
+ ],
+ "info.participants[].visionScore": [
+  "int"
+ ],
+ "info.participants[].visionWardsBoughtInGame": [
+  "int"
+ ],
+ "info.participants[].wardsKilled": [
+  "int"
+ ],
+ "info.participants[].wardsPlaced": [
+  "int"
+ ],
+ "info.participants[].wasPremadeWithIGNBGameEndCauser": [
+  "bool"
+ ],
+ "info.participants[].wasPremadeWithSevereTransgressor": [
+  "bool"
+ ],
+ "info.participants[].wasSevereTransgressor": [
+  "bool"
+ ],
+ "info.participants[].win": [
+  "bool"
+ ],
+ "info.platformId": [
+  "str"
+ ],
+ "info.queueId": [
+  "int"
+ ],
+ "info.teams[]": [
+  "list"
+ ],
+ "info.teams[].bans[]": [
+  "list"
+ ],
+ "info.teams[].bans[].championId": [
+  "int"
+ ],
+ "info.teams[].bans[].pickTurn": [
+  "int"
+ ],
+ "info.teams[].feats.EPIC_MONSTER_KILL.featState": [
+  "int"
+ ],
+ "info.teams[].feats.FIRST_BLOOD.featState": [
+  "int"
+ ],
+ "info.teams[].feats.FIRST_TURRET.featState": [
+  "int"
+ ],
+ "info.teams[].objectives.atakhan.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.atakhan.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.baron.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.baron.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.champion.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.champion.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.dragon.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.dragon.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.horde.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.horde.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.inhibitor.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.inhibitor.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.riftHerald.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.riftHerald.kills": [
+  "int"
+ ],
+ "info.teams[].objectives.tower.first": [
+  "bool"
+ ],
+ "info.teams[].objectives.tower.kills": [
+  "int"
+ ],
+ "info.teams[].teamId": [
+  "int"
+ ],
+ "info.teams[].win": [
+  "bool"
+ ],
+ "info.tournamentCode": [
+  "str"
+ ],
+ "metadata.dataVersion": [
+  "str"
+ ],
+ "metadata.matchId": [
+  "str"
+ ],
+ "metadata.participants[]": [
+  "list",
+  "str"
+ ]
+}

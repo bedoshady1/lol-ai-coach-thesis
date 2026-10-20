@@ -1,0 +1,12 @@
+﻿# Machine-specific / private / large: never commit
+.riot_key
+dataset/
+probe_output/raw/
+demo/live_cache/
+demo/ddragon/
+demo/__pycache__/
+**/__pycache__/
+research/llm_eval/
+*.out
+*.err
+demo/facts.json
