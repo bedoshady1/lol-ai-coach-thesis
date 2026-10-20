@@ -42,20 +42,27 @@ def seed_puuid():
 
 
 def saved_games():
+    """Offline games. Both sources are optional: on a machine without the probe files or the dataset this just returns fewer (or no) games."""
     out = []
-    for mid, _ in ORIGINALS:
-        m = load(RAW / f"{mid}_match.json")
-        me = next(p for p in m["info"]["participants"] if p["puuid"] == seed_puuid())
-        out.append({"source": "original", "match_id": mid, "puuid": me["puuid"], "champion": me["championName"], "role": me["teamPosition"], "won": me["win"],
-                    "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{me['kills']}/{me['deaths']}/{me['assists']}"})
-    db = sqlite3.connect(f"file:{DS / 'state.db'}?mode=ro", uri=True)
-    ids = [r[0] for r in db.execute("select match_id from matches where status='done'")]
-    rng = random.Random(2026)
-    for mid in rng.sample(ids, 12):
-        m = json.loads(gzip.open(DS / "raw" / f"{mid}.match.json.gz").read())
-        p = rng.choice(m["info"]["participants"])
-        out.append({"source": "dataset", "match_id": mid, "puuid": p["puuid"], "champion": p["championName"], "role": p["teamPosition"], "won": p["win"],
-                    "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{p['kills']}/{p['deaths']}/{p['assists']}"})
+    try:
+        for mid, _ in ORIGINALS:
+            m = load(RAW / f"{mid}_match.json")
+            me = next(p for p in m["info"]["participants"] if p["puuid"] == seed_puuid())
+            out.append({"source": "original", "match_id": mid, "puuid": me["puuid"], "champion": me["championName"], "role": me["teamPosition"], "won": me["win"],
+                        "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{me['kills']}/{me['deaths']}/{me['assists']}"})
+    except (OSError, StopIteration, KeyError):
+        pass
+    try:
+        db = sqlite3.connect(f"file:{DS / 'state.db'}?mode=ro", uri=True)
+        ids = [r[0] for r in db.execute("select match_id from matches where status='done'")]
+        rng = random.Random(2026)
+        for mid in rng.sample(ids, 12):
+            m = json.loads(gzip.open(DS / "raw" / f"{mid}.match.json.gz").read())
+            p = rng.choice(m["info"]["participants"])
+            out.append({"source": "dataset", "match_id": mid, "puuid": p["puuid"], "champion": p["championName"], "role": p["teamPosition"], "won": p["win"],
+                        "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{p['kills']}/{p['deaths']}/{p['assists']}"})
+    except (OSError, sqlite3.Error, ValueError):
+        pass
     return out
 
 
@@ -155,7 +162,7 @@ async function init(){
   const m=await j("/api/models"); const sel=$("#model");
   sel.innerHTML=(m.models.length?m.models.map(x=>`<option>${x}</option>`).join(""):"")+`<option value="">No AI model (rule-based report only)</option>`;
   $("#modelnote").textContent=m.models.length?"Runs locally via Ollama. Nothing is sent to the internet.":"No local model found. Start Ollama and pull a model to enable the AI text.";
-  const s=await j("/api/saved"); $("#saved").innerHTML=s.games.map(row).join("");
+  const s=await j("/api/saved"); $("#saved").innerHTML=s.games.length?s.games.map(row).join(""):"<p class=mut>No saved games on this computer. Use the Riot ID lookup above (needs internet and a Riot key in .riot_key), or open the ready-made pages in the examples folder.</p>";
 }
 document.addEventListener("click",async e=>{
   const b=e.target.closest("button[data-g]"); if(!b||busy) return;
