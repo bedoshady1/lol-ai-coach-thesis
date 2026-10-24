@@ -9,6 +9,7 @@
 **→ Player-experience literature (how PX is measured / enhanced, instrument candidates, gaps): §28 (S-028).** Treat every `V-SNIP` entry among [R59]–[R111] as a lead only.
 **→ Building the rulebook / champion picks / fine-tuned coach? Read `docs/superpowers/specs/2026-10-20-rulebook-picks-finetune-design.md` first** (decisions D-011–D-016, S-040). Dataset, Ollama and Qwen3-8B live on the owner's Windows PC, not on the Mac clone. **Note (S-041): the spec predates the 200-match/Option C results; see OQ-23 before acting on D-011.**
 **→ Vision layer (D-010, committed, nothing built)? Read `research/vision_and_rulebook_review_2026-10-22.md` and S-037–S-039.** Slide-building session? Read `DEFENCE_PRESENTATION_BRIEF.md`.
+**→ Resuming on the PC after the Mac session? Read `NEXT_STEPS.md` first** (handoff written at the end of S-042: what to pull, what expires, task order, open owner decisions, next free IDs).
 **→ Building or running the vision proof? Read `EXECUTION_VLM_PLAN.md`** (Part 1 = approved design, decisions V1–V6 / D-017; Part 2 = 18 implementation tasks with code and tests; Results log at the top of Part 2). Recording needs the owner's PC with League; 16.21 replays stop working when 16.22 arrives.
 **→ New/resuming session: read §24 first**, then §23 for the research-pool summary behind it. §1–§22 are the full session-by-session research trail that supports both; do not delete or skip them.
 
@@ -714,6 +715,7 @@ Built via pandoc markdown→docx (not docx-js, since the content is prose/headin
 **Plan check (`V-OBS`, scratch copy only, no installs):** all pure-Python files were extracted from the plan and their tests run under Python 3.9: **69/69 passed** across 12 modules; one bug found this way (parameter-name clash in `run_questions.ask_fight`) and fixed in the plan. OpenCV modules (frames, align, hud, minimap, redact) only compile-checked.
 **Two simplifications made while writing Part 2 and written back into Part 1 (owner to note):** the HUD reader does not detect recasts/charges that leave the icon bright (counts against cast recall); the minimap reader is measured against the timeline but its positions are not fed to the VLM as text in this proof (follow-up).
 **Not done:** any code in the repo, any install, any recording or model run. Next actions are in Part 1 "Order of work": owner downloads 3–4 more 16.21 replays before the next patch; then Tasks 1–5 (G1) on the PC.
+**S-042 addendum (same day):** the owner first asked to undo everything, then interrupted with "stop"; nothing was undone. Owner then asked for a handoff file so the PC session can continue: `NEXT_STEPS.md` written (pull, replay deadline, task order, open owner decisions, next free IDs S-043 / D-018 / OQ-24 / [R148] / [S59]) and pushed.
 
 ---
 
@@ -1288,6 +1290,7 @@ At the end of each session append to §4 (Session log): date, tasks, actions, re
 - **Overleaf thesis project** — https://www.overleaf.com/project/6aae8a940840f40b3eb09e09 (`[Template] Bachelor Thesis (3)`). **Fully scanned S-027 — file map, verbatim source snapshot, placeholders, quirks and editing method are in §27.** It is the empty GIU thesis template with the title-page fields filled in; it holds no thesis content yet. *(Earlier note, S-015/S-016, kept for the record: the owner's thesis write-up was not accessible from those sessions (OQ-16, now resolved) — no link or export has been shared yet. **S-016 finding: confirmed drifted from the proposal docx** — still has the pre-S-009 16-week timeline and the pre-S-015 G3/G4 wording, and only 10 of its own cited references are visibly printed in what the owner pasted. See S-016 and `Overleaf_Update_Package.txt`. The drifted text came from the owner's paste, not from this template project, which contains no proposal content — §27.1.)*
 - `Literature_Review_LoL_AI_Coaching.docx` — standalone 24-paper (+6 title-only) literature review, themed A–F, verification-level tagged throughout, produced S-016. Not the formal O2 systematic review (still owed) — a structured synthesis of the strongest candidates from the 58-reference pool.
 - `Overleaf_Update_Package.txt` — plain-prose export of the current (12-week, D-005-reframed, 21-ref) proposal content, formatted to match what the owner pasted, for manual paste-over into Overleaf; produced S-016 as a workaround for OQ-16.
+- `NEXT_STEPS.md` — S-042 handoff for the PC session (what to pull, replay deadline, task order, open decisions, next free IDs).
 - `EXECUTION_VLM_PLAN.md` — S-042: approved design (Part 1) and 18-task implementation plan with code and tests (Part 2) for the measured vision-layer proof; Results log at the top of Part 2 is filled in only during execution.
 
 ---
