@@ -9,3 +9,7 @@ demo/__pycache__/
 *.out
 *.err
 demo/facts.json
+
+# Vision proof (EXECUTION_VLM_PLAN.md): clips, frames, raw files, hosted-model key
+vision_data/
+.gemini_key
