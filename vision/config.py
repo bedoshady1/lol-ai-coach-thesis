@@ -23,6 +23,7 @@ MAP_MAX = 14870         # same as demo/analyze.py PARAMS["map_max"]
 # Recording
 RECORD_FPS = 30
 RECORD_W, RECORD_H = 1920, 1080
+RECORD_OVERSHOOT = 3.0   # G1: the client stops at its own clock; video covers only ~45% of the requested window (PROPOSED fix)
 
 # Sections 3 and 5: matching tolerances (PROPOSED)
 DEATH_TOL_S = 2.0

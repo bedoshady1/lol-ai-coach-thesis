@@ -41,21 +41,79 @@ def select_value(match, pid, fields):
     return p["championName"] if fields["values"]["select_by"] == "champion" else p["riotIdGameName"]
 
 
-def record_window(fields, start_s, end_s, out_path, select_value, call=replay_api.call, poll_s=1.0, timeout_s=None):
+def video_seconds(path):
+    """Seconds of video in a clip (frames decoded / fps). Needs OpenCV."""
+    import cv2
+    cap = cv2.VideoCapture(str(path))
+    fps = cap.get(cv2.CAP_PROP_FPS) or float(config.RECORD_FPS)
+    n = 0
+    while cap.read()[0]:
+        n += 1
+    cap.release()
+    return n / fps
+
+
+def wait_for_seek(fields, call, poll_s, timeout_s=60.0):
+    """Returns the replay length in seconds (or None). G1 finding: a recording started while the client is still
+    seeking stalls and produces no file."""
+    P = fields["playback"]
+    deadline = time.time() + timeout_s
+    while True:
+        got = call("GET", "/replay/playback") or {}
+        if not got.get(P["seeking"] if "seeking" in P else "seeking"):
+            return got.get(P["length"])
+        if time.time() > deadline:
+            raise TimeoutError("the replay kept seeking")
+        time.sleep(poll_s)
+
+
+def record_window(fields, start_s, end_s, out_path, select_value, call=replay_api.call, poll_s=1.0, timeout_s=None,
+                  start_timeout_s=60.0, video_seconds=video_seconds, overshoot=config.RECORD_OVERSHOOT, max_tries=3):
+    """Records [start_s, end_s] so that the clip's time 0 is game time start_s and it is at least end_s - start_s long.
+
+    G1 finding (V-OBS, 2026-10-26): the client ends a recording at its own clock, which runs ahead of the video, so a
+    request for N seconds yields only about N/2 seconds of video (ratios 1.9-2.5 seen). The request is therefore
+    stretched by 'overshoot', the real video length is measured, and the recording is repeated with a longer request
+    if the clip is still too short. Frames after end_s are harmless and are ignored when extracting.
+    """
     out_path = pathlib.Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    t0 = time.time()
+    needed = end_s - start_s
+    off = fields["values"]["time_offset_s"]
     call("POST", "/replay/render", render_body(fields, select_value))
     call("POST", "/replay/playback", playback_body(fields, start_s))
+    length = wait_for_seek(fields, call, poll_s)
+    for attempt in range(max_tries):
+        req_end = start_s + needed * overshoot * (1.5 ** attempt)
+        if length:
+            req_end = min(req_end, length - off)
+        if out_path.exists():
+            out_path.unlink()
+        _record_once(fields, start_s, req_end, out_path, call, poll_s, timeout_s, start_timeout_s)
+        got = video_seconds(out_path)
+        if got >= needed:
+            return out_path
+    raise RuntimeError(f"{out_path.name}: after {max_tries} tries the clip has {got:.1f}s of video, {needed:.1f}s needed")
+
+
+def _record_once(fields, start_s, end_s, out_path, call, poll_s, timeout_s, start_timeout_s):
+    t0 = time.time()
     call("POST", "/replay/recording", recording_body(fields, start_s, end_s, out_path))
     flag = fields["recording"]["recording"]
     deadline = time.time() + (timeout_s or (end_s - start_s) * 6 + 60)
+    start_deadline = time.time() + start_timeout_s
+    started = False   # the client seeks first and can report 'not recording' until the recording really begins (G1, observed)
     while True:
         if time.time() > deadline:
             raise TimeoutError(f"recording of {out_path.name} did not finish in time")
         time.sleep(poll_s)
-        if not (call("GET", "/replay/recording") or {}).get(flag):
+        busy = (call("GET", "/replay/recording") or {}).get(flag)
+        if busy:
+            started = True
+        elif started:
             break
+        elif time.time() > start_deadline:
+            raise TimeoutError(f"recording of {out_path.name} never started")
     if not out_path.exists():   # the client may choose its own file name in that folder
         fresh = [p for p in out_path.parent.iterdir() if p.is_file() and p.stat().st_mtime >= t0 - 1]
         if not fresh:

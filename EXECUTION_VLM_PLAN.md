@@ -307,13 +307,13 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 
 | Check | Result | Date / commit |
 |---|---|---|
-| G1: spec file read; field names corrected in `replay_fields.json` | | |
-| G1: codec, file extension, whether `path` is a file or a folder | | |
-| G1: what `selectionName` expects (champion or Riot game name) | | |
-| G1: fog-of-war option (exists? values?) and name plates (can they be hidden?) | | |
-| G1: kill feed and announcements hidden in the test clip | | |
-| G1: time offset between timeline and replay (s) | | |
-| E1: clip size (MB per minute at 1080p30) | | |
+| G1: spec file read; field names corrected in `replay_fields.json` | Spec read from `/swagger/v3/openapi.json`. **All mapped names exist unchanged**: render (6 of 70+ fields used), playback (`time`, `paused`, `length`, `speed`, plus `seeking`), recording (11). No corrections needed. `V-OBS` | 2026-10-26 |
+| G1: codec, file extension, whether `path` is a file or a folder | Codec enum `webm`, `png`, `pngAndDepth`; `webm` used. `path` as a **file path works** (clip written exactly there; a `.tmp` file grows while recording). `V-OBS` | 2026-10-26 |
+| G1: what `selectionName` expects (champion or Riot game name) | Champion name (`Kayn`) worked: the camera followed the owner's champion in the clip. `GET /replay/render` still reads `selectionName` back as empty, so judge by the picture, not by the readback. `V-OBS` | 2026-10-26 |
+| G1: fog-of-war option (exists? values?) and name plates (can they be hidden?) | `fogOfWar` is a **boolean** only (default true); no per-team value, so `values.fog` stays `null`. The client's own on-screen dropdown (bottom left) was on "All": enemies the player could not see are visible in the clip, so "judged only on what the player could see" needs a manual step: the owner selects the player's team in that dropdown before recording (not tested yet). Player names are shown in the side panels (`interfaceFrames`) and above champions (`healthBarChampions`): they must be blurred before any hosted upload (Task 8). `V-OBS` | 2026-10-26 |
+| G1: kill feed and announcements hidden in the test clip | Yes: kill feed, announcements and chat are absent in the clip frames. `V-OBS` | 2026-10-26 |
+| G1: time offset between timeline and replay (s) | **About 0 s** (clip time 19.6 s showed game clock 03:15 = 195 s, expected 195.6; clip 21.8 s showed 03:17). The owner's champion died at timeline 196.634 s: the death timer appears and the score goes 4-1 to 5-1 between those frames. One death checked, to the clock's 1 s resolution; the full 3-kill check is Task 5. Game confirmed as `EUN1_4019803525` by the kill count at 176 s (4-1) and replay length 1,775 s vs match 1,769 s. `V-OBS` | 2026-10-26 |
+| E1: clip size (MB per minute at 1080p30) | One clip: 29.2 MB for 37.5 s of video = **about 47 MB per minute** (webm, 1080p, 30 fps). Earlier clips 4.2 MB / 5.3 s and 15.6 MB / 20 s (= 47 and 47 MB/min). 18 fights of about 30 s per game would be roughly 0.4 GB per game. `V-OBS`, `V-CALC` | 2026-10-26 |
 | G2: cooldowns visible on the replay HUD; `casts_from` | | |
 | G2: cast detection on a known cast in the test clip | | |
 | Minimap check: found rate, median error (map units) | | |
