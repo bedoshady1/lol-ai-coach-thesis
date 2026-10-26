@@ -1,0 +1,26 @@
+{
+  "_note": "Expected Replay API field names (unverified until G1). Task 3 step 6 compares them with the client's GET responses and corrects any that differ. 'values' holds decisions made in G1.",
+  "render": {
+    "camera_attached": "cameraAttached",
+    "selection_name": "selectionName",
+    "fog_of_war": "fogOfWar",
+    "kill_callouts": "interfaceKillCallouts",
+    "announcements": "interfaceAnnounce",
+    "chat": "interfaceChat"
+  },
+  "playback": {"time": "time", "paused": "paused", "length": "length", "speed": "speed"},
+  "recording": {
+    "recording": "recording", "codec": "codec", "start": "startTime", "end": "endTime",
+    "fps": "framesPerSecond", "width": "width", "height": "height", "path": "path",
+    "lossless": "lossless", "enforce_fps": "enforceFrameRate", "speed": "replaySpeed"
+  },
+  "values": {
+    "codec": "webm",
+    "extension": "webm",
+    "path_is_folder": false,
+    "select_by": "champion",
+    "fog": null,
+    "time_offset_s": 0.0,
+    "team_colors": {"100": "blue", "200": "red"}
+  }
+}
