@@ -1,0 +1,474 @@
+{
+  "match_id": "EUN1_4019509094",
+  "patch": "16.21",
+  "duration_s": 1615,
+  "roster": {
+    "player": "Kayn",
+    "player_team": "100",
+    "teams": {
+      "100": [
+        "Elise",
+        "Kayn",
+        "Zed",
+        "Jinx",
+        "Seraphine"
+      ],
+      "200": [
+        "Naafiri",
+        "Teemo",
+        "Lissandra",
+        "Vayne",
+        "Blitzcrank"
+      ]
+    }
+  },
+  "fights": [
+    {
+      "fight_id": "EUN1_4019509094_F01",
+      "start_s": 212.042,
+      "end_s": 247.095,
+      "anchors": [
+        {
+          "t_s": 232.042,
+          "type": "kill",
+          "victim": "Vayne",
+          "killer": "Kayn",
+          "assists": [
+            "Jinx"
+          ],
+          "position": [
+            11930,
+            3618
+          ]
+        },
+        {
+          "t_s": 242.095,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Blitzcrank",
+            "Vayne"
+          ],
+          "position": [
+            12032,
+            2237
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F02",
+      "start_s": 406.409,
+      "end_s": 431.409,
+      "anchors": [
+        {
+          "t_s": 426.409,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Vayne"
+          ],
+          "position": [
+            11444,
+            1218
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F03",
+      "start_s": 455.352,
+      "end_s": 480.352,
+      "anchors": [
+        {
+          "t_s": 475.352,
+          "type": "objective",
+          "monster": "EARTH_DRAGON",
+          "killer_team": "200",
+          "position": [
+            10151,
+            4745
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F04",
+      "start_s": 558.456,
+      "end_s": 583.456,
+      "anchors": [
+        {
+          "t_s": 578.456,
+          "type": "objective",
+          "monster": "HORDE",
+          "killer_team": "100",
+          "position": [
+            4790,
+            10182
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F05",
+      "start_s": 602.879,
+      "end_s": 627.879,
+      "anchors": [
+        {
+          "t_s": 622.879,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Naafiri"
+          ],
+          "position": [
+            1730,
+            9938
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F06",
+      "start_s": 669.212,
+      "end_s": 708.581,
+      "anchors": [
+        {
+          "t_s": 689.212,
+          "type": "kill",
+          "victim": "Vayne",
+          "killer": "Kayn",
+          "assists": [],
+          "position": [
+            12060,
+            1388
+          ]
+        },
+        {
+          "t_s": 697.595,
+          "type": "kill",
+          "victim": "Blitzcrank",
+          "killer": "Jinx",
+          "assists": [
+            "Kayn",
+            "Seraphine"
+          ],
+          "position": [
+            11699,
+            3083
+          ]
+        },
+        {
+          "t_s": 703.581,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Blitzcrank",
+            "Vayne"
+          ],
+          "position": [
+            11955,
+            4294
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F07",
+      "start_s": 800.918,
+      "end_s": 825.918,
+      "anchors": [
+        {
+          "t_s": 820.918,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Vayne",
+          "assists": [
+            "Blitzcrank",
+            "Lissandra",
+            "Teemo"
+          ],
+          "position": [
+            6248,
+            6610
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F08",
+      "start_s": 916.347,
+      "end_s": 941.347,
+      "anchors": [
+        {
+          "t_s": 936.347,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Lissandra",
+          "assists": [],
+          "position": [
+            7627,
+            2708
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F09",
+      "start_s": 1021.2919999999999,
+      "end_s": 1046.292,
+      "anchors": [
+        {
+          "t_s": 1041.292,
+          "type": "kill",
+          "victim": "Blitzcrank",
+          "killer": "Kayn",
+          "assists": [],
+          "position": [
+            10637,
+            1511
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F10",
+      "start_s": 1045.475,
+      "end_s": 1070.475,
+      "anchors": [
+        {
+          "t_s": 1065.475,
+          "type": "kill",
+          "victim": "Vayne",
+          "killer": "Kayn",
+          "assists": [
+            "Jinx"
+          ],
+          "position": [
+            12430,
+            2472
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F11",
+      "start_s": 1119.691,
+      "end_s": 1144.691,
+      "anchors": [
+        {
+          "t_s": 1139.691,
+          "type": "kill",
+          "victim": "Lissandra",
+          "killer": "Kayn",
+          "assists": [
+            "Zed"
+          ],
+          "position": [
+            2298,
+            7427
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F12",
+      "start_s": 1135.066,
+      "end_s": 1161.102,
+      "anchors": [
+        {
+          "t_s": 1155.066,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Naafiri",
+          "assists": [
+            "Teemo"
+          ],
+          "position": [
+            3282,
+            7129
+          ]
+        },
+        {
+          "t_s": 1156.102,
+          "type": "kill",
+          "victim": "Naafiri",
+          "killer": "Zed",
+          "assists": [
+            "Elise",
+            "Kayn"
+          ],
+          "position": [
+            3280,
+            6991
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F13",
+      "start_s": 1192.421,
+      "end_s": 1217.421,
+      "anchors": [
+        {
+          "t_s": 1212.421,
+          "type": "kill",
+          "victim": "Blitzcrank",
+          "killer": "Kayn",
+          "assists": [
+            "Zed"
+          ],
+          "position": [
+            9373,
+            2043
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F14",
+      "start_s": 1208.468,
+      "end_s": 1234.503,
+      "anchors": [
+        {
+          "t_s": 1228.468,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Naafiri",
+          "assists": [
+            "Blitzcrank"
+          ],
+          "position": [
+            8127,
+            1586
+          ]
+        },
+        {
+          "t_s": 1229.503,
+          "type": "kill",
+          "victim": "Naafiri",
+          "killer": "Zed",
+          "assists": [
+            "Kayn"
+          ],
+          "position": [
+            9124,
+            1059
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F15",
+      "start_s": 1348.009,
+      "end_s": 1373.009,
+      "anchors": [
+        {
+          "t_s": 1368.009,
+          "type": "kill",
+          "victim": "Lissandra",
+          "killer": "Zed",
+          "assists": [
+            "Elise",
+            "Kayn"
+          ],
+          "position": [
+            6202,
+            10431
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F16",
+      "start_s": 1371.854,
+      "end_s": 1408.162,
+      "anchors": [
+        {
+          "t_s": 1391.854,
+          "type": "kill",
+          "victim": "Naafiri",
+          "killer": "Zed",
+          "assists": [
+            "Kayn"
+          ],
+          "position": [
+            3489,
+            1651
+          ]
+        },
+        {
+          "t_s": 1403.162,
+          "type": "kill",
+          "victim": "Blitzcrank",
+          "killer": "Kayn",
+          "assists": [
+            "Zed"
+          ],
+          "position": [
+            7124,
+            3654
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F17",
+      "start_s": 1441.658,
+      "end_s": 1471.903,
+      "anchors": [
+        {
+          "t_s": 1461.658,
+          "type": "kill",
+          "victim": "Teemo",
+          "killer": "Kayn",
+          "assists": [],
+          "position": [
+            10076,
+            5995
+          ]
+        },
+        {
+          "t_s": 1466.903,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Blitzcrank",
+            "Vayne"
+          ],
+          "position": [
+            10204,
+            6251
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019509094_F18",
+      "start_s": 1547.516,
+      "end_s": 1572.516,
+      "anchors": [
+        {
+          "t_s": 1567.516,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Teemo",
+          "assists": [
+            "Blitzcrank",
+            "Lissandra",
+            "Vayne"
+          ],
+          "position": [
+            5409,
+            3405
+          ]
+        }
+      ]
+    }
+  ]
+}

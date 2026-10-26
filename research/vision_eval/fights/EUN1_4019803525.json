@@ -1,0 +1,470 @@
+{
+  "match_id": "EUN1_4019803525",
+  "patch": "16.21",
+  "duration_s": 1769,
+  "roster": {
+    "player": "Kayn",
+    "player_team": "200",
+    "teams": {
+      "100": [
+        "Sett",
+        "Gwen",
+        "Leblanc",
+        "MissFortune",
+        "Zyra"
+      ],
+      "200": [
+        "Mordekaiser",
+        "Kayn",
+        "Sylas",
+        "Kaisa",
+        "Neeko"
+      ]
+    }
+  },
+  "fights": [
+    {
+      "fight_id": "EUN1_4019803525_F01",
+      "start_s": 176.634,
+      "end_s": 201.634,
+      "anchors": [
+        {
+          "t_s": 196.634,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Sett",
+          "assists": [],
+          "position": [
+            7352,
+            13956
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F02",
+      "start_s": 444.057,
+      "end_s": 494.703,
+      "anchors": [
+        {
+          "t_s": 464.057,
+          "type": "kill",
+          "victim": "Gwen",
+          "killer": "Neeko",
+          "assists": [
+            "Kayn"
+          ],
+          "position": [
+            9617,
+            4218
+          ]
+        },
+        {
+          "t_s": 477.66,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Zyra",
+          "assists": [
+            "MissFortune"
+          ],
+          "position": [
+            10242,
+            5287
+          ]
+        },
+        {
+          "t_s": 484.258,
+          "type": "kill",
+          "victim": "MissFortune",
+          "killer": "Sylas",
+          "assists": [
+            "Kayn",
+            "Neeko"
+          ],
+          "position": [
+            10315,
+            5277
+          ]
+        },
+        {
+          "t_s": 489.703,
+          "type": "objective",
+          "monster": "WATER_DRAGON",
+          "killer_team": "200",
+          "position": [
+            9993,
+            4834
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F03",
+      "start_s": 539.704,
+      "end_s": 564.704,
+      "anchors": [
+        {
+          "t_s": 559.704,
+          "type": "objective",
+          "monster": "HORDE",
+          "killer_team": "100",
+          "position": [
+            4857,
+            9841
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F04",
+      "start_s": 565.188,
+      "end_s": 596.401,
+      "anchors": [
+        {
+          "t_s": 585.188,
+          "type": "kill",
+          "victim": "Sett",
+          "killer": "Kayn",
+          "assists": [
+            "Mordekaiser"
+          ],
+          "position": [
+            4341,
+            9695
+          ]
+        },
+        {
+          "t_s": 591.401,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Leblanc",
+          "assists": [
+            "Gwen",
+            "Sett"
+          ],
+          "position": [
+            4892,
+            9437
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F05",
+      "start_s": 587.751,
+      "end_s": 617.6,
+      "anchors": [
+        {
+          "t_s": 607.751,
+          "type": "objective",
+          "monster": "HORDE",
+          "killer_team": "100",
+          "position": [
+            5210,
+            10424
+          ]
+        },
+        {
+          "t_s": 612.6,
+          "type": "objective",
+          "monster": "HORDE",
+          "killer_team": "100",
+          "position": [
+            4842,
+            10638
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F06",
+      "start_s": 670.436,
+      "end_s": 709.79,
+      "anchors": [
+        {
+          "t_s": 690.436,
+          "type": "kill",
+          "victim": "Leblanc",
+          "killer": "Kayn",
+          "assists": [
+            "Neeko"
+          ],
+          "position": [
+            11137,
+            4116
+          ]
+        },
+        {
+          "t_s": 691.592,
+          "type": "kill",
+          "victim": "Zyra",
+          "killer": "Kayn",
+          "assists": [
+            "Neeko"
+          ],
+          "position": [
+            11359,
+            3440
+          ]
+        },
+        {
+          "t_s": 691.592,
+          "type": "kill",
+          "victim": "MissFortune",
+          "killer": "Kayn",
+          "assists": [
+            "Neeko"
+          ],
+          "position": [
+            11487,
+            3253
+          ]
+        },
+        {
+          "t_s": 704.79,
+          "type": "kill",
+          "victim": "Gwen",
+          "killer": "Kayn",
+          "assists": [],
+          "position": [
+            10793,
+            885
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F07",
+      "start_s": 845.349,
+      "end_s": 870.349,
+      "anchors": [
+        {
+          "t_s": 865.349,
+          "type": "kill",
+          "victim": "Zyra",
+          "killer": "Kaisa",
+          "assists": [
+            "Kayn"
+          ],
+          "position": [
+            13697,
+            3348
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F08",
+      "start_s": 900.771,
+      "end_s": 935.943,
+      "anchors": [
+        {
+          "t_s": 920.771,
+          "type": "kill",
+          "victim": "Zyra",
+          "killer": "Kayn",
+          "assists": [
+            "Kaisa",
+            "Neeko"
+          ],
+          "position": [
+            8033,
+            1798
+          ]
+        },
+        {
+          "t_s": 930.943,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "MissFortune",
+          "assists": [
+            "Gwen",
+            "Zyra"
+          ],
+          "position": [
+            9403,
+            2142
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F09",
+      "start_s": 987.898,
+      "end_s": 1036.492,
+      "anchors": [
+        {
+          "t_s": 1007.898,
+          "type": "objective",
+          "monster": "RIFTHERALD",
+          "killer_team": "200",
+          "position": [
+            4836,
+            9920
+          ]
+        },
+        {
+          "t_s": 1016.598,
+          "type": "kill",
+          "victim": "Gwen",
+          "killer": "Kayn",
+          "assists": [
+            "Mordekaiser"
+          ],
+          "position": [
+            4950,
+            9312
+          ]
+        },
+        {
+          "t_s": 1031.492,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Leblanc",
+          "assists": [
+            "Sett"
+          ],
+          "position": [
+            4420,
+            10265
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F10",
+      "start_s": 1063.206,
+      "end_s": 1088.206,
+      "anchors": [
+        {
+          "t_s": 1083.206,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Leblanc",
+          "assists": [],
+          "position": [
+            10195,
+            9005
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F11",
+      "start_s": 1173.784,
+      "end_s": 1198.784,
+      "anchors": [
+        {
+          "t_s": 1193.784,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Leblanc",
+          "assists": [],
+          "position": [
+            11210,
+            11652
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F12",
+      "start_s": 1339.999,
+      "end_s": 1364.999,
+      "anchors": [
+        {
+          "t_s": 1359.999,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Sett",
+          "assists": [
+            "Gwen",
+            "MissFortune",
+            "Zyra"
+          ],
+          "position": [
+            13576,
+            8512
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F13",
+      "start_s": 1460.209,
+      "end_s": 1485.209,
+      "anchors": [
+        {
+          "t_s": 1480.209,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "Leblanc",
+          "assists": [],
+          "position": [
+            13106,
+            6046
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F14",
+      "start_s": 1650.958,
+      "end_s": 1675.958,
+      "anchors": [
+        {
+          "t_s": 1670.958,
+          "type": "objective",
+          "monster": "BARON_NASHOR",
+          "killer_team": "100",
+          "position": [
+            5007,
+            10471
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F15",
+      "start_s": 1723.189,
+      "end_s": 1748.189,
+      "anchors": [
+        {
+          "t_s": 1743.189,
+          "type": "kill",
+          "victim": "Leblanc",
+          "killer": "Kayn",
+          "assists": [
+            "Mordekaiser"
+          ],
+          "position": [
+            12216,
+            10720
+          ]
+        }
+      ]
+    },
+    {
+      "fight_id": "EUN1_4019803525_F16",
+      "start_s": 1739.297,
+      "end_s": 1764.297,
+      "anchors": [
+        {
+          "t_s": 1759.297,
+          "type": "kill",
+          "victim": "Kayn",
+          "killer": "MissFortune",
+          "assists": [
+            "Gwen",
+            "Sett",
+            "Zyra"
+          ],
+          "position": [
+            12862,
+            12570
+          ]
+        }
+      ]
+    }
+  ]
+}
