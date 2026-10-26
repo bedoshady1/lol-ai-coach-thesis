@@ -325,7 +325,7 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 | E2: seconds per question and peak GPU memory, per model and image width | | |
 | E5: group D full frame vs crops | | |
 | Redaction audit (Task 8) | Names above champions are found by bar colour and size; audited by eye on 3 real frames. Findings fixed on the way: segmented/mixed-colour bars (Neeko), pale low-health fill (Sett), blur strip must span the full bar width not just the fill, minimap must be excluded. Side-panel names are blurred by fixed boxes. **Still only audited on a handful of frames: audit again on every frame set before any hosted upload.** `V-OBS` | 2026-10-26 |
-| Pilot labels committed | 10 of 16 fights of `EUN1_4019803525` labelled by the owner (41 casts: 35 hit, 3 missed, 3 n/a; 3 dodgeable hits; 4 positioning stretches), committed locally before any model run (commit `9a3a8bf`, not pushed yet). Unlabelled: F03, F05, F10, F14, F16. | 2026-10-26 |
+| Pilot labels committed | 11 of 16 fights of `EUN1_4019803525` labelled by the owner (41 casts: 35 hit, 3 missed, 3 n/a; 3 dodgeable hits; 4 positioning stretches), committed locally before any model run (commit `9a3a8bf`, not pushed yet). Unlabelled: F03, F05, F10, F14, F16. | 2026-10-26 |
 | Pass bar committed | | |
 | Main-set labels committed | | |
 
