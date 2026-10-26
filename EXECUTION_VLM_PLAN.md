@@ -316,6 +316,8 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 | E1: clip size (MB per minute at 1080p30) | One clip: 29.2 MB for 37.5 s of video = **about 47 MB per minute** (webm, 1080p, 30 fps). Earlier clips 4.2 MB / 5.3 s and 15.6 MB / 20 s (= 47 and 47 MB/min). 18 fights of about 30 s per game would be roughly 0.4 GB per game. `V-OBS`, `V-CALC` | 2026-10-26 |
 | G2: cooldowns visible on the replay HUD; `casts_from` | **NO.** The replay view has no bottom champion HUD at all: the bottom centre holds only the replay controls and timeline, with no Q/W/E/R icons, no own health/mana bar. Tried in short clips: default; `interfaceReplay`+`interfaceTimeline` off; `interfaceScoreboard` on; `interfaceTarget`+`interfaceFrames` on: none shows an ability bar. The side champion frames (left/right edges) show only a portrait, level, two thin bars (health, mana) and small spell icons per champion. So `casts_from` = `vlm` (the plan's fallback). **Not covered by the plan's fallback:** the health reader (`health_bar` is a HUD box) and group C candidates need another source, e.g. the thin health bar in the player's side-frame slot or the bar above the champion. Decision with the owner before Task 6. `V-OBS` | 2026-10-26 |
 | G2: cast detection on a known cast in the test clip | Not applicable (no ability icons to read). | 2026-10-26 |
+| Side-panel health reader vs the timeline (replaces the HUD health bar) | Bars are 41x6 px, panels 103 px apart (left team 100, right team 200, participant order). At the 3:00 snapshot, all 10 champions: **mean absolute error 0.006, max 0.019** against timeline `health/healthMax` (frame at 180.0 s, snapshot at 180.16 s; one instant only). Owner's Kayn through the test clip: 0.34, 0.24 (195.5 s), 0.15 (196.5 s), 0.0 (197.0 s); timeline death at 196.634 s. Detected hits in the 37 s clip: 6 (176.9, 178.0, 179.3, 195.5, 196.1, 196.7); not yet compared with labels. `V-OBS` | 2026-10-26 |
+| Time alignment, three-kill check (Task 5 step 7) | **Not run**: the replay window was closed before `align.py` ran (Replay API refused the connection). One-death check above stands. | |
 | Minimap check: found rate, median error (map units) | | |
 | Gemini free-tier data terms (may uploads be used for training?) | | |
 | Exact models: `ollama show` version and quantisation lines for both local tags; Gemini model name | | |
@@ -324,6 +326,13 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 | Pilot labels committed | | |
 | Pass bar committed | | |
 | Main-set labels committed | | |
+
+### Changes to this plan found while executing (2026-10-26)
+
+1. **Recorder (Task 4):** the client stops a recording at its own clock, which runs ahead of the video, so a request for N seconds gives only about N/2 s of video (ratios 1.9-2.5). Also a recording started while the client is seeking stalls. `record.record_window` now waits for the seek, requests `RECORD_OVERSHOOT` (3x) the window, measures the real video length and retries longer if needed. Clip time 0 is the window start; frames after the window end are ignored. Tried without effect: fps 15/60, `enforceFrameRate` off, playback speed, `replaySpeed`.
+2. **HUD reader (Task 6) is changed by G2:** `vision/hud.py` has no ability icons and no `hud_strip`; it reads the thin health bar in the player's side panel (for any of the 10 champions, from the participant id). `hud_layout.json` holds only `resolution`, `minimap`, `minimap_icon_px`, `blur_boxes`, `casts_from: vlm`. Later tasks that mention `abilities`, `hud_strip`, `health_bar` or `nameplate` in the layout must be adapted: `nameplate` (floating health bars above champions) is still to be measured in Task 8; `casts_from` is always `vlm`.
+3. **Fog of war:** the API only has an on/off flag. The client's own dropdown (bottom left of the replay window) showed "All"; for "judged only on what the player could see" the owner picks the player's team there before recording. Not yet tested.
+4. **Player names** are visible in the side panels and above champions; blur boxes for the panels are in `hud_layout.json` (provisional until Task 8 checks them on a frame).
 
 ---
 
