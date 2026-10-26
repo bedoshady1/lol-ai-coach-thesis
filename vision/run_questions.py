@@ -133,31 +133,29 @@ def main():
     layout = hud.load_layout()
     colours = replay_api.load_fields()["values"]["team_colors"]
     ids = json.loads((config.EVAL / "sets" / f"{a.set}.json").read_text(encoding="utf-8"))["fights"]
-    for fid in ids:
-        doc = json.loads((config.EVAL / "fights" / f"{fid.rsplit('_F', 1)[0]}.json").read_text(encoding="utf-8"))
-        clip = next((config.DATA / "clips").glob(fid + ".*"), None)
-        if clip is None:
-            print("no clip for", fid)
-            continue
-        info = frames.video_info(clip)
-        fight = next(f for f in doc["fights"] if f["fight_id"] == fid)
-        clip_len = min(info["duration_s"] - 1.0 / info["fps"], fight["end_s"] - fight["start_s"])   # clips are recorded longer than the window
-        sen_file = config.EVAL / "sensors" / f"{fid}.json"
-        sen = json.loads(sen_file.read_text(encoding="utf-8")) if sen_file.exists() else \
-            hud.write_sensors(clip, fid, player_pid(doc["roster"]))
-        plan = plan_frames(clip_len, sen.get("casts") or [], [d for d in sen.get("drops", []) if d <= clip_len])
-        fn = make_frame_fn(fid, clip, layout)
-        for spec in a.models.split(","):
+    # one model at a time: on an 8 GB GPU every switch of model reloads it (G1/Task 10 finding)
+    for spec in a.models.split(","):
+        for fid in ids:
+            doc = json.loads((config.EVAL / "fights" / f"{fid.rsplit('_F', 1)[0]}.json").read_text(encoding="utf-8"))
+            clip = next((config.DATA / "clips").glob(fid + ".*"), None)
+            if clip is None:
+                print("no clip for", fid)
+                continue
             out = config.EVAL / "answers" / vlm.slug(spec) / f"{fid}.json"
             if out.exists():
                 print("skip", out)
                 continue
-            ans = ask_fight(fid, doc["roster"], colours, plan, layout["casts_from"], spec, vlm.ask, fn)
+            info = frames.video_info(clip)
+            fight = next(f for f in doc["fights"] if f["fight_id"] == fid)
+            clip_len = min(info["duration_s"] - 1.0 / info["fps"], fight["end_s"] - fight["start_s"])   # clips are recorded longer than the window
+            sen_file = config.EVAL / "sensors" / f"{fid}.json"
+            sen = json.loads(sen_file.read_text(encoding="utf-8")) if sen_file.exists() else                 hud.write_sensors(clip, fid, player_pid(doc["roster"]))
+            plan = plan_frames(clip_len, sen.get("casts") or [], [d for d in sen.get("drops", []) if d <= clip_len])
+            ans = ask_fight(fid, doc["roster"], colours, plan, layout["casts_from"], spec, vlm.ask, make_frame_fn(fid, clip, layout))
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(ans, indent=2), encoding="utf-8")
             errors = sum(1 for g in "ABCD" for e in ans[g] if e["error"])
-            print(f"done {spec} {fid}: {sum(len(ans[g]) for g in 'ABCD')} questions, {errors} with errors")
-
+            print(f"done {spec} {fid}: {sum(len(ans[g]) for g in 'ABCD')} questions, {errors} with errors, {sum(e['seconds'] for g in 'ABCD' for e in ans[g]):.0f} s", flush=True)
 
 if __name__ == "__main__":
     main()
