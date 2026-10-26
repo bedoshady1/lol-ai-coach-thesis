@@ -116,7 +116,18 @@ $("save").onclick = async () => {
   if (r.ok) { cur.done = true; fill(); }
 };
 $("fight").onchange = e => load(e.target.value);
-(async () => { fights = await (await fetch("/api/fights")).json(); fill(); if (fights.length) load(fights[0].fight_id); })();
+(async () => {
+  try {
+    if (location.protocol === "file:") throw new Error("this page was opened as a file");
+    fights = await (await fetch("/api/fights")).json();
+    fill();
+    if (fights.length) load(fights[0].fight_id);
+  } catch (e) {
+    $("status").textContent = "CANNOT LOAD FIGHTS (" + e.message + "). Start the server with: python vision/label_server.py --set pilot, "
+      + "then open http://127.0.0.1:8810 in the browser (do not open label.html directly or through an editor preview).";
+    $("status").style.color = "#c0392b";
+  }
+})();
 </script>
 </body>
 </html>
