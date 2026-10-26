@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fight labelling</title>
+<style>
+  :root { --bg:#f6f6f4; --fg:#16181d; --card:#fff; --line:#cfcfca; --muted:#5f6368; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141518; --fg:#e8e8e6; --card:#1d1f23; --line:#3a3d43; --muted:#a0a4ab; } }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-serif; }
+  #wrap { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+  video { width:960px; max-width:100%; background:#000; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; min-width:300px; max-width:460px; }
+  button, select, input { font:inherit; margin:2px; }
+  small { color:var(--muted); }
+  li { margin:3px 0; }
+</style>
+</head>
+<body>
+<h1>Fight labelling</h1>
+<p><small>Label what you see; no model output is shown here. Keys: Space play/pause · , and . one frame back/forward ·
+1 / 2 / 3 speed 0.25× / 0.5× / 1×. Times are seconds from the start of the clip. The player stops at the end of the fight window.</small></p>
+<label>Fight <select id="fight"></select></label> <span id="status"></span>
+<div id="wrap">
+  <div><video id="v" controls preload="auto"></video><div>Time <b id="t">0.00</b> s</div></div>
+  <div class="panel">
+    <div><button id="start">Fight starts here</button> <span id="startv">not set</span></div>
+    <hr>
+    <div>My cast:
+      <button data-key="Q">Q</button><button data-key="W">W</button><button data-key="E">E</button><button data-key="R">R</button>
+      <select id="outcome"><option value="missed">missed</option><option value="hit">hit</option><option value="na">n/a (not aimed at a champion)</option></select>
+    </div>
+    <hr>
+    <div>Hit I could have dodged, from <select id="enemy"></select>
+      key <select id="dkey"><option value="">?</option><option>Q</option><option>W</option><option>E</option><option>R</option></select>
+      <button id="dodge">Add at this time</button></div>
+    <hr>
+    <div>Positioning <select id="cat"></select> <input id="note" placeholder="note (needed for other)">
+      <button id="pstart">Start</button><button id="pend">End</button> <span id="popen"></span></div>
+    <hr>
+    <label><input type="checkbox" id="sure" checked> sure</label>
+    <ul id="list"></ul>
+    <button id="save">Save labels</button>
+  </div>
+</div>
+<script>
+const CATS = ["ahead_of_team", "alone", "in_range_of_several", "unwarded_bush_or_fog", "cut_off", "other"];
+const FRAME = 1 / 30;
+let fights = [], cur = null, doc = null, openPos = null;
+const $ = id => document.getElementById(id), v = $("v");
+const now = () => Math.round(v.currentTime * 100) / 100;
+CATS.forEach(c => $("cat").add(new Option(c, c)));
+v.addEventListener("timeupdate", () => {
+  if (cur && v.currentTime > cur.clip_len) { v.pause(); v.currentTime = cur.clip_len; }   // clips are recorded longer than the window
+  $("t").textContent = v.currentTime.toFixed(2);
+});
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  if (e.key === ",") { v.pause(); v.currentTime = Math.max(0, v.currentTime - FRAME); }
+  if (e.key === ".") { v.pause(); v.currentTime = v.currentTime + FRAME; }
+  if (e.key === "1") v.playbackRate = 0.25;
+  if (e.key === "2") v.playbackRate = 0.5;
+  if (e.key === "3") v.playbackRate = 1;
+});
+function render() {
+  $("startv").textContent = doc.fight_start == null ? "not set" : doc.fight_start.toFixed(2) + " s";
+  const rows = [
+    ...doc.casts.map((c, i) => ["casts", i, `${c.t.toFixed(2)} s · cast ${c.key} · ${c.outcome}`, c.sure]),
+    ...doc.dodgeable.map((d, i) => ["dodgeable", i, `${d.t.toFixed(2)} s · dodgeable from ${d.enemy} ${d.key || ""}`, d.sure]),
+    ...doc.positioning.map((p, i) => ["positioning", i, `${p.start.toFixed(2)}–${p.end.toFixed(2)} s · ${p.category} ${p.note || ""}`, p.sure])];
+  const ul = $("list");
+  ul.textContent = "";
+  rows.forEach(([k, i, text, sure]) => {
+    const li = document.createElement("li");
+    li.textContent = text + (sure ? " " : " (unsure) ");
+    const b = document.createElement("button");
+    b.textContent = "delete";
+    b.onclick = () => { doc[k].splice(i, 1); render(); };
+    li.append(b);
+    ul.append(li);
+  });
+  $("popen").textContent = openPos == null ? "" : `open from ${openPos.toFixed(2)} s`;
+}
+async function load(fid) {
+  cur = fights.find(f => f.fight_id === fid);
+  v.src = cur.clip;
+  openPos = null;
+  doc = await (await fetch(`/api/labels/${fid}`)).json();
+  const en = $("enemy");
+  en.textContent = "";
+  cur.enemies.forEach(n => en.add(new Option(n, n)));
+  $("status").textContent = `your champion: ${cur.player} · fight window ${cur.clip_len} s`;
+  render();
+}
+function fill() {
+  const s = $("fight"), keep = s.value;
+  s.textContent = "";
+  fights.forEach(f => s.add(new Option((f.done ? "✓ " : "") + f.fight_id, f.fight_id)));
+  if (keep) s.value = keep;
+}
+$("start").onclick = () => { doc.fight_start = now(); render(); };
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => {
+  doc.casts.push({t: now(), key: b.dataset.key, outcome: $("outcome").value, sure: $("sure").checked}); render(); });
+$("dodge").onclick = () => {
+  doc.dodgeable.push({t: now(), enemy: $("enemy").value, key: $("dkey").value || null, sure: $("sure").checked}); render(); };
+$("pstart").onclick = () => { openPos = now(); render(); };
+$("pend").onclick = () => {
+  if (openPos == null) return;
+  doc.positioning.push({start: openPos, end: now(), category: $("cat").value, note: $("note").value, sure: $("sure").checked});
+  openPos = null; render(); };
+$("save").onclick = async () => {
+  const r = await (await fetch(`/api/labels/${cur.fight_id}`, {method: "POST", headers: {"Content-Type": "application/json"},
+                                                              body: JSON.stringify(doc)})).json();
+  $("status").textContent = r.ok ? "saved" : "NOT saved: " + r.errors.join("; ");
+  if (r.ok) { cur.done = true; fill(); }
+};
+$("fight").onchange = e => load(e.target.value);
+(async () => { fights = await (await fetch("/api/fights")).json(); fill(); if (fights.length) load(fights[0].fight_id); })();
+</script>
+</body>
+</html>
