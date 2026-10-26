@@ -318,11 +318,12 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 | G2: cast detection on a known cast in the test clip | Not applicable (no ability icons to read). | 2026-10-26 |
 | Side-panel health reader vs the timeline (replaces the HUD health bar) | Bars are 41x6 px, panels 103 px apart (left team 100, right team 200, participant order). At the 3:00 snapshot, all 10 champions: **mean absolute error 0.006, max 0.019** against timeline `health/healthMax` (frame at 180.0 s, snapshot at 180.16 s; one instant only). Owner's Kayn through the test clip: 0.34, 0.24 (195.5 s), 0.15 (196.5 s), 0.0 (197.0 s); timeline death at 196.634 s. Detected hits in the 37 s clip: 6 (176.9, 178.0, 179.3, 195.5, 196.1, 196.7); not yet compared with labels. `V-OBS` | 2026-10-26 |
 | Time alignment, three-kill check (Task 5 step 7) | **Not run**: the replay window was closed before `align.py` ran (Replay API refused the connection). One-death check above stands. | |
-| Minimap check: found rate, median error (map units) | | |
+| Minimap check: found rate, median error (map units) | **Reader NOT reliable, positions not used** (as the plan's simplification allowed). Minimap box `[1654, 812, 256, 256]` is right (map fills the crop). Template matching of Data Dragon portraits against the minimap, victims at 0.3 s before 13 timeline kills (game `EUN1_4019803525`): at the plan's 26 px, found 9/13 (6/11 in the first run), median error 3,569-4,555 units (map is 14,870 wide); sweep of icon size 16-30 px: **at most 2 of 13 within 1,500 units**, best median error 3,569 (24 px), found rate falls from 13/13 (16 px, but at 8,710 median error) to 8/13 (30 px). The one clearly right hit (Kayn) had error 101 units. Cause not investigated (small ring-framed portraits, occlusion by other icons). `V-OBS` | 2026-10-26 |
 | Gemini free-tier data terms (may uploads be used for training?) | | |
 | Exact models: `ollama show` version and quantisation lines for both local tags; Gemini model name | | |
 | E2: seconds per question and peak GPU memory, per model and image width | | |
 | E5: group D full frame vs crops | | |
+| Redaction audit (Task 8) | Names above champions are found by bar colour and size; audited by eye on 3 real frames. Findings fixed on the way: segmented/mixed-colour bars (Neeko), pale low-health fill (Sett), blur strip must span the full bar width not just the fill, minimap must be excluded. Side-panel names are blurred by fixed boxes. **Still only audited on a handful of frames: audit again on every frame set before any hosted upload.** `V-OBS` | 2026-10-26 |
 | Pilot labels committed | | |
 | Pass bar committed | | |
 | Main-set labels committed | | |

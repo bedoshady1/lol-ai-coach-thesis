@@ -47,7 +47,7 @@ def test_two_hits_close_together_count_once():
 
 def _layout(**over):
     lay = {"resolution": [1920, 1080], "minimap": [1654, 812, 256, 256], "minimap_icon_px": 26,
-           "blur_boxes": [[0, 134, 100, 18]], "casts_from": "vlm"}
+           "nameplate": {"bar_h": [9, 12], "bar_w": [20, 110], "blur_above_px": 30}, "blur_boxes": [[0, 134, 100, 18]], "casts_from": "vlm"}
     lay.update(over)
     return lay
 

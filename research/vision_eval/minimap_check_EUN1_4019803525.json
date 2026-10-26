@@ -1,0 +1,75 @@
+{
+  "kills": 11,
+  "found": 6,
+  "median_error_units": 3574.5,
+  "min_score": 0.6,
+  "rows": [
+    {
+      "fight_id": "EUN1_4019803525_F01",
+      "victim": "Kayn",
+      "found": true,
+      "score": 0.609,
+      "error_units": 101
+    },
+    {
+      "fight_id": "EUN1_4019803525_F02",
+      "victim": "Gwen",
+      "found": false
+    },
+    {
+      "fight_id": "EUN1_4019803525_F02",
+      "victim": "Kayn",
+      "found": false
+    },
+    {
+      "fight_id": "EUN1_4019803525_F02",
+      "victim": "MissFortune",
+      "found": true,
+      "score": 0.697,
+      "error_units": 3569
+    },
+    {
+      "fight_id": "EUN1_4019803525_F04",
+      "victim": "Sett",
+      "found": true,
+      "score": 0.608,
+      "error_units": 10210
+    },
+    {
+      "fight_id": "EUN1_4019803525_F04",
+      "victim": "Kayn",
+      "found": false
+    },
+    {
+      "fight_id": "EUN1_4019803525_F06",
+      "victim": "Leblanc",
+      "found": false
+    },
+    {
+      "fight_id": "EUN1_4019803525_F06",
+      "victim": "Zyra",
+      "found": true,
+      "score": 0.642,
+      "error_units": 3422
+    },
+    {
+      "fight_id": "EUN1_4019803525_F06",
+      "victim": "MissFortune",
+      "found": true,
+      "score": 0.66,
+      "error_units": 3580
+    },
+    {
+      "fight_id": "EUN1_4019803525_F06",
+      "victim": "Gwen",
+      "found": false
+    },
+    {
+      "fight_id": "EUN1_4019803525_F07",
+      "victim": "Zyra",
+      "found": true,
+      "score": 0.62,
+      "error_units": 4555
+    }
+  ]
+}

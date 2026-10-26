@@ -22,7 +22,7 @@ SLOT_PITCH = 103
 SLOT_Y0 = 206
 BAR_X = {"left": 31, "right": 1847}
 BAR_W, BAR_H = 41, 6
-LAYOUT_KEYS = ("resolution", "minimap", "minimap_icon_px", "blur_boxes", "casts_from")
+LAYOUT_KEYS = ("resolution", "minimap", "minimap_icon_px", "nameplate", "blur_boxes", "casts_from")
 
 
 def slot_of(pid):
@@ -46,6 +46,9 @@ def load_layout(path=None):
     for x, y, w, h in [lay["minimap"]] + lay["blur_boxes"]:
         if w <= 0 or h <= 0 or x < 0 or y < 0 or x + w > W or y + h > H:
             raise ValueError(f"box {[x, y, w, h]} is outside {W}x{H}")
+    for k in ("bar_h", "bar_w", "blur_above_px"):
+        if k not in lay["nameplate"]:
+            raise ValueError(f"nameplate needs '{k}'")
     if lay["casts_from"] != "vlm":
         raise ValueError("casts_from must be 'vlm': the replay view has no ability icons (G2)")
     return lay

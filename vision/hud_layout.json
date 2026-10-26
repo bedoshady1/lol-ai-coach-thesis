@@ -1,11 +1,88 @@
 {
-  "_note": "Measured on 1920x1080 frames of patch 16.21 replays (2026-10-26). Health-bar slots are computed in hud.py (slot_of, health_bar_box). minimap and blur boxes are provisional until Tasks 7 and 8 measure them.",
-  "resolution": [1920, 1080],
-  "minimap": [1654, 812, 256, 256],
+  "_note": "Measured on 1920x1080 frames of patch 16.21 replays (2026-10-26). Health-bar slots are computed in hud.py (slot_of, health_bar_box). nameplate = floating champion health bars (minion bars are 60x4, mana bars 3 px tall). minimap box and blur_boxes still to be checked on a frame.",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "minimap": [
+    1654,
+    812,
+    256,
+    256
+  ],
   "minimap_icon_px": 26,
   "blur_boxes": [
-    [0, 134, 100, 18], [0, 237, 100, 18], [0, 340, 100, 18], [0, 443, 100, 18], [0, 546, 100, 18],
-    [1820, 134, 100, 18], [1820, 237, 100, 18], [1820, 340, 100, 18], [1820, 443, 100, 18], [1820, 546, 100, 18]
+    [
+      0,
+      134,
+      100,
+      18
+    ],
+    [
+      0,
+      237,
+      100,
+      18
+    ],
+    [
+      0,
+      340,
+      100,
+      18
+    ],
+    [
+      0,
+      443,
+      100,
+      18
+    ],
+    [
+      0,
+      546,
+      100,
+      18
+    ],
+    [
+      1820,
+      134,
+      100,
+      18
+    ],
+    [
+      1820,
+      237,
+      100,
+      18
+    ],
+    [
+      1820,
+      340,
+      100,
+      18
+    ],
+    [
+      1820,
+      443,
+      100,
+      18
+    ],
+    [
+      1820,
+      546,
+      100,
+      18
+    ]
   ],
-  "casts_from": "vlm"
+  "casts_from": "vlm",
+  "nameplate": {
+    "bar_h": [
+      9,
+      12
+    ],
+    "bar_w": [
+      6,
+      110
+    ],
+    "blur_above_px": 30
+  }
 }
