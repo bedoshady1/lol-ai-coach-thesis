@@ -1,0 +1,47 @@
+{
+  "fight_id": "EUN1_4019803525_F02",
+  "fight_start": 15.42,
+  "casts": [
+    {
+      "t": 16.15,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 19.42,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 19.42,
+      "key": "R",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 32.3,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [],
+  "positioning": [
+    {
+      "start": 14.65,
+      "end": 21.13,
+      "category": "ahead_of_team",
+      "note": "fought good over drake",
+      "sure": true
+    },
+    {
+      "start": 32.7,
+      "end": 33.74,
+      "category": "alone",
+      "note": "fought good over drake",
+      "sure": true
+    }
+  ]
+}

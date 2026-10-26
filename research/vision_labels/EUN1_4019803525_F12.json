@@ -1,0 +1,45 @@
+{
+  "fight_id": "EUN1_4019803525_F12",
+  "fight_start": 0.88,
+  "casts": [
+    {
+      "t": 2.55,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 5.89,
+      "key": "Q",
+      "outcome": "na",
+      "sure": true
+    },
+    {
+      "t": 9.69,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 10.53,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 11.53,
+      "key": "R",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [
+    {
+      "t": 2.55,
+      "enemy": "Sett",
+      "key": "W",
+      "sure": true
+    }
+  ],
+  "positioning": []
+}

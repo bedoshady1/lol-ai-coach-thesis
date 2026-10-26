@@ -1,0 +1,14 @@
+{
+  "fight_id": "EUN1_4019803525_F07",
+  "fight_start": 14.64,
+  "casts": [
+    {
+      "t": 19.13,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [],
+  "positioning": []
+}

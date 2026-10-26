@@ -1,0 +1,56 @@
+{
+  "fight_id": "EUN1_4019803525_F09",
+  "fight_start": 17.98,
+  "casts": [
+    {
+      "t": 22.52,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 28.77,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 31.75,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 32.9,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 32.9,
+      "key": "R",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 38.29,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 40.26,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 42.09,
+      "key": "Q",
+      "outcome": "missed",
+      "sure": true
+    }
+  ],
+  "dodgeable": [],
+  "positioning": []
+}

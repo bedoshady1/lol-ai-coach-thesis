@@ -1,0 +1,26 @@
+{
+  "fight_id": "EUN1_4019803525_F15",
+  "fight_start": 14.76,
+  "casts": [
+    {
+      "t": 16.55,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 17.51,
+      "key": "R",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 20.22,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [],
+  "positioning": []
+}

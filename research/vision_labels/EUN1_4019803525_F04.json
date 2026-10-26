@@ -1,0 +1,27 @@
+{
+  "fight_id": "EUN1_4019803525_F04",
+  "fight_start": null,
+  "casts": [
+    {
+      "t": 14.24,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 20.11,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [
+    {
+      "t": 25.95,
+      "enemy": "Leblanc",
+      "key": "Q",
+      "sure": true
+    }
+  ],
+  "positioning": []
+}

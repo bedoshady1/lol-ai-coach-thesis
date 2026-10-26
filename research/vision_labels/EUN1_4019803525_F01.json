@@ -1,0 +1,41 @@
+{
+  "fight_id": "EUN1_4019803525_F01",
+  "fight_start": 0.91,
+  "casts": [
+    {
+      "t": 8.2,
+      "key": "Q",
+      "outcome": "missed",
+      "sure": true
+    },
+    {
+      "t": 2.75,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 15.44,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [
+    {
+      "t": 19.39,
+      "enemy": "Sett",
+      "key": "E",
+      "sure": true
+    }
+  ],
+  "positioning": [
+    {
+      "start": 11.28,
+      "end": 20.54,
+      "category": "alone",
+      "note": "shouldnt have chased and waited fortoplane to spawn",
+      "sure": true
+    }
+  ]
+}

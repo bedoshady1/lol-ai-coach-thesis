@@ -1,0 +1,58 @@
+{
+  "fight_id": "EUN1_4019803525_F06",
+  "fight_start": null,
+  "casts": [
+    {
+      "t": 14.82,
+      "key": "W",
+      "outcome": "missed",
+      "sure": true
+    },
+    {
+      "t": 17.42,
+      "key": "R",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 21.15,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 25.18,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 26.49,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 32.92,
+      "key": "Q",
+      "outcome": "hit",
+      "sure": true
+    },
+    {
+      "t": 34.7,
+      "key": "W",
+      "outcome": "hit",
+      "sure": true
+    }
+  ],
+  "dodgeable": [],
+  "positioning": [
+    {
+      "start": 13.52,
+      "end": 34.98,
+      "category": "alone",
+      "note": "4v1 all on low hp",
+      "sure": true
+    }
+  ]
+}
