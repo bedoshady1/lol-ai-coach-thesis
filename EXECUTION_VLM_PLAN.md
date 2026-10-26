@@ -335,6 +335,10 @@ OpenCV and NumPy (Python; `opencv-python` also decodes the recorded video, so ff
 3. **Fog of war:** the API only has an on/off flag. The client's own dropdown (bottom left of the replay window) showed "All"; for "judged only on what the player could see" the owner picks the player's team there before recording. Not yet tested.
 4. **Player names** are visible in the side panels and above champions; blur boxes for the panels are in `hud_layout.json` (provisional until Task 8 checks them on a frame).
 
+5. **Question runner (Task 13):** the sensors need the player's participant id (derived from the roster: team 100 = 1-5, team 200 = 6-10, in roster order; `run_questions.player_pid`). The E5 "crop" variant (group D on a HUD-strip crop) is **not available** because the replay view has no HUD strip; `make_frame_fn` refuses kind `hud`. Clips are recorded longer than the fight window, so the runner limits frames and sensor hits to the window (`min(video length, window)`).
+6. **Labelling page (Task 12):** the player stops at the end of the fight window (clips run longer). Server tested over HTTP (page, fight list, range streaming, bad label rejected, good label saved); the page's buttons were **not** tested in a browser by the assistant.
+7. **Minimap reader (Task 7) failed its check** (see Results log): positions are not used, the minimap crop still goes to the model. **Name redaction (Task 8)** needed four fixes and has only been audited on a few frames.
+
 ---
 
 ### Task 1: Scaffold `vision/` and its settings
