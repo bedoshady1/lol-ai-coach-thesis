@@ -3,19 +3,21 @@
   "fights": [
     "EUN1_4019803525_F01",
     "EUN1_4019803525_F02",
-    "EUN1_4019803525_F03",
     "EUN1_4019803525_F04",
-    "EUN1_4019803525_F05",
     "EUN1_4019803525_F06",
     "EUN1_4019803525_F07",
     "EUN1_4019803525_F08",
     "EUN1_4019803525_F09",
-    "EUN1_4019803525_F10",
     "EUN1_4019803525_F11",
     "EUN1_4019803525_F12",
     "EUN1_4019803525_F13",
-    "EUN1_4019803525_F14",
-    "EUN1_4019803525_F15",
-    "EUN1_4019803525_F16"
-  ]
+    "EUN1_4019803525_F15"
+  ],
+  "excluded": {
+    "EUN1_4019803525_F03": "camera not on the player, not labelled",
+    "EUN1_4019803525_F05": "camera not on the player, not labelled",
+    "EUN1_4019803525_F10": "camera not on the player, not labelled",
+    "EUN1_4019803525_F14": "camera not on the player, not labelled",
+    "EUN1_4019803525_F16": "end of game 5v1 dive, not a fight (owner)"
+  }
 }
