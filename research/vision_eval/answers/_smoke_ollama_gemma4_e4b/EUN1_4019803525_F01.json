@@ -1,0 +1,1036 @@
+{
+  "model": "ollama:gemma4:e4b",
+  "fight_id": "EUN1_4019803525_F01",
+  "variant": "full",
+  "config": {
+    "PIECE_S": 2.0,
+    "FRAMES_PER_PIECE": 4,
+    "B_BEFORE_S": 0.3,
+    "B_AFTER_S": 1.2,
+    "B_STEP_S": 0.1,
+    "C_BEFORE_S": 1.0,
+    "C_STEP_S": 0.125,
+    "D_STEP_S": 0.5,
+    "IMG_WIDTH": 960
+  },
+  "A": [
+    {
+      "start": 0.0,
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.36
+    },
+    {
+      "start": 2.0,
+      "times": [
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": [
+          {
+            "victim": "Kayn",
+            "killer": "Mordekaiser",
+            "frame": 3
+          }
+        ]
+      },
+      "error": null,
+      "seconds": 0.76
+    },
+    {
+      "start": 4.0,
+      "times": [
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.06
+    },
+    {
+      "start": 6.0,
+      "times": [
+        6.0,
+        6.5,
+        7.0,
+        7.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.15
+    },
+    {
+      "start": 8.0,
+      "times": [
+        8.0,
+        8.5,
+        9.0,
+        9.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.05
+    },
+    {
+      "start": 10.0,
+      "times": [
+        10.0,
+        10.5,
+        11.0,
+        11.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.07
+    },
+    {
+      "start": 12.0,
+      "times": [
+        12.0,
+        12.5,
+        13.0,
+        13.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.23
+    },
+    {
+      "start": 14.0,
+      "times": [
+        14.0,
+        14.5,
+        15.0,
+        15.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 0.65
+    },
+    {
+      "start": 16.0,
+      "times": [
+        16.0,
+        16.5,
+        17.0,
+        17.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.37
+    },
+    {
+      "start": 18.0,
+      "times": [
+        18.0,
+        18.5,
+        19.0,
+        19.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.25
+    },
+    {
+      "start": 20.0,
+      "times": [
+        20.0,
+        20.5,
+        21.0,
+        21.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.35
+    },
+    {
+      "start": 22.0,
+      "times": [
+        22.0,
+        22.5,
+        23.0,
+        23.5
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.31
+    },
+    {
+      "start": 24.0,
+      "times": [
+        24.0,
+        24.5,
+        25.0
+      ],
+      "answer": {
+        "fight_happening": "yes",
+        "deaths": []
+      },
+      "error": null,
+      "seconds": 1.08
+    }
+  ],
+  "B": [
+    {
+      "t": 1.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.23
+    },
+    {
+      "t": 2.0,
+      "key": "R",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.26
+    },
+    {
+      "t": 4.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.23
+    },
+    {
+      "t": 7.0,
+      "key": "R",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.28
+    },
+    {
+      "t": 8.5,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "no",
+        "hit_enemy_champion": "no"
+      },
+      "error": null,
+      "seconds": 3.38
+    },
+    {
+      "t": 11.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.35
+    },
+    {
+      "t": 12.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.34
+    },
+    {
+      "t": 15.0,
+      "key": "R",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.54
+    },
+    {
+      "t": 17.0,
+      "key": "R",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.4
+    },
+    {
+      "t": 19.0,
+      "key": "R",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.3
+    },
+    {
+      "t": 21.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.32
+    },
+    {
+      "t": 23.0,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 3.39
+    },
+    {
+      "t": 24.5,
+      "key": "Q",
+      "answer": {
+        "aimed_at_enemy_champion": "yes",
+        "hit_enemy_champion": "yes"
+      },
+      "error": null,
+      "seconds": 2.44
+    }
+  ],
+  "C": [
+    {
+      "t": 0.3,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Leblanc"
+      },
+      "error": null,
+      "seconds": 1.0
+    },
+    {
+      "t": 1.4,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Leblanc"
+      },
+      "error": null,
+      "seconds": 2.03
+    },
+    {
+      "t": 2.7,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Gwen"
+      },
+      "error": null,
+      "seconds": 1.97
+    },
+    {
+      "t": 18.9,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Gwen"
+      },
+      "error": null,
+      "seconds": 2.2
+    },
+    {
+      "t": 19.5,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Gwen"
+      },
+      "error": null,
+      "seconds": 2.21
+    },
+    {
+      "t": 20.1,
+      "answer": {
+        "hit_by_enemy_ability": "yes",
+        "visible_before_hit": "yes",
+        "could_have_moved_out": "yes",
+        "caster": "Gwen"
+      },
+      "error": null,
+      "seconds": 2.17
+    }
+  ],
+  "D": [
+    {
+      "t": 0.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.93
+    },
+    {
+      "t": 0.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.92
+    },
+    {
+      "t": 1.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.85
+    },
+    {
+      "t": 1.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.81
+    },
+    {
+      "t": 2.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.87
+    },
+    {
+      "t": 2.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.76
+    },
+    {
+      "t": 3.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.8
+    },
+    {
+      "t": 3.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.82
+    },
+    {
+      "t": 4.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.86
+    },
+    {
+      "t": 4.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.85
+    },
+    {
+      "t": 5.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone",
+          "in_range_of_several"
+        ]
+      },
+      "error": null,
+      "seconds": 0.86
+    },
+    {
+      "t": 5.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.77
+    },
+    {
+      "t": 6.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.82
+    },
+    {
+      "t": 6.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.8
+    },
+    {
+      "t": 7.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.88
+    },
+    {
+      "t": 7.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.83
+    },
+    {
+      "t": 8.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.85
+    },
+    {
+      "t": 8.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.03
+    },
+    {
+      "t": 9.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.07
+    },
+    {
+      "t": 9.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.96
+    },
+    {
+      "t": 10.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "cut_off"
+        ]
+      },
+      "error": null,
+      "seconds": 0.93
+    },
+    {
+      "t": 10.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.92
+    },
+    {
+      "t": 11.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.98
+    },
+    {
+      "t": 11.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.95
+    },
+    {
+      "t": 12.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.96
+    },
+    {
+      "t": 12.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.9
+    },
+    {
+      "t": 13.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.88
+    },
+    {
+      "t": 13.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.94
+    },
+    {
+      "t": 14.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.97
+    },
+    {
+      "t": 14.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.91
+    },
+    {
+      "t": 15.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.1
+    },
+    {
+      "t": 15.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.03
+    },
+    {
+      "t": 16.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.97
+    },
+    {
+      "t": 16.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.98
+    },
+    {
+      "t": 17.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.03
+    },
+    {
+      "t": 17.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.95
+    },
+    {
+      "t": 18.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.97
+    },
+    {
+      "t": 18.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.96
+    },
+    {
+      "t": 19.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.01
+    },
+    {
+      "t": 19.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.0
+    },
+    {
+      "t": 20.0,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.99
+    },
+    {
+      "t": 20.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.0
+    },
+    {
+      "t": 21.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.91
+    },
+    {
+      "t": 21.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.87
+    },
+    {
+      "t": 22.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.04
+    },
+    {
+      "t": 22.5,
+      "answer": {
+        "assessment": "fine",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.98
+    },
+    {
+      "t": 23.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.02
+    },
+    {
+      "t": 23.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.96
+    },
+    {
+      "t": 24.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 1.0
+    },
+    {
+      "t": 24.5,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.96
+    },
+    {
+      "t": 25.0,
+      "answer": {
+        "assessment": "cant_tell",
+        "problems": [
+          "alone"
+        ]
+      },
+      "error": null,
+      "seconds": 0.98
+    }
+  ],
+  "vlm_casts": [
+    {
+      "t": 1.0,
+      "key": "Q"
+    },
+    {
+      "t": 2.0,
+      "key": "R"
+    },
+    {
+      "t": 4.0,
+      "key": "Q"
+    },
+    {
+      "t": 7.0,
+      "key": "R"
+    },
+    {
+      "t": 8.5,
+      "key": "Q"
+    },
+    {
+      "t": 11.0,
+      "key": "Q"
+    },
+    {
+      "t": 12.0,
+      "key": "Q"
+    },
+    {
+      "t": 15.0,
+      "key": "R"
+    },
+    {
+      "t": 17.0,
+      "key": "R"
+    },
+    {
+      "t": 19.0,
+      "key": "R"
+    },
+    {
+      "t": 21.0,
+      "key": "Q"
+    },
+    {
+      "t": 23.0,
+      "key": "Q"
+    },
+    {
+      "t": 24.5,
+      "key": "Q"
+    }
+  ]
+}
