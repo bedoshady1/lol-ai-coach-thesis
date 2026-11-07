@@ -114,4 +114,59 @@ def test_generate_note_falls_back_after_all_retries_fail():
     assert res["fallback"] is True and res["report"] is None and len(res["attempts"]) == 2
 
 
+def test_malformed_model_output_never_raises_and_is_rejected():
+    ref0 = CAUSES[0]["id"]
+    bad = [
+        {"factors": [{"ref": ["F1"], "text": "x"}], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": [{"ref": ref0, "text": None}], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": [{"ref": ref0, "text": ["a"]}], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": ["not a dict"], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": [{"ref": ref0}], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": [{"ref": ref0, "text": "   "}], "link": "It may help.", "unknown": "Nothing."},
+        {"factors": [{"ref": ref0, "text": "ok"}], "link": ["may"], "unknown": 5},
+        {"factors": "F1", "link": "It may help.", "unknown": "Nothing."},
+        ["a list"], None, "text",
+    ]
+    for note in bad:
+        g = fightnote.check_note(note, BRIEF, VOCAB)
+        assert g["ok"] is False and g["violations"], note
+
+
+def test_missing_text_is_a_structure_violation():
+    assert "structure" in types(run(lambda n: n["factors"][0].pop("text")))
+
+
+def test_number_words_ordinals_and_glued_digits_caught():
+    assert "number_word" in types(run(lambda n: n["factors"][0].update(text=n["factors"][0]["text"] + " It happened twice.")))
+    assert "number_word" in types(run(lambda n: n["factors"][0].update(text=n["factors"][0]["text"] + " That was seventy percent.")))
+    assert "number_word" in types(run(lambda n: n["factors"][0].update(text=n["factors"][0]["text"] + " It was the fifth kill.")))
+    assert "number" in types(run(lambda n: n["factors"][0].update(text=n["factors"][0]["text"] + " Everyone was lvl18.")))
+
+
+def test_number_words_are_not_allowed_in_link_and_unknown():
+    assert "number_word" in types(run(lambda n: n.update(link="This may have mattered after ten minutes.")))
+    assert "number_word" in types(run(lambda n: n.update(unknown="It cannot show both sides.")))
+
+
+def test_invented_objective_or_event_caught_but_not_when_the_finding_has_it():
+    assert "event" in types(run(lambda n: n["factors"][0].update(text=n["factors"][0]["text"] + " The enemy took Baron Nashor.")))
+    assert "event" in types(run(lambda n: n.update(unknown="The data cannot show whether Flash was available.")))
+
+
+def test_certainty_wording_beyond_because_caught():
+    assert "tone" in types(run(lambda n: n.update(link="The gap led to the loss, which may be fixable.")))
+    assert "tone" in types(run(lambda n: n["factors"][0].update(text="Your side lost because Vex was alone.")))
+    assert "tone" in types(run(lambda n: n.update(link="The gap decided the fight and it may be fixable.")))
+
+
+def test_real_finding_texts_fit_the_factor_word_limit():
+    longest = max(len(i["text"].split()) for i in BRIEF["items"])
+    assert longest <= fightnote.MAX_WORDS["factor"] - 10, longest   # room to add a few words of its own
+
+
+def test_agrees_tolerates_odd_notes():
+    for odd in ({"factors": []}, {"factors": ["x"]}, {"factors": [{"ref": 5}]}, {"factors": None}, [], "x"):
+        assert fightnote.agrees(odd, BRIEF) is None
+
+
 testkit.run(globals())
