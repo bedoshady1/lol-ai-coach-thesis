@@ -25,18 +25,18 @@ def rules(f):
 
     if X["has_kills"]:
         add("tally", "ctx", 1, "Kills in this fight: {fight.team_kills} for your side and {fight.enemy_kills} for the enemy. "
-            "You had {fight.my_kills} kills, {fight.my_assists} assists and {fight.my_deaths} deaths in it.")
+            "Your kills, assists and deaths in it: {fight.my_kills}, {fight.my_assists} and {fight.my_deaths}.")
         diff = X["side_them"] - X["side_us"]
         if diff != 0:
             add("outnumbered", "cause" if diff > 0 else "help", 5 + 2 * abs(diff),
-                "When the first kill happened, {fight.side_us} champions from your side and {fight.side_them} enemy champions were within {params.r_near} map units "
+                "When the first kill happened, your side had {fight.side_us} and the enemy side had {fight.side_them} champions within {params.r_near} map units "
                 "of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).")
         if X["first_kill_enemy"]:
             add("first_kill", "cause", 4, "The enemy team got the first kill of this fight, at minute {fight.first_kill_min}.")
         else:
             add("first_kill", "help", 4, "Your team got the first kill of this fight, at minute {fight.first_kill_min}.")
         if X["died"] and X.get("allies_near_death") == 0:
-            add("died_alone", "cause", 8, "You died {fight.death_after_s} seconds into the fight (counted from its first kill) with no teammate within {params.r_near} map units "
+            add("died_alone", "cause", 8, "Counted from the fight's first kill, you died at second {fight.death_after_s}, with no teammate within {params.r_near} map units "
                 "(your death position is exact; your teammates' positions are interpolated between minute snapshots).")
         if not X["involved"] and X.get("me_dist") is not None and X["me_dist"] > P["r_near"]:
             add("absent", "cause", 6, "You were {fight.me_dist} map units from the centre of this fight when it began and took no part in it (interpolated position).")
@@ -50,7 +50,7 @@ def rules(f):
         wd = X["wards_enemy_before"] - X["wards_team_before"]
         if abs(wd) >= P["ward_gap"]:
             add("vision", "cause" if wd > 0 else "help", 3,
-                "In the {params.ward_window_s} seconds before the first kill your team placed {fight.wards_team_before} wards and the enemy team placed {fight.wards_enemy_before}.")
+                "In the {params.ward_window_s} seconds before the first kill, wards placed: {fight.wards_team_before} by your team and {fight.wards_enemy_before} by the enemy team.")
         if X["my_unspent_gold"] >= P["unspent_gold"]:
             add("unspent", "cause", 4, "You were carrying {fight.my_unspent_gold} unspent gold into this fight (as of the last minute snapshot).")
     if X["objective_name"]:
@@ -65,7 +65,7 @@ def make_fight_brief(facts, vocab):
     if not X["has_kills"]:
         return None
     me = vocab.display(facts["match"]["champion"])
-    context = (f"A fight starting at minute {X['first_kill_min']} (a group of kills close in time and place); you played {me}. "
+    context = (f"A fight starting at minute {X['first_kill_min']:g} (a group of kills close in time and place); you played {me}. "
                f"By kills, {OUTCOME_WORDS[X['outcome']]}.")
     items = []
     for n, r in enumerate(rules(facts), start=1):

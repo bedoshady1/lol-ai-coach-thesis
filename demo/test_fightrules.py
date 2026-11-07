@@ -55,9 +55,10 @@ def test_absent_player_far_from_the_fight():
     ev = [fx.kill(600, 6, 2), fx.kill(601, 7, 3), fx.kill(602, 2, 6, assists=[1], pos=fx.FAR_US)]
     facts = facts_for(events=ev, positions={1: fx.FAR_US})
     assert facts["fight"]["involved"] is True   # an assist at a far spot still counts as involved
-    ev = [fx.kill(600, 6, 2), fx.kill(601, 7, 3), fx.elite(603, 1, 100, pos=fx.FAR_US)]
-    facts = facts_for(events=ev, positions={1: fx.FAR_US})
-    assert ("absent", "cause") in fired(facts)
+    edge = (11000, 8000)   # the player took an objective 3,000 from the fight: linked to it (under 4,000), but not near its centre (over 2,500)
+    ev = [fx.kill(600, 6, 2), fx.kill(601, 7, 3), fx.elite(603, 1, 100, pos=edge)]
+    facts = facts_for(events=ev, positions={1: edge})
+    assert facts["fight"]["involved"] is False and ("absent", "cause") in fired(facts)
 
 
 def test_brief_ids_follow_theme_order_not_score():
@@ -102,6 +103,23 @@ def test_literal_digit_in_a_template_is_refused():
     finally:
         fightrules.rules = original
     assert raised
+
+
+def test_no_count_agrees_with_a_noun_in_the_text():
+    """'1 champions', '1 wards', '1 deaths' read badly and a small model copies them: the texts avoid a number directly before a plural noun."""
+    import re
+    scenarios = [dict(events=fx.LOST_FIGHT, positions={2: fx.FAR_US}),
+                 dict(events=fx.LOST_FIGHT + [fx.ward(520, 3), fx.ward(530, 6), fx.ward(540, 7), fx.ward(550, 8)]),
+                 dict(events=[fx.kill(600, 2, 6, assists=[1]), fx.kill(610, 7, 1)])]
+    for world in scenarios:
+        brief = fightrules.make_fight_brief(facts_for(**world), VOCAB)
+        for item in brief["items"]:
+            assert not re.search(r"\b1 (?:champions|wards|deaths|kills|assists|seconds)\b", item["text"]), item["text"]
+
+
+def test_context_line_prints_whole_minutes_without_a_decimal():
+    brief = fightrules.make_fight_brief(facts_for(events=fx.LOST_FIGHT), VOCAB)
+    assert "minute 10 " in brief["context"] and "10.0" not in brief["context"]
 
 
 testkit.run(globals())

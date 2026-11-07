@@ -5,6 +5,12 @@ merged when they are close in time, with a lead before and a tail after. Every n
 event or a minute snapshot) or approximate; the approximate ones say so in the rule text (the Timeline stores positions
 only once per minute, so a position at any other moment is linear interpolation, as in demo/analyze.py).
 
+Only kills within PARAMS["fight_link"] map units of one of the window's anchors count as part of the fight.
+
+Keys that exist only in some windows (rules must read them with .get or `in`): death_after_s and allies_near_death (the player died in
+the fight); ally_avg_level, enemy_avg_level and level_gap (champions of both sides were near the fight); me_dist can be None; everything
+after `outcome` is missing when the window has no kills (has_kills is False).
+
 Nothing here contains a player identifier: champion names and numbers only.
 """
 import math, pathlib, sys
@@ -19,6 +25,7 @@ PARAMS = {
     "ward_window_s": 180,  # seconds before the first kill in which wards placed are counted (PROPOSED)
     "ward_gap": 3,         # difference in wards placed that is worth saying (PROPOSED)
     "unspent_gold": 1500,  # same level as demo/analyze.py PARAMS["unspent_gold"]
+    "fight_link": 4000,    # map units: a kill belongs to this fight only if it is this close to one of the window's own anchors (same value as demo/analyze.py)
 }
 
 
@@ -42,7 +49,12 @@ def fight_facts(match, timeline, pid, fight):
     R = PARAMS["r_near"]
     a, b = fight["start_s"] * 1000, fight["end_s"] * 1000
     events = [e for f in frames for e in f.get("events", [])]
-    kills = sorted([e for e in events if e["type"] == "CHAMPION_KILL" and a <= e["timestamp"] <= b and e.get("position")], key=lambda e: e["timestamp"])
+    anchor_pos = [tuple(x["position"]) for x in fight["anchors"]]
+
+    def in_fight(e):   # a kill in another lane during the same minutes is not part of this fight
+        p = (e["position"]["x"], e["position"]["y"])
+        return any(_dist(p, q) <= PARAMS["fight_link"] for q in anchor_pos)
+    kills = sorted([e for e in events if e["type"] == "CHAMPION_KILL" and a <= e["timestamp"] <= b and e.get("position") and in_fight(e)], key=lambda e: e["timestamp"])
     objectives = [x for x in fight["anchors"] if x["type"] == "objective"]
     out = {"has_kills": bool(kills), "fight_id": fight["fight_id"], "outcome": "even",
            "team_kills": 0, "enemy_kills": 0, "my_kills": 0, "my_assists": 0, "my_deaths": 0, "died": False, "involved": False,
