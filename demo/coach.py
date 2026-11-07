@@ -31,15 +31,19 @@ SCHEMA = {
         "team_context": {"type": "array", "items": {"type": "object", "properties": {"ref": {"type": "string"}, "text": {"type": "string"}}, "required": ["ref", "text"]}},
         "work_on": {"type": "array", "items": {"type": "object", "properties": {"ref": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}}, "required": ["ref", "title", "text"]}},
         "build_checks": {"type": "array", "items": {"type": "object", "properties": {"ref": {"type": "string"}, "text": {"type": "string"}}, "required": ["ref", "text"]}},
+        "lessons": {"type": "array", "items": {"type": "object", "properties": {"ref": {"type": "string"}, "text": {"type": "string"}}, "required": ["ref", "text"]}},
         "closing": {"type": "string"},
     },
-    "required": ["opening", "went_well", "team_context", "work_on", "build_checks", "closing"],
+    "required": ["opening", "went_well", "team_context", "work_on", "build_checks", "lessons", "closing"],
 }
-SECTIONS = {"went_well": "G", "team_context": "C", "work_on": "T", "build_checks": "B"}
+SECTIONS = {"went_well": "G", "team_context": "C", "work_on": "T", "build_checks": "B", "lessons": "H"}
+OPTIONAL_SECTIONS = {"lessons"}  # may be missing from a report when the brief has no H finding (reports written before section H existed)
+CAUSAL = [r"\bcaus\w*\b", r"\bbecause\b", r"\bleads? to\b", r"\bled to\b", r"\bresult(?:s|ed)? in\b", r"\bthe reason\b", r"\bis why\b",
+          r"\bguarantee\w*\b", r"\bwins? (?:you|games)\b", r"\bso they won\b", r"\bmade them win\b", r"\bthe key to\b"]  # H: what winners did, never why they won
 
 SYSTEM = """You are a warm, honest League of Legends coach writing a short post-match report for ONE player. Address the player as "you".
 
-You receive a BRIEF: facts about the match and a numbered list of findings (G = went well, C = team context, T = things to work on, B = build checks). Each finding already contains the exact numbers and names you may use.
+You receive a BRIEF: facts about the match and a numbered list of findings (G = went well, C = team context, T = things to work on, B = build checks, H = lessons from games above the player's rank). Each finding already contains the exact numbers and names you may use.
 
 HARD RULES
 1. Use ONLY the facts in the brief. Never invent or estimate a number, champion, item, objective or event. Copy numbers exactly as written (keep commas, decimals and %).
@@ -50,6 +54,7 @@ HARD RULES
 6. Be encouraging and specific. Praise real strengths first. Be honest about problems without harshness.
 7. Do not count findings ("three things") and do not write numbers that are not in the brief. Say "one" only as a normal word.
 8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words and NO digits at all (name the champion and the result in words only). Closing: at most 25 words, one encouraging sentence, no digits.
+9. H findings describe what winners in higher-ranked games usually did. Name the group and its size. Never say it caused or explains a win ("because", "leads to", "the key to"); present it as something worth trying.
 Return only JSON in the requested format."""
 
 
@@ -74,9 +79,10 @@ def item_names(db):
 
 
 class Vocab:
-    def __init__(self, items_db, champ_map=None):
+    def __init__(self, items_db, champ_map=None, extra=()):
+        """extra: more names the gate must see, e.g. ddnames.vocab_extra(...) (runes, summoner spells, boots, Q/W/E) when briefs have section H."""
         self.champ_map = champ_map or champion_map()
-        names = list(self.champ_map.values()) + item_names(items_db)
+        names = list(self.champ_map.values()) + item_names(items_db) + list(extra)
         self.names = sorted(set(names), key=len, reverse=True)
         self.rx = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n in self.names) + r")(?![\w])")
         diff = {i: n for i, n in self.champ_map.items() if i != n}  # match data says "MonkeyKing", players say "Wukong"
@@ -124,8 +130,8 @@ def make_brief(facts, insights, vocab, pick):
                f"{'Victory' if M['won'] else 'Defeat'}, {M['duration_min']} minutes. KDA {P['kills']}/{P['deaths']}/{P['assists']}.")
     ctx_nums = {float(M["duration_min"]), float(round(M["duration_min"])), float(P["kills"]), float(P["deaths"]), float(P["assists"])}  # rounding the game length ("28-minute") is not an invention
     ctx_names = {me, opp}
-    items, counters = [], {"G": 0, "C": 0, "T": 0, "B": 0}
-    spec = [("good", "G", 3), ("ctx", "C", 3), ("tip", "T", 4), ("item", "B", 6)]
+    items, counters = [], {"G": 0, "C": 0, "T": 0, "B": 0, "H": 0}
+    spec = [("good", "G", 3), ("ctx", "C", 3), ("tip", "T", 4), ("item", "B", 6), ("lesson", "H", 2)]  # H: at most 2 (PROPOSED, prompt length)
     for kind, pre, k in spec:
         for ins in pick(insights, kind, k):
             counters[pre] += 1
@@ -138,8 +144,8 @@ def make_brief(facts, insights, vocab, pick):
 
 def brief_text(brief):
     lines = ["MATCH: " + brief["context"], ""]
-    heads = {"G": "WENT WELL", "C": "TEAM CONTEXT", "T": "THINGS TO WORK ON", "B": "BUILD CHECKS"}
-    for pre in "GCTB":
+    heads = {"G": "WENT WELL", "C": "TEAM CONTEXT", "T": "THINGS TO WORK ON", "B": "BUILD CHECKS", "H": "LESSONS FROM HIGHER RANKS"}
+    for pre in "GCTBH":
         its = [i for i in brief["items"] if i["id"].startswith(pre)]
         if its:
             lines.append(heads[pre] + ":")
@@ -187,7 +193,7 @@ def check(report, brief, vocab):
             if nm not in names_ok:
                 stats["names_bad"] += 1
                 viol("name", where, f"'{nm}' is not in {'/'.join(refs) or 'the match line'}")
-        for rx in BANNED:
+        for rx in BANNED + (CAUSAL if where.startswith("lessons") else []):
             m = re.search(rx, text, flags=re.I)
             if m:
                 viol("tone", where, f"banned wording '{m.group(0)}'")
@@ -202,6 +208,8 @@ def check(report, brief, vocab):
     seen = collections_counter()
     for sec, pre in SECTIONS.items():
         entries = report.get(sec)
+        if entries is None and sec in OPTIONAL_SECTIONS and not any(i["id"].startswith(pre) for i in brief["items"]):
+            continue
         if not isinstance(entries, list):
             viol("structure", sec, "missing list")
             continue

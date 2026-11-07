@@ -8,7 +8,7 @@ what is *selected and measured*, not LLM prose quality."""
 import json, re, html, pathlib
 from analyze import analyze, load
 from items import load_items
-import baseline_lookup
+import baseline_lookup, lessons, lessonrows, rankbands
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "probe_output" / "raw"
@@ -144,6 +144,7 @@ def rules(f):
     cw = B["control_wards"] if B else None
     if supp and cw and cw["pct_below"] <= 25:
         add("tip", "control", 7, "You placed {player.control_wards} control wards in a {match.duration_min}-minute game; the middle player among {baseline.scope} placed {baseline.control_wards.median}, and only {baseline.control_wards.pct_below}% placed fewer. Control wards reveal enemy wards and keep your team's vision safer.", "Place more control wards")
+    out.extend(lessons.insights(f))  # brief section H: only when lessons were attached to the facts (build_entry with a known rank)
     return out
 
 
@@ -172,10 +173,16 @@ def classify_items(insights):
     return insights
 
 
-def build_entry(mid, match, timeline, puuid, items_db, ddver):
-    """One page entry (rule-based report + chart data) for a player in a match. Returns (entry, facts, insights)."""
+def build_entry(mid, match, timeline, puuid, items_db, ddver, rank_group=None, names=None):
+    """One page entry (rule-based report + chart data) for a player in a match. Returns (entry, facts, insights).
+    rank_group (e.g. 'GOLD', optional) switches on rank-band baselines and lessons from higher ranks; names = ddnames.Names (needed for lessons)."""
     f = analyze(match, timeline, puuid, items_db)
     f["params"]["cp1b"] = 20  # second build checkpoint (minute), shown in item text
+    rankbands.set_rank(f, rank_group)
+    if rank_group and names is not None:
+        row = lessonrows.row_for(match, timeline, items_db, names, f["player"]["champion"], rank_group)
+        if row:
+            lessons.attach(f, row, rank_group)
     try:
         f["baseline"] = baseline_lookup.context(f)
     except FileNotFoundError:  # laptop without baselines.json: the data-driven checks simply do not fire
