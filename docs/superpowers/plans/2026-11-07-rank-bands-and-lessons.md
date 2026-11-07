@@ -1875,10 +1875,10 @@ git commit -m "measure_brief_h: offline brief-length and lesson-firing measureme
   - **Not wired yet:** `eval_llm.py` and `app.py` do not pass a rank or the extra vocabulary (Plan 4 / Plan 5); a live user's rank needs league-v4 by puuid.
 ```
 
-- [ ] **Step 3: Add the open question after OQ-24 in §11 (use the next free number; it was OQ-25 when this plan was written)**
+- [ ] **Step 3: Add the question after OQ-24 in §11 (use the next free number; it was OQ-25 when this plan was written). The owner already answered it on 2026-11-07 ("keep them"), so it is recorded as resolved**
 
 ```markdown
-- **OQ-25** (S-043, Plan 2) **Should `gold10` and `deaths10` stay lesson measures?** In 200 brief-set players they were 88 of the 181 lessons shown (`gold10` 59, `deaths10` 29). Gold and deaths at minute 10 are largely early-game outcomes rather than choices, so "winners above your rank had more gold at minute 10" says little the player can act on. Options: keep, drop one or both, or keep them only when no choice/behaviour lesson fires. Decide before the briefs are frozen (Plan 4). Owner decides.
+- **OQ-25** *(RESOLVED S-043, owner 2026-11-07: keep both as lesson measures)* (S-043, Plan 2) **Should `gold10` and `deaths10` stay lesson measures?** In 200 brief-set players they were 88 of the 181 lessons shown (`gold10` 59, `deaths10` 29). Gold and deaths at minute 10 are largely early-game outcomes rather than choices, so "winners above your rank had more gold at minute 10" says little the player can act on; the owner chose to keep them anyway. Revisit if the owner's spot check of the notes or the user study shows these lessons are not useful.
 ```
 
 - [ ] **Step 4: Update the "Next free IDs" line at the end of S-043** (OQ-25 is now used → next open question OQ-26).
