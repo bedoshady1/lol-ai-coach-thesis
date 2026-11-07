@@ -1561,6 +1561,21 @@ Do not push without the owner's explicit OK (it goes to the private GitHub repo;
 
 ---
 
+## Amendments made during execution (2026-11-07) — READ BEFORE RE-RUNNING THIS PLAN
+
+The code blocks above are the plan as first written. Code review during execution found real defects, so the files in the repo (branch `fight-notes-week`) now differ from the blocks in Tasks 2, 3, 4 and 6. **The repo files are the source of truth; do not paste the old blocks back.** Each fix was prototyped outside the repo, tested, and installed by a helper; the commit SHAs are in `git log`.
+
+| Commit | Files | What changed and why |
+|---|---|---|
+| `7eeaa05` | `demo/fightfacts.py`, `demo/test_fightfacts.py` | Only kills within 4,000 map units (`PARAMS["fight_link"]`) of the window's anchors count as part of the fight; before, every kill on the map inside the time window counted (in a probe 21% of windows held a distant kill, outcome changed in about 9%). Docstring lists keys that exist only in some windows. Five new tests; two scenarios rewritten because they relied on the old behaviour. Test count 11 → 16. |
+| `7eeaa05` | `demo/fightrules.py`, `demo/test_fightrules.py` | Rule texts reworded so no number is directly followed by a plural noun ("1 champions", "1 wards", "1 deaths"); context line prints whole minutes without a decimal. Two new tests. 12 → 14. |
+| `fb539d8` | `demo/fightnote.py`, `demo/test_fightnote.py` | Gate never raises on malformed output; a factor without text is a `structure` violation; extra number words, ordinals, glued digits, invented events and objectives (`EVENT_TERMS`), broader certainty wording; number words not allowed in `link` and `unknown`; factor word limit 40 → 50 (the prompt says 50 too); `agrees` tolerates odd notes. 15 → 23. |
+| `57b5714` | `demo/fightfacts.py`, `demo/fixture_fight.py`, `demo/test_fightfacts.py` | Only real wards are counted (`REAL_WARDS`): about half of the `WARD_PLACED` events have wardType `UNDEFINED` or are Teemo mushrooms. The fixture's `ward()` takes a `ward_type`. 16 → 17. The Task 5 table was regenerated after this fix. |
+| `bb6b34a` | `demo/compare_runs.py`, `demo/test_fight_eval.py` | Skips a cut-off last line; counts error records and unshared items; prints a warning if the stored briefs differ between runs; refuses the N10 verdict below 100 shared items (`MIN_SHARED`). 7 → 10. |
+| `3ec742d`, `3ed2d08` | `research/fight_rule_validity_2026-11-07.md` | Reading section corrected and extended (overlap with the outcome; `outnumbered` and `unspent` move against their labels, OQ-24). |
+
+Current test counts: `test_coach` 14, `test_coach_loop` 3, `test_fightfacts` 17, `test_fightrules` 14, `test_fightnote` 23, `test_fight_eval` 10. Task 0 note: the Qwen3-4B download stalled twice at 2,382 MB; `qwen3-vl:8b` and `gemma4:e4b` were already on the machine. Task 7 result: 9 of 10 fight notes passed the gate on the first try (before and after the ward fix). Task 8 started with Qwen3-8B and Gemma 4 E4B only (Qwen3-4B not yet installed). Status of Tasks 8–10 is kept in `CLAUDE.md` S-043.
+
 ## Self-review (done by the plan author)
 
 **Spec coverage** (spec section → task): N9 (rules find, LLM judges, gate checks facts) → Tasks 3–4; section 2 fight brief → Tasks 2–3; section 2 fight-note format → Task 4; section 3 row 1 (fight rules, brief, gate, validation on Dataset v1) → Tasks 2–5; section 4 step 5 comparison machinery (first-try pass, numbers, names, speed, judgement agreement) → Tasks 4 and 6 (`agrees`, `summarise`, `compare_runs`); N10a/N10b day-1 checks → Tasks 8–9; section 7 bookkeeping → Task 10. Not covered here on purpose (listed at the top): section 3 rows 2–5, section 4 steps 1–4 and 6, section 6. The spec's owner spot check of the 11 pilot-fight notes belongs to Plan 5 (it needs the clips and the tuned model).
