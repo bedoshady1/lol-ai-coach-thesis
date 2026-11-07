@@ -230,16 +230,21 @@ def collections_counter():
 
 
 # ---------------------------------------------------------------- generation loop -------------------------------------
-def generate(brief, vocab, model, retries=2, seed=7, temperature=0.2, chat=llm.chat):
-    """Returns {'report', 'gate', 'attempts': [...], 'fallback': bool}. attempts[0] is the model's raw first try."""
-    user = brief_text(brief)
+def generate_task(user, system, schema, check_fn, model, retries=2, seed=7, temperature=0.2, chat=llm.chat):
+    """The retry loop shared by every task (report, fight note). check_fn(parsed) -> gate dict like check().
+    Returns {'report', 'gate', 'attempts': [...], 'fallback': bool}. attempts[0] is the model's raw first try."""
     attempts, feedback = [], ""
     for k in range(retries + 1):
         msg = user + (f"\n\nYOUR PREVIOUS ANSWER BROKE THESE RULES, fix them and keep everything else:\n{feedback}" if feedback else "")
-        parsed, raw, st = chat(model, SYSTEM, msg, SCHEMA, temperature=temperature, seed=seed + k)
-        gate = check(parsed, brief, vocab)
+        parsed, raw, st = chat(model, system, msg, schema, temperature=temperature, seed=seed + k)
+        gate = check_fn(parsed)
         attempts.append({"gate": gate, "stats": st, "raw": raw if not gate["ok"] else None})
         if gate["ok"]:
             return {"report": parsed, "gate": gate, "attempts": attempts, "fallback": False}
         feedback = "\n".join(f"- [{v['where']}] {v['type']}: {v['detail']}" for v in gate["violations"][:8])
     return {"report": None, "gate": attempts[-1]["gate"], "attempts": attempts, "fallback": True}
+
+
+def generate(brief, vocab, model, retries=2, seed=7, temperature=0.2, chat=llm.chat):
+    """Post-match report: same result and behaviour as before the loop was shared."""
+    return generate_task(brief_text(brief), SYSTEM, SCHEMA, lambda r: check(r, brief, vocab), model, retries, seed, temperature, chat)
