@@ -17,6 +17,14 @@ This document **changes the direction** of the vision work. It sits on top of `d
 | N7 | **"VGBench" is the website name of VideoGameBench (Princeton, 2025), a benchmark, not a model.** Its VG-Agent is a ReAct scaffold with scratchpad memory and recent-frame history that plays games through an emulator. It is not used as software. Only its pattern (scratchpad memory, recent frames, fixed per-game prompt) is copied into our own runner. Cite VideoGameBench as related work. `V-WEB`, from the repo README and search summaries; `vgagent.py` was not read. |
 | N8 | Order of work: **critical path first** (section 5). |
 | N9 | **The rules are the reasoning layer, and the LLM reasons on top of them** (owner, 2026-11-07, after a correction: the first draft said "rules compute, the LLM only words"). Rules in code produce every finding. The fine-tuned LLM **picks the main causes, ranks them and explains how they connect**, citing finding ids. The gate verifies the facts. It cannot verify whether the judgement was good (see section 4). This resolves OQ-22 in the middle direction; "LLM applies the rulebook itself from raw data" was rejected for this week. |
+| N10 | **Model checks on day 1** (owner approved, including the downloads; see 1a): (a) LLM: stock Qwen3-4B and stock Gemma 4 E4B, untuned, on the existing 200-match harness (`demo/eval_llm.py`) with the same gate, compared with the Qwen3-8B record; the base for tuning changes only if one clearly beats Qwen3-8B on first-try pass and numbers verified (rule fixed before the run). (b) VLM: Qwen3-VL-8B run on the 11 labelled pilot fights with the same frames, prompts and scoring as Gemma 4 E4B (`vision/run_questions.py`, `vision/score.py`); the VLM for the last step is picked by measured score against the dumb baselines, not by benchmark claims. Inference only, so the GPU is not blocked for training. |
+
+### 1a. Model choices, checked 2026-11-07 (owner approved the checks N10 and the downloads they need)
+
+| | Evidence (`V-WEB` unless stated) | Verdict |
+|---|---|---|
+| **LLM: Qwen3-8B** | Only LLM ever run on our task: 200 matches, 91.0% first-try gate pass, 98.5% after retries, 99.81% numbers verified, 0 invented names, about 10 s per report (S-036, `V-OBS`). Vectara hallucination leaderboard (updated 2026-10-22, a summarisation proxy): Qwen3-4B 5.7%, Qwen3-14B 5.4%, Qwen3.5 family 10.5–12.1%, Ministral-3-8B 21.7%, Phi-4-mini 23.5%, Gemma 4 26B 5.2%; no row for Gemma 4 E4B or Granite 4.2; the Qwen3-8B figure on file is 4.8% from the 2026-09-22 snapshot (not re-read in the 2026-11-07 fetch). Unsloth: Gemma 4 E4B QLoRA needs about 10 GB, so it cannot be tuned on the 8 GB GPU. The newest Qwen models seen (Qwen3.6, Qwen3.8, Flash-Next) are 27B or larger; only the first 40 Hugging Face results were checked. | Keep as the base. Stock Qwen3-4B and Gemma 4 E4B have never been run on our harness; N10 adds them as untuned baselines. |
+| **VLM** | No benchmark of League fights was found. EgoEsportsQA (FPS esports, arXiv:2604.12320): best model GPT-5 74.36% perception and 67.98% reasoning; open-source models trail proprietary ones by about 21 points; the authors judge small open models unsuitable for real deployment; Qwen3-VL-8B QLoRA 56.37% to 58.68% on its CS2 subset. GameplayQA (arXiv:2603.24329): failures in attributing actions to the right agent. Video scores for the small open models are close but come from different papers (Qwen3-VL-8B 65.3 vs MiniCPM-V-4.5 62.1 on one short-video suite; InternVL3.5-8B 66.0 on Video-MME); no video score found for Gemma 4 E4B. On our own pilot (11 labelled fights) Gemma 4 E4B found 0 of 19 deaths, answered "can't tell" on 78.9% of positioning questions, and had dodgeable-hit accuracy 26.2% vs an 88.1% always-guess baseline (`V-OBS`, wide ranges). **Qwen3-VL-8B has never been run on the pilot.** | Not decided. The VLM is chosen by measured score on the labelled pilot fights (N10), not by the benchmarks above. |
 
 ## 2. System shape
 
@@ -66,7 +74,7 @@ Estimates, not measurements; six working days assumed.
 
 | Day | Work |
 |---|---|
-| 1 | Fight rules, fight brief, gate extension, validation of the fight rules on Dataset v1 |
+| 1 | Fight rules, fight brief, gate extension, validation of the fight rules on Dataset v1. In the background (GPU free): the N10 model checks. |
 | 2 | Rank bands, higher-rank lessons, validation |
 | 3 | Per-patch baselines and rolling window; then champion picks; then buff/nerf tracking, in that order, as far as time allows |
 | 4 | Measure brief length; **freeze briefs**; commit the keep-or-drop rule; generate and gate-filter training data; start training (overnight) |
