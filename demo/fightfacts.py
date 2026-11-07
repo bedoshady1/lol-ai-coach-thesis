@@ -18,6 +18,9 @@ sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / "vision")) 
 import fights   # vision/fights.py: position_at
 
 MIN_MS = 60000
+# WARD_PLACED events also include wardType UNDEFINED (about half of all such events in Dataset v1: plants, traps and other champion-made objects)
+# and TEEMO_MUSHROOM; only these four are wards a player buys or gets from a trinket.
+REAL_WARDS = {"SIGHT_WARD", "CONTROL_WARD", "YELLOW_TRINKET", "BLUE_TRINKET"}
 PARAMS = {
     "r_near": 2500,        # map units: "near" the centre of a fight (same radius as demo/analyze.py and vision/config.py)
     "gold_gap": 1500,      # team gold gap before the fight that is worth saying (PROPOSED)
@@ -106,7 +109,7 @@ def fight_facts(match, timeline, pid, fight):
         out["enemy_avg_level"] = round(sum(fr[str(q)]["level"] for q in near_foes) / len(near_foes), 1)
         out["level_gap"] = round(out["enemy_avg_level"] - out["ally_avg_level"], 1)
     w0 = t_ref - PARAMS["ward_window_s"] * 1000
-    wards = [e for e in events if e["type"] == "WARD_PLACED" and w0 <= e["timestamp"] <= t_ref and e.get("creatorId")]
+    wards = [e for e in events if e["type"] == "WARD_PLACED" and e.get("wardType") in REAL_WARDS and w0 <= e["timestamp"] <= t_ref and e.get("creatorId")]
     out["wards_team_before"] = sum(1 for e in wards if team_of[e["creatorId"]] == me_team)
     out["wards_enemy_before"] = len(wards) - out["wards_team_before"]
     return facts

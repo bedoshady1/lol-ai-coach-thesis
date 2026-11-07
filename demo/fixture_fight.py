@@ -34,8 +34,8 @@ def kill(t_s, killer, victim, assists=(), pos=FIGHT):
             "assistingParticipantIds": list(assists), "position": {"x": pos[0], "y": pos[1]}}
 
 
-def ward(t_s, creator):
-    return {"type": "WARD_PLACED", "timestamp": int(t_s * 1000), "creatorId": creator}
+def ward(t_s, creator, ward_type="SIGHT_WARD"):
+    return {"type": "WARD_PLACED", "timestamp": int(t_s * 1000), "creatorId": creator, "wardType": ward_type}
 
 
 def elite(t_s, killer, team, pos=FIGHT, kind="DRAGON", sub="FIRE_DRAGON"):

@@ -98,6 +98,13 @@ def test_ward_without_a_creator_is_ignored():
     assert (f["wards_team_before"], f["wards_enemy_before"]) == (0, 0)
 
 
+def test_only_real_wards_are_counted():
+    ev = fx.LOST_FIGHT + [fx.ward(500, 3, "CONTROL_WARD"), fx.ward(510, 4, "YELLOW_TRINKET"), fx.ward(520, 6, "BLUE_TRINKET"),
+                          fx.ward(530, 7, "UNDEFINED"), fx.ward(531, 7, "UNDEFINED"), fx.ward(532, 8, "TEEMO_MUSHROOM")]
+    f = facts_for(events=ev)
+    assert (f["wards_team_before"], f["wards_enemy_before"]) == (2, 1)
+
+
 def test_first_kill_after_the_last_snapshot_uses_the_last_frame():
     match, tl = fx.make_world(minutes=10, events=[fx.kill(700, 6, 1)])
     f = fightfacts.fight_facts(match, tl, 1, fights.fight_windows(match, tl, 1)[0])["fight"]
