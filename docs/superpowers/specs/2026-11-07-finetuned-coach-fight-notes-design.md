@@ -26,6 +26,26 @@ This document **changes the direction** of the vision work. It sits on top of `d
 | **LLM: Qwen3-8B** | Only LLM ever run on our task: 200 matches, 91.0% first-try gate pass, 98.5% after retries, 99.81% numbers verified, 0 invented names, about 10 s per report (S-036, `V-OBS`). Vectara hallucination leaderboard (updated 2026-10-22, a summarisation proxy): Qwen3-4B 5.7%, Qwen3-14B 5.4%, Qwen3.5 family 10.5–12.1%, Ministral-3-8B 21.7%, Phi-4-mini 23.5%, Gemma 4 26B 5.2%; no row for Gemma 4 E4B or Granite 4.2; the Qwen3-8B figure on file is 4.8% from the 2026-09-22 snapshot (not re-read in the 2026-11-07 fetch). Unsloth: Gemma 4 E4B QLoRA needs about 10 GB, so it cannot be tuned on the 8 GB GPU. The newest Qwen models seen (Qwen3.6, Qwen3.8, Flash-Next) are 27B or larger; only the first 40 Hugging Face results were checked. | Keep as the base. Stock Qwen3-4B and Gemma 4 E4B have never been run on our harness; N10 adds them as untuned baselines. |
 | **VLM** | No benchmark of League fights was found. EgoEsportsQA (FPS esports, arXiv:2604.12320): best model GPT-5 74.36% perception and 67.98% reasoning; open-source models trail proprietary ones by about 21 points; the authors judge small open models unsuitable for real deployment; Qwen3-VL-8B QLoRA 56.37% to 58.68% on its CS2 subset. GameplayQA (arXiv:2603.24329): failures in attributing actions to the right agent. Video scores for the small open models are close but come from different papers (Qwen3-VL-8B 65.3 vs MiniCPM-V-4.5 62.1 on one short-video suite; InternVL3.5-8B 66.0 on Video-MME); no video score found for Gemma 4 E4B. On our own pilot (11 labelled fights) Gemma 4 E4B found 0 of 19 deaths, answered "can't tell" on 78.9% of positioning questions, and had dodgeable-hit accuracy 26.2% vs an 88.1% always-guess baseline (`V-OBS`, wide ranges). **Qwen3-VL-8B has never been run on the pilot.** | Not decided. The VLM is chosen by measured score on the labelled pilot fights (N10), not by the benchmarks above. |
 
+### 1b. Day-1 LLM check results (2026-11-07, `V-OBS`; 200 matches, `--n 200 --seed 11`, the same sample for both models; Qwen3-4B was not tested because its download did not finish)
+
+| | Qwen3-8B | Gemma 4 E4B |
+|---|---|---|
+| **Post-match reports**: first attempt passes the gate | 179/200 (89.5%) | 65/200 (32.5%) |
+| after up to 2 retries | 197/200 (98.5%) | 105/200 (52.5%) |
+| numbers verified (first attempt) | 6,809/6,829 (99.71%) | 5,641/5,641 (100%) |
+| names verified | 768/768 | 848/848 |
+| first-attempt violations | ref 6, number 20 | number_word 476, ref 6 |
+| seconds per first attempt / prompt tokens | 13.1 / 911 | 5.4 / 925 |
+| **Fight notes**: first attempt passes the gate | 188/200 (94.0%) | 183/200 (91.5%) |
+| after up to 2 retries | 199/200 (99.5%) | 200/200 (100%) |
+| numbers verified | 520/520 | 1,112/1,112 |
+| first-attempt violations | tone 14 ("led to" 11, "because" 3) | tone 16 ("resulted in" 12, "led to" 4), number_word 1 |
+| seconds per first attempt / prompt tokens | 2.9 / 645 | 1.2 / 646 |
+
+**N10 verdicts (`demo/compare_runs.py`, B = Gemma 4 E4B minus A = Qwen3-8B, 200 shared items, no error records):** reports: first-attempt pass −57.0 points (95% range −64.5 to −49.5), numbers verified +0.30 points (+0.16 to +0.45): **B is not clearly better**. Fight notes: first-attempt pass −2.5 points (−7.5 to +2.5), numbers +0.00: **B is not clearly better**. **The base model stays Qwen3-8B** (and Gemma 4 E4B could not be QLoRA-tuned on the 8 GB GPU anyway).
+
+**What the numbers do and do not say.** (1) 132 of Gemma's 135 first-attempt report failures contain only number-word violations: it writes "twenty" (74 times), "thirty" (64), "two" (41), "five", "three" ... instead of digits, while every digit it wrote was correct. The report gate counts such words as violations, so the gap is mostly a wording rule that a prompt change might close; that was not tested. (2) Gemma was about 2.4 times faster on both tasks. (3) Qwen3-8B reproduces the October run (179/200 vs 182/200 first try, 197/200 after retries both times, numbers 99.71% vs 99.81%). (4) **The judgement-agreement metric is much weaker than it looks.** In 118 of 199 (Qwen3-8B) and 118 of 200 (Gemma) fight briefs there are at most three scored findings, so "the top factor is in the rules' top 3" is true by construction; the headline 75.9% and 74.5% are inflated. On the briefs with more than three scored findings agreement is 36/81 (44.4%) for Qwen3-8B and 36/82 (43.9%) for Gemma, against about 68% expected if the pick were random (mean of 3/k over those briefs, `V-CALC`). So the rules' hand-set salience scores do not predict what either model chooses, and both models land outside the rules' top 3 more often than chance. **Consequence for section 4:** the planned judgement filter (keep a training example only if its top cause is in the rules' top N) would discard more than half of the examples with more than three findings and would push the tuned model toward our hand-set scores, which neither model follows. Do not adopt it without checking it against the owner's spot check of the 11 pilot-fight notes (Plan 4 decision).
+
 ## 2. System shape
 
 ```
