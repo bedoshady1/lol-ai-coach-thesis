@@ -21,7 +21,8 @@ PARAMS = {  # all PROPOSED
     "max_lessons": 2,         # brief section H holds at most this many findings
     "brief_split_mod": 4,     # leakage split: a match is in the BRIEF set when sha1(match id) % 4 == 0, else in the TABLE set
 }
-FORBIDDEN = re.compile(r"^(puuid|riotid.*|summoner.*)$", re.I)
+FORBIDDEN = re.compile(r"puuid|riotid|summoner|account|gamename|tagline", re.I)   # any dict key containing one of these words is refused
+ID_LIKE = re.compile(r"^[A-Za-z0-9_-]{60,}$")   # a puuid is 78 characters of [A-Za-z0-9_-]; no aggregate key or value looks like that
 
 
 def band_of(grp):
@@ -74,13 +75,16 @@ def set_rank(f, grp):
 
 
 def assert_clean(obj, path="table"):
-    """Raise ValueError if any dict key anywhere in obj looks like a player identifier (puuid, riotId*, summoner*)."""
+    """Raise ValueError if any dict key anywhere in obj looks like a player identifier (a key containing puuid, riotid, summoner, account,
+    gamename or tagline), or if any key or string value looks like a puuid (60 or more characters of letters, digits, '_' and '-')."""
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if FORBIDDEN.match(str(k)):
+            if FORBIDDEN.search(str(k)) or ID_LIKE.match(str(k)):
                 raise ValueError(f"identifier field {k!r} at {path}: tables hold aggregates only")
             assert_clean(v, f"{path}.{k}")
     elif isinstance(obj, (list, tuple)):
         for i, v in enumerate(obj):
             assert_clean(v, f"{path}[{i}]")
+    elif isinstance(obj, str) and ID_LIKE.match(obj):
+        raise ValueError(f"identifier-like value at {path}: tables hold aggregates only")
     return obj

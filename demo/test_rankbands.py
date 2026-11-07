@@ -56,7 +56,10 @@ def test_set_rank_stores_group_and_band_and_ignores_unknown():
 
 def test_identifier_fields_are_refused_anywhere_in_a_table():
     rankbands.assert_clean({"tables": {"GOLD": {"1": {"Ahri|MIDDLE|Zed": {"m": {"spells": {"best": "Flash and Ignite"}}}}}}})
-    for bad in ({"puuid": "x"}, {"a": [{"riotIdGameName": "x"}]}, {"a": {"b": {"summonerName": "x"}}}, {"RiotIdTagline": 1}):
+    fake_puuid = "aB3_-" * 16   # 80 characters, the shape of a real puuid (the string itself is made up)
+    for bad in ({"puuid": "x"}, {"a": [{"riotIdGameName": "x"}]}, {"a": {"b": {"summonerName": "x"}}}, {"RiotIdTagline": 1},
+                {"accountId": 1}, {"gameName": "x"}, {"tagLine": "x"}, {"puuids": ["x"]}, {"puuid ": 1}, {"encryptedPUUID": 1},
+                {"harmless": fake_puuid}, {fake_puuid: 1}, {"a": [fake_puuid]}):
         try:
             rankbands.assert_clean(bad)
         except ValueError:
