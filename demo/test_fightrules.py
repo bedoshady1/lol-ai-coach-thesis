@@ -21,7 +21,7 @@ def fired(facts):
 
 def test_standard_lost_fight_says_outnumbered_and_first_kill():
     got = fired(facts_for(events=fx.LOST_FIGHT))
-    assert ("tally", "ctx") in got and ("outnumbered", "cause") in got and ("first_kill", "cause") in got
+    assert ("tally", "ctx") in got and ("outnumbered", "ctx") in got and ("first_kill", "cause") in got
 
 
 def test_quiet_facts_do_not_fire_threshold_rules():
@@ -48,7 +48,14 @@ def test_level_gap_sign():
 def test_vision_and_unspent_gold_and_objective():
     ev = fx.LOST_FIGHT + [fx.ward(520, 6), fx.ward(530, 7), fx.ward(540, 8), fx.elite(606, 6, 200)]
     got = fired(facts_for(events=ev, current_gold={1: 1800}))
-    assert ("vision", "cause") in got and ("unspent", "cause") in got and ("objective", "ctx") in got
+    assert ("vision", "cause") in got and ("unspent", "ctx") in got and ("objective", "ctx") in got
+
+
+def test_outnumbered_and_unspent_are_context_in_every_direction():
+    enemies_away = {6: fx.FAR_THEM, 7: fx.FAR_THEM, 8: fx.FAR_THEM}   # the player's side has more champions near the fight
+    for world in (dict(events=fx.LOST_FIGHT), dict(events=fx.LOST_FIGHT, positions=enemies_away), dict(events=fx.LOST_FIGHT, current_gold={1: 1800})):
+        kinds = {(r["theme"], r["kind"]) for r in fightrules.rules(facts_for(**world)) if r["theme"] in ("outnumbered", "unspent")}
+        assert kinds and all(k == "ctx" for _, k in kinds), kinds
 
 
 def test_absent_player_far_from_the_fight():

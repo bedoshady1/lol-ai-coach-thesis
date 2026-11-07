@@ -5,6 +5,9 @@ make_fight_brief). kind = "cause" (a possible factor against the player's side),
 "ctx" (neutral context). Thresholds live in fightfacts.PARAMS and are PROPOSED, not findings; whether a rule says anything
 true about winning is checked separately (validate_fight_rules.py) and is only an association.
 
+"outnumbered" and "unspent" are always "ctx" (owner decision on OQ-24, 2026-11-07): in the 2,000-match check
+(research/fight_rule_validity_2026-11-07.md) both moved AGAINST a "possible factor against your side" label, so they are shown as neutral facts.
+
 Findings are numbered in a FIXED theme order (THEMES), never by score, so the id does not tell the model which finding the
 rules consider most important. The score stays in the brief for the judgement check (fightnote.agrees) and is never printed.
 """
@@ -28,7 +31,7 @@ def rules(f):
             "Your kills, assists and deaths in it: {fight.my_kills}, {fight.my_assists} and {fight.my_deaths}.")
         diff = X["side_them"] - X["side_us"]
         if diff != 0:
-            add("outnumbered", "cause" if diff > 0 else "help", 5 + 2 * abs(diff),
+            add("outnumbered", "ctx", 5 + 2 * abs(diff),
                 "When the first kill happened, your side had {fight.side_us} and the enemy side had {fight.side_them} champions within {params.r_near} map units "
                 "of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).")
         if X["first_kill_enemy"]:
@@ -52,7 +55,7 @@ def rules(f):
             add("vision", "cause" if wd > 0 else "help", 3,
                 "In the {params.ward_window_s} seconds before the first kill, wards placed: {fight.wards_team_before} by your team and {fight.wards_enemy_before} by the enemy team.")
         if X["my_unspent_gold"] >= P["unspent_gold"]:
-            add("unspent", "cause", 4, "You were carrying {fight.my_unspent_gold} unspent gold into this fight (as of the last minute snapshot).")
+            add("unspent", "ctx", 4, "You were carrying {fight.my_unspent_gold} unspent gold into this fight (as of the last minute snapshot).")
     if X["objective_name"]:
         who = "Your team took" if X["objective_mine"] else "The enemy team took"
         add("objective", "ctx", 5, who + " the {fight.objective_name} during this window.")
