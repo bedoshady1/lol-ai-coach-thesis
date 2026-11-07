@@ -48,14 +48,39 @@ def rows(first_oks, bad_numbers=0):
 
 
 def test_compare_detects_a_clear_improvement():
-    res = compare_runs.compare(rows([False] * 40 + [True] * 10), rows([True] * 50))
+    res = compare_runs.compare(rows([False] * 40 + [True] * 10), rows([True] * 50), min_shared=20)
     assert res["n"] == 50 and res["first_ok_range"][0] > 0 and res["b_clearly_better"] is True
 
 
 def test_compare_does_not_call_equal_runs_better_and_needs_numbers_not_worse():
-    assert compare_runs.compare(rows([True, False] * 25), rows([True, False] * 25))["b_clearly_better"] is False
-    worse_numbers = compare_runs.compare(rows([False] * 40 + [True] * 10), rows([True] * 50, bad_numbers=2))
+    assert compare_runs.compare(rows([True, False] * 25), rows([True, False] * 25), min_shared=20)["b_clearly_better"] is False
+    worse_numbers = compare_runs.compare(rows([False] * 40 + [True] * 10), rows([True] * 50, bad_numbers=2), min_shared=20)
     assert worse_numbers["first_ok_range"][0] > 0 and worse_numbers["b_clearly_better"] is False
+
+
+def test_verdict_is_refused_below_the_minimum_number_of_shared_items():
+    res = compare_runs.compare(rows([False] * 40 + [True] * 10), rows([True] * 50))   # default minimum is 100
+    assert res["first_ok_range"][0] > 0 and res["enough"] is False and res["b_clearly_better"] is False
+
+
+def test_load_skips_error_records_and_a_cut_off_last_line():
+    import json, tempfile
+    ok = {"match": "M1", "first_ok": True, "first_stats": {"numbers": 1, "numbers_bad": 0}}
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d) / "run.jsonl"
+        p.write_text(json.dumps(ok) + "\n" + json.dumps({"match": "M2", "error": "timeout"}) + "\n" + '{"match": "M3", "first_ok": tr', encoding="utf-8")
+        loaded, errors, bad = compare_runs.load_with_stats(p)
+    assert list(loaded) == [("M1", None)] and errors == 1 and bad == 1
+
+
+def test_brief_differences_between_runs_are_counted():
+    a, b = rows([True] * 3), rows([True] * 3)
+    for r in a.values():
+        r["brief"] = "same"
+    for r in b.values():
+        r["brief"] = "same"
+    b[("M1", None)]["brief"] = "different"
+    assert compare_runs.compare(a, b, min_shared=2)["brief_mismatch"] == 1
 
 
 def test_compare_with_no_shared_items():
