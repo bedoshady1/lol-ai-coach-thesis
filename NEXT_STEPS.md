@@ -1,5 +1,7 @@
 # Next steps (handoff from the Mac session, 2026-10-24)
 
+> **PARTLY SUPERSEDED on 2026-11-07 (S-043).** The owner changed direction: the main system is now rules + a fine-tuned LLM + a gate, with fight notes for the recorded clips, and the VLM is the last, optional step (decision D-018). The vision-proof task list below (section 2) is **no longer the main task**; the Qwen3-VL-8B vs Gemma 4 E4B comparison on the 11 labelled pilot fights is kept as a small day-1 check. For the current status, the live "running / pending" list and the plan, read **S-043 in `CLAUDE.md`**, `docs/superpowers/specs/2026-11-07-finetuned-coach-fight-notes-design.md` and `docs/superpowers/plans/2026-11-07-fight-brief-note-and-model-checks.md`. Work is on branch `fight-notes-week`. Sections 0, 1 and 5 below (pull, replay expiry, house rules) still apply.
+
 **For:** the Claude session on the owner's Windows PC (and the owner). The Mac session ended at S-042; nothing below has been started.
 
 ## 0. Before anything else (PC)
