@@ -21,8 +21,9 @@ ID_PATTERNS = {   # identifier-like strings that must never appear in a training
 }
 
 TASKS = {   # everything a task needs; the prompt, schema, brief text and gate are the existing ones, never copies
-    "report": {"system": coach.SYSTEM, "schema": coach.SCHEMA, "text": coach.brief_text, "check": coach.check},
-    "fight": {"system": fightnote.SYSTEM, "schema": fightnote.SCHEMA, "text": fightrules.fight_brief_text, "check": fightnote.check_note},
+    "report": {"system": coach.SYSTEM, "schema": coach.SCHEMA, "schema_for": coach.schema_for, "text": coach.brief_text, "check": coach.check},
+    "fight": {"system": fightnote.SYSTEM, "schema": fightnote.SCHEMA, "schema_for": lambda brief: fightnote.SCHEMA,
+              "text": fightrules.fight_brief_text, "check": fightnote.check_note},
 }
 
 
@@ -131,6 +132,6 @@ def run_task(task, brief, vocab, model, chat, system=None, retries=2, seed=7, te
     """One generation through the existing retry loop (coach.generate_task). Returns (result, raw texts of every attempt)."""
     T = TASKS[task]
     cap = capturing(chat)
-    res = coach.generate_task(T["text"](brief), system or T["system"], T["schema"], lambda r: T["check"](r, brief, vocab),
+    res = coach.generate_task(T["text"](brief), system or T["system"], T["schema_for"](brief), lambda r: T["check"](r, brief, vocab),
                               model, retries, seed, temperature, cap)
     return res, cap.raws

@@ -58,6 +58,7 @@ HARD RULES
 7. Do not count findings ("three things") and do not write numbers that are not in the brief. Say "one" only as a normal word.
 8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words and NO digits at all (name the champion and whether it was a win or a loss, in words only). Closing: at most 25 words, one encouraging sentence, no digits.
 9. H findings describe what winners in games at or above the stated rank usually did. Name the group and its size. If a finding says "at your own rank", never call those games higher or above you. Describe the behaviour only as a difference between winners and losers, never as what made someone win or lose; present it as something worth trying.
+10. Write an entry only for a finding that is in the brief. If the brief has no finding of a kind (for example no H), return an empty list for that section; never invent an id.
 Return only JSON in the requested format."""
 
 
@@ -280,6 +281,16 @@ def generate_task(user, system, schema, check_fn, model, retries=2, seed=7, temp
     return {"report": None, "gate": attempts[-1]["gate"], "attempts": attempts, "fallback": True}
 
 
+def schema_for(brief):
+    """SCHEMA for one brief: a section the brief has no finding for may hold no entry (maxItems 0). Measured 2026-11-08 on stock Qwen3-8B:
+    without this, 5 of 7 first-attempt 'ref' failures were an invented H1/H2 in 'lessons' for a brief with no H finding (a prompt rule did not stop it)."""
+    schema = json.loads(json.dumps(SCHEMA))
+    for sec, pre in SECTIONS.items():
+        if not any(i["id"].startswith(pre) for i in brief["items"]):
+            schema["properties"][sec]["maxItems"] = 0
+    return schema
+
+
 def generate(brief, vocab, model, retries=2, seed=7, temperature=0.2, chat=llm.chat):
     """Post-match report: same result and behaviour as before the loop was shared."""
-    return generate_task(brief_text(brief), SYSTEM, SCHEMA, lambda r: check(r, brief, vocab), model, retries, seed, temperature, chat)
+    return generate_task(brief_text(brief), SYSTEM, schema_for(brief), lambda r: check(r, brief, vocab), model, retries, seed, temperature, chat)

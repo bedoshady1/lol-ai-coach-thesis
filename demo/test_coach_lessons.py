@@ -92,6 +92,18 @@ def test_uncovered_lesson_is_caught():
     assert "coverage" in types(coach.check(r, brief, vocab))
 
 
+def test_schema_for_allows_no_entry_in_a_section_without_findings():
+    brief, vocab = brief_with_lessons()
+    with_h = coach.schema_for(brief)
+    assert "maxItems" not in with_h["properties"]["lessons"]
+    no_h = {**brief, "items": [i for i in brief["items"] if not i["id"].startswith("H")]}
+    s = coach.schema_for(no_h)
+    assert s["properties"]["lessons"]["maxItems"] == 0
+    assert "maxItems" not in coach.SCHEMA["properties"]["lessons"]   # the shared schema is never changed
+    for sec, pre in coach.SECTIONS.items():   # a section keeps its room exactly when the brief has an item of that kind
+        assert ("maxItems" in s["properties"][sec]) == (not any(i["id"].startswith(pre) for i in no_h["items"]))
+
+
 def test_schema_and_prompt_know_section_h():
     assert "lessons" in coach.SCHEMA["required"] and coach.SECTIONS["lessons"] == "H"
     assert "H = lessons" in coach.SYSTEM and "at or above the stated rank" in coach.SYSTEM and "higher-ranked" not in coach.SYSTEM
