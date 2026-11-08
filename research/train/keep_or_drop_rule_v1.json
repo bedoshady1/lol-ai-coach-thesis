@@ -1,0 +1,26 @@
+{
+ "version": 1,
+ "status": "COMMITTED BEFORE ANY TRAINING DATA WAS GENERATED (Plan 4 Task 2). Changing any value after that point makes the verdict invalid.",
+ "source": "docs/superpowers/specs/2026-11-07-finetuned-coach-fight-notes-design.md section 4.6 (PROPOSED there, fixed here)",
+ "baseline": "p4_stock",
+ "candidate": "p4_tuned",
+ "tasks": ["report", "fight"],
+ "pooled_first_ok": true,
+ "min_shared": 100,
+ "ci_level": 0.95,
+ "first_ok_diff_lower_bound_above": 0.0,
+ "numbers_verified_diff_min": 0.0,
+ "max_slowdown": 1.5,
+ "speed_measure": "mean seconds of the first attempt over shared items, per task",
+ "secondary_reported_only": [
+  "first-attempt pass per task with its 95% range",
+  "pass after up to 2 retries",
+  "names verified (first attempt)",
+  "output tokens and words (first attempt)",
+  "violation types (first attempt)",
+  "fight notes: top factor within the rules' top 3 by salience, ONLY on briefs with more than 3 scored findings (with 3 or fewer it is true by construction, spec 1b)",
+  "fight notes: how often two variants pick the same top factor, and the overlap of their chosen findings",
+  "the few-shot variant p4_fewshot against stock and against tuned (same measures, no verdict)",
+  "owner spot check of the 11 pilot-fight notes: reasonable / debatable / wrong counts"
+ ]
+}
