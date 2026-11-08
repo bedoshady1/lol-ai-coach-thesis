@@ -1,0 +1,59 @@
+{
+ "report": {
+  "tried": 1240,
+  "first_ok": 1000,
+  "final_ok": 1201,
+  "examples_first_attempt": 1000,
+  "examples_after_retry": 201,
+  "refused": {},
+  "first_yield": 0.8065,
+  "first_violations": {
+   "too_long": 23,
+   "number": 312,
+   "name": 2,
+   "number_word": 2,
+   "tone": 7,
+   "ref": 3
+  },
+  "user_chars_mean": 1962,
+  "answer_chars_mean": 2407,
+  "est_tokens_median": 1988,
+  "est_tokens_p95": 2403,
+  "est_tokens_max": 2960,
+  "seconds_first_mean": 12.22,
+  "models": [
+   "qwen3:8b"
+  ],
+  "temperatures": [
+   0.2
+  ]
+ },
+ "fight": {
+  "tried": 1035,
+  "first_ok": 1000,
+  "final_ok": 1031,
+  "examples_first_attempt": 1000,
+  "examples_after_retry": 31,
+  "refused": {},
+  "first_yield": 0.9662,
+  "first_violations": {
+   "tone": 14,
+   "number": 18,
+   "number_word": 6,
+   "event": 1
+  },
+  "user_chars_mean": 745,
+  "answer_chars_mean": 572,
+  "est_tokens_median": 866,
+  "est_tokens_p95": 995,
+  "est_tokens_max": 1070,
+  "seconds_first_mean": 2.21,
+  "models": [
+   "qwen3:8b"
+  ],
+  "temperatures": [
+   0.2
+  ]
+ },
+ "_note": "est_tokens = characters / 3.9 (prompt) + characters / 2.6 (answer), an estimate that errs high, not the Qwen3 tokenizer"
+}
