@@ -55,7 +55,7 @@ def main():
             k = ".".join(m["info"]["gameVersion"].split(".")[:2])
             dbs.setdefault(k, load_items(m["info"]["gameVersion"])[0])
             if vocab is None:
-                vocab = coach.Vocab(dbs[k], extra=ddnames.vocab_extra(names, dbs[k]))
+                vocab = coach.make_vocab(dbs[k], names)
             p = next(x for x in m["info"]["participants"] if x["participantId"] == pid)
             f = analyze(m, t, p["puuid"], dbs[k])
             f["params"]["cp1b"] = 20

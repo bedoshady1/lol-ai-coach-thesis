@@ -96,8 +96,10 @@ def test_lessons_use_the_first_level_with_enough_games():
 def test_no_lessons_without_rank_or_table_and_master_plus_uses_master_plus():
     tab = lessontable.build(group_rows("MASTER_PLUS"))
     assert lessons.find(tab, player(), None) == [] and lessons.find(None, player(), "GOLD") == []
-    assert lessons.find(tab, player(), "MASTER_PLUS")[0]["scope"].endswith("games at Master rank and above")
-    assert lessons.find(tab, player(), "DIAMOND") != []
+    same = lessons.find(tab, player(), "MASTER_PLUS")[0]
+    assert same["scope"].endswith("in games at your own rank (Master and above)") and same["same_rank"] is True  # Master+ is not "higher"
+    above = lessons.find(tab, player(), "DIAMOND")[0]
+    assert above["scope"].endswith("games at Master rank and above") and above["same_rank"] is False
 
 
 def test_attach_keeps_at_most_two_and_insights_are_templates_without_literal_numbers():
@@ -128,6 +130,18 @@ def test_insights_text_quotes_group_size_and_values():
     texts = [coach.plain(i["text"], f)[0] for i in lessons.insights(f)]
     assert any("(30 wins, 30 losses)" in t and "minute 10 was 80 and the losers' was 70; you had 68." in t for t in texts)
     assert any("Electrocute was the keystone rune in 100% of wins and 0% of losses; you went with Summon Aery." in t for t in texts)
+
+
+def test_unknown_summoner_spell_gives_no_option_instead_of_text_with_digits():
+    assert NAMES.spells(4, 14) == "Flash and Ignite" and NAMES.spells(14, 4) == "Flash and Ignite"
+    assert NAMES.spells(4, 54) is None and NAMES.spells(54, 55) is None  # unknown id: no 'Spell 54' (digits the number gate would reject)
+    m, t = make_match(spells=(4, 54))
+    r = lessonrows.row_for(m, t, DB, NAMES, "Ahri", "GOLD")
+    assert r is not None and r["spells"] is None and r["keystone"] == "Electrocute"
+    tab = lessontable.build([row(win=1, spells="Flash and Ignite") for _ in range(30)] + [row(win=0, spells="Flash and Teleport") for _ in range(30)]
+                            + [row(win=0, spells=None) for _ in range(5)])
+    assert all(x["measure"] != "spells" for x in lessons.find(tab, r, "GOLD"))  # a missing option never fires a lesson
+    assert "None" not in str(tab)
 
 
 testkit.run(globals())

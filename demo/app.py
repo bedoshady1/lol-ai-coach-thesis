@@ -32,7 +32,7 @@ def items_for(version):
 def vocab_for(version):
     k = ".".join(version.split(".")[:2])
     if k not in _vocab:
-        _vocab[k] = coach.Vocab(items_for(version)[0])
+        _vocab[k] = coach.make_vocab(items_for(version)[0])
     return _vocab[k]
 
 

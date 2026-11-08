@@ -53,7 +53,7 @@ for idx, mid in enumerate(sample):
     try:
         idb = items_for(m["info"]["gameVersion"])
         if vocab is None:
-            vocab = coach.Vocab(idb)
+            vocab = coach.make_vocab(idb)
         f = analyze(m, t, p["puuid"], idb)
         f["params"]["cp1b"] = 20
         f["baseline"] = baseline_lookup.context(f)  # data-driven checks (since 2026-10-20); the first 200-match run used the older hand-set rules

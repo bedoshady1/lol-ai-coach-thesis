@@ -68,7 +68,7 @@ def main():
         try:
             match, tl = fightdata.load(mid)
             if vocab is None:
-                vocab = coach.Vocab(load_items(match["info"]["gameVersion"])[0])
+                vocab = coach.make_vocab(load_items(match["info"]["gameVersion"])[0])
             rec = evaluate_one(match, tl, pid, pick, vocab, a.model, a.retries, a.seed + idx)
             rec = rec or {"match": mid, "error": "no fight with kills"}
         except Exception as e:

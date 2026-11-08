@@ -5,7 +5,7 @@ games (exact matchup -> champion vs class -> champion in role; spec 3.4) in the 
 when the table says winners and losers differ on a measure AND the player's game sits on the losers' side:
   numeric  the player's value is strictly closer to the losers' median than to the winners' median
   choice   the player's option is one the table lists on the losers' side (seen in the group, losers' share >= winners')
-insights(f) turns f['lessons'] into rule-engine insights (kind 'lesson'); text says what winners above the player's rank usually did,
+insights(f) turns f['lessons'] into rule-engine insights (kind 'lesson'); text says what winners at or above the player's rank usually did (own rank for Master+),
 with the group and its size, and never that the behaviour caused the win. Thresholds: rankbands.PARAMS (PROPOSED)."""
 import json, pathlib
 import rankbands
@@ -41,10 +41,12 @@ def _level_group(tab_s, row):
     return None
 
 
-def scope_text(level, row, source):
+def scope_text(level, row, source, grp=None):
     rn = ROLE_NAME.get(row["role"], row["role"].lower())
     who = {1: f"{row['champion']} players in {rn} against {row['opp']}", 2: f"{row['champion']} players in {rn} against {row['opp_class']} champions",
            3: f"{row['champion']} players in {rn}"}[level]
+    if grp is not None and source == grp:  # only Master+: its lessons come from Master+ games, the player's own group, so they are not "higher"
+        return f"{who} in games at your own rank ({rankbands.GROUP_LABEL[source]} and above)"
     return f"{who} in games at {rankbands.GROUP_LABEL[source]} rank and above"
 
 
@@ -58,12 +60,12 @@ def find(tab, row, grp, p=None):
     if hit is None:
         return []
     level, key, entry = hit
-    scope, out = scope_text(level, row, source), []
+    scope, out, same = scope_text(level, row, source, grp), [], source == grp
     for m, d in entry["m"].items():
         you = row.get(m)
         if you is None or you == "":
             continue
-        base = {"measure": m, "level": level, "scope": scope, "n_win": entry["nw"], "n_lose": entry["nl"], "minute": MINUTE}
+        base = {"measure": m, "level": level, "scope": scope, "same_rank": same, "n_win": entry["nw"], "n_lose": entry["nl"], "minute": MINUTE}
         if "best" in d:
             if you in d["loser_side"]:
                 out.append({**base, "kind": "choice", "label": CHOICE_LABEL[m], "best": d["best"], "win_share": d["win_share"],
@@ -95,7 +97,8 @@ def insights(f):
         else:
             text = (f"{head}, {{{L}.best}} was the {ls['label']} in {{{L}.win_share}}% of wins and {{{L}.lose_share}}% of losses; "
                     f"you went with {{{L}.you}}.")
-        out.append({"kind": "lesson", "theme": f"lesson_{ls['measure']}", "score": ls["score"], "title": None, "text": text})
+        out.append({"kind": "lesson", "theme": f"lesson_{ls['measure']}", "score": ls["score"], "title": None, "text": text,
+                    "same_rank": bool(ls.get("same_rank"))})
     return out
 
 

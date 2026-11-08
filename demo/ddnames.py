@@ -35,8 +35,11 @@ class Names:
         return cls(keystone, spell, champ_class)
 
     def spells(self, a, b):
-        """A summoner-spell pair as one option, in a fixed (alphabetical) order: 'Flash and Ignite'."""
-        x = sorted(self.spell.get(i, f"Spell {i}") for i in (a, b))
+        """A summoner-spell pair as one option, in a fixed (alphabetical) order: 'Flash and Ignite'.
+        None when either id is unknown (no 'Spell 54' placeholder: its digits would be rejected by the number gate)."""
+        if a not in self.spell or b not in self.spell:
+            return None
+        x = sorted((self.spell[a], self.spell[b]))
         return f"{x[0]} and {x[1]}"
 
 

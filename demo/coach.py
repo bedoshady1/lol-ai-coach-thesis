@@ -39,11 +39,14 @@ SCHEMA = {
 SECTIONS = {"went_well": "G", "team_context": "C", "work_on": "T", "build_checks": "B", "lessons": "H"}
 OPTIONAL_SECTIONS = {"lessons"}  # may be missing from a report when the brief has no H finding (reports written before section H existed)
 CAUSAL = [r"\bcaus\w*\b", r"\bbecause\b", r"\bleads? to\b", r"\bled to\b", r"\bresult(?:s|ed)? in\b", r"\bthe reason\b", r"\bis why\b",
-          r"\bguarantee\w*\b", r"\bwins? (?:you|games)\b", r"\bso they won\b", r"\bmade them win\b", r"\bthe key to\b"]  # H: what winners did, never why they won
+          r"\bguarantee\w*\b", r"\bwins? (?:you|games)\b", r"\bso they won\b", r"\bmade them win\b", r"\bthe key to\b",
+          r"\bresulting in\b", r"\bleading to\b", r"\bdue to\b", r"\bthanks to\b", r"\bexplain\w*\b", r"\ba reason\b",
+          r"\bimproves? (?:your|their|the) chances\b"]  # H: what winners did, never why they won
+SAME_RANK_BANNED = [r"\bhigher\b", r"\babove your\b"]  # an H finding drawn from the player's own rank (Master+) must not be called higher
 
 SYSTEM = """You are a warm, honest League of Legends coach writing a short post-match report for ONE player. Address the player as "you".
 
-You receive a BRIEF: facts about the match and a numbered list of findings (G = went well, C = team context, T = things to work on, B = build checks, H = lessons from games above the player's rank). Each finding already contains the exact numbers and names you may use.
+You receive a BRIEF: facts about the match and a numbered list of findings (G = went well, C = team context, T = things to work on, B = build checks, H = lessons from games at or above the player's rank, named in each finding). Each finding already contains the exact numbers and names you may use.
 
 HARD RULES
 1. Use ONLY the facts in the brief. Never invent or estimate a number, champion, item, objective or event. Copy numbers exactly as written (keep commas, decimals and %).
@@ -53,8 +56,8 @@ HARD RULES
 5. Suggest, do not order: use "consider", "try", "it may help". Never write "you must", "you have to", "always" or "never".
 6. Be encouraging and specific. Praise real strengths first. Be honest about problems without harshness.
 7. Do not count findings ("three things") and do not write numbers that are not in the brief. Say "one" only as a normal word.
-8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words and NO digits at all (name the champion and the result in words only). Closing: at most 25 words, one encouraging sentence, no digits.
-9. H findings describe what winners in higher-ranked games usually did. Name the group and its size. Never say it caused or explains a win ("because", "leads to", "the key to"); present it as something worth trying.
+8. Keep each entry to 1-2 short sentences (at most 45 words). Opening: at most 30 words and NO digits at all (name the champion and whether it was a win or a loss, in words only). Closing: at most 25 words, one encouraging sentence, no digits.
+9. H findings describe what winners in games at or above the stated rank usually did. Name the group and its size. If a finding says "at your own rank", never call those games higher or above you. Describe the behaviour only as a difference between winners and losers, never as what made someone win or lose; present it as something worth trying.
 Return only JSON in the requested format."""
 
 
@@ -81,6 +84,7 @@ def item_names(db):
 class Vocab:
     def __init__(self, items_db, champ_map=None, extra=()):
         """extra: more names the gate must see, e.g. ddnames.vocab_extra(...) (runes, summoner spells, boots, Q/W/E) when briefs have section H."""
+        self.has_extra = bool(extra)  # False -> section H cannot be checked (rune/spell/boots names are unknown to the gate)
         self.champ_map = champ_map or champion_map()
         names = list(self.champ_map.values()) + item_names(items_db) + list(extra)
         self.names = sorted(set(names), key=len, reverse=True)
@@ -94,6 +98,25 @@ class Vocab:
 
     def display(self, text):
         return self.id_rx.sub(lambda m: self.diff[m.group(1)], text) if self.id_rx else text
+
+
+_names = None
+
+
+def make_vocab(items_db, names=None, champ_map=None):
+    """THE way to build the gate vocabulary: champions + completed items + the names a lesson may quote (runes, summoner spells, boots, Q/W/E).
+    names = ddnames.Names (loaded once from Data Dragon when omitted)."""
+    global _names
+    import ddnames
+    if names is None:
+        _names = _names or ddnames.Names.load()
+        names = _names
+    return Vocab(items_db, champ_map, extra=ddnames.vocab_extra(names, items_db))
+
+
+def require_extra(has_h, vocab):
+    if has_h and not getattr(vocab, "has_extra", False):
+        raise ValueError("brief has section H (lessons) but the Vocab has no extra names (runes, spells, boots): build it with coach.make_vocab")
 
 
 # ---------------------------------------------------------------- brief -----------------------------------------------
@@ -138,13 +161,15 @@ def make_brief(facts, insights, vocab, pick):
             text, nums = plain(ins["text"], facts)
             text = vocab.display(text)
             items.append({"id": f"{pre}{counters[pre]}", "kind": kind, "theme": ins["theme"], "sign": ins.get("sign"), "title": ins.get("title"),
-                          "text": text, "numbers": sorted(set(nums)), "names": sorted(vocab.find(text))})
+                          "text": text, "numbers": sorted(set(nums)), "names": sorted(vocab.find(text)),
+                          "same_rank": bool(ins.get("same_rank"))})
+    require_extra(counters["H"] > 0, vocab)
     return {"context": context, "ctx_numbers": sorted(ctx_nums), "ctx_names": sorted(ctx_names), "items": items}
 
 
 def brief_text(brief):
     lines = ["MATCH: " + brief["context"], ""]
-    heads = {"G": "WENT WELL", "C": "TEAM CONTEXT", "T": "THINGS TO WORK ON", "B": "BUILD CHECKS", "H": "LESSONS FROM HIGHER RANKS"}
+    heads = {"G": "WENT WELL", "C": "TEAM CONTEXT", "T": "THINGS TO WORK ON", "B": "BUILD CHECKS", "H": "LESSONS FROM GAMES AT OR ABOVE THE STATED RANK"}
     for pre in "GCTBH":
         its = [i for i in brief["items"] if i["id"].startswith(pre)]
         if its:
@@ -162,6 +187,7 @@ def brief_text(brief):
 # ---------------------------------------------------------------- gate ------------------------------------------------
 def check(report, brief, vocab):
     """Returns {'ok': bool, 'violations': [{type, where, detail}], 'stats': {...}}."""
+    require_extra(any(i["id"].startswith("H") for i in brief["items"]), vocab)
     V, by_id = [], {i["id"]: i for i in brief["items"]}
     ctx_nums, ctx_names = set(brief["ctx_numbers"]), set(brief["ctx_names"])
     stats = {"numbers": 0, "numbers_bad": 0, "names": 0, "names_bad": 0, "entries": 0}
@@ -170,6 +196,7 @@ def check(report, brief, vocab):
         V.append({"type": t, "where": where, "detail": detail})
 
     def check_text(text, where, refs, allow_item_facts=True):
+        same_rank = where.startswith("lessons") and any(by_id[r].get("same_rank") for r in refs if r in by_id)
         words = len(text.split())
         limit = MAX_WORDS["opening"] if where == "opening" else MAX_WORDS["closing"] if where == "closing" else MAX_WORDS["item"]
         if words > limit:
@@ -193,7 +220,7 @@ def check(report, brief, vocab):
             if nm not in names_ok:
                 stats["names_bad"] += 1
                 viol("name", where, f"'{nm}' is not in {'/'.join(refs) or 'the match line'}")
-        for rx in BANNED + (CAUSAL if where.startswith("lessons") else []):
+        for rx in BANNED + (CAUSAL if where.startswith("lessons") else []) + (SAME_RANK_BANNED if same_rank else []):
             m = re.search(rx, text, flags=re.I)
             if m:
                 viol("tone", where, f"banned wording '{m.group(0)}'")
