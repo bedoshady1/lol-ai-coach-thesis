@@ -12,7 +12,7 @@ $TUNED = "coach-qwen3-4b-v1"
 
 function Log($m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m" | Tee-Object -FilePath "$V\chain3.log" -Append }
 Add-Type -Namespace Win3 -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
-[void][Win3.Power]::SetThreadExecutionState(0x80000001)
+[void][Win3.Power]::SetThreadExecutionState([uint32]2147483649)
 
 Log "chain3 started, waiting for the 16-bit download (curl4b16.done)"
 while (-not (Test-Path "$V\curl4b16.done")) { Start-Sleep 60 }

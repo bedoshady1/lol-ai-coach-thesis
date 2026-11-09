@@ -12,7 +12,7 @@ $TUNED = "coach-qwen3-4b-v1"
 
 function Log($m) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $m" | Tee-Object -FilePath "$V\chain2.log" -Append }
 Add-Type -Namespace Win2 -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
-[void][Win2.Power]::SetThreadExecutionState(0x80000001)
+[void][Win2.Power]::SetThreadExecutionState([uint32]2147483649)
 
 Log "chain2 started, waiting for chain.done"
 while (-not (Test-Path "$V\chain.done")) { Start-Sleep 60 }

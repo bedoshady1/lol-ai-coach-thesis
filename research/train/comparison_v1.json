@@ -1,0 +1,136 @@
+{
+ "rule": "C:\\Users\\Bedon\\Desktop\\bachproj\\research\\train\\keep_or_drop_rule_v1.json",
+ "verdict": "KEEP",
+ "reasons": [],
+ "secondary": {
+  "p4_stock": {
+   "report": {
+    "n": 300,
+    "first_ok": 231,
+    "final_ok": 287,
+    "numbers_verified": "11210/11309",
+    "names_verified": "1405/1405",
+    "output_tokens_mean": 706,
+    "words_mean": 307,
+    "seconds_first_mean": 10.54
+   },
+   "fight": {
+    "n": 300,
+    "first_ok": 288,
+    "final_ok": 299,
+    "numbers_verified": "750/763",
+    "names_verified": "0/0",
+    "output_tokens_mean": 148,
+    "words_mean": 71,
+    "seconds_first_mean": 2.24,
+    "agree_top3_scored_over_3": "47/56"
+   }
+  },
+  "p4_tuned": {
+   "report": {
+    "n": 300,
+    "first_ok": 295,
+    "final_ok": 295,
+    "numbers_verified": "11509/11511",
+    "names_verified": "1498/1501",
+    "output_tokens_mean": 712,
+    "words_mean": 311,
+    "seconds_first_mean": 9.63
+   },
+   "fight": {
+    "n": 300,
+    "first_ok": 299,
+    "final_ok": 299,
+    "numbers_verified": "692/693",
+    "names_verified": "0/0",
+    "output_tokens_mean": 149,
+    "words_mean": 72,
+    "seconds_first_mean": 2.05,
+    "agree_top3_scored_over_3": "48/56"
+   }
+  },
+  "p4_fewshot": {
+   "report": {
+    "n": 300,
+    "first_ok": 269,
+    "final_ok": 280,
+    "numbers_verified": "12058/12091",
+    "names_verified": "1356/1357",
+    "output_tokens_mean": 712,
+    "words_mean": 308,
+    "seconds_first_mean": 11.07
+   },
+   "fight": {
+    "n": 300,
+    "first_ok": 295,
+    "final_ok": 300,
+    "numbers_verified": "1158/1158",
+    "names_verified": "0/0",
+    "output_tokens_mean": 152,
+    "words_mean": 72,
+    "seconds_first_mean": 2.33,
+    "agree_top3_scored_over_3": "37/56"
+   }
+  }
+ },
+ "pairwise": {
+  "p4_stock vs p4_tuned": {
+   "n": 300,
+   "same_top": 286,
+   "jaccard_mean": 0.893
+  },
+  "p4_stock vs p4_fewshot": {
+   "n": 300,
+   "same_top": 234,
+   "jaccard_mean": 0.732
+  },
+  "p4_tuned vs p4_fewshot": {
+   "n": 300,
+   "same_top": 238,
+   "jaccard_mean": 0.764
+  }
+ },
+ "tasks": {
+  "report": {
+   "n": 300,
+   "first_ok_diff": 0.21333333333333335,
+   "first_ok_range": [
+    0.16333333333333333,
+    0.2633333333333333
+   ],
+   "numbers_diff": 0.00846377366373073,
+   "numbers_range": [
+    0.006279392233450033,
+    0.01088230151730631
+   ],
+   "slowdown": 0.9136688373269268
+  },
+  "fight": {
+   "n": 300,
+   "first_ok_diff": 0.03666666666666667,
+   "first_ok_range": [
+    0.016666666666666666,
+    0.06
+   ],
+   "numbers_diff": 0.014555555555555554,
+   "numbers_range": [
+    0.003444444444444444,
+    0.027999999999999994
+   ],
+   "slowdown": 0.9160350720760887
+  }
+ },
+ "pooled": {
+  "n": 600,
+  "first_ok_diff": 0.125,
+  "first_ok_range": [
+   0.09666666666666666,
+   0.15333333333333332
+  ],
+  "numbers_diff": 0.011509664609643143,
+  "numbers_range": [
+   0.005519138203208072,
+   0.019162348302338233
+  ]
+ }
+}
