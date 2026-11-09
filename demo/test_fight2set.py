@@ -84,11 +84,11 @@ def test_fewshot_picks_the_example_closest_to_the_median_per_outcome():
 def test_blind_sheet_hides_the_labels_and_keeps_a_private_key():
     rows = [row(f"k{i}") for i in range(6)]
     note = lambda t: {"first_output": {"headline": t, "factors": [{"refs": ["F1"], "text": "x"}], "read": "could", "check": ["q?"], "encouragement": ""}}
-    a = {(r["key"], 1): note("TUNEDNOTE") for r in rows}
+    a = {(r["key"], 1): note("NOTEONE") for r in rows}
     b = {(r["key"], 1): {"first_output": None} for r in rows}
     md, key = blindsheet2.build(rows, a, b, "tuned", "stock", 4, 5)
     assert md.count("## Fight") == 4 == len(key["items"]) and "tuned" not in md.lower() and "stock" not in md.lower()
-    assert md.count("(no valid answer)") == 4 and md.count("TUNEDNOTE") == 4
+    assert md.count("(no valid answer)") == 4 and md.count("NOTEONE") == 4
     assert all({i["note_a"], i["note_b"]} == {"tuned", "stock"} for i in key["items"])
 
 
