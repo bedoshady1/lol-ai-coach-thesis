@@ -1,0 +1,84 @@
+"""Tests for demo/fightsheet.py (no model, no dataset)."""
+import pathlib, sys
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "vision"))
+import coach, fights, fightfacts2, fightsheet, fixture_fight as fx, testkit
+
+VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS})
+
+
+def sheet_for(**world):
+    match, tl = fx.make_world(**world)
+    win = fights.fight_windows(match, tl, 1)[0]
+    return fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, 1, win, fx.ITEMS), VOCAB)
+
+
+LOST = [fx.levelup(500, 1, 3), fx.levelup(500, 6, 4), fx.item(300, 6, 3031), fx.kill(580, 6, 2),
+        fx.kill(600, 6, 1, assists=[7], received=[(6, 220), (6, 77)], dealt=[(6, 74)])]
+LOST_GOLD = {1: 1245, 2: 1245, 6: 1418, 7: 1418, 8: 1418}
+WON = [fx.kill(600, 1, 6), fx.kill(601, 1, 7), fx.kill(602, 1, 8), fx.kill(603, 2, 9), fx.kill(604, 3, 10)]
+
+
+def by_theme(sheet):
+    return {i["theme"]: i for i in sheet["items"]}
+
+
+def test_lost_fight_facts():
+    s = sheet_for(events=LOST, total_gold=LOST_GOLD)
+    T = by_theme(s)
+    assert s["outcome"] == "lost"
+    assert T["levels"]["kind"] == "cause" and "Lux was level 3 and Vex was level 4" in T["levels"]["text"]
+    assert T["gold"]["kind"] == "ctx" and "about 1,245" in T["gold"]["text"] and "about 1,418" in T["gold"]["text"]
+    assert T["items"]["kind"] == "cause"
+    assert T["damage"]["kind"] == "cause" and "Vex dealt 297 damage to you and you dealt 74 to Vex" in T["damage"]["text"]
+    assert T["death_gap"]["kind"] == "cause" and "20 seconds after Kayn (your teammate) was killed" in T["death_gap"]["text"]
+    assert T["died_alone"]["kind"] == "cause" and "no teammate" in T["died_alone"]["text"]
+    assert "second 0" not in " ".join(i["text"] for i in s["items"])
+    assert "minute 10.0: Vex killed Lux (you)" in T["sequence"]["text"] and "minute 9.7: Vex killed Kayn (your teammate)" in T["sequence"]["text"]
+
+
+def test_ids_follow_the_theme_order_and_hints_are_not_context():
+    s = sheet_for(events=LOST, total_gold=LOST_GOLD)
+    assert [i["id"] for i in s["items"]] == [f"F{n}" for n in range(1, len(s["items"]) + 1)]
+    order = [fightsheet.THEMES.index(i["theme"]) for i in s["items"]]
+    assert order == sorted(order)
+    kinds = {i["id"]: i["kind"] for i in s["items"]}
+    assert 1 <= len(s["hints"]) <= 3 and all(kinds[h] != "ctx" for h in s["hints"])
+
+
+def test_every_fact_lists_its_own_numbers_and_names():
+    s = sheet_for(events=LOST, total_gold=LOST_GOLD)
+    T = by_theme(s)
+    assert {3.0, 4.0} <= set(T["levels"]["numbers"]) and set(T["levels"]["names"]) == {"Lux", "Vex"}
+    assert {297.0, 74.0} <= set(T["damage"]["numbers"])
+
+
+def test_won_fight_has_credit_facts():
+    s = sheet_for(events=WON)
+    T = by_theme(s)
+    assert s["outcome"] == "won"
+    assert T["multikill"]["kind"] == "help" and T["multikill"]["text"] == "You killed 3 champions within 2.0 seconds of each other (a triple kill)."
+    assert T["wipe"]["kind"] == "help" and T["wipe"]["text"] == "All 5 enemy champions died in this fight, within 4 seconds of each other."
+    assert T["no_death_win"]["text"] == "You took part in this fight and did not die."
+    assert "outnumbered_win" in T and T["first_kill"]["kind"] == "help"
+    assert "damage" not in T and "death_gap" not in T
+
+
+def test_levels_say_when_they_are_only_snapshots():
+    T = by_theme(sheet_for(events=WON))
+    assert "as of the last minute snapshot" in T["levels"]["text"]
+
+
+def test_sheet_text_has_facts_and_hints():
+    txt = fightsheet.sheet_text(sheet_for(events=LOST, total_gold=LOST_GOLD))
+    assert txt.startswith("FIGHT: ") and "\nFACTS:\n" in txt and "F1 [context]" in txt and "\nHINTS " in txt
+
+
+def test_window_without_kills_gives_no_sheet():
+    match, tl = fx.make_world(events=[fx.elite(600, 1, 100)])
+    win = fights.fight_windows(match, tl, 1)[0]
+    assert fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, 1, win, fx.ITEMS), VOCAB) is None
+
+
+testkit.run(globals())
