@@ -62,14 +62,16 @@ def main():
     ap.add_argument("--b", default="p5_stock")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--seed", type=int, default=5)
+    ap.add_argument("--suffix", default="", help="added to the output file names, e.g. _fewshot for a second sheet")
     ap.add_argument("--eval-dir", default=str(trainkit.ROOT / "research" / "llm_eval"))
     x = ap.parse_args()
     rows = fight2set.load_test()
     load = lambda tag: compare_runs.load(pathlib.Path(x.eval_dir) / f"{tag}_fight2.jsonl")
     md, key = build(rows, load(x.a), load(x.b), x.a, x.b, x.n, x.seed)
-    OUT.write_text(md, encoding="utf-8")
-    KEY.write_text(json.dumps(key, indent=1), encoding="utf-8")
-    print(f"wrote {OUT} ({len(key['items'])} fights); key in {KEY} (do not open before the marks are given)")
+    out, kf = OUT.with_name(f"blind_sheet_v2{x.suffix}.md"), KEY.with_name(f"blind_key_v2{x.suffix}.json")
+    out.write_text(md, encoding="utf-8")
+    kf.write_text(json.dumps(key, indent=1), encoding="utf-8")
+    print(f"wrote {out} ({len(key['items'])} fights); key in {kf} (do not open before the marks are given)")
 
 
 if __name__ == "__main__":
