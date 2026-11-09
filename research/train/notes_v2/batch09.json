@@ -1,0 +1,199 @@
+[
+ {"n": 131, "note": {
+  "headline": "You won this fight by killing Caitlyn at minute 16.5 without dying, and your team took the Earth Dragon at minute 17.1.",
+  "factors": [
+   {"refs": ["F3", "F5"], "text": "You and Caitlyn were level 10, with about 6,324 gold for you to about 7,906 for Caitlyn."},
+   {"refs": ["F6"], "text": "Your items were worth about 4,300 gold against about 5,825 for Caitlyn."},
+   {"refs": ["F7"], "text": "Caitlyn took 1,389 damage from you before dying."},
+   {"refs": ["F12"], "text": "Your team took the Earth Dragon at minute 17.1."}],
+  "read": "A jungler who kills a richer marksman while no teammate is listed nearby could have caught her out of position, and turning the kill into the dragon right after is how a pick becomes a lead.",
+  "check": ["Did you jump on Caitlyn from the fog, or did she walk to you?", "Did the kill let your team start the dragon right away?"],
+  "encouragement": "Picking off a richer marksman alone and then taking the dragon is a strong sequence."}},
+ {"n": 132, "note": {
+  "headline": "Your side lost this fight 3 kills to 2 while outnumbered, and you traded your life for Qiyana at minute 21.0.",
+  "factors": [
+   {"refs": ["F2"], "text": "Qiyana killed you and you killed Qiyana at minute 21.0, then Pyke killed Ornn, Viktor killed Caitlyn and Akshan killed Jhin."},
+   {"refs": ["F8"], "text": "In the last seconds Qiyana dealt 329 damage to you and you dealt 1,369 to Qiyana."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Qiyana were level 13, but Qiyana had about 13,251 gold to your 9,935 and items worth about 11,537 to your 8,500."},
+   {"refs": ["F10"], "text": "At the first kill your side had 2 champions near the fight against 5."}],
+  "read": "Trading your life for a much richer enemy carry is a fair deal when your team is outnumbered 2 to 5, and the rest of the fight could have swung back if your teammates had stayed with you.",
+  "check": ["Did you use your stealth to reach Qiyana or did she find you?", "Were Ornn and Caitlyn close enough to follow up after the trade?"],
+  "encouragement": "Taking down a much richer enemy while outnumbered was a strong play."}},
+ {"n": 133, "note": {
+  "headline": "Your side lost this late fight 1 kill to 0 while you were 7,287 map units away and took no part, though your team took the Hextech Dragon.",
+  "factors": [
+   {"refs": ["F2"], "text": "Annie killed Aurelion Sol at minute 35.9."},
+   {"refs": ["F10"], "text": "You were 7,287 map units from the centre of this fight when it began and took no part in it."},
+   {"refs": ["F12"], "text": "Your team took the Hextech Dragon at minute 35.8."},
+   {"refs": ["F6", "F8"], "text": "Your side's 4 champions averaged about 13,512 gold against about 14,989 for the enemy's 4, and at the first kill your side had 3 champions near the fight against 4."}],
+  "read": "A strong split pusher at level 19 can make the enemy send champions to answer, so being so far away could have been a planned play, but it also left your team at 3 to 4 at the first kill.",
+  "check": ["Were you splitting a lane on purpose when Annie killed Aurelion Sol?", "Did your push draw any enemy away from the fight?"],
+  "encouragement": ""}},
+ {"n": 134, "note": {
+  "headline": "Your side won this fight 4 kills to 2 after the enemy took the first kill, and you killed Udyr at minute 25.9 without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Malzahar killed Morgana at minute 25.3 and Nidalee at minute 25.9, but Viego killed Ashe, Malzahar and Lux and you killed Udyr."},
+   {"refs": ["F8"], "text": "Udyr took 1,462 damage from you before dying."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Udyr were level 15, with about 10,887 gold to about 11,846 and items worth about 10,250 to 11,450."},
+   {"refs": ["F6"], "text": "Your side's 5 champions averaged about 10,969 gold against about 9,692 for the enemy's 5."}],
+  "read": "Winning after losing the first kill usually means the enemy overextended once their carry Malzahar was killed, and Viego's cleanup could have been made possible by your burst on Udyr.",
+  "check": ["Did you kill Udyr before or after Malzahar killed Nidalee?", "Who focused Malzahar when Viego killed him?"],
+  "encouragement": "Killing a stronger enemy and surviving while your team turned the fight is a strong result."}},
+ {"n": 135, "note": {
+  "headline": "Your side lost this early fight 2 kills to 0, with Samira killing Thresh and Viego killing you 15 seconds later.",
+  "factors": [
+   {"refs": ["F2", "F3"], "text": "Samira killed Thresh at minute 5.8 and Viego killed you at minute 6.0, 15 seconds later."},
+   {"refs": ["F9"], "text": "In the last seconds Viego dealt 400 damage to you and you dealt 55 to Viego."},
+   {"refs": ["F4", "F6"], "text": "You were level 6 to Viego's 5, but Viego had about 2,555 gold to your 2,175."},
+   {"refs": ["F10", "F12"], "text": "At the first kill your side had 2 champions near the fight against 3, and in the 180 seconds before it your team placed 6 wards to the enemy's 2."}],
+  "read": "Dying only 15 seconds after your teammate fell could mean you went into the fight after the numbers had already turned, so waiting for Teemo before engaging could have kept the fight even.",
+  "check": ["Did you try to save Thresh after Samira killed him?", "Was Teemo in range when Viego reached you?"],
+  "encouragement": ""}},
+ {"n": 136, "note": {
+  "headline": "Your side lost this fight 5 kills to 0, with all 5 champions on your side dying, and you were the last to fall, killed by Tryndamere at minute 23.8.",
+  "factors": [
+   {"refs": ["F2"], "text": "Tristana killed Zed at minute 23.1, Orianna killed Brand and Ziggs at minutes 23.4 and 23.6, and Tryndamere killed Teemo and then you at minutes 23.7 and 23.8."},
+   {"refs": ["F10"], "text": "All 5 champions on your side died in this fight, within 39 seconds of each other."},
+   {"refs": ["F3", "F9"], "text": "Your death came 3 seconds after Teemo was killed, and in your last seconds Tryndamere dealt 621 damage to you while you dealt 593 to Tryndamere."},
+   {"refs": ["F4", "F6", "F8"], "text": "You were level 15 to Tryndamere's 14, with about 10,819 gold to about 7,754 and items worth about 9,550 to 6,100."}],
+  "read": "Being the last of 5 teammates to fall with a clear lead over your own matchup could mean you arrived or reacted too late to change the fight, so engaging earlier with the front line could have helped.",
+  "check": ["Were you at the fight when Tristana killed Zed, or on your way?", "Was your team fighting piece by piece instead of together?"],
+  "encouragement": ""}},
+ {"n": 137, "note": {
+  "headline": "Your side lost this fight 2 kills to 1, with Ziggs killing Hwei and Zed killing Zilean before you killed Ziggs at minute 25.2.",
+  "factors": [
+   {"refs": ["F2"], "text": "Ziggs killed Hwei at minute 24.6, Zed killed Zilean at minute 25.2, and you killed Ziggs at minute 25.2."},
+   {"refs": ["F8"], "text": "Ziggs took 1,740 damage from you before dying."},
+   {"refs": ["F6"], "text": "Your side's 4 champions averaged about 9,826 gold against about 13,678 for the enemy's 3."},
+   {"refs": ["F5", "F7"], "text": "You had about 12,886 gold to Ziggs's 13,535, but your items were worth about 11,400 to about 8,750."}],
+  "read": "Losing 2 teammates while getting 1 kill usually means the enemy carries Zed and Ziggs found the first targets, so arriving at the start of the fight instead of near the end could have saved Hwei.",
+  "check": ["Where were you when Ziggs killed Hwei?", "Did Zed kill Zilean while your team was watching Ziggs?"],
+  "encouragement": ""}},
+ {"n": 138, "note": {
+  "headline": "This fight ended even on kills, 1 to 1: Malzahar killed Teemo and you killed Malzahar at minute 16.3.",
+  "factors": [
+   {"refs": ["F2"], "text": "Malzahar killed Teemo at minute 16.2 and you killed Malzahar at minute 16.3."},
+   {"refs": ["F3", "F5", "F6"], "text": "Malzahar was level 12 to your 9, with about 6,453 gold to your 4,455 and items worth about 5,600 to 3,500."},
+   {"refs": ["F7"], "text": "Malzahar took only 231 damage from you before dying."}],
+  "read": "A kill with only 231 damage from you could mean Malzahar was already low from Teemo's fight, and a support who finishes weakened carries, as you did, often gives the team the trade.",
+  "check": ["Was Malzahar already low from fighting Teemo?", "Did you use your spell on Malzahar to finish him?"],
+  "encouragement": "Finishing the enemy mage for your team was a good play."}},
+ {"n": 139, "note": {
+  "headline": "Your side won this fight 2 kills to 0 while outnumbered, with Ornn taking both kills and you contributing 2 assists without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Ornn killed Mel at minute 14.5 and Thresh at minute 14.6."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 1 champion near the fight against 2, and still took all the kills."},
+   {"refs": ["F3", "F5", "F7"], "text": "Mel was level 10 to your 8, with about 7,215 gold to your 3,601 and items worth about 5,150 to your 2,500."},
+   {"refs": ["F6"], "text": "Your side's 4 champions averaged about 4,804 gold against about 5,300 for the enemy's 3."}],
+  "read": "A far behind carry can still help win a fight with long range damage on the same target as the frontline, and your 2 assists could mean your spells helped Ornn finish Mel and Thresh.",
+  "check": ["Did Ornn start the fight, and were you hitting Mel from range?", "How did you stay safe while behind in gold?"],
+  "encouragement": "Contributing to a clean win while far behind in gold is a good result."}},
+ {"n": 140, "note": {
+  "headline": "Your side won this fight 1 kill to 0 at minute 22.9, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Xerath killed LeBlanc at minute 22.9."},
+   {"refs": ["F3", "F5", "F6"], "text": "LeBlanc was level 15 to your 13, with about 10,537 gold to your 7,202 and items worth about 8,550 to 6,400."},
+   {"refs": ["F7"], "text": "At the first kill your side had 3 champions near the fight against 1."}],
+  "read": "Killing a much richer mage while you are behind in level usually means your team caught her out of position, and a bruiser like Tryndamere who stays close could have kept her from escaping.",
+  "check": ["Did you block LeBlanc's escape, or was Xerath alone on the kill?", "Where were you standing when LeBlanc was caught?"],
+  "encouragement": "Helping take down a richer enemy and staying alive is a good result."}},
+ {"n": 141, "note": {
+  "headline": "Your side won this fight 1 kill to 0 and took the Horde at minutes 8.5 and 8.7, but you were 4,031 map units away and took no part.",
+  "factors": [
+   {"refs": ["F2"], "text": "Vel'Koz killed Syndra at minute 8.4."},
+   {"refs": ["F9"], "text": "You were 4,031 map units from the centre of this fight when it began and took no part in it."},
+   {"refs": ["F11", "F12"], "text": "Your team took the Horde at minute 8.5 and again at minute 8.7."},
+   {"refs": ["F3", "F5", "F6"], "text": "Syndra was level 7 to your 6, but you had about 3,416 gold to about 2,119 and items worth about 2,450 to 1,500."}],
+  "read": "A jungler who is far from the first kill but has a lead can still help by taking the objective right after, and your team taking the Horde more than once could mean you were clearing the side while Vel'Koz won the fight.",
+  "check": ["Were you at the Horde when Vel'Koz killed Syndra?", "Could you have joined the kill instead of the objective?"],
+  "encouragement": ""}},
+ {"n": 142, "note": {
+  "headline": "This fight ended even on kills, 1 to 1: your team got the first kill and Teemo answered at minute 18.4.",
+  "factors": [
+   {"refs": ["F2"], "text": "Aurelion Sol killed Akshan at minute 18.3 and Teemo killed Aatrox at minute 18.4."},
+   {"refs": ["F3", "F5"], "text": "Teemo was level 13 to your 10, with about 6,382 gold to your 6,108."},
+   {"refs": ["F6", "F7"], "text": "Your side's 4 champions averaged about 7,362 gold against about 6,632 for the enemy's 4, and your items were worth about 6,050 to 5,300."},
+   {"refs": ["F9"], "text": "In the 180 seconds before the first kill the enemy placed 8 wards to your team's 5."}],
+  "read": "A tank support who is a few levels behind a carry like Teemo can still protect the carries by taking the first hits, and the even trade could mean Teemo found Aatrox while your team was watching the first kill.",
+  "check": ["Were you near Aatrox when Teemo killed him?", "Did your team win the first kill with your engage?"],
+  "encouragement": ""}},
+ {"n": 143, "note": {
+  "headline": "This big fight ended even on kills, 3 to 3, and your team took the Baron Nashor at minute 34.5, but you were killed by Alistar after killing Tryndamere.",
+  "factors": [
+   {"refs": ["F2"], "text": "You killed Tryndamere at minute 34.3 and Alistar killed you at minute 34.5, then Neeko killed Rengar, Jinx killed Alistar and Smolder killed FiddleSticks and Syndra at minute 34.6."},
+   {"refs": ["F8", "F9"], "text": "Tryndamere took 908 damage from you before dying, while Alistar dealt 421 damage to you in your last seconds and you dealt 0 to Alistar."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 20 to Alistar's 13, with about 19,441 gold to about 10,161 and items worth about 16,450 to 7,950."},
+   {"refs": ["F13"], "text": "Your team took the Baron Nashor at minute 34.5."}],
+  "read": "Dying to a much weaker Alistar after a kill could mean his crowd control held you in place while others finished you, so a way to break crowd control or staying behind your front line could have kept the lead alive.",
+  "check": ["Did Alistar's crowd control hit you before you could act?", "Was Baron the reason your team fought at that spot?"],
+  "encouragement": "Killing Tryndamere with such a big lead was a strong play."}},
+ {"n": 144, "note": {
+  "headline": "Your side won this late fight 4 kills to 0 while outnumbered, and you opened it with a double kill without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "You killed Sett at minute 35.7 and Mel at minute 35.8, 2 kills within 4.3 seconds of each other."},
+   {"refs": ["F8"], "text": "Sett took 990 damage from you and Mel 1,658 before dying."},
+   {"refs": ["F10", "F11"], "text": "At the first kill your side had 3 champions near the fight against 4, and still took all the kills."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Sett were level 18, with about 15,485 gold to about 13,847 and items worth about 13,900 to 13,000."}],
+  "read": "A clean 4 to 0 while outnumbered usually means your team hit first and your damage dealer stayed alive, and a marksman who kills 2 champions in 4 seconds could have been the reason the enemy could not fight back.",
+  "check": ["Which enemy did you hit first, Sett or Mel?", "How did your team start the fight at 3 against 4?"],
+  "encouragement": "Winning a late fight while outnumbered and staying alive is a superb result."}},
+ {"n": 145, "note": {
+  "headline": "You won this early fight by killing Xerath at minute 4.1 without dying.",
+  "factors": [
+   {"refs": ["F3", "F5"], "text": "You and Xerath were level 3, with about 1,469 gold for you to about 1,382 for Xerath."},
+   {"refs": ["F7"], "text": "Your items were worth about 800 gold against about 700 for Xerath."},
+   {"refs": ["F8"], "text": "Xerath took 320 damage from you before dying."},
+   {"refs": ["F6"], "text": "Your side's 2 champions averaged about 1,575 gold against about 1,642 for the enemy's 2."}],
+  "read": "A support who gets a kill at level 3 is often catching an enemy who stepped forward to hit the wave, and your carry Tristana may have helped finish him.",
+  "check": ["Did you start with a spell on Xerath or did Tristana?", "Did you recall after the kill to buy items?"],
+  "encouragement": "An early kill as a support without dying is a strong start."}},
+ {"n": 146, "note": {
+  "headline": "This level 1 fight ended even on kills, 1 to 1: Miss Fortune killed you at minute 0.8 and Twitch killed Miss Fortune right after.",
+  "factors": [
+   {"refs": ["F2"], "text": "Miss Fortune killed you and Twitch killed Miss Fortune at minute 0.8."},
+   {"refs": ["F9"], "text": "In the last seconds Miss Fortune dealt 480 damage to you and you dealt 123 to Miss Fortune."},
+   {"refs": ["F3"], "text": "When you died at minute 0.8, no teammate was within 2,500 map units of you."},
+   {"refs": ["F6", "F8"], "text": "Miss Fortune had about 821 gold to your 561, and items worth about 450 to 0."}],
+  "read": "At the very start of the game a support who dies with 480 damage taken could have been caught before reaching the lane, so staying close to Twitch while the lane formed might have avoided the first kill.",
+  "check": ["Were you going to the lane or already in it when Miss Fortune found you?", "Was Twitch close when you died?"],
+  "encouragement": ""}},
+ {"n": 147, "note": {
+  "headline": "Your side lost this fight 1 kill to 0 at minute 10.4 when K'Sante killed Illaoi, but your team took the Horde at minutes 10.3 and 10.5.",
+  "factors": [
+   {"refs": ["F2"], "text": "K'Sante killed Illaoi at minute 10.4."},
+   {"refs": ["F3", "F5", "F7"], "text": "K'Sante was level 9 to your 7, but you had about 4,083 gold to about 3,531 and items worth about 3,700 to 3,100."},
+   {"refs": ["F8"], "text": "At the first kill your side had 2 champions near the fight against 0."},
+   {"refs": ["F10", "F11"], "text": "Your team took the Horde at minute 10.3 and again at minute 10.5."}],
+  "read": "Losing a champion while your team takes the Horde could mean the fight was a trade for the objective, and a jungler with a gold lead like yours could have helped Illaoi by being nearer when K'Sante arrived.",
+  "check": ["Were you with Illaoi at the Horde when K'Sante arrived?", "Was the trade for the Horde planned?"],
+  "encouragement": ""}},
+ {"n": 148, "note": {
+  "headline": "Your side won this fight 1 kill to 0 at minute 15.7, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Warwick killed Varus at minute 15.7."},
+   {"refs": ["F3", "F5"], "text": "Varus was level 10 to your 9, but you had about 5,998 gold to about 5,015."},
+   {"refs": ["F6"], "text": "Your Luden's Echo and Sorcerer's Shoes were part of items worth about 5,350 gold to about 4,200 for Varus."},
+   {"refs": ["F7", "F8"], "text": "At the first kill your side had 0 champions near the fight against 1, and still took the kill."}],
+  "read": "A mage who helps pick off a marksman from range often decides who controls the lane afterwards, and your ward lead could have shown where Varus was.",
+  "check": ["Did your spell land on Varus before Warwick reached him?", "Did your team use the kill to push the lane?"],
+  "encouragement": "A clean pick that costs nothing is a good way to take control of the lane."}},
+ {"n": 149, "note": {
+  "headline": "This fight ended even on kills, 1 to 1: your team took the first kill and Zilean answered by killing Tristana at minute 9.3.",
+  "factors": [
+   {"refs": ["F2"], "text": "Tristana killed Aphelios and Zilean killed Tristana at minute 9.3."},
+   {"refs": ["F3", "F5", "F7"], "text": "Aphelios was level 7 to your 6, with about 3,467 gold to your 2,456 and items worth about 2,225 to 1,000."},
+   {"refs": ["F6"], "text": "Your side's 2 champions averaged about 3,104 gold against about 2,988 for the enemy's 2."}],
+  "read": "A trade of carries in the same moment leaves the supports to decide the next fight, so a support who is behind in gold like you could have helped by shielding Tristana before Zilean's burst.",
+  "check": ["Did your shield reach Tristana before Zilean killed her?", "Did you and Tristana start the fight with a plan?"],
+  "encouragement": ""}},
+ {"n": 150, "note": {
+  "headline": "Your side lost this fight 3 kills to 2 after taking the first kill, with Zyra killing you at minute 13.8.",
+  "factors": [
+   {"refs": ["F2"], "text": "Zed killed Nautilus and Zyra killed you at minute 13.8, then Kai'Sa killed Aurelion Sol at minute 14.0, and at minute 14.1 Zed killed Kai'Sa while Kai'Sa killed Zed."},
+   {"refs": ["F8"], "text": "In the last seconds Zyra dealt 629 damage to you and you dealt 0 to Zyra."},
+   {"refs": ["F3", "F5", "F7"], "text": "Zyra was level 10 to your 7, with about 5,598 gold to your 3,673 and items worth about 4,100 to your 2,700."},
+   {"refs": ["F9"], "text": "At the first kill your side had 3 champions near the fight against 1."}],
+  "read": "Dying at the very start of a fight with a 3 versus 1 edge could mean Zyra reached you before your engage, so staying behind Zed and Aurelion Sol might have kept your tools in the fight.",
+  "check": ["Did Zyra's plants or spells reach you from the fog?", "Was your team already engaging when Zyra killed you?"],
+  "encouragement": ""}}
+]
