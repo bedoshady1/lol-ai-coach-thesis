@@ -112,11 +112,12 @@ def pairwise(rows_a, rows_b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rule", default=str(RULE))
-    ap.add_argument("--fewshot", default="p4_fewshot", help="tag of the few-shot run (reported only); missing files are skipped")
+    ap.add_argument("--fewshot", default=None, help="tag of the few-shot run (reported only); missing files are skipped")
     ap.add_argument("--write", action="store_true", help="also write research/train/comparison_v1.json")
     ap.add_argument("--eval-dir", default=str(EVAL))
     a = ap.parse_args()
     rule = load_rule(a.rule)
+    a.fewshot = a.fewshot or rule.get("fewshot", "p4_fewshot")
     base, cand = runs(rule["baseline"], rule["tasks"], a.eval_dir), runs(rule["candidate"], rule["tasks"], a.eval_dir)
     for tag, r in ((rule["baseline"], base), (rule["candidate"], cand)):
         for t, (rows, err, bad) in r.items():
@@ -136,14 +137,14 @@ def main():
     if few:
         tags[a.fewshot] = {t: v[0] for t, v in few.items()}
     sec = secondary(tags)
-    pw = {f"{x} vs {y}": pairwise(tags[x]["fight"], tags[y]["fight"]) for i, x in enumerate(tags) for y in list(tags)[i + 1:]}
+    pw = {f"{x} vs {y}": pairwise(tags[x]["fight"], tags[y]["fight"]) for i, x in enumerate(tags) for y in list(tags)[i + 1:]} if "fight" in rule["tasks"] else {}
     print("secondary (reported only):", json.dumps(sec, indent=1))
     print("fight notes, pairwise agreement:", json.dumps(pw))
     if a.write:
         doc = {"rule": a.rule, "verdict": "KEEP" if keep else "DROP", "reasons": reasons, "secondary": sec, "pairwise": pw,
                "tasks": {t: {k: c[k] for k in ("n", "first_ok_diff", "first_ok_range", "numbers_diff", "numbers_range", "slowdown")} for t, c in det["tasks"].items()},
                "pooled": {k: det["pooled"][k] for k in ("n", "first_ok_diff", "first_ok_range", "numbers_diff", "numbers_range")} if "pooled" in det else None}
-        (trainkit.PUBLIC / f"comparison_{trainkit.VERSION}.json").write_text(json.dumps(doc, indent=1), encoding="utf-8")
+        (trainkit.PUBLIC / rule.get("output", f"comparison_{trainkit.VERSION}.json")).write_text(json.dumps(doc, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -24,14 +24,14 @@ SPECIAL = {"multikill": 12, "wipe": 8, "outnumbered_win": 15, "died_alone": 20, 
 WANT = {"won": 0.42, "lost": 0.42, "even": 0.16}
 
 
-def select(cands, n, seed=1):
+def select(cands, n, seed=1, quotas=None):
     """cands: [{'key', 'match', 'outcome', 'role', 'themes'}]. At most one fight per match; the SPECIAL quotas first, then fill with the
     least represented outcome (against WANT) and role. Deterministic for a given seed."""
     rng = random.Random(seed)
     pool = sorted(cands, key=lambda c: c["key"])
     rng.shuffle(pool)
     chosen, used = [], set()
-    for theme, quota in SPECIAL.items():
+    for theme, quota in (SPECIAL if quotas is None else quotas).items():
         taken = 0
         for c in pool:
             if taken >= quota or len(chosen) >= n:

@@ -1,0 +1,84 @@
+"""Tests for fight2set.py and eval_fight2.py with fake chat functions and the synthetic fixture world. No Ollama, no dataset."""
+import json, pathlib, sys, tempfile, urllib.error
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "vision"))
+import coach, eval_fight2, fights, fightfacts2, fightnote2, fightsheet, fight2set, fixture_fight as fx, trainkit, testkit
+
+VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS})
+LOST = [fx.levelup(500, 1, 3), fx.levelup(500, 6, 4), fx.kill(580, 6, 2), fx.kill(600, 6, 1, assists=[7], received=[(6, 220), (6, 77)], dealt=[(6, 74)])]
+quiet = lambda *a: None
+
+
+def row(key="k1", events=LOST, **world):
+    match, tl = fx.make_world(events=events, **world)
+    win = fights.fight_windows(match, tl, 1)[0]
+    sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, 1, win, fx.ITEMS), VOCAB)
+    return {"key": key, "match": "M_1", "fight_id": win["fight_id"], "patch": "16.21", "grp": "GOLD", "role": "support", "sheet": sheet}
+
+
+def faithful_chat(sheet):
+    """A model that writes a gate-passing note for the sheet."""
+    ids = [i["id"] for i in sheet["items"]]
+    note = {"headline": "Your side lost this fight.", "factors": [{"refs": [ids[0]], "text": sheet["items"][0]["text"]}, {"refs": [ids[1]], "text": sheet["items"][1]["text"]}],
+            "read": "This could mean the enemy was ahead.", "check": ["Where were you standing?"], "encouragement": ""}
+
+    def chat(model, system, user, schema, temperature=0.2, seed=7):
+        return note, json.dumps(note), {"seconds": 2.0, "prompt_tokens": 500, "output_tokens": 120, "tokens_per_s": 60.0}
+    return chat
+
+
+def test_run_writes_opaque_records_that_compare_runs_reads_and_resumes():
+    r = row()
+    with tempfile.TemporaryDirectory() as d:
+        jf = eval_fight2.run([r], "fake", fightnote2.SYSTEM, "p5_test", 11, 2, chat=faithful_chat(r["sheet"]), vocab_for=lambda p: VOCAB, out_dir=d, log=quiet)
+        eval_fight2.run([r], "fake", fightnote2.SYSTEM, "p5_test", 11, 2, chat=faithful_chat(r["sheet"]), vocab_for=lambda p: VOCAB, out_dir=d, log=quiet)
+        recs = trainkit.read_jsonl(jf)
+        assert len(recs) == 1 and recs[0]["match"] == "k1" and recs[0]["first_ok"] and "M_1" not in jf.read_text(encoding="utf-8")
+        assert recs[0]["brief"].startswith("FIGHT:") and recs[0]["first_output"]["headline"]
+
+
+def test_transient_error_writes_nothing():
+    r = row()
+
+    def down(*a, **k):
+        raise urllib.error.URLError("refused")
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            eval_fight2.run([r, r, r], "fake", fightnote2.SYSTEM, "p5_test", 11, 2, chat=down, vocab_for=lambda p: VOCAB, out_dir=d, log=quiet)
+        except SystemExit:
+            pass
+        assert not (pathlib.Path(d) / "p5_test_fight2.jsonl").exists()
+
+
+def test_load_test_refuses_a_changed_sheet():
+    r = row()
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        (d / "t.jsonl").write_text(json.dumps(r) + "\n", encoding="utf-8")
+        (d / "m.json").write_text(json.dumps({"test": [[r["key"], fight2set.sheet_hash(r["sheet"])]]}), encoding="utf-8")
+        assert fight2set.load_test(d / "t.jsonl", d / "m.json")[0]["key"] == "k1"
+        r["sheet"]["items"][0]["text"] += " changed"
+        (d / "t.jsonl").write_text(json.dumps(r) + "\n", encoding="utf-8")
+        try:
+            fight2set.load_test(d / "t.jsonl", d / "m.json")
+            raise AssertionError("should refuse")
+        except ValueError as e:
+            assert "committed hash" in str(e)
+
+
+def example(key, header, user_len):
+    return {"key": key, "messages": [{"role": "system", "content": "s"}, {"role": "user", "content": header + "\n" + "x" * user_len}, {"role": "assistant", "content": "{}"}]}
+
+
+def test_fewshot_picks_the_example_closest_to_the_median_per_outcome():
+    ex = [example("a", "FIGHT: ... By kills, the enemy got more kills.", n) for n in (100, 200, 300)] + \
+         [example("b", "FIGHT: ... By kills, your side got more kills.", 50)] + [example("c", "FIGHT: ... By kills, the kill count was even.", 70)]
+    got = {g["group"]: g["key"] for g in fight2set.choose_fewshot(ex)}
+    assert got == {"lost": "a", "won": "b", "even": "c"} and len(fight2set.choose_fewshot(ex)) == 3
+    assert fight2set.choose_fewshot(ex)[0]["user"].endswith("x" * 200)
+    text = fight2set.system_prompt(fight2set.choose_fewshot(ex))
+    assert text.startswith(fightnote2.SYSTEM) and "EXAMPLE 3 ANSWER:" in text
+
+
+testkit.run(globals())

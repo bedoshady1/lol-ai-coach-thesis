@@ -68,6 +68,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--private", default=str(trainkit.PRIVATE))
+    ap.add_argument("--data", help="a messages JSONL used as it is (e.g. research/train/notes_v2/train_notes_v2.jsonl); replaces train_report/train_fight")
     ap.add_argument("--max-attempt", type=int, default=1)
     ap.add_argument("--max-seq", type=int, default=CONFIG["max_seq"])
     ap.add_argument("--epochs", type=float, default=CONFIG["epochs"])
@@ -79,7 +80,8 @@ def main():
     cfg = {**CONFIG, "max_seq": a.max_seq, "epochs": a.epochs, "rank": a.rank, "alpha": a.rank, "base": a.base, "max_attempt": a.max_attempt}
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    examples = load_examples(a.private, a.max_attempt)
+    examples = trainkit.read_jsonl(a.data) if a.data else load_examples(a.private, a.max_attempt)
+    cfg["data"] = a.data
     if not examples:
         raise SystemExit(f"no examples in {a.private}")
 
@@ -99,7 +101,7 @@ def main():
             cache[k] = len(tokenizer(render(e), add_special_tokens=False)["input_ids"])
         return cache[k]
 
-    lengths = {t: summary_lengths([n_tokens(e) for e in examples if e["task"] == t]) for t in ("report", "fight")}
+    lengths = {t: summary_lengths([n_tokens(e) for e in examples if e["task"] == t]) for t in sorted({e["task"] for e in examples})}
     kept, dropped = fit(examples, n_tokens, a.max_seq)
     print("token lengths (real tokenizer):", json.dumps(lengths), f"| kept {len(kept)}, dropped (> {a.max_seq}) {len(dropped)}")
     if a.measure:
