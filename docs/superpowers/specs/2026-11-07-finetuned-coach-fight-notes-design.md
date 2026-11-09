@@ -80,7 +80,7 @@ The brief gets longer with parts 2, 4 and 5. **Before any training run, measure 
 
 ## 4. Fine-tuning and evaluation
 
-1. Pick matches from Dataset v1, **split by match id** into train and a **300-brief test set that is never used for training**. Briefs contain no player identifiers.
+1. Pic id** into train and a **300-brief test set that is never used for training**. Briefs contain no player identifiers.
 2. Stock Qwen3-8B writes `report` and `fight_note` outputs (with ranked main causes) for the training briefs. Keep only outputs that pass the gate (decide in the plan whether first-attempt passes only, which is stricter). **Limit, stated plainly:** the gate filters facts, not judgement. A stock-model judgement that is fact-correct but poor passes the gate and is learned. Self-distillation can therefore make judgement more consistent and faster; it cannot make it better than stock Qwen3-8B's. To reduce this, the plan adds a cheap judgement filter: keep an example only if its top-ranked cause is among the rules' own top-N findings by salience (our own ordering, PROPOSED).
 3. QLoRA with Unsloth on the owner's PC. The GPU had about 2.5 GB of 8 GB in use when checked on 2026-11-07, so other apps must be closed for the run. Fallbacks (S-040 spec): Qwen3-4B locally, or Qwen3-8B on a free cloud GPU.
 4. Merge, convert to GGUF, load into Ollama.

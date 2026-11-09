@@ -3,8 +3,7 @@
 Differences from fightfacts.py (which stays as it was, for the v1 results):
 - The fight is the kills within P2["lead_s"] before the first anchor and P2["tail_s"] after the last anchor that lie within the link
   distance of an anchor. The clip window itself (vision/fights.py) is unchanged. (Match EUN1_4019803525: with the old 20 s lead the
-  enemy's earlier kill of the player's teammate was left out of fight 1, and with the old 5 s tail the ally's kill that finished the
-  enemy team was left out of fight 6.)
+  enemy's earlier kill of the player's teammate was left out of fight 1. The longer tail is harmless but was not needed for fight 6.)
 - A kill sequence with exact times, killers, assists and the damage lists the timeline carries (what the victim took and dealt in the last seconds).
 - Levels are exact (LEVEL_UP events); gold is interpolated between minute snapshots (approximate); items are exact (purchase, sell, undo
   and destroy events).

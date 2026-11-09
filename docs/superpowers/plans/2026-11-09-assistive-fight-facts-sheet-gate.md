@@ -245,8 +245,7 @@ Expected: FAIL with `ModuleNotFoundError: No module named 'fightfacts2'`.
 Differences from fightfacts.py (which stays as it was, for the v1 results):
 - The fight is the kills within P2["lead_s"] before the first anchor and P2["tail_s"] after the last anchor that lie within the link
   distance of an anchor. The clip window itself (vision/fights.py) is unchanged. (Match EUN1_4019803525: with the old 20 s lead the
-  enemy's earlier kill of the player's teammate was left out of fight 1, and with the old 5 s tail the ally's kill that finished the
-  enemy team was left out of fight 6.)
+  enemy's earlier kill of the player's teammate was left out of fight 1. The longer tail is harmless but was not needed for fight 6.)
 - A kill sequence with exact times, killers, assists and the damage lists the timeline carries (what the victim took and dealt in the last seconds).
 - Levels are exact (LEVEL_UP events); gold is interpolated between minute snapshots (approximate); items are exact (purchase, sell, undo
   and destroy events).
@@ -1137,7 +1136,7 @@ Expected (checked against the timeline on 2026-11-09): a kill sequence with `min
 - [ ] **Step 3: Run it on fight 6 and check against the match data**
 
 Run: `python demo/show_fight_sheet.py EUN1_4019803525 F06`
-Expected: a multikill fact `You killed 3 champions within 1.2 seconds of each other (a triple kill).`; a wipe fact `All 5 enemy champions died in this fight, within 22 seconds of each other.`; the result fact shows 5 kills for your side (Leblanc, Zyra, Miss Fortune, Gwen by you plus Sett by Mordekaiser) and your kills `4`; a `no_death_win` fact; a `kill_damage` fact listing Leblanc, Zyra, Miss Fortune and Gwen.
+Expected (checked on 2026-11-09): the result fact `4 for your side and 1 for the enemy`, your kills `4`; a kill sequence that starts with `LeBlanc killed Neeko (your teammate)` at minute 11.3 and then your four kills; a multikill fact `You killed 3 champions within 1.2 seconds of each other (a triple kill).`; a `no_death_win` fact and an `outnumbered_win` fact; a `kill_damage` fact listing LeBlanc, Zyra, Miss Fortune and Gwen. There is NO wipe fact: Sett's death at 712.1 s was 11,671 map units away and is not part of this fight (an earlier version of this plan expected a wipe; that expectation was wrong).
 
 If a line differs, stop and investigate which side is wrong (the code or the expectation) against `research/vision_eval/fights/EUN1_4019803525.json` and the timeline before changing anything.
 

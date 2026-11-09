@@ -7,7 +7,7 @@ Status: design agreed with the owner in chat on 2026-11-09 (decision D-019); not
 The owner stopped the blinded spot check after watching the clips: every note repeated the same generic findings. Two fights showed why:
 
 - **Fight 1.** Fight window started 4 s after the enemy killed the owner's teammate (172.7 s); the owner died 23.9 s after that (196.6 s). Facts said "1 enemy kill" and "you died at second 0". The killer (Sett) was level 4 vs the owner's Kayn level 3 (exact, from `LEVEL_UP` events), but no level finding fired. In the last seconds Sett dealt 297 damage to Kayn and Kayn dealt 74 to Sett (kill-event damage lists). The owner's own account: both at about half health, Sett had the level lead, the owner chased and died.
-- **Fight 6.** The owner killed 4 champions without dying (Leblanc 690.4 s, Zyra and Miss Fortune both 691.6 s, Gwen 704.8 s); the allied Mordekaiser killed Sett at 712.1 s, 2.3 s after the window ended, so all five enemy champions died within about 22 s. The facts said "4 kills to 1", only negative-looking findings were listed, and both notes wrote that the enemy's first kill "contributed to their success". Zyra and Miss Fortune died after only 345 and 178 damage from the owner, which suggests they were already weakened (inference; health at that moment is not in the data).
+- **Fight 6.** The owner killed 4 champions without dying (Leblanc 690.4 s, Zyra and Miss Fortune both 691.6 s, Gwen 704.8 s). (Correction: an earlier version of this bullet said the fight window ended 2.3 s before an ally's kill of Sett at 712.1 s that "finished the enemy team". That was wrong: Sett died at (2746, 12229), 11,671 map units from this fight, on the other side of the map, so that kill is not part of it and the window was fine for fight 6. The enemy side of this fight was four champions, all killed by the owner.) The facts said "4 kills to 1", only negative-looking findings were listed, and both notes wrote that the enemy's first kill "contributed to their success". Zyra and Miss Fortune died after only 345 and 178 damage from the owner, which suggests they were already weakened (inference; health at that moment is not in the data).
 - Training examples are mostly the findings restated plus small embroidery the gate cannot check.
 
 ## 2. Principles
@@ -35,6 +35,7 @@ A8. Fight notes first, reports afterwards.
 
 - Window start = first anchor kill minus 45 s (was 20 s); a kill inside it that is within 4,000 map units of the anchors joins the fight. Window end = last joined kill plus 15 s (was plus 5 s).
 - A fight now lists a kill sequence with exact times and killers.
+- A teammate killed less than 30 s earlier (`dead_s`, PROPOSED) is not counted as near at that moment, because the timeline keeps no position for a dead player.
 - Time wording: "N seconds after the first kill we counted" is dropped. Notes use clock times ("minute 3.3") and spans ("24 seconds after your teammate fell").
 - Flags computed: multikill (the player's kills in the fight; Match-V5 also has `doubleKills` ... `pentaKills`, `largestMultiKill`), all five enemy champions died in the window, win while outnumbered, no-death win, and a damage-trade ratio from kill events.
 
@@ -51,11 +52,11 @@ A8. Fight notes first, reports afterwards.
 
 Fields: `headline` (one sentence, result-aware), `factors` (2 to 4, each cites one or more fact ids, at most 60 words), `read` (coach's read, labelled opinion, at most 40 words, hedged), `check` (1 to 3 questions for the clip), `encouragement` (one sentence, only when earned).
 
-Gate v2: numbers and names must exist in the fact sheet (not only in one cited finding); each factor cites at least one id; no "because", "led to", blame or ordering language; `read` has no digits unless they appear in the sheet; direction check (a won fight may not be described as the enemy's success, and the reverse); a draft whose headline contradicts the kill result fails.
+Gate v2 (as built in `demo/fightnote2.py`): a factor cites one to three fact ids and may combine them; its numbers and names must come from the facts it cites (so a swapped number is still caught); headline, read and check may use any number or name that is in the sheet; encouragement has no digits; each factor cites at least one id; no "because", "led to", blame or ordering language; `read` has no digits unless they appear in the sheet; direction check (a won fight may not be described as the enemy's success, and the reverse); a draft whose headline contradicts the kill result fails.
 
 ## 7. Known data problems to fix on the way
 
-- Cached item data is 16.10 to 16.16, the match was 16.21; item names must come from the match's own patch (Data Dragon has 16.21.1). Using a wrong patch gave wrong names in the probe.
+- Item names must come from the match's own patch: `items.load_items(game_version)` already does this and `demo/ddragon/items_16.21.1.json` is cached. (Correction: an earlier version of this line said the cache only held 16.10 to 16.16. That was wrong; my probe script loaded the first file alphabetically, 16.10.1, and so printed old item names. The data is fine, the probe was not.)
 - Ward events carry no position; "vision around the fight" is a clip question until the clip is read.
 - Health is not available at the fight time; any "low health" statement in a note comes from the owner's clip review or from a later image reading, never from this data.
 
@@ -69,7 +70,7 @@ Gate v2: numbers and names must exist in the fact sheet (not only in one cited f
 ## 9. Order of work
 
 1. Fight facts v2 (window, kill sequence, levels, items with the right patch, damage trades, flags) with tests.
-2. Rules as flags (for-you and against-you, multikill, ace-like, outnumbered win, no-death win, level and item gaps against the specific opponent).
+2. Rules as flags (for-you and against-you, multikill, a wipe of either side, outnumbered win, no-death win, level and item gaps against the specific opponent).
 3. Fact-sheet formatter, note schema and gate v2 with tests.
 4. Three draft notes shown to the owner for style approval (the next chat message).
 5. Write about 200 notes, pass them through the gate, owner reads about 20.
