@@ -9,7 +9,7 @@
 Private (git-ignored): dataset/train/v2/note_pool.jsonl (holds match and fight ids). Public (committed): research/train/notes_v2/ (the batches,
 the training JSONL and a manifest; sheets and notes hold champion names and numbers only, and the identifier guard checks every record).
 """
-import collections, json, pathlib, random, sqlite3, sys
+import collections, json, pathlib, random, re, sqlite3, sys
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
@@ -101,13 +101,20 @@ def build(n_matches, n, seed=1):
     print("outcomes", dict(collections.Counter(c["outcome"] for c in chosen)), "roles", dict(collections.Counter(c["role"] for c in chosen)))
 
 
-def show(first, last):
+BOILERPLATE = re.compile(r"\s\((?:exact|interpolated|your death position|positions are|counts only|small numbers)[^)]*\)")
+
+
+def show(first, last, compact=False):
+    """Print sheets; compact drops the long caveat parentheticals and the hints line (for reading many at once; ids and numbers stay)."""
     import fightsheet
     pool = load_pool()
     for n in range(first, last + 1):
         r = pool[n]
         print(f"### n={n} role={r['role']} group={r['grp']} patch={r['patch']}")
-        print(fightsheet.sheet_text(r["sheet"]), "\n")
+        text = fightsheet.sheet_text(r["sheet"])
+        if compact:
+            text = BOILERPLATE.sub("", text.split("\n\nHINTS")[0])
+        print(text, "\n")
 
 
 def batches():
@@ -153,7 +160,7 @@ if __name__ == "__main__":
         a = sys.argv[2:]
         build(int(a[a.index("--matches") + 1]) if "--matches" in a else 900, int(a[a.index("--n") + 1]) if "--n" in a else 200)
     elif cmd == "show":
-        show(int(sys.argv[2]), int(sys.argv[3]))
+        show(int(sys.argv[2]), int(sys.argv[3]), compact="--compact" in sys.argv)
     elif cmd == "check":
         notes = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
         res = check_batch(notes, load_pool(), trainkit.vocab_for)

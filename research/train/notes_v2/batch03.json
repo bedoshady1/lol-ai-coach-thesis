@@ -1,0 +1,127 @@
+[
+ {"n": 26, "note": {
+  "headline": "This fight ended even, 1 kill to 1: Talon got your team's kill at minute 9.2 and Smolder answered at minute 9.5.",
+  "factors": [
+   {"refs": ["F2", "F9"], "text": "Talon killed Nautilus at minute 9.2 for the first kill, and Smolder killed Corki at minute 9.5."},
+   {"refs": ["F8"], "text": "At the first kill your side had 1 champion near the fight against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "Jarvan IV was level 7 to your 6, with about 3,893 gold to your 2,596 and items worth about 3,000 to your 1,400."}],
+  "read": "A support behind in levels and items often helps most with vision and peel, so standing in the right place could have mattered more than your own damage in this fight.",
+  "check": ["Were you near Talon when he took Nautilus, or did you arrive afterwards?", "Could you have shielded Corki when Smolder reached him?"],
+  "encouragement": ""}},
+ {"n": 27, "note": {
+  "headline": "This fight ended even on kills, 1 to 1, and your team then took the Hextech Dragon at minute 19.9.",
+  "factors": [
+   {"refs": ["F2"], "text": "Qiyana killed Twitch at minute 19.3 and Vex killed Shen at minute 19.5."},
+   {"refs": ["F5", "F7"], "text": "You had about 11,058 gold to Ambessa's 5,800 and items worth about 9,700 to Ambessa's 5,500, a large lead over that opponent."},
+   {"refs": ["F6"], "text": "Your side's 3 champions averaged about 9,303 gold against about 6,946 for the enemy's 3."},
+   {"refs": ["F9"], "text": "Your team took the Hextech Dragon at minute 19.9."}],
+  "read": "A marksman with this much gold lead is the team's best damage source, so not being part of the kills could mean your damage was missing from a fight that ended even.",
+  "check": ["Where were you standing when Twitch and Shen were killed?", "Were you hitting the dragon or a lane wave at that time?"],
+  "encouragement": ""}},
+ {"n": 28, "note": {
+  "headline": "Your side lost this fight 2 kills to 0, with Kha'Zix killing you at minute 12.0 and Tristana taking Karma right after.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Kha'Zix dealt 938 damage to you while you dealt 104 to Kha'Zix."},
+   {"refs": ["F3", "F5"], "text": "Kha'Zix was level 9 to your 8, with about 5,191 gold to your 3,889."},
+   {"refs": ["F9", "F6"], "text": "At the first kill your side had 2 champions near the fight against 3, and your side's 2 champions averaged about 3,450 gold against about 4,470."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the first kill the enemy placed 9 wards to your team's 6."}],
+  "read": "Kha'Zix looks for isolated targets, so a marksman who stays with a teammate and keeps vision up could have been harder for him to catch.",
+  "check": ["Did you see Kha'Zix before he jumped on you?", "Was Karma close enough to shield or slow him?"],
+  "encouragement": ""}},
+ {"n": 29, "note": {
+  "headline": "Your side won this fight 1 kill to 0 and took the Baron Nashor at minute 26.0, with you contributing an assist and not dying.",
+  "factors": [
+   {"refs": ["F2", "F1"], "text": "Sivir killed Zoe at minute 25.4, and you got 1 assist without dying."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 5."},
+   {"refs": ["F11"], "text": "Your team took the Baron Nashor at minute 26.0 right after the kill."},
+   {"refs": ["F5", "F7"], "text": "Aurora had about 11,372 gold to your 8,550 and items worth about 10,600 to your 8,300, so you were behind in the matchup yet the fight still went your way."}],
+  "read": "Picking off Zoe and moving straight to the Baron Nashor is a standard way to turn one kill into a map advantage, and the ward lead could have made that move safer.",
+  "check": ["Did your control of the area let your team move to Baron without being caught?", "What did you do to help Sivir get the kill?"],
+  "encouragement": "A clean pick followed by a clean objective is a strong sequence."}},
+ {"n": 30, "note": {
+  "headline": "Your side won this fight 1 kill to 0 and then took the Fire Dragon at minute 22.8, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2", "F1"], "text": "Locke got the kill at minute 22.5, and you got 1 assist without dying."},
+   {"refs": ["F7", "F2"], "text": "Your items were worth about 6,975 gold against about 8,300 for the enemy champion Locke killed."},
+   {"refs": ["F10"], "text": "Your team took the Fire Dragon at minute 22.8."}],
+  "read": "When a marksman is slightly behind in items but the team picks off a target, staying alive to keep dealing damage after the kill could have been what made the dragon safe to take.",
+  "check": ["Were you hitting the target before Locke finished the kill?", "How much health did you have when your team started the dragon?"],
+  "encouragement": "Staying alive and helping secure an objective is exactly what a marksman should do."}},
+ {"n": 31, "note": {
+  "headline": "Your side won this fight 2 kills to 1 after the enemy took the first kill, and you finished it with a double kill without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "You killed Orianna at minute 27.3 and Yone at minute 27.4, 2 kills within 2.2 seconds of each other."},
+   {"refs": ["F2", "F13"], "text": "Sylas killed Darius at minute 27.1 for the first kill, but your side answered immediately."},
+   {"refs": ["F10", "F11"], "text": "At the first kill your side had 3 champions near the fight against 4, and still came out ahead on kills."},
+   {"refs": ["F5", "F7", "F8"], "text": "You had about 14,180 gold to Orianna's 9,075 and items worth about 12,700 to Orianna's 8,250, and Orianna took 2,033 damage from you before dying."}],
+  "read": "A jungler with a big gold lead who jumps on the squishiest champions as soon as a teammate falls can undo the first kill, which could be what the double kill did here.",
+  "check": ["Did you jump in right after Darius fell, or did you wait for a spell to come back?", "How much health did Orianna have when you reached her?"],
+  "encouragement": "Answering the first kill with a pair of quick kills is a strong play."}},
+ {"n": 32, "note": {
+  "headline": "Your side won this fight 1 kill to 0 while you were 5,158 map units away and took no part, and then took the Chemtech Dragon at minute 14.7.",
+  "factors": [
+   {"refs": ["F2"], "text": "Blitzcrank killed Ezreal at minute 14.3."},
+   {"refs": ["F9"], "text": "You were 5,158 map units from the centre of this fight when it began and took no part in it."},
+   {"refs": ["F6"], "text": "Your side's 4 champions averaged about 5,568 gold against about 5,046 for the enemy's 2."},
+   {"refs": ["F10"], "text": "Your team took the Chemtech Dragon at minute 14.7."}],
+  "read": "Your team won without you, which could mean the fight was a small pick-off, but being that far from a dragon fight is a missed chance to add damage or vision.",
+  "check": ["Were you taking a lane wave or a jungle camp while the fight happened?", "Could you have arrived in time for the Chemtech Dragon?"],
+  "encouragement": ""}},
+ {"n": 33, "note": {
+  "headline": "Your side won this fight 3 kills to 0 while outnumbered, and you contributed 2 assists without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Akali killed Mel at minute 22.1, then Dr. Mundo killed Akshan and Akali killed Lillia at minute 22.2."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 0 champions near the fight against 3, yet your side took all the kills."},
+   {"refs": ["F3", "F5", "F7"], "text": "Lillia was level 14 to your 11, with about 9,773 gold to your 6,750 and items worth about 8,150 to your 5,700."}],
+  "read": "Winning with no champions of your side listed near the fight at the first kill usually means the engage came from outside the 2,500 unit radius, which could point to a flank or a long range pick.",
+  "check": ["Did you or Akali start the fight, and from which side?", "Did you use your shield on Akali or Dr. Mundo?"],
+  "encouragement": "Winning while outnumbered and staying alive is excellent support play."}},
+ {"n": 34, "note": {
+  "headline": "Your side won this early fight 1 kill to 0 at minute 9.0 and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Xerath killed Ryze at minute 9.0."},
+   {"refs": ["F5", "F6"], "text": "You had about 4,552 gold to Ryze's 3,195 and items worth about 3,600 to Ryze's 2,100."},
+   {"refs": ["F7"], "text": "At the first kill your side had 2 champions near the fight against 1."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the first kill the enemy placed 6 wards to your team's 3."}],
+  "read": "A jungler arriving with a numbers edge and a gold lead can convert a pick into tempo, and winning despite fewer wards could mean the timing was good.",
+  "check": ["Did you arrive before or after Xerath started the fight?", "Did you take a camp or an objective after the kill?"],
+  "encouragement": "A well-timed gank that leaves you alive is a good result."}},
+ {"n": 35, "note": {
+  "headline": "You were killed alone by Ornn at minute 17.9 even though you dealt more damage to him than he dealt to you.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Ornn dealt 1,800 damage to you and you dealt 2,319 to Ornn."},
+   {"refs": ["F3"], "text": "When you died at minute 17.9, no teammate was within 2,500 map units of you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Ornn was level 14 to your 11, with about 7,818 gold to your 6,426 and items worth about 7,300 to your 5,600."}],
+  "read": "Out-damaging a tank and still dying usually means he had much more health, so against a champion with Thornmail and Sunfire Aegis a mage could have been better off with an escape ready or a teammate close.",
+  "check": ["Did Ornn catch you with a knock-up or did you walk into him?", "Where was your team when you were caught?"],
+  "encouragement": ""}},
+ {"n": 36, "note": {
+  "headline": "Your side lost this big fight 4 kills to 3, with you getting a kill and 2 assists before Nocturne killed you.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kills traded evenly at first: Miss Fortune killed Ashe, Mordekaiser killed Zyra and Morgana killed Miss Fortune at minute 30.9, before Nocturne killed you and Warwick at minutes 31.1 and 31.2."},
+   {"refs": ["F9"], "text": "You killed Ekko, who took 2,520 damage from you."},
+   {"refs": ["F8"], "text": "In the last seconds before your death at minute 31.1, Nocturne dealt 618 damage to you and you dealt 0 to Nocturne."},
+   {"refs": ["F3", "F5", "F7"], "text": "Nocturne was level 16 to your 15, but you had about 15,615 gold to about 13,830 and items worth about 12,850 to 12,550."}],
+  "read": "In a big fight with an even trade, the champion who dies last tends to finish ahead, and your death after Ekko could have left Nocturne free to pick off Warwick.",
+  "check": ["Did you use your escape before Nocturne reached you?", "Were you the one targeted first, or did you jump in after Ekko fell?"],
+  "encouragement": "Killing Ekko in the middle of a big fight was a strong play."}},
+ {"n": 37, "note": {
+  "headline": "Your side won this fight 4 kills to 1 after the enemy took the first kill, and you contributed 3 assists without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kalista killed Veigar at minute 31.1 and Cassiopeia killed Kalista in the same minute, then Zeri killed Nautilus, Kai'Sa and Twisted Fate at minute 31.8."},
+   {"refs": ["F3", "F5", "F7"], "text": "Kalista was level 19 to your 14, with about 16,981 gold to your 8,659 and items worth about 15,900 to your 7,600."},
+   {"refs": ["F9", "F1"], "text": "You got 3 assists in a fight your team won 4 kills to 1."}],
+  "read": "Killing the enemy carry who was far ahead first and then cleaning up while they are a champion short is how a fight swings to 4 kills to 1, and a support's shields or heals could have kept the cleanup safe.",
+  "check": ["Did Zeri's 3 kills at minute 31.8 come from one ability or from a chase?", "Were you in range to protect Veigar when Kalista reached him?"],
+  "encouragement": "Helping your team win this clearly without dying is a strong support performance."}},
+ {"n": 38, "note": {
+  "headline": "Your side lost this fight 2 kills to 0, and you took no kills, assists or deaths in it.",
+  "factors": [
+   {"refs": ["F2"], "text": "Elise killed Sylas at minute 11.9 and Xayah killed Lucian at minute 12.3."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 3 champions near the fight against 4, and the enemy took the first kill at minute 11.9."},
+   {"refs": ["F3", "F5", "F7"], "text": "Zed was level 10 to your 6, with about 4,929 gold to your 3,370 and items worth about 4,700 to your 2,300."},
+   {"refs": ["F10"], "text": "Your team took the Fire Dragon at minute 12.1 while the fight was going on."}],
+  "read": "A support at level 6 against level 10 champions is easy to ignore in a fight, so grouping with your teammates earlier could have made your tools matter more when Sylas and Lucian were caught.",
+  "check": ["Were you with Sylas and Lucian when Elise and Xayah started the fight?", "Were you on the Fire Dragon or in lane when the first kill happened?"],
+  "encouragement": ""}}
+]
