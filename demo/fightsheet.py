@@ -52,7 +52,7 @@ def build_sheet(facts, vocab):
         seq.append(f"minute {_m(k['t_s'])}: {killer} killed {victim}")
     add("sequence", "ctx", 2, "Kills in order: " + "; ".join(seq) + ("; and more" if len(K) > T["max_sequence"] else "") + ".")
     if D and D["prev_gap_s"] is not None and D["prev_gap_s"] <= 60 and D["prev_victim_side"] == "us":
-        add("death_gap", "cause", 6, f"Your death at minute {_m(D['t_s'])} came {D['prev_gap_s']} seconds after {D['prev_victim']} (your teammate) was killed.")
+        add("death_gap", "cause", 6, f"Your death at minute {_m(D['t_s'])} came {D['prev_gap_s']} second{'' if D['prev_gap_s'] == 1 else 's'} after {D['prev_victim']} (your teammate) was killed.")
     if D and D["allies_near"] == 0:
         add("died_alone", "cause", 8, f"When you died at minute {_m(D['t_s'])}, no teammate was within {R:,} map units of you (your death position is exact; "
             "your teammates' positions are interpolated between minute snapshots, and a teammate killed in the last half minute is not counted).")
@@ -91,9 +91,9 @@ def build_sheet(facts, vocab):
     if F["my_chain"] >= 2:
         add("multikill", "help", 9 + F["my_chain"], f"You killed {F['my_chain']} champions within {F['my_chain_span_s']} seconds of each other ({MULTI[min(F['my_chain'], 5)]}).")
     if F["enemy_wiped"]:
-        add("wipe", "help", 10, f"All 5 enemy champions died in this fight, within {F['wipe_span_s']} seconds of each other.")
+        add("wipe", "help", 10, f"All 5 enemy champions died in this fight, within {F['wipe_span_s']} second{'' if F['wipe_span_s'] == 1 else 's'} of each other.")
     if F["us_wiped"]:
-        add("wipe", "cause", 10, f"All 5 champions on your side died in this fight, within {F['us_wipe_span_s']} seconds of each other.")
+        add("wipe", "cause", 10, f"All 5 champions on your side died in this fight, within {F['us_wipe_span_s']} second{'' if F['us_wipe_span_s'] == 1 else 's'} of each other.")
     if F["side_them"] != F["side_us"]:
         add("numbers_near", "ctx", 5 + 2 * abs(F["side_them"] - F["side_us"]),
             f"When the first kill happened, your side had {F['side_us']} and the enemy side had {F['side_them']} champions within {R:,} map units of where the fight took place "

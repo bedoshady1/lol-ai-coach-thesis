@@ -1,0 +1,140 @@
+[
+ {"n": 39, "note": {
+  "headline": "Your side won this late fight 2 kills to 0 at minute 37.3 while outnumbered, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kayle killed Ekko at minute 37.3 and Volibear at minute 37.5."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 2 champions near the fight against 3, and still took the kills."},
+   {"refs": ["F5", "F7"], "text": "You were about even with Volibear, at about 15,620 gold to 15,177 and items worth about 14,350 to 14,000."},
+   {"refs": ["F12"], "text": "In the 180 seconds before the first kill your team placed 7 wards to the enemy's 3."}],
+  "read": "When the sides are evenly built late in the game, the side that finds the first pick usually wins the fight, and your ward lead could have helped Kayle find it.",
+  "check": ["Did you help Kayle get the first kill, or did you arrive after it?", "Where did the 3 enemy champions stand when the fight started?"],
+  "encouragement": "Winning a late fight while outnumbered and staying alive is a strong result."}},
+ {"n": 40, "note": {
+  "headline": "Your side won this early fight 2 kills to 0, with you taking a kill and an assist without dying, and then took the Air Dragon at minute 7.6.",
+  "factors": [
+   {"refs": ["F2"], "text": "Master Yi killed Shyvana at minute 7.5 and you killed Lux at minute 7.8."},
+   {"refs": ["F8"], "text": "Lux took 690 damage from you before dying."},
+   {"refs": ["F3", "F5"], "text": "You and Lux were level 5, with about 2,761 gold for you to about 2,298 for Lux."},
+   {"refs": ["F12"], "text": "Your team took the Air Dragon at minute 7.6."}],
+  "read": "A support who follows a jungler's pick with a quick kill keeps the enemy from re-engaging, and the ward lead could have helped you find Lux right after Shyvana fell.",
+  "check": ["Did you hook or follow up after Master Yi's kill?", "Were you the one who started the move to the dragon?"],
+  "encouragement": "A kill, an assist and a dragon without dying is a good fight for a support."}},
+ {"n": 41, "note": {
+  "headline": "Your side won this early fight 2 kills to 0 at minute 3.5 and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Teemo killed Warwick at minute 3.5 and Ashe killed Zeri at minute 3.7."},
+   {"refs": ["F3", "F5"], "text": "You and Warwick were level 3, with about 1,053 gold for you to about 1,240 for Warwick."},
+   {"refs": ["F8"], "text": "At the first kill your side had 1 champion near the fight against 0."}],
+  "read": "Early kills usually come from a jungler or lane partner arriving at the right moment, and a support who is nearby could have been the one who set it up.",
+  "check": ["Did you ward or poke to set up the kills for Teemo and Ashe?", "Were you with Ashe when Zeri was killed?"],
+  "encouragement": "Taking part in an early win without dying is a good start."}},
+ {"n": 42, "note": {
+  "headline": "You lost a solo fight to Volibear at minute 6.0 after trading a lot of damage.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Volibear dealt 2,211 damage to you and you dealt 1,450 to Volibear."},
+   {"refs": ["F3"], "text": "When you died at minute 6.0, no teammate was within 2,500 map units of you."},
+   {"refs": ["F4", "F6"], "text": "Volibear was level 7 to your 6, with about 2,444 gold to your 2,142."},
+   {"refs": ["F7"], "text": "Your items were worth about 1,650 gold to about 1,300 for Volibear."}],
+  "read": "A fight that deals 1,450 damage to the enemy and still ends in your death was close, so a small edge such as one more level or a spell off cooldown could have flipped it.",
+  "check": ["Did you start the fight or did Volibear?", "Did you have a spell ready when Volibear took your health bar down?"],
+  "encouragement": ""}},
+ {"n": 43, "note": {
+  "headline": "You were killed by Locke at minute 21.2 even though you were ahead in level, gold and items.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Locke dealt 2,170 damage to you and you dealt 548 to Locke."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 13 to Locke's 12, with about 9,360 gold to about 8,626 and items worth about 8,750 to about 7,950."},
+   {"refs": ["F6"], "text": "Your side's 2 champions averaged about 8,048 gold against about 7,364 for the enemy's 2."}],
+  "read": "A big gap between damage taken and dealt, like 2,170 against 548, usually means you were caught by burst before you could use your own tools, so keeping Thresh close could have kept the fight even.",
+  "check": ["Did Locke start the fight with a spell you could not dodge?", "Was Thresh close enough to help when Locke reached you?"],
+  "encouragement": ""}},
+ {"n": 44, "note": {
+  "headline": "Your side won this fight 2 kills to 0 with Kayn taking both kills, and you contributed 2 assists without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kayn killed Yunara at minute 12.3 and Ashe at minute 12.4."},
+   {"refs": ["F3", "F5", "F7"], "text": "Yunara was level 8 to your 7, with about 5,142 gold to your 2,866 and items worth about 4,100 to your 1,700."},
+   {"refs": ["F8"], "text": "At the first kill your side had 3 champions near the fight against 2."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the first kill your team placed 9 wards to the enemy's 5."}],
+  "read": "A support who is far behind the enemy carry in gold can still swing a fight by keeping the main damage dealer alive, and your 2 assists could be a sign your shields or heals helped Kayn reach both targets.",
+  "check": ["Did you use your spell on Kayn before he engaged?", "Which of Yunara and Ashe did you pressure first?"],
+  "encouragement": "Contributing to a clean win while far behind in gold is a good support game."}},
+ {"n": 45, "note": {
+  "headline": "Your side won this fight 2 kills to 1 and you were the one who died, to Briar at minute 14.8.",
+  "factors": [
+   {"refs": ["F2"], "text": "Lee Sin killed Briar at minute 14.1 and Katarina at minute 14.2, then Briar killed you at minute 14.8."},
+   {"refs": ["F8"], "text": "In the last seconds Briar dealt 1,346 damage to you and you dealt 766 to Briar."},
+   {"refs": ["F5", "F7"], "text": "Briar had about 6,332 gold to your 4,890 and items worth about 5,987 to your 3,500."},
+   {"refs": ["F6", "F9"], "text": "Your side's 3 champions averaged about 6,444 gold against about 5,646 for the enemy's 2, and had 3 champions near the fight against 2 at the first kill."}],
+  "read": "Being behind in items against a diving bruiser like Briar could have made even a trade risky, so staying near Lee Sin and Xin Zhao after the kills might have kept you safe.",
+  "check": ["Did Briar reach you after her respawn or was she already nearby?", "Were Lee Sin and Xin Zhao close enough to help at minute 14.8?"],
+  "encouragement": ""}},
+ {"n": 46, "note": {
+  "headline": "Your side won this fight 1 kill to 0 at minute 19.7, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Caitlyn killed Pyke at minute 19.7."},
+   {"refs": ["F8"], "text": "At the first kill your side had 4 champions near the fight against 2."},
+   {"refs": ["F3", "F5"], "text": "You were level 13 to Nocturne's 11, with about 7,933 gold to about 7,002."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the first kill the enemy placed 13 wards to your team's 10."}],
+  "read": "With a numbers edge and a level lead, the pick on Pyke was likely the right target to take first, and the enemy's extra wards could mean they were expecting you near this spot.",
+  "check": ["Did you use your charm to start the pick on Pyke?", "Did your team take anything after the kill?"],
+  "encouragement": "A clean pick with a numbers advantage is exactly how a lead grows."}},
+ {"n": 47, "note": {
+  "headline": "This late fight ended even, 1 kill to 1, and your team took the Elder Dragon at minute 36.8, but you were 4,791 map units away and took no part.",
+  "factors": [
+   {"refs": ["F2"], "text": "Zed killed Kayn at minute 36.6 and Veigar killed Ahri at minute 36.8."},
+   {"refs": ["F9"], "text": "You were 4,791 map units from the centre of this fight when it began and took no part in it."},
+   {"refs": ["F10", "F11"], "text": "In the 180 seconds before the first kill your team placed 10 wards to the enemy's 3, and your team took the Elder Dragon at minute 36.8."},
+   {"refs": ["F6", "F7"], "text": "Your side's 3 champions averaged about 17,596 gold against about 16,571, and your items were worth about 15,325 against about 15,250 for Kayn."}],
+  "read": "A late-game marksman who is not at an Elder Dragon fight misses the moment the objective is taken, so being that far away could have cost your team damage when Veigar killed Ahri.",
+  "check": ["Were you pushing a side lane or recalling when the fight started?", "Could you have reached the Elder Dragon in time to help?"],
+  "encouragement": ""}},
+ {"n": 48, "note": {
+  "headline": "You won this fight by killing Lucian at minute 23.9 without dying.",
+  "factors": [
+   {"refs": ["F7"], "text": "You dealt 2,040 damage to Lucian in his last seconds."},
+   {"refs": ["F3", "F5"], "text": "You were level 14 to Lucian's 13, but had about 8,937 gold to his 10,020."},
+   {"refs": ["F6"], "text": "Your items were worth about 7,500 gold against about 8,450 for Lucian."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the kill your team placed 13 wards to the enemy's 6."}],
+  "read": "Killing a marksman who is ahead in gold and items usually means you caught him alone or first, so the ward lead could have been what gave you the angle.",
+  "check": ["Did you hit Lucian first, or did a teammate start the fight?", "How much health did Lucian have when you cast your burst?"],
+  "encouragement": "Beating a richer opponent without dying is a strong play."}},
+ {"n": 49, "note": {
+  "headline": "Your side lost this fight 4 kills to 3, with you getting a kill and 2 assists before Viktor killed you.",
+  "factors": [
+   {"refs": ["F2"], "text": "Your team got the first kill when Ambessa killed K'Sante at minute 26.8, but at minute 27.1 Viktor killed Ambessa, you and Nidalee while you killed Hecarim."},
+   {"refs": ["F3", "F9"], "text": "Your death at minute 27.1 came right after Ambessa was killed, and Viktor dealt 661 damage to you while you dealt 0 to Viktor."},
+   {"refs": ["F4", "F6", "F8"], "text": "Viktor was level 15 to your 13, with about 15,249 gold to your 8,171 and items worth about 13,850 to your 7,150."},
+   {"refs": ["F11", "F13"], "text": "At the first kill your side had 4 champions near the fight against 5, and in the 180 seconds before it the enemy placed 10 wards to your team's 5."}],
+  "read": "When a rich mage like Viktor is left alive in the middle of a fight, he can kill several champions within one second, so focusing him first or staying out of his range could have changed the 4 to 3 result.",
+  "check": ["Who was Viktor targeting first when Ambessa fell?", "Did you have a spell or an item ready when Viktor reached you?"],
+  "encouragement": "Killing Hecarim in the middle of this fight was a good play."}},
+ {"n": 50, "note": {
+  "headline": "This fight ended even on kills, 3 to 3, but you were the first to die, to Yasuo at minute 37.6.",
+  "factors": [
+   {"refs": ["F2"], "text": "Yasuo killed you at minute 37.6, then Graves killed Veigar and Ekko, before Sivir killed Graves, Caitlyn and Mordekaiser by minute 38.5."},
+   {"refs": ["F9"], "text": "In the last seconds Yasuo dealt 3,490 damage to you while you dealt 1,603 to Yasuo."},
+   {"refs": ["F3"], "text": "When you died at minute 37.6, no teammate was within 2,500 map units of you."},
+   {"refs": ["F7"], "text": "Your side's 5 champions averaged about 14,166 gold against about 16,786 for the enemy's 4."}],
+  "read": "Dying first and alone in a fight your team then turned around could mean you were the split target, and a champion like Teemo has little to fight with against a duelist like Yasuo unless a teammate is close.",
+  "check": ["Were you splitting a lane when Yasuo found you?", "Did your team start the fight to save you, or after you died?"],
+  "encouragement": ""}},
+ {"n": 51, "note": {
+  "headline": "Your side lost this fight 3 kills to 0 even though it had 3 champions near it against 1, and you were the second teammate to fall.",
+  "factors": [
+   {"refs": ["F2", "F3"], "text": "Viego killed Pyke at minute 9.2, then Malzahar killed you 5 seconds later and Teemo at minute 9.3."},
+   {"refs": ["F9"], "text": "In the last seconds Malzahar dealt 1,085 damage to you while you dealt 0 to Malzahar."},
+   {"refs": ["F10"], "text": "At the first kill your side had 3 champions near the fight against 1."},
+   {"refs": ["F4", "F6"], "text": "You were level 9 to Malzahar's 8, with about 3,427 gold to about 3,213."}],
+  "read": "Having more champions near the fight only helps if they are in position to use their tools together, so a mage who is a target in a burst like this could have been protected by stepping back behind a front line.",
+  "check": ["Did Viego and Malzahar start from the fog or from your vision?", "Were you in range to help Pyke when Viego reached him?"],
+  "encouragement": ""}},
+ {"n": 52, "note": {
+  "headline": "You were killed alone at minute 10.8 and your side lost this early fight.",
+  "factors": [
+   {"refs": ["F3"], "text": "When you died at minute 10.8, no teammate was within 2,500 map units of you."},
+   {"refs": ["F8"], "text": "In the last seconds the champion who killed you dealt 181 damage to you while you dealt 0."},
+   {"refs": ["F6"], "text": "You had about 3,202 gold to about 4,602 for your killer."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the kill the enemy placed 8 wards to your team's 4."}],
+  "read": "A kill with only 181 damage from the listed killer could mean other damage, such as minions or a second champion, did most of the work, so checking what else hit you could show how you were caught.",
+  "check": ["What else was hitting you besides the champion who killed you?", "Were you pushing a wave or roaming when you died?"],
+  "encouragement": ""}}
+]

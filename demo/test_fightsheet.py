@@ -81,4 +81,9 @@ def test_window_without_kills_gives_no_sheet():
     assert fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, 1, win, fx.ITEMS), VOCAB) is None
 
 
+def test_one_second_is_singular():
+    T = by_theme(sheet_for(events=[fx.kill(599, 6, 2), fx.kill(600, 6, 1)]))
+    assert "came 1 second after Kayn (your teammate) was killed" in T["death_gap"]["text"]
+
+
 testkit.run(globals())
