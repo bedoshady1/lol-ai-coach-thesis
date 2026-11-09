@@ -3,7 +3,7 @@ import json, pathlib, sys, tempfile, urllib.error
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
-import coach, eval_fight2, fights, fightfacts2, fightnote2, fightsheet, fight2set, fixture_fight as fx, trainkit, testkit
+import blindsheet2, coach, eval_fight2, fights, fightfacts2, fightnote2, fightsheet, fight2set, fixture_fight as fx, trainkit, testkit
 
 VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS})
 LOST = [fx.levelup(500, 1, 3), fx.levelup(500, 6, 4), fx.kill(580, 6, 2), fx.kill(600, 6, 1, assists=[7], received=[(6, 220), (6, 77)], dealt=[(6, 74)])]
@@ -79,6 +79,17 @@ def test_fewshot_picks_the_example_closest_to_the_median_per_outcome():
     assert fight2set.choose_fewshot(ex)[0]["user"].endswith("x" * 200)
     text = fight2set.system_prompt(fight2set.choose_fewshot(ex))
     assert text.startswith(fightnote2.SYSTEM) and "EXAMPLE 3 ANSWER:" in text
+
+
+def test_blind_sheet_hides_the_labels_and_keeps_a_private_key():
+    rows = [row(f"k{i}") for i in range(6)]
+    note = lambda t: {"first_output": {"headline": t, "factors": [{"refs": ["F1"], "text": "x"}], "read": "could", "check": ["q?"], "encouragement": ""}}
+    a = {(r["key"], 1): note("TUNEDNOTE") for r in rows}
+    b = {(r["key"], 1): {"first_output": None} for r in rows}
+    md, key = blindsheet2.build(rows, a, b, "tuned", "stock", 4, 5)
+    assert md.count("## Fight") == 4 == len(key["items"]) and "tuned" not in md.lower() and "stock" not in md.lower()
+    assert md.count("(no valid answer)") == 4 and md.count("TUNEDNOTE") == 4
+    assert all({i["note_a"], i["note_b"]} == {"tuned", "stock"} for i in key["items"])
 
 
 testkit.run(globals())
