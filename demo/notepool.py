@@ -1,0 +1,166 @@
+"""Pool of fights for the Claude-written training notes (Plan B of the assistive fight notes, spec 2026-11-09-assistive-fight-notes-design.md).
+
+    python demo/notepool.py build [--matches 900] [--n 200]   sample fights from the TRAINING matches of the v1 freeze (never the 400 test-pool
+                                                              matches), at most one fight per match, with quotas for the special cases
+    python demo/notepool.py show FIRST LAST                   print the fact sheets of pool items FIRST..LAST (text only, no identifiers)
+    python demo/notepool.py check BATCH.json                  run the gate on a batch of notes: [{"n": 7, "note": {...}}, ...]
+    python demo/notepool.py export                            write the accepted notes of research/train/notes_v2/batch*.json as a training JSONL
+
+Private (git-ignored): dataset/train/v2/note_pool.jsonl (holds match and fight ids). Public (committed): research/train/notes_v2/ (the batches,
+the training JSONL and a manifest; sheets and notes hold champion names and numbers only, and the identifier guard checks every record).
+"""
+import collections, json, pathlib, random, sqlite3, sys
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "vision"))
+import trainkit
+
+ROOT = HERE.parent
+PRIVATE = ROOT / "dataset" / "train" / "v2"
+PUBLIC = ROOT / "research" / "train" / "notes_v2"
+POOL = PRIVATE / "note_pool.jsonl"
+SALT = "notes-v2"
+SPECIAL = {"multikill": 12, "wipe": 8, "outnumbered_win": 15, "died_alone": 20, "death_gap": 15, "objective": 15, "absent": 5}   # PROPOSED quotas
+WANT = {"won": 0.42, "lost": 0.42, "even": 0.16}
+
+
+def select(cands, n, seed=1):
+    """cands: [{'key', 'match', 'outcome', 'role', 'themes'}]. At most one fight per match; the SPECIAL quotas first, then fill with the
+    least represented outcome (against WANT) and role. Deterministic for a given seed."""
+    rng = random.Random(seed)
+    pool = sorted(cands, key=lambda c: c["key"])
+    rng.shuffle(pool)
+    chosen, used = [], set()
+    for theme, quota in SPECIAL.items():
+        taken = 0
+        for c in pool:
+            if taken >= quota or len(chosen) >= n:
+                break
+            if c["match"] not in used and theme in c["themes"]:
+                chosen.append(c)
+                used.add(c["match"])
+                taken += 1
+    while len(chosen) < n:
+        rest = [c for c in pool if c["match"] not in used]
+        if not rest:
+            break
+        outs, roles = collections.Counter(c["outcome"] for c in chosen), collections.Counter(c["role"] for c in chosen)
+        best = min(rest, key=lambda c: (outs[c["outcome"]] / WANT[c["outcome"]], roles[c["role"]]))
+        chosen.append(best)
+        used.add(best["match"])
+    return chosen
+
+
+def check_batch(notes, pool_by_n, vocab_for):
+    """[(n, gate)] for a list of {'n', 'note'} against the pool; vocab_for(patch) gives the gate vocabulary."""
+    import fightnote2
+    out = []
+    for e in notes:
+        item = pool_by_n.get(e["n"])
+        if item is None:
+            out.append((e["n"], {"ok": False, "violations": [{"type": "pool", "where": "-", "detail": "no such pool item"}], "stats": {}}))
+            continue
+        out.append((e["n"], fightnote2.check_note2(e["note"], item["sheet"], vocab_for(item["patch"]))))
+    return out
+
+
+def load_pool():
+    return {r["n"]: r for r in trainkit.read_jsonl(POOL)}
+
+
+def build(n_matches, n, seed=1):
+    import coach, fights, fightdata, fightfacts2, fightsheet, items as itemlib
+    manifest = json.loads(trainkit.MANIFEST.read_text(encoding="utf-8"))
+    mids = sorted(manifest["train_matches"], key=lambda m: trainkit.order_key(m, SALT))[:n_matches]
+    db = sqlite3.connect(f"file:{fightdata.DS / 'state.db'}?mode=ro", uri=True)
+    grp = dict(db.execute("select match_id, grp from matches"))
+    db.close()
+    items_cache, cands, rows = {}, [], {}
+    for mid in mids:
+        match, tl = fightdata.load(mid)
+        pid = random.Random(f"{SALT}-player|{mid}").choice(match["info"]["participants"])["participantId"]
+        patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
+        if patch not in items_cache:
+            items_cache[patch] = itemlib.load_items(match["info"]["gameVersion"])[0]
+        vocab = trainkit.vocab_for(patch)
+        for w in fights.fight_windows(match, tl, pid):
+            facts = fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch])
+            sheet = fightsheet.build_sheet(facts, vocab)
+            if sheet is None:
+                continue
+            key = trainkit.opaque(mid + "|" + w["fight_id"])
+            cands.append({"key": key, "match": mid, "outcome": sheet["outcome"], "role": facts["match"]["role"], "themes": {i["theme"] for i in sheet["items"]}})
+            rows[key] = {"key": key, "match": mid, "fight_id": w["fight_id"], "patch": patch, "grp": grp.get(mid), "role": facts["match"]["role"], "sheet": sheet}
+    chosen = sorted(select(cands, n, seed), key=lambda c: c["key"])
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    with open(POOL, "w", encoding="utf-8") as fh:
+        for i, c in enumerate(chosen, start=1):
+            fh.write(json.dumps({"n": i, **rows[c["key"]]}, ensure_ascii=False) + "\n")
+    print(f"candidates {len(cands)} from {len(mids)} matches; pool {len(chosen)} fights ->", POOL)
+    print("outcomes", dict(collections.Counter(c["outcome"] for c in chosen)), "roles", dict(collections.Counter(c["role"] for c in chosen)))
+
+
+def show(first, last):
+    import fightsheet
+    pool = load_pool()
+    for n in range(first, last + 1):
+        r = pool[n]
+        print(f"### n={n} role={r['role']} group={r['grp']} patch={r['patch']}")
+        print(fightsheet.sheet_text(r["sheet"]), "\n")
+
+
+def batches():
+    out = []
+    for f in sorted(PUBLIC.glob("batch*.json")):
+        out += json.loads(f.read_text(encoding="utf-8"))
+    return out
+
+
+def export():
+    import fightnote2, fightsheet
+    pool = load_pool()
+    notes = batches()
+    PUBLIC.mkdir(parents=True, exist_ok=True)
+    kept, bad, seen = [], [], set()
+    for (n, gate), e in zip(check_batch(notes, pool, trainkit.vocab_for), notes):
+        if not gate["ok"] or n in seen:
+            bad.append((n, "duplicate" if n in seen else gate["violations"][:2]))
+            continue
+        seen.add(n)
+        r = pool[n]
+        rec = {"key": r["key"], "task": "fight2", "messages": [
+            {"role": "system", "content": fightnote2.SYSTEM}, {"role": "user", "content": fightsheet.sheet_text(r["sheet"])},
+            {"role": "assistant", "content": json.dumps(e["note"], ensure_ascii=False, indent=2)}]}
+        problems = trainkit.identifier_problems(rec)
+        if problems:
+            bad.append((n, problems))
+            continue
+        kept.append((r, rec))
+    with open(PUBLIC / "train_notes_v2.jsonl", "w", encoding="utf-8") as fh:
+        for _, rec in kept:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    manifest = {"version": "v2", "written_by": "Claude (owner decision 2026-11-09)", "n_notes": len(kept), "n_rejected": len(bad),
+                "outcomes": dict(collections.Counter(r["sheet"]["outcome"] for r, _ in kept)), "roles": dict(collections.Counter(r["role"] for r, _ in kept)),
+                "keys": sorted(r["key"] for r, _ in kept)}
+    (PUBLIC / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    print("exported", len(kept), "notes; rejected", len(bad), bad[:5])
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "build":
+        a = sys.argv[2:]
+        build(int(a[a.index("--matches") + 1]) if "--matches" in a else 900, int(a[a.index("--n") + 1]) if "--n" in a else 200)
+    elif cmd == "show":
+        show(int(sys.argv[2]), int(sys.argv[3]))
+    elif cmd == "check":
+        notes = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+        res = check_batch(notes, load_pool(), trainkit.vocab_for)
+        for n, g in res:
+            if not g["ok"]:
+                print(f"n={n} FAIL")
+                for v in g["violations"]:
+                    print("   ", v["where"], v["type"], v["detail"])
+        print(f"{sum(g['ok'] for _, g in res)}/{len(res)} notes pass the gate")
+    elif cmd == "export":
+        export()
