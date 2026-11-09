@@ -23,6 +23,7 @@ FACTS:
   F10 [may have worked against your side]: In the last seconds before your death at minute 27.0, Zac dealt 1,810 damage to you and you dealt 252 to Zac.
   F11 [context]: When the first kill happened, your side had 4 and the enemy side had 2 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F12 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 26.8.
+  F13 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Locke dealt 689 damage to Rammus (your teammate) before the kill at minute 26.9; the ultimate of Senna dealt 341 damage to Jhin (your teammate) before the kill at minute 27.0; the ultimate of Zac dealt 186 damage to you before the kill at minute 27.0; the ultimate of Wukong dealt 181 damage to Locke in the last seconds before Wukong was killed at minute 26.8.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F4, F7, F5
 ```
@@ -165,6 +166,7 @@ FACTS:
   F9 [may have worked against your side]: In the last seconds before your death at minute 37.6, Yasuo dealt 3,490 damage to you and you dealt 1,603 to Yasuo.
   F10 [context]: When the first kill happened, your side had 5 and the enemy side had 2 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F11 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 37.6.
+  F12 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Yasuo dealt 573 damage to you before the kill at minute 37.6; your ultimate dealt 400 damage to Graves before the kill at minute 38.3; your ultimate dealt 254 damage to Mordekaiser before the kill at minute 38.5.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F4, F9
 ```
@@ -172,7 +174,7 @@ HINTS (what the rules think matters most, most important first; you may choose d
 **This fight ended even on kills, 3 to 3, but you were the first to die, to Yasuo at minute 37.6.**
 
 - [F2] Yasuo killed you at minute 37.6, then Graves killed Veigar and Ekko, before Sivir killed Graves, Caitlyn and Mordekaiser by minute 38.5.
-- [F9] In the last seconds Yasuo dealt 3,490 damage to you while you dealt 1,603 to Yasuo.
+- [F9, F12] In the last seconds Yasuo dealt 3,490 damage to you while you dealt 1,603 to Yasuo, with the ultimate of Yasuo dealing 573 damage to you before the kill at minute 37.6.
 - [F3] When you died at minute 37.6, no teammate was within 2,500 map units of you.
 - [F7] Your side's 5 champions averaged about 14,166 gold against about 16,786 for the enemy's 4.
 
@@ -200,6 +202,7 @@ FACTS:
   F9 [context]: When the first kill happened, your side had 1 and the enemy side had 2 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F10 [may have helped your side]: Your team got the first kill of this fight, at minute 29.6.
   F11 [may have helped your side]: In the 180 seconds before the first kill, wards placed: 7 by your team and 4 by the enemy team (counts only; where the wards were placed is not in the data).
+  F12 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of FiddleSticks dealt 926 damage to Mordekaiser (your teammate) before the kill at minute 30.1; the ultimate of FiddleSticks dealt 921 damage to Seraphine (your teammate) before the kill at minute 30.1; the ultimate of Morgana dealt 564 damage to you in the last seconds before Morgana was killed at minute 29.6; your ultimate dealt 421 damage to Morgana before the kill at minute 29.6; the ultimate of FiddleSticks dealt 399 damage to Yasuo (your teammate) before the kill at minute 30.2.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F5, F7, F10
 ```
@@ -207,12 +210,12 @@ HINTS (what the rules think matters most, most important first; you may choose d
 **This big fight ended even on kills, 3 to 3, and you finished it by killing FiddleSticks without dying.**
 
 - [F2] Yasuo killed Morgana at minute 29.6 and Mordekaiser killed Kai'Sa at minute 30.0, before FiddleSticks killed Seraphine and Mordekaiser at minute 30.1, Dr. Mundo killed Yasuo and you killed FiddleSticks at minute 30.2.
-- [F8] FiddleSticks took 1,686 damage from you before dying.
+- [F8, F12] FiddleSticks took 1,686 damage from you before dying, and the ultimate of FiddleSticks had dealt 926 damage to Mordekaiser (your teammate) and 921 to Seraphine (your teammate) before their kills at minute 30.1.
 - [F3, F5, F7] You and FiddleSticks were level 16, but FiddleSticks had about 13,909 gold to your 10,954 and items worth about 12,400 to your 9,900.
 
-*Coach's read:* Ending a long fight by killing the enemy's rich damage dealer is often how a jungler turns a close fight, and waiting for FiddleSticks to use his spells before diving could have made it possible.
+*Coach's read:* Ending a long fight by killing the enemy's rich damage dealer is often how a jungler turns a close fight, and waiting for FiddleSticks to use his ultimate before diving could have made it possible.
 
-*Check in the clip:* Did you wait for FiddleSticks to use his spells before you jumped in? / Was Dr. Mundo already on Yasuo when you decided to dive?
+*Check in the clip:* Did you wait for FiddleSticks to use his ultimate before you jumped in? / Was Dr. Mundo already on Yasuo when you decided to dive?
 
 *Encouragement:* Finishing a close fight with a kill and without dying is a good effort.
 
@@ -271,6 +274,7 @@ FACTS:
   F8 [may have helped your side]: In the last seconds before your death at minute 16.4, Sona dealt 360 damage to you and you dealt 727 to Sona.
   F9 [context]: Damage you dealt in their last seconds to the champions you killed: Veigar 616 (small numbers can mean a champion was already hurt, but health itself is not in the data).
   F10 [may have helped your side]: Your team got the first kill of this fight, at minute 16.3.
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): your own ultimate dealt 275 damage to Sona in the last seconds before your death at minute 16.4; your ultimate dealt 264 damage to Veigar before the kill at minute 16.3.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F8, F10
 ```
@@ -376,6 +380,7 @@ FACTS:
   F8 [context]: When the first kill happened, your side had 3 and the enemy side had 0 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F9 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 20.2.
   F10 [may have helped your side]: In the 180 seconds before the first kill, wards placed: 10 by your team and 5 by the enemy team (counts only; where the wards were placed is not in the data).
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Naafiri dealt 263 damage to Yone (your teammate) before the kill at minute 20.2; the ultimate of Yone dealt 248 damage to Gwen in the last seconds before Yone was killed at minute 20.2.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F5, F7
 ```
@@ -411,6 +416,7 @@ FACTS:
   F9 [context]: When the first kill happened, your side had 1 and the enemy side had 2 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F10 [may have helped your side]: Your side got more kills while outnumbered near the fight.
   F11 [may have helped your side]: Your team got the first kill of this fight, at minute 25.2.
+  F12 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Volibear dealt 555 damage to Smolder before the kill at minute 25.2; the ultimate of LeBlanc dealt 245 damage to you before the kill at minute 25.9; the ultimate of Smolder dealt 230 damage to Volibear in the last seconds before Smolder was killed at minute 25.2; the ultimate of Nautilus dealt 173 damage to Master Yi before the kill at minute 25.5; the ultimate of Smolder dealt 170 damage to you in the last seconds before Smolder was killed at minute 25.2.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F10, F8
 ```
@@ -511,6 +517,7 @@ FACTS:
   F8 [may have worked against your side]: In the last seconds before your death at minute 13.8, Zyra dealt 629 damage to you and you dealt 0 to Zyra.
   F9 [context]: When the first kill happened, your side had 3 and the enemy side had 1 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F10 [may have helped your side]: Your team got the first kill of this fight, at minute 13.8.
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Zed dealt 275 damage to Kai'Sa before the kill at minute 14.1; the ultimate of Zyra dealt 219 damage to Aurelion Sol (your teammate) before the kill at minute 14.0; the ultimate of Zyra dealt 212 damage to Zed (your teammate) before the kill at minute 14.1; the ultimate of Aurelion Sol dealt 181 damage to Zyra in the last seconds before Aurelion Sol was killed at minute 14.0; the ultimate of Zyra dealt 163 damage to you before the kill at minute 13.8.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F8, F7
 ```
@@ -544,6 +551,7 @@ FACTS:
   F7 [may have worked against your side]: Completed items and boots owned at that moment (consumables left out): you (Pantheon): Sundered Sky, Plated Steelcaps, Eclipse; Olaf: Plated Steelcaps, Ravenous Hydra, Death's Dance, Maw of Malmortius. Items worth about 8,000 gold for you and about 11,650 for Olaf.
   F8 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 31.2.
   F9 [may have worked against your side]: In the 180 seconds before the first kill, wards placed: 4 by your team and 10 by the enemy team (counts only; where the wards were placed is not in the data).
+  F10 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Zyra dealt 597 damage to Qiyana (your teammate) before the kill at minute 31.2; the ultimate of Cassiopeia dealt 379 damage to Akali (your teammate) before the kill at minute 31.6.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F5, F7
 ```
@@ -578,6 +586,7 @@ FACTS:
   F8 [may have helped your side]: Your team got the first kill of this fight, at minute 22.9.
   F9 [may have worked against your side]: You were 6,636 map units from the centre of this fight when it began and took no part in it (interpolated position).
   F10 [context]: Your team took the Earth Dragon at minute 23.6.
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Hwei dealt 753 damage to Smolder before the kill at minute 23.6; the ultimate of Smolder dealt 249 damage to Hwei in the last seconds before Smolder was killed at minute 23.6.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F9, F5
 ```
@@ -612,6 +621,7 @@ FACTS:
   F8 [context]: When the first kill happened, your side had 2 and the enemy side had 0 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F9 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 5.5.
   F10 [may have helped your side]: In the 180 seconds before the first kill, wards placed: 4 by your team and 1 by the enemy team (counts only; where the wards were placed is not in the data).
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Xerath dealt 309 damage to you before the kill at minute 5.5.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F7, F9
 ```
@@ -646,6 +656,7 @@ FACTS:
   F9 [may have helped your side]: In the last seconds before your death at minute 25.4, Mordekaiser dealt 1,347 damage to you and you dealt 2,699 to Mordekaiser.
   F10 [context]: Damage you dealt in their last seconds to the champions you killed: Ziggs 1,564 (small numbers can mean a champion was already hurt, but health itself is not in the data).
   F11 [may have worked against your side]: The enemy team got the first kill of this fight, at minute 24.8.
+  F12 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): your own ultimate dealt 231 damage to Mordekaiser in the last seconds before your death at minute 25.4.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F9, F6, F3
 ```
@@ -681,6 +692,7 @@ FACTS:
   F8 [context]: When the first kill happened, your side had 1 and the enemy side had 0 champions within 2,500 map units of where the fight took place (positions are interpolated between minute snapshots, so this is approximate).
   F9 [may have helped your side]: You took part in this fight and did not die.
   F10 [may have helped your side]: Your team got the first kill of this fight, at minute 11.6.
+  F11 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Seraphine dealt 122 damage to Caitlyn before the kill at minute 11.6.
 
 HINTS (what the rules think matters most, most important first; you may choose differently): F3, F9, F5
 ```

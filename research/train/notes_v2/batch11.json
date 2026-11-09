@@ -1,231 +1,896 @@
 [
- {"n": 176, "note": {
-  "headline": "Your side lost this fight 3 kills to 0, and Kayn killed you at minute 25.0, 3 seconds after Jayce was killed.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "Lux killed Caitlyn at minute 24.3 and Viktor killed Jayce at minute 25.0, then Kayn killed you at minute 25.0, 3 seconds after Jayce."},
-   {"refs": ["F4", "F9"], "text": "Kayn dealt 803 damage to you and you dealt 0, with Kayn at level 15 to your 11."},
-   {"refs": ["F10", "F12"], "text": "At the first kill your side had 1 champion near the fight against 3, and the enemy placed 11 wards to your team's 4."}],
-  "read": "A Yuumi who is attached to a teammate loses the safe spot when that teammate dies, and Kayn reached you within 3 seconds of Jayce falling, so moving away from the enemy path early could have bought time.",
-  "check": ["Who were you attached to when Jayce was killed?", "Did the ward gap hide Kayn's approach?"],
-  "encouragement": ""}},
- {"n": 177, "note": {
-  "headline": "Your side won this fight 2 kills to 1 after Kai'Sa killed you first, with Gwen answering with both of the next kills.",
-  "factors": [
-   {"refs": ["F2"], "text": "Kai'Sa killed you at minute 10.0, then Gwen killed Kai'Sa at minute 10.1 and Mel at minute 10.2."},
-   {"refs": ["F8"], "text": "In the last seconds before your death Kai'Sa dealt 373 damage to you and you dealt 98 to Kai'Sa."},
-   {"refs": ["F5", "F7"], "text": "You had about 4,216 gold to about 3,308 for Kai'Sa and items worth about 3,650 to 1,550."}],
-  "read": "A Zeri ahead in items who loses the first trade can still leave the fight winning if the team follows up at once, and Gwen's kills right after could mean your teammates were close enough to punish Kai'Sa.",
-  "check": ["Did Kai'Sa reach you before Gwen and Lulu were in range?", "How much health did you have before the trade started?"],
-  "encouragement": "Your side turned a lost first kill into a won fight, which shows good teamwork around you."}},
- {"n": 178, "note": {
-  "headline": "Your side lost this fight 3 kills to 1, but you killed Jarvan IV at minute 23.3 and did not die.",
-  "factors": [
-   {"refs": ["F2"], "text": "Samira killed Jayce and Syndra at minute 22.8, you killed Jarvan IV at minute 23.3, and Kayn killed Diana at minute 23.4."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 16 to Jarvan IV's 12, with about 12,588 gold to about 6,894 and items worth about 11,750 to 5,200."},
-   {"refs": ["F8", "F9"], "text": "Jarvan IV took 1,215 damage from you, and your side had 3 champions near the fight against 1 at the first kill."}],
-  "read": "Samira killing Jayce and Syndra in the same minute could mean they stood close together, and with 3 champions near against 1 at the start, spreading apart or reaching Samira sooner might have saved a teammate.",
-  "check": ["Were Jayce and Syndra standing close together when Samira started?", "Could you have reached Samira instead of Jarvan IV?"],
-  "encouragement": "Killing Jarvan IV with a big lead and staying alive was a clean finish."}},
- {"n": 179, "note": {
-  "headline": "Your side won this fight 3 kills to 0 and you killed Neeko at minute 27.7 without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "You killed Neeko at minute 27.7, Syndra killed Rammus at minute 27.9 and Kha'Zix killed Vayne at minute 28.0."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 17 to Neeko's 13, with about 9,678 gold to about 8,815 and items worth about 8,600 to 7,850."},
-   {"refs": ["F8", "F6"], "text": "Neeko took 2,113 damage from you, and your side's 5 champions averaged about 12,323 gold against about 9,426 for the enemy's 4."}],
-  "read": "A Rumble with a level lead can open a fight by burning one target with the Equalizer zone, and the quick kills from Syndra and Kha'Zix could mean the enemy lost its front line before reacting.",
-  "check": ["Did you place your zone before Neeko committed?", "Which target did the enemy lose first after Neeko?"],
-  "encouragement": "Opening a fight with a clean kill and surviving it is a strong start for the team."}},
- {"n": 180, "note": {
-  "headline": "You were killed by Xerath at minute 5.5 even though Nunu & Willump was near and no other enemy was.",
-  "factors": [
-   {"refs": ["F7"], "text": "In the last seconds Xerath dealt 1,049 damage to you and you dealt 0 to Xerath."},
-   {"refs": ["F3", "F5"], "text": "Xerath was level 6 to your 5, with about 2,056 gold to your 1,971."},
-   {"refs": ["F8", "F10"], "text": "At the first kill your side had 2 champions near the fight against 0, and your team placed 4 wards to the enemy's 1."}],
-  "read": "Xerath's long range spells can deal 1,049 damage before you close the distance, so keeping Nunu & Willump in front or stepping out of line could have drawn the spells away from you.",
-  "check": ["Did Xerath hit you from outside your range?", "Was Nunu & Willump in front of you when the spells landed?"],
-  "encouragement": ""}},
- {"n": 181, "note": {
-  "headline": "This fight ended even on kills, 4 to 4, but Vayne killed you at minute 22.7 after you had been outleveled and outbuilt.",
-  "factors": [
-   {"refs": ["F1"], "text": "Kills were 4 to 4, with 0 kills, 4 assists and 1 death for you."},
-   {"refs": ["F3", "F5", "F7"], "text": "Vayne was level 14 to your 11, with about 11,738 gold to your 6,268 and items worth about 7,850 to 4,500."},
-   {"refs": ["F8", "F9"], "text": "Vayne dealt 1,505 damage to you and you dealt 288, with 0 of your champions near the fight against 3 at the first kill."}],
-  "read": "A Lux with 4 assists contributed to the fight, but a squishy mage facing a Vayne with Guinsoo's Rageblade usually wants to stay behind Sion and use range, which the nearby count of 0 to 3 could mean was hard.",
-  "check": ["Where were Sion and Jhin when Vayne reached you?", "Did you use your shield on a teammate or on yourself?"],
-  "encouragement": "Contributing to a lot of kills in an even fight is real impact for a support."}},
- {"n": 182, "note": {
-  "headline": "You were killed alone by Ryze at minute 4.2, 15 seconds after Kai'Sa was killed.",
-  "factors": [
-   {"refs": ["F3", "F4"], "text": "Your death at minute 4.2 came 15 seconds after Kai'Sa was killed, and no teammate was within 2,500 map units of you."},
-   {"refs": ["F5", "F7"], "text": "Ryze was level 4 to your 3, with about 1,439 gold to your 1,467."},
-   {"refs": ["F10", "F13"], "text": "Ryze dealt 216 damage to you and you dealt 59, and in the 180 seconds before the first kill the enemy placed 6 wards to your team's 3."}],
-  "read": "A Janna left alone after her carry dies is easy for Ryze to chase, and Howling Gale or retreating toward teammates could have stopped the chase.",
-  "check": ["Where were you when Rammus killed Kai'Sa?", "Was Howling Gale ready when Ryze reached you?"],
-  "encouragement": ""}},
- {"n": 183, "note": {
-  "headline": "Your side won this fight 1 kill to 0, with you killing Kai'Sa at minute 13.6 without dying.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "You killed Kai'Sa at minute 13.6, with you at level 11 to her level 8."},
-   {"refs": ["F5", "F6"], "text": "You had about 6,256 gold to about 4,752 and items worth about 4,850 to about 4,200."},
-   {"refs": ["F7"], "text": "Kai'Sa took 1,344 damage from you before dying."}],
-  "read": "An Irelia with a level lead can dash through minions to reach a carry and finish the kill, and a solo kill like this one could give the top lane a clear gold lead.",
-  "check": ["Did you dash through minions to reach Kai'Sa?", "Where were your teammates when the kill happened?"],
-  "encouragement": "Using a level lead for a clean solo kill is exactly how a top laner snowballs."}},
- {"n": 184, "note": {
-  "headline": "Your side lost this fight 4 kills to 2 and the enemy took the Elder Dragon at minute 33.9, with Smolder killing you after you killed Talon.",
-  "factors": [
-   {"refs": ["F2"], "text": "Cho'Gath killed Qiyana and Talon killed LeBlanc at minute 33.2, you killed Talon at minute 33.5, and Smolder killed you at minute 33.6."},
-   {"refs": ["F3", "F9"], "text": "When you died no teammate was within 2,500 map units of you, and Smolder dealt 1,104 damage to you while you dealt 691."},
-   {"refs": ["F6", "F8"], "text": "You had about 20,183 gold to about 15,885 for Smolder and items worth about 16,350 to 14,400."},
-   {"refs": ["F14"], "text": "The enemy team took the Elder Dragon at minute 33.9."}],
-  "read": "Guardian Angel is among your items, so checking whether it was ready when Smolder killed you could show why a lead of this size did not hold.",
-  "check": ["Was Guardian Angel ready when Smolder killed you?", "Why were you alone after killing Talon?"],
-  "encouragement": "Killing Talon with a big damage spike was the right target for a marksman."}},
- {"n": 185, "note": {
-  "headline": "Your side lost this early fight 1 kill to 0 and you were 9,470 map units from it, taking no part.",
-  "factors": [
-   {"refs": ["F2", "F7"], "text": "Irelia killed Dr. Mundo at minute 8.3, with 1 of your champions near the fight against 0."},
-   {"refs": ["F9"], "text": "You were 9,470 map units from the centre of this fight when it began and took no part in it."},
-   {"refs": ["F3", "F5"], "text": "Irelia was level 7 to your 5, with about 2,738 gold to your 2,508."},
-   {"refs": ["F11"], "text": "Your team took the Horde at minute 8.5."}],
-  "read": "A Pyke far from the lane may have been roaming or setting up vision, and the Horde taken right after could mean the team traded the kill for an objective.",
-  "check": ["Where were you going at minute 8.3?", "Did the Horde need you more than the lane?"],
-  "encouragement": ""}},
- {"n": 186, "note": {
-  "headline": "Your side lost this fight 2 kills to 1, with Rek'Sai killing you at minute 9.8, 21 seconds after Draven was killed.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "Draven killed Caitlyn at minute 9.4 and Rek'Sai killed Draven at minute 9.5, then killed you at minute 9.8, 21 seconds after Draven."},
-   {"refs": ["F9"], "text": "In the last seconds Rek'Sai dealt 1,029 damage to you and you dealt 1,171 to Rek'Sai."},
-   {"refs": ["F6", "F8"], "text": "Rek'Sai had about 4,727 gold to your 3,044 and items worth about 3,750 to 2,450."}],
-  "read": "Dealing more damage than you took and still dying could mean Rek'Sai finished with a sliver of health, and the Titanic Hydra against no completed item for you made an even trade favour Rek'Sai.",
-  "check": ["How much health did Rek'Sai have after the trade?", "Did Shaco or Renata Glasc come to help?"],
-  "encouragement": ""}},
- {"n": 187, "note": {
-  "headline": "Your side won this late fight 4 kills to 1 after Briar took the first kill, with you killing 2 champions and not dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Briar killed Mordekaiser at minute 37.2, Mel killed Briar and Taric at minute 37.5, and you killed Heimerdinger and Ziggs at minute 37.6."},
-   {"refs": ["F8", "F9"], "text": "You dealt 1,238 damage to Heimerdinger and 1,305 to Ziggs, killing 2 champions within 2.7 seconds."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 20 to Heimerdinger's 17, with about 15,071 gold to about 10,190 and items worth about 11,700 to 9,400."}],
-  "read": "A Dr. Mundo with Warmog's Armor and Heartsteel is hard to kill, and finishing champions right after Mel cleaned up the front line could mean the enemy could not turn on you.",
-  "check": ["Did you wait for Mel's kills before you committed?", "Which enemy was closest to you when you started?"],
-  "encouragement": "Finishing the fight with kills in quick succession and no deaths is a great result."}},
- {"n": 188, "note": {
-  "headline": "Your side lost this fight 2 kills to 1 after you killed Varus at minute 20.8 without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "You killed Varus at minute 20.8, then Vayne killed Tristana and Locke killed Rell at minute 21.0."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 16 to Varus's 11, with about 11,142 gold to about 7,894 and items worth about 10,100 to 7,500."},
-   {"refs": ["F8", "F9"], "text": "Varus took 1,673 damage from you, and your side had 4 champions near the fight against 5."}],
-  "read": "Killing Varus while Vayne and Locke caught Tristana and Rell right after could mean your team was split while you were on Varus, so checking where the team stood at the start could show why a lead did not hold.",
-  "check": ["Where were Tristana and Rell when you went on Varus?", "Did you see Vayne and Locke before you jumped?"],
-  "encouragement": "Killing Varus with a clear lead and living through the fight shows good target choice."}},
- {"n": 189, "note": {
-  "headline": "Your side won this fight 2 kills to 1 and took the Air Dragon at minute 13.0, with you 2,930 map units away and taking no part.",
-  "factors": [
-   {"refs": ["F2"], "text": "Wukong killed Lee Sin at minute 12.3, Brand killed Nautilus at minute 12.5, and Wukong killed Brand at minute 12.6."},
-   {"refs": ["F10"], "text": "You were 2,930 map units from the centre of this fight when it began and took no part in it."},
-   {"refs": ["F5", "F7"], "text": "Tristana had about 4,895 gold to your 4,414 and items worth about 4,575 to your 2,700."},
-   {"refs": ["F11"], "text": "Your team took the Air Dragon at minute 13.0."}],
-  "read": "A Gragas with no completed item who is a short way from the fight may have been finishing a wave or a camp, and joining a bit sooner could have added crowd control for the dragon.",
-  "check": ["Were you clearing a wave or a camp when the fight started?", "Could you have reached the Air Dragon fight in time to help?"],
-  "encouragement": ""}},
- {"n": 190, "note": {
-  "headline": "Your side lost this fight 3 kills to 2, with Mordekaiser killing you at minute 25.4 after you dealt far more damage to him than he dealt to you.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "You killed Ziggs at minute 24.9, and Mordekaiser killed you at minute 25.4, 6 seconds after Annie was killed."},
-   {"refs": ["F9"], "text": "Mordekaiser dealt 1,347 damage to you and you dealt 2,699 to him."},
-   {"refs": ["F6", "F8"], "text": "You had about 13,378 gold to about 9,568 and items worth about 11,900 to 8,650."}],
-  "read": "Dealing nearly twice the damage you took and still dying means the duel was close, and a heal or shield from Zilean could have swung it.",
-  "check": ["How much health did Mordekaiser have left?", "Was Zilean in range to help you?"],
-  "encouragement": "Dealing more damage than your killer in a hard fight shows strong output."}},
- {"n": 191, "note": {
-  "headline": "Your side lost this late fight 3 kills to 0, with Smolder killing you at minute 46.5, 26 seconds after Mel was killed.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "Naafiri killed Mel at minute 46.1, Smolder killed you at minute 46.5, 26 seconds later, and Nasus killed Illaoi at minute 46.6."},
-   {"refs": ["F9"], "text": "Smolder dealt 2,648 damage to you and you dealt 0 to Smolder."},
-   {"refs": ["F6", "F8"], "text": "You had about 20,392 gold to about 18,813 and items worth about 17,000 to 17,300."}],
-  "read": "Taking 2,648 damage without dealing any could mean Smolder killed you from long range before you reached, and with Guardian Angel among your items, checking whether it was ready could show what changed.",
-  "check": ["Was Guardian Angel ready when Smolder killed you?", "Could you have flanked while the fight was on Mel and Illaoi?"],
-  "encouragement": ""}},
- {"n": 192, "note": {
-  "headline": "Your side won this fight 1 kill to 0 and you killed Singed at minute 11.7 without dying.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "You killed Singed at minute 11.7, with you at level 10 to Singed's 9."},
-   {"refs": ["F5", "F6"], "text": "You had about 5,664 gold to about 4,939, and items worth about 4,200 to 4,400."},
-   {"refs": ["F7"], "text": "Singed took 1,771 damage from you before dying."},
-   {"refs": ["F10"], "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 8."}],
-  "read": "A Warwick tracks weak targets well, and the ward lead could mean you saw Singed's route and caught him alone.",
-  "check": ["Did your wards show where Singed was walking?", "Did you start the fight with your jump or with your attack?"],
-  "encouragement": "A solo kill with no death while the items were even is a clean play."}},
- {"n": 193, "note": {
-  "headline": "This fight ended even on kills, 4 to 4, and Talon killed you at minute 24.8, 5 seconds after Fizz was killed.",
-  "factors": [
-   {"refs": ["F1", "F3"], "text": "Kills were 4 to 4, with 0 kills, 2 assists and 1 death for you, and your death came 5 seconds after Fizz was killed."},
-   {"refs": ["F4", "F6", "F8"], "text": "Talon was level 16 to your 14, with about 13,172 gold to about 10,350 and items worth about 11,475 to 9,450."},
-   {"refs": ["F9", "F10"], "text": "Talon dealt 1,808 damage to you and you dealt 340, and your side had 3 champions near the fight against 2 at the first kill."}],
-  "read": "Entering the fight after Fizz died put Briar in front of Talon alone, and staying on the edge until Talon committed could have kept the numbers even.",
-  "check": ["Did you enter the fight before or after Fizz died?", "Where was Talon when you committed?"],
-  "encouragement": ""}},
- {"n": 194, "note": {
-  "headline": "Your side lost this late fight 4 kills to 2, and Yasuo killed you alone at minute 31.5, 4 seconds after Elise was killed.",
-  "factors": [
-   {"refs": ["F2", "F3", "F4"], "text": "Yasuo killed Elise at minute 31.4 and you at minute 31.5, 4 seconds later, with no teammate within 2,500 map units of you."},
-   {"refs": ["F5", "F7", "F9"], "text": "Yasuo was level 18 to your 14, with about 12,571 gold to your 10,588 and items worth about 11,350 to 8,550."},
-   {"refs": ["F10"], "text": "Yasuo dealt 2,296 damage to you and you dealt 0 to Yasuo."}],
-  "read": "An Aphelios caught alone by a level 18 Yasuo has little time to swap guns, and standing behind Ornn and Nasus instead of apart from them could have kept Yasuo from reaching you.",
-  "check": ["Why were you away from Ornn and Nasus when Elise was killed?", "Did Yasuo reach you with a dash through minions or champions?"],
-  "encouragement": ""}},
- {"n": 195, "note": {
-  "headline": "Your side won this early fight 2 kills to 0, with you killing Yasuo at minute 0.8 and Soraka at minute 1.0 without dying.",
-  "factors": [
-   {"refs": ["F2", "F9"], "text": "You killed Yasuo at minute 0.8 and Soraka at minute 1.0, within 7.5 seconds of each other."},
-   {"refs": ["F8"], "text": "In their last seconds Yasuo took 434 damage from you and Soraka took 536."},
-   {"refs": ["F5"], "text": "You had about 1,112 gold to about 504 for Yasuo."}],
-  "read": "Winning the earliest fight of the game with Pantheon alongside gives Samira a large gold and tempo lead, and the 2 kills so early could let the lane push or invade freely.",
-  "check": ["Was Pantheon the one who started the fight?", "How did you use your combo on both targets?"],
-  "encouragement": "Taking those kills in the earliest fight of the game is a huge head start."}},
- {"n": 196, "note": {
-  "headline": "Your side won this big fight 5 kills to 1, wiping all 5 enemy champions, with you getting 3 kills and not dying.",
-  "factors": [
-   {"refs": ["F10", "F2"], "text": "All 5 enemy champions died within 17 seconds, from you killing Shyvana at minute 29.2 to you killing Swain at minute 29.5."},
-   {"refs": ["F8", "F9"], "text": "You dealt 527 to Shyvana, 1,126 to Samira and 1,233 to Swain, with a kill on 2 champions within 2.8 seconds."},
-   {"refs": ["F3", "F5", "F7"], "text": "Shyvana was level 17 to your 15, with about 14,812 gold to your 13,053 and items worth about 13,933 to 12,550."}],
-  "read": "A Miss Fortune whose Bullet Time lands on grouped enemies can clear a whole team, and the kills coming in quick succession could mean the enemy was bunched up in a narrow spot.",
-  "check": ["Where were the enemy champions standing when you started?", "Did Bullet Time land on all of them?"],
-  "encouragement": "Taking kills in a full wipe without dying is a game-defining performance."}},
- {"n": 197, "note": {
-  "headline": "You were killed alone by Teemo at minute 19.4, 2 seconds after Caitlyn was killed.",
-  "factors": [
-   {"refs": ["F3", "F4"], "text": "Your death at minute 19.4 came 2 seconds after Caitlyn was killed, and no teammate was within 2,500 map units of you."},
-   {"refs": ["F7", "F9"], "text": "Teemo had about 7,819 gold to your 6,549 and items worth about 6,150 to your 5,300."},
-   {"refs": ["F10", "F12"], "text": "Teemo dealt 1,446 damage to you and you dealt 784, and the enemy took the Riftherald at minute 19.9."}],
-  "read": "Teemo's poison and a shroom field can wear down a bruiser who walks in alone, so staying with Caitlyn instead of splitting from her could have kept a teammate nearby.",
-  "check": ["Were you pushing a side lane when Caitlyn was killed?", "Did Teemo's shrooms hit you before the fight?"],
-  "encouragement": ""}},
- {"n": 198, "note": {
-  "headline": "Your side won this late fight 3 kills to 2 after Tristana took the first kill, though Mordekaiser killed you at minute 37.0.",
-  "factors": [
-   {"refs": ["F2"], "text": "Tristana killed Yorick at minute 36.5, you killed Tristana at minute 36.8, Mordekaiser killed you at minute 37.0, and Syndra killed Mordekaiser at minute 37.1."},
-   {"refs": ["F8"], "text": "Mordekaiser dealt 2,325 damage to you and you dealt 2,742 to Mordekaiser."},
-   {"refs": ["F3", "F5", "F7"], "text": "Mordekaiser was level 18 to your 17, with about 18,700 gold to your 23,481 and items worth about 16,000 to 18,650."}],
-  "read": "Dealing more damage than taken and still dying could mean Mordekaiser's tankier build kept the duel close, and Syndra's kill right after could mean your team finished the job.",
-  "check": ["Did Mordekaiser's items let him survive your damage?", "Who dealt the last of the damage to Mordekaiser?"],
-  "encouragement": "Dealing more damage than your killer in a late fight is the job of a marksman."}},
- {"n": 199, "note": {
-  "headline": "Your side won this fight 2 kills to 0 after you killed Ryze at minute 23.6 without dying, and your team took Baron Nashor at minute 24.3.",
-  "factors": [
-   {"refs": ["F2", "F8"], "text": "You killed Ryze at minute 23.6 and Garen killed Graves at minute 23.7, with 3,539 damage from you to Ryze."},
-   {"refs": ["F3", "F5", "F7"], "text": "Ryze was level 16 to your 15, with about 8,115 gold to your 11,478 and items worth about 7,450 to 9,050."},
-   {"refs": ["F11", "F12"], "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 7, and your team took Baron Nashor at minute 24.3."}],
-  "read": "A Veigar with a gold lead can burst a mage from range, and the ward lead could have let your team start the fight and then move on to the Baron.",
-  "check": ["Did you place the cage before or after your burst?", "Where were Garen and Bel'Veth when Ryze died?"],
-  "encouragement": "Killing Ryze and then converting it into Baron is a clean sequence."}},
- {"n": 200, "note": {
-  "headline": "Your side won this fight 1 kill to 0, with you killing Caitlyn at minute 11.6 without dying.",
-  "factors": [
-   {"refs": ["F2", "F3"], "text": "You killed Caitlyn at minute 11.6, with you at level 8 to her level 7."},
-   {"refs": ["F5", "F6"], "text": "You had about 6,035 gold to about 3,148 and items worth about 4,783 to about 2,575."},
-   {"refs": ["F7", "F8"], "text": "Caitlyn took 621 damage from you, and your side had 1 champion near the fight against 0."}],
-  "read": "An Ezreal with Trinity Force and a large gold lead can kill a lone Caitlyn quickly, and the 621 damage could mean Caitlyn was already low before the fight.",
-  "check": ["Was Caitlyn already hurt when you reached her?", "Did you use your spell on her before she could trade?"],
-  "encouragement": "Turning a gold lead into a solo kill with no death is exactly how an Ezreal should play."}}
+ {
+  "n": 176,
+  "note": {
+   "headline": "Your side lost this fight 3 kills to 0, and Kayn killed you at minute 25.0, 3 seconds after Jayce was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3",
+      "F13"
+     ],
+     "text": "Lux killed Caitlyn at minute 24.3 after the ultimate of Lux dealt 881 damage to Caitlyn, and Viktor killed Jayce at minute 25.0; Kayn then killed you at minute 25.0, 3 seconds after Jayce."
+    },
+    {
+     "refs": [
+      "F4",
+      "F9"
+     ],
+     "text": "Kayn dealt 803 damage to you and you dealt 0, with Kayn at level 15 to your 11."
+    },
+    {
+     "refs": [
+      "F10",
+      "F12"
+     ],
+     "text": "At the first kill your side had 1 champion near the fight against 3, and the enemy placed 11 wards to your team's 4."
+    }
+   ],
+   "read": "A long range ultimate like Lux's can remove a carry before a fight starts, and a Yuumi attached to a teammate who dies loses the safe spot, so moving away from the enemy path early could have bought time.",
+   "check": [
+    "Who were you attached to when Jayce was killed?",
+    "Did the ward gap hide Kayn's approach?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 177,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 1 after Kai'Sa killed you first, with Gwen answering with both of the next kills.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Kai'Sa killed you at minute 10.0, then Gwen killed Kai'Sa at minute 10.1 and Mel at minute 10.2."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds before your death Kai'Sa dealt 373 damage to you and you dealt 98 to Kai'Sa."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "You had about 4,216 gold to about 3,308 for Kai'Sa and items worth about 3,650 to 1,550."
+    }
+   ],
+   "read": "A Zeri ahead in items who loses the first trade can still leave the fight winning if the team follows up at once, and Gwen's kills right after could mean your teammates were close enough to punish Kai'Sa.",
+   "check": [
+    "Did Kai'Sa reach you before Gwen and Lulu were in range?",
+    "How much health did you have before the trade started?"
+   ],
+   "encouragement": "Your side turned a lost first kill into a won fight, which shows good teamwork around you."
+  }
+ },
+ {
+  "n": 178,
+  "note": {
+   "headline": "Your side lost this fight 3 kills to 1, but you killed Jarvan IV at minute 23.3 and did not die.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Samira killed Jayce and Syndra at minute 22.8, with the ultimate of Samira dealing 1,377 damage to Syndra, you killed Jarvan IV at minute 23.3, and Kayn killed Diana at minute 23.4."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 16 to Jarvan IV's 12, with about 12,588 gold to about 6,894 and items worth about 11,750 to 5,200."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "Jarvan IV took 1,215 damage from you, and your side had 3 champions near the fight against 1 at the first kill."
+    }
+   ],
+   "read": "Samira's ultimate could have hit teammates standing close together, and with 3 champions near against 1 at the start, spreading apart or reaching Samira sooner might have saved a teammate.",
+   "check": [
+    "Were Jayce and Syndra standing close together when Samira started?",
+    "Could you have reached Samira instead of Jarvan IV?"
+   ],
+   "encouragement": "Killing Jarvan IV with a big lead and staying alive was a clean finish."
+  }
+ },
+ {
+  "n": 179,
+  "note": {
+   "headline": "Your side won this fight 3 kills to 0 and you killed Neeko at minute 27.7 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "You killed Neeko at minute 27.7, Syndra killed Rammus at minute 27.9 and Kha'Zix killed Vayne at minute 28.0."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 17 to Neeko's 13, with about 9,678 gold to about 8,815 and items worth about 8,600 to 7,850."
+    },
+    {
+     "refs": [
+      "F8",
+      "F6",
+      "F11"
+     ],
+     "text": "Neeko took 2,113 damage from you, 539 of it from your ultimate, and your side's 5 champions averaged about 12,323 gold against about 9,426 for the enemy's 4."
+    }
+   ],
+   "read": "A Rumble with a level lead can open a fight by burning one target with the ultimate zone, and the quick kills from Syndra and Kha'Zix could mean the enemy lost its front line before reacting.",
+   "check": [
+    "Did you place your ultimate zone before Neeko committed?",
+    "Which target did the enemy lose first after Neeko?"
+   ],
+   "encouragement": "Opening a fight with a clean kill and surviving it is a strong start for the team."
+  }
+ },
+ {
+  "n": 180,
+  "note": {
+   "headline": "You were killed by Xerath at minute 5.5 even though Nunu & Willump was near and no other enemy was.",
+   "factors": [
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "In the last seconds Xerath dealt 1,049 damage to you and you dealt 0 to Xerath."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Xerath was level 6 to your 5, with about 2,056 gold to your 1,971."
+    },
+    {
+     "refs": [
+      "F8",
+      "F10"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 0, and your team placed 4 wards to the enemy's 1."
+    }
+   ],
+   "read": "Xerath's long range spells can deal 1,049 damage before you close the distance, so keeping Nunu & Willump in front or stepping out of line could have drawn the spells away from you.",
+   "check": [
+    "Did Xerath hit you from outside your range?",
+    "Was Nunu & Willump in front of you when the spells landed?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 181,
+  "note": {
+   "headline": "This fight ended even on kills, 4 to 4, but Vayne killed you at minute 22.7 after you had been outleveled and outbuilt.",
+   "factors": [
+    {
+     "refs": [
+      "F1"
+     ],
+     "text": "Kills were 4 to 4, with 0 kills, 4 assists and 1 death for you."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Vayne was level 14 to your 11, with about 11,738 gold to your 6,268 and items worth about 7,850 to 4,500."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "Vayne dealt 1,505 damage to you and you dealt 288, with 0 of your champions near the fight against 3 at the first kill."
+    }
+   ],
+   "read": "A Lux with 4 assists contributed to the fight, but a squishy mage facing a Vayne with Guinsoo's Rageblade usually wants to stay behind Sion and use range, which the nearby count of 0 to 3 could mean was hard.",
+   "check": [
+    "Where were Sion and Jhin when Vayne reached you?",
+    "Did you use your shield on a teammate or on yourself?"
+   ],
+   "encouragement": "Contributing to a lot of kills in an even fight is real impact for a support."
+  }
+ },
+ {
+  "n": 182,
+  "note": {
+   "headline": "You were killed alone by Ryze at minute 4.2, 15 seconds after Kai'Sa was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 4.2 came 15 seconds after Kai'Sa was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "Ryze was level 4 to your 3, with about 1,439 gold to your 1,467."
+    },
+    {
+     "refs": [
+      "F10",
+      "F13"
+     ],
+     "text": "Ryze dealt 216 damage to you and you dealt 59, and in the 180 seconds before the first kill the enemy placed 6 wards to your team's 3."
+    }
+   ],
+   "read": "A Janna left alone after her carry dies is easy for Ryze to chase, and Howling Gale or retreating toward teammates could have stopped the chase.",
+   "check": [
+    "Where were you when Rammus killed Kai'Sa?",
+    "Was Howling Gale ready when Ryze reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 183,
+  "note": {
+   "headline": "Your side won this fight 1 kill to 0, with you killing Kai'Sa at minute 13.6 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "You killed Kai'Sa at minute 13.6, with you at level 11 to her level 8."
+    },
+    {
+     "refs": [
+      "F5",
+      "F6"
+     ],
+     "text": "You had about 6,256 gold to about 4,752 and items worth about 4,850 to about 4,200."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "Kai'Sa took 1,344 damage from you before dying."
+    }
+   ],
+   "read": "An Irelia with a level lead can dash through minions to reach a carry and finish the kill, and a solo kill like this one could give the top lane a clear gold lead.",
+   "check": [
+    "Did you dash through minions to reach Kai'Sa?",
+    "Where were your teammates when the kill happened?"
+   ],
+   "encouragement": "Using a level lead for a clean solo kill is exactly how a top laner snowballs."
+  }
+ },
+ {
+  "n": 184,
+  "note": {
+   "headline": "Your side lost this fight 4 kills to 2 and the enemy took the Elder Dragon at minute 33.9, with Smolder killing you after you killed Talon.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F15"
+     ],
+     "text": "Cho'Gath killed Qiyana at minute 33.2 after the ultimate of Cho'Gath dealt 1,337 damage to Qiyana, Talon killed LeBlanc, you killed Talon at minute 33.5, and Smolder killed you at minute 33.6."
+    },
+    {
+     "refs": [
+      "F3",
+      "F9"
+     ],
+     "text": "When you died no teammate was within 2,500 map units of you, and Smolder dealt 1,104 damage to you while you dealt 691."
+    },
+    {
+     "refs": [
+      "F6",
+      "F8"
+     ],
+     "text": "You had about 20,183 gold to about 15,885 for Smolder and items worth about 16,350 to 14,400."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "The enemy team took the Elder Dragon at minute 33.9."
+    }
+   ],
+   "read": "Guardian Angel is among your items, so checking whether it was ready when Smolder killed you could show why a lead of this size did not hold.",
+   "check": [
+    "Was Guardian Angel ready when Smolder killed you?",
+    "Why were you alone after killing Talon?"
+   ],
+   "encouragement": "Killing Talon with a big damage spike was the right target for a marksman."
+  }
+ },
+ {
+  "n": 185,
+  "note": {
+   "headline": "Your side lost this early fight 1 kill to 0 and you were 9,470 map units from it, taking no part.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F7"
+     ],
+     "text": "Irelia killed Dr. Mundo at minute 8.3, with 1 of your champions near the fight against 0."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "You were 9,470 map units from the centre of this fight when it began and took no part in it."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Irelia was level 7 to your 5, with about 2,738 gold to your 2,508."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "Your team took the Horde at minute 8.5."
+    }
+   ],
+   "read": "A Pyke far from the lane may have been roaming or setting up vision, and the Horde taken right after could mean the team traded the kill for an objective.",
+   "check": [
+    "Where were you going at minute 8.3?",
+    "Did the Horde need you more than the lane?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 186,
+  "note": {
+   "headline": "Your side lost this fight 2 kills to 1, with Rek'Sai killing you at minute 9.8, 21 seconds after Draven was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "Draven killed Caitlyn at minute 9.4 and Rek'Sai killed Draven at minute 9.5, then killed you at minute 9.8, 21 seconds after Draven."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "In the last seconds Rek'Sai dealt 1,029 damage to you and you dealt 1,171 to Rek'Sai."
+    },
+    {
+     "refs": [
+      "F6",
+      "F8"
+     ],
+     "text": "Rek'Sai had about 4,727 gold to your 3,044 and items worth about 3,750 to 2,450."
+    }
+   ],
+   "read": "Dealing more damage than you took and still dying could mean Rek'Sai finished with a sliver of health, and the Titanic Hydra against no completed item for you made an even trade favour Rek'Sai.",
+   "check": [
+    "How much health did Rek'Sai have after the trade?",
+    "Did Shaco or Renata Glasc come to help?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 187,
+  "note": {
+   "headline": "Your side won this late fight 4 kills to 1 after Briar took the first kill, with you killing 2 champions and not dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Briar killed Mordekaiser at minute 37.2, Mel killed Briar and Taric at minute 37.5, and you killed Heimerdinger and Ziggs at minute 37.6."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9",
+      "F13"
+     ],
+     "text": "You dealt 1,238 damage to Heimerdinger and 1,305 to Ziggs, killing 2 champions within 2.7 seconds, and the ultimate of Briar dealt 1,760 damage to you in the last seconds before Briar was killed at minute 37.5."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 20 to Heimerdinger's 17, with about 15,071 gold to about 10,190 and items worth about 11,700 to 9,400."
+    }
+   ],
+   "read": "A Dr. Mundo with Warmog's Armor and Heartsteel is hard to kill, and finishing champions right after Mel cleaned up the front line could mean the enemy could not turn on you.",
+   "check": [
+    "Did you wait for Mel's kills before you committed?",
+    "Which enemy was closest to you when you started?"
+   ],
+   "encouragement": "Finishing the fight with kills in quick succession and no deaths is a great result."
+  }
+ },
+ {
+  "n": 188,
+  "note": {
+   "headline": "Your side lost this fight 2 kills to 1 after you killed Varus at minute 20.8 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "You killed Varus at minute 20.8, then Vayne killed Tristana and Locke killed Rell at minute 21.0."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 16 to Varus's 11, with about 11,142 gold to about 7,894 and items worth about 10,100 to 7,500."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "Varus took 1,673 damage from you, and your side had 4 champions near the fight against 5."
+    }
+   ],
+   "read": "Killing Varus while Vayne and Locke caught Tristana and Rell right after could mean your team was split while you were on Varus, so checking where the team stood at the start could show why a lead did not hold.",
+   "check": [
+    "Where were Tristana and Rell when you went on Varus?",
+    "Did you see Vayne and Locke before you jumped?"
+   ],
+   "encouragement": "Killing Varus with a clear lead and living through the fight shows good target choice."
+  }
+ },
+ {
+  "n": 189,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 1 and took the Air Dragon at minute 13.0, with you 2,930 map units away and taking no part.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Wukong killed Lee Sin at minute 12.3, Brand killed Nautilus at minute 12.5, and Wukong killed Brand at minute 12.6."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "You were 2,930 map units from the centre of this fight when it began and took no part in it."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "Tristana had about 4,895 gold to your 4,414 and items worth about 4,575 to your 2,700."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "Your team took the Air Dragon at minute 13.0."
+    }
+   ],
+   "read": "A Gragas with no completed item who is a short way from the fight may have been finishing a wave or a camp, and joining a bit sooner could have added crowd control for the dragon.",
+   "check": [
+    "Were you clearing a wave or a camp when the fight started?",
+    "Could you have reached the Air Dragon fight in time to help?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 190,
+  "note": {
+   "headline": "Your side lost this fight 3 kills to 2, with Mordekaiser killing you at minute 25.4 after you dealt far more damage to him than he dealt to you.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "You killed Ziggs at minute 24.9, and Mordekaiser killed you at minute 25.4, 6 seconds after Annie was killed."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "Mordekaiser dealt 1,347 damage to you and you dealt 2,699 to him."
+    },
+    {
+     "refs": [
+      "F6",
+      "F8"
+     ],
+     "text": "You had about 13,378 gold to about 9,568 and items worth about 11,900 to 8,650."
+    }
+   ],
+   "read": "Dealing nearly twice the damage you took and still dying means the duel was close, and a heal or shield from Zilean could have swung it.",
+   "check": [
+    "How much health did Mordekaiser have left?",
+    "Was Zilean in range to help you?"
+   ],
+   "encouragement": "Dealing more damage than your killer in a hard fight shows strong output."
+  }
+ },
+ {
+  "n": 191,
+  "note": {
+   "headline": "Your side lost this late fight 3 kills to 0, with Smolder killing you at minute 46.5, 26 seconds after Mel was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "Naafiri killed Mel at minute 46.1, Smolder killed you at minute 46.5, 26 seconds later, and Nasus killed Illaoi at minute 46.6."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "Smolder dealt 2,648 damage to you and you dealt 0 to Smolder."
+    },
+    {
+     "refs": [
+      "F6",
+      "F8"
+     ],
+     "text": "You had about 20,392 gold to about 18,813 and items worth about 17,000 to 17,300."
+    }
+   ],
+   "read": "Taking 2,648 damage without dealing any could mean Smolder killed you from long range before you reached, and with Guardian Angel among your items, checking whether it was ready could show what changed.",
+   "check": [
+    "Was Guardian Angel ready when Smolder killed you?",
+    "Could you have flanked while the fight was on Mel and Illaoi?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 192,
+  "note": {
+   "headline": "Your side won this fight 1 kill to 0 and you killed Singed at minute 11.7 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "You killed Singed at minute 11.7, with you at level 10 to Singed's 9."
+    },
+    {
+     "refs": [
+      "F5",
+      "F6"
+     ],
+     "text": "You had about 5,664 gold to about 4,939, and items worth about 4,200 to 4,400."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "Singed took 1,771 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 8."
+    }
+   ],
+   "read": "A Warwick tracks weak targets well, and the ward lead could mean you saw Singed's route and caught him alone.",
+   "check": [
+    "Did your wards show where Singed was walking?",
+    "Did you start the fight with your jump or with your attack?"
+   ],
+   "encouragement": "A solo kill with no death while the items were even is a clean play."
+  }
+ },
+ {
+  "n": 193,
+  "note": {
+   "headline": "This fight ended even on kills, 4 to 4, and Talon killed you at minute 24.8, 5 seconds after Fizz was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F3"
+     ],
+     "text": "Kills were 4 to 4, with 0 kills, 2 assists and 1 death for you, and your death came 5 seconds after Fizz was killed."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "text": "Talon was level 16 to your 14, with about 13,172 gold to about 10,350 and items worth about 11,475 to 9,450."
+    },
+    {
+     "refs": [
+      "F9",
+      "F10"
+     ],
+     "text": "Talon dealt 1,808 damage to you and you dealt 340, and your side had 3 champions near the fight against 2 at the first kill."
+    }
+   ],
+   "read": "Entering the fight after Fizz died put Briar in front of Talon alone, and staying on the edge until Talon committed could have kept the numbers even.",
+   "check": [
+    "Did you enter the fight before or after Fizz died?",
+    "Where was Talon when you committed?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 194,
+  "note": {
+   "headline": "Your side lost this late fight 4 kills to 2, and Yasuo killed you alone at minute 31.5, 4 seconds after Elise was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3",
+      "F4"
+     ],
+     "text": "Yasuo killed Elise at minute 31.4 and you at minute 31.5, 4 seconds later, with no teammate within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7",
+      "F9"
+     ],
+     "text": "Yasuo was level 18 to your 14, with about 12,571 gold to your 10,588 and items worth about 11,350 to 8,550."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "Yasuo dealt 2,296 damage to you and you dealt 0 to Yasuo."
+    }
+   ],
+   "read": "An Aphelios caught alone by a level 18 Yasuo has little time to swap guns, and standing behind Ornn and Nasus instead of apart from them could have kept Yasuo from reaching you.",
+   "check": [
+    "Why were you away from Ornn and Nasus when Elise was killed?",
+    "Did Yasuo reach you with a dash through minions or champions?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 195,
+  "note": {
+   "headline": "Your side won this early fight 2 kills to 0, with you killing Yasuo at minute 0.8 and Soraka at minute 1.0 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F9"
+     ],
+     "text": "You killed Yasuo at minute 0.8 and Soraka at minute 1.0, within 7.5 seconds of each other."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In their last seconds Yasuo took 434 damage from you and Soraka took 536."
+    },
+    {
+     "refs": [
+      "F5"
+     ],
+     "text": "You had about 1,112 gold to about 504 for Yasuo."
+    }
+   ],
+   "read": "Winning the earliest fight of the game with Pantheon alongside gives Samira a large gold and tempo lead, and the 2 kills so early could let the lane push or invade freely.",
+   "check": [
+    "Was Pantheon the one who started the fight?",
+    "How did you use your combo on both targets?"
+   ],
+   "encouragement": "Taking those kills in the earliest fight of the game is a huge head start."
+  }
+ },
+ {
+  "n": 196,
+  "note": {
+   "headline": "Your side won this big fight 5 kills to 1, wiping all 5 enemy champions, with you getting 3 kills and not dying.",
+   "factors": [
+    {
+     "refs": [
+      "F10",
+      "F2"
+     ],
+     "text": "All 5 enemy champions died within 17 seconds, from you killing Shyvana at minute 29.2 to you killing Swain at minute 29.5."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "You dealt 527 to Shyvana, 1,126 to Samira and 1,233 to Swain, with a kill on 2 champions within 2.8 seconds."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Shyvana was level 17 to your 15, with about 14,812 gold to your 13,053 and items worth about 13,933 to 12,550."
+    }
+   ],
+   "read": "A Miss Fortune whose ultimate lands on grouped enemies can clear a whole team, and the kills in quick succession could mean the enemy was bunched up in a narrow spot.",
+   "check": [
+    "Where were the enemy champions standing when you started?",
+    "Did your ultimate land on all of them?"
+   ],
+   "encouragement": "Taking kills in a full wipe without dying is a game-defining performance."
+  }
+ },
+ {
+  "n": 197,
+  "note": {
+   "headline": "You were killed alone by Teemo at minute 19.4, 2 seconds after Caitlyn was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 19.4 came 2 seconds after Caitlyn was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F7",
+      "F9"
+     ],
+     "text": "Teemo had about 7,819 gold to your 6,549 and items worth about 6,150 to your 5,300."
+    },
+    {
+     "refs": [
+      "F10",
+      "F12"
+     ],
+     "text": "Teemo dealt 1,446 damage to you and you dealt 784, and the enemy took the Riftherald at minute 19.9."
+    }
+   ],
+   "read": "Teemo's poison and a shroom field can wear down a bruiser who walks in alone, so staying with Caitlyn instead of splitting from her could have kept a teammate nearby.",
+   "check": [
+    "Were you pushing a side lane when Caitlyn was killed?",
+    "Did Teemo's shrooms hit you before the fight?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 198,
+  "note": {
+   "headline": "Your side won this late fight 3 kills to 2 after Tristana took the first kill, though Mordekaiser killed you at minute 37.0.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Tristana killed Yorick at minute 36.5, you killed Tristana at minute 36.8, Mordekaiser killed you at minute 37.0, and Syndra killed Mordekaiser at minute 37.1."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Mordekaiser dealt 2,325 damage to you and you dealt 2,742 to Mordekaiser."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Mordekaiser was level 18 to your 17, with about 18,700 gold to your 23,481 and items worth about 16,000 to 18,650."
+    }
+   ],
+   "read": "Dealing more damage than taken and still dying could mean Mordekaiser's tankier build kept the duel close, and Syndra's kill right after could mean your team finished the job.",
+   "check": [
+    "Did Mordekaiser's items let him survive your damage?",
+    "Who dealt the last of the damage to Mordekaiser?"
+   ],
+   "encouragement": "Dealing more damage than your killer in a late fight is the job of a marksman."
+  }
+ },
+ {
+  "n": 199,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 0 after you killed Ryze at minute 23.6 without dying, and your team took Baron Nashor at minute 24.3.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F8",
+      "F13"
+     ],
+     "text": "You killed Ryze at minute 23.6 and Garen killed Graves at minute 23.7, with 3,539 damage from you to Ryze, 1,477 of it from your ultimate."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Ryze was level 16 to your 15, with about 8,115 gold to your 11,478 and items worth about 7,450 to 9,050."
+    },
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 7, and your team took Baron Nashor at minute 24.3."
+    }
+   ],
+   "read": "A Veigar with a gold lead can burst a mage from range, and the ward lead could have let your team start the fight and then move on to the Baron.",
+   "check": [
+    "Did you use your ultimate on Ryze before or after the cage?",
+    "Where were Garen and Bel'Veth when Ryze died?"
+   ],
+   "encouragement": "Killing Ryze and then converting it into Baron is a clean sequence."
+  }
+ },
+ {
+  "n": 200,
+  "note": {
+   "headline": "Your side won this fight 1 kill to 0, with you killing Caitlyn at minute 11.6 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F3"
+     ],
+     "text": "You killed Caitlyn at minute 11.6, with you at level 8 to her level 7."
+    },
+    {
+     "refs": [
+      "F5",
+      "F6"
+     ],
+     "text": "You had about 6,035 gold to about 3,148 and items worth about 4,783 to about 2,575."
+    },
+    {
+     "refs": [
+      "F7",
+      "F8"
+     ],
+     "text": "Caitlyn took 621 damage from you, and your side had 1 champion near the fight against 0."
+    }
+   ],
+   "read": "An Ezreal with Trinity Force and a large gold lead can kill a lone Caitlyn quickly, and the 621 damage could mean Caitlyn was already low before the fight.",
+   "check": [
+    "Was Caitlyn already hurt when you reached her?",
+    "Did you use your spell on her before she could trade?"
+   ],
+   "encouragement": "Turning a gold lead into a solo kill with no death is exactly how an Ezreal should play."
+  }
+ }
 ]

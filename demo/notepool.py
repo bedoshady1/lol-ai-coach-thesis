@@ -101,6 +101,33 @@ def build(n_matches, n, seed=1):
     print("outcomes", dict(collections.Counter(c["outcome"] for c in chosen)), "roles", dict(collections.Counter(c["role"] for c in chosen)))
 
 
+def resheet():
+    """Recompute the sheet of every pool row with the current facts/sheet code (same matches, players and fights, so the selection and the
+    keys stay; used when a new fact theme is added). Prints which ids changed. Backs up the old pool next to it."""
+    import fights, fightdata, fightfacts2, fightsheet, items as itemlib
+    rows = trainkit.read_jsonl(POOL)
+    (PRIVATE / "note_pool_before_resheet.jsonl").write_text(POOL.read_text(encoding="utf-8"), encoding="utf-8")
+    items_cache, changed, out = {}, [], []
+    for r in rows:
+        match, tl = fightdata.load(r["match"])
+        pid = random.Random(f"{SALT}-player|{r['match']}").choice(match["info"]["participants"])["participantId"]
+        patch = ".".join(match["info"]["gameVersion"].split(".")[:2])
+        if patch not in items_cache:
+            items_cache[patch] = itemlib.load_items(match["info"]["gameVersion"])[0]
+        w = next(x for x in fights.fight_windows(match, tl, pid) if x["fight_id"] == r["fight_id"])
+        sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch]), trainkit.vocab_for(patch))
+        old = r["sheet"]["items"]
+        new = sheet["items"]
+        assert [(i["id"], i["text"]) for i in new[:len(old)]] == [(i["id"], i["text"]) for i in old] or len(new) == len(old), f"n={r['n']}: existing facts moved"
+        if len(new) != len(old):
+            changed.append(r["n"])
+        out.append({**r, "sheet": sheet})
+    with open(POOL, "w", encoding="utf-8") as fh:
+        for r in out:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print("sheets with a new fact:", len(changed), changed)
+
+
 BOILERPLATE = re.compile(r"\s\((?:exact|interpolated|your death position|positions are|counts only|small numbers)[^)]*\)")
 
 
@@ -170,5 +197,7 @@ if __name__ == "__main__":
                 for v in g["violations"]:
                     print("   ", v["where"], v["type"], v["detail"])
         print(f"{sum(g['ok'] for _, g in res)}/{len(res)} notes pass the gate")
+    elif cmd == "resheet":
+        resheet()
     elif cmd == "export":
         export()

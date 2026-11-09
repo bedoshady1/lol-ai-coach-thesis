@@ -80,6 +80,17 @@ def _damage(lst, champ):
     return out
 
 
+def _ult(lst, champ):
+    """Damage per champion from spell slot 3 (the ultimate) in a kill event's damage list; minion damage and nameless entries are skipped.
+    For victimDamageReceived the key is the source champion, for victimDamageDealt the champion that took the damage."""
+    out = {}
+    for x in lst or []:
+        q = x.get("participantId")
+        if q in champ and x.get("spellSlot") == 3 and x.get("spellName") and x.get("type") != "MINION":
+            out[champ[q]] = out.get(champ[q], 0) + x.get("physicalDamage", 0) + x.get("magicDamage", 0) + x.get("trueDamage", 0)
+    return out
+
+
 def longest_chain(times, gap):
     """(kills in the longest run whose neighbours are at most `gap` seconds apart, seconds from its first to its last kill)."""
     best, span, run = 0, 0.0, []
@@ -128,7 +139,8 @@ def fight_facts2(match, timeline, pid, fight, items_db):
                      "killer": champ.get(killer), "killer_pid": killer, "victim": champ[victim], "victim_pid": victim,
                      "assists": [champ[x] for x in helpers], "assist_pids": list(helpers), "victim_side": side(victim),
                      "me_killer": killer == pid, "me_victim": victim == pid, "me_assist": pid in helpers,
-                     "damage_in": _damage(e.get("victimDamageReceived"), champ), "damage_out": _damage(e.get("victimDamageDealt"), champ)})
+                     "damage_in": _damage(e.get("victimDamageReceived"), champ), "damage_out": _damage(e.get("victimDamageDealt"), champ),
+                     "ult_in": _ult(e.get("victimDamageReceived"), champ), "ult_out": _ult(e.get("victimDamageDealt"), champ)})
     out = facts["fight"]
     out["team_kills"] = sum(1 for k in krec if k["victim_side"] == "them")
     out["enemy_kills"] = len(krec) - out["team_kills"]

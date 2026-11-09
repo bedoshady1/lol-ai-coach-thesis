@@ -37,14 +37,22 @@ def make_world(positions=None, levels=None, total_gold=None, current_gold=None, 
     return match, {"info": {"frames": frames}}
 
 
+def _dmg(q, d, slot=None):
+    x = {"participantId": q, "physicalDamage": d, "magicDamage": 0, "trueDamage": 0}
+    if slot is not None:
+        x.update({"spellSlot": slot, "spellName": f"spell{slot}", "type": "OTHER"})
+    return x
+
+
 def kill(t_s, killer, victim, assists=(), pos=FIGHT, received=None, dealt=None):
-    """received: [(participantId, damage)] the victim took; dealt: [(participantId, damage)] the victim dealt (physical damage only)."""
+    """received: [(participantId, damage)] the victim took; dealt: [(participantId, damage)] the victim dealt (physical damage only).
+    A third tuple value is the spell slot (3 = ultimate), which also gives the entry a spell name."""
     e = {"type": "CHAMPION_KILL", "timestamp": int(t_s * 1000), "killerId": killer, "victimId": victim,
          "assistingParticipantIds": list(assists), "position": {"x": pos[0], "y": pos[1]}}
     if received is not None:
-        e["victimDamageReceived"] = [{"participantId": q, "physicalDamage": d, "magicDamage": 0, "trueDamage": 0} for q, d in received]
+        e["victimDamageReceived"] = [_dmg(*x) for x in received]
     if dealt is not None:
-        e["victimDamageDealt"] = [{"participantId": q, "physicalDamage": d, "magicDamage": 0, "trueDamage": 0} for q, d in dealt]
+        e["victimDamageDealt"] = [_dmg(*x) for x in dealt]
     return e
 
 

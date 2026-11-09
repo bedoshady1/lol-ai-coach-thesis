@@ -7,10 +7,10 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective"]
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
-T = {"matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
+T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
 MULTI = {2: "a double kill", 3: "a triple kill", 4: "a quadra kill", 5: "a penta kill"}
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -116,6 +116,23 @@ def build_sheet(facts, vocab):
     for o in F["objectives"]:
         if o["name"]:
             add("objective", "ctx", 5, ("Your team" if o["mine"] else "The enemy team") + f" took the {o['name']} at minute {_m(o['t_s'])}.")
+    ults, seen_ult = [], set()   # (damage, text): ultimate damage recorded in the last seconds before kills of this fight; seen_ult drops the same hit listed from both sides
+    for k in K[:T["max_sequence"]]:
+        victim = "you" if k["me_victim"] else k["victim"] + (" (your teammate)" if k["victim_side"] == "us" else "")
+        for src, d in k.get("ult_in", {}).items():
+            if d >= T["ult_min"] and (d, src, k["victim"]) not in seen_ult:
+                seen_ult.add((d, src, k["victim"]))
+                who = "your ultimate" if src == me else f"the ultimate of {src}"   # no possessive: the name display only rewrites a name not followed by an apostrophe
+                ults.append((d, f"{who} dealt {d:,} damage to {victim} before the kill at minute {_m(k['t_s'])}"))
+        for tgt, d in k.get("ult_out", {}).items():
+            if d >= T["ult_min"] and (d, k["victim"], tgt) not in seen_ult:
+                seen_ult.add((d, k["victim"], tgt))
+                who = "your own ultimate" if k["me_victim"] else f"the ultimate of {k['victim']}"
+                ults.append((d, f"{who} dealt {d:,} damage to {'you' if tgt == me else tgt} in the last seconds before {'your death' if k['me_victim'] else k['victim'] + ' was killed'} at minute {_m(k['t_s'])}"))
+    if ults:
+        top = sorted(ults, key=lambda u: -u[0])[:T["ult_max_entries"]]
+        add("ultimate", "ctx", 4, "Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that "
+            "dealt no damage are not in the data): " + "; ".join(t for _, t in top) + ".")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):

@@ -91,4 +91,11 @@ def test_only_real_wards_are_counted():
     assert (f["wards_team_before"], f["wards_enemy_before"]) == (1, 1)
 
 
+def test_ultimate_damage_is_kept_per_source_and_other_slots_are_not():
+    f = facts_for(events=[fx.kill(600, 6, 1, received=[(6, 400, 3), (6, 90, 0), (7, 250, 3)], dealt=[(6, 120, 3), (7, 50, 1)])])
+    k = f["kills"][0]
+    assert k["ult_in"] == {"Vex": 400, "Caitlyn": 250} and k["ult_out"] == {"Vex": 120}
+    assert sum(k["damage_in"].values()) == 740
+
+
 testkit.run(globals())

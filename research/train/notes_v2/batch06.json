@@ -1,196 +1,766 @@
 [
- {"n": 71, "note": {
-  "headline": "This fight ended even on kills, 1 to 1, but the enemy took the first kill and then the Baron Nashor at minute 20.8.",
-  "factors": [
-   {"refs": ["F2", "F9"], "text": "Pantheon killed Zeri at minute 20.2 for the first kill, and Kled killed Ambessa at minute 20.9."},
-   {"refs": ["F8"], "text": "At the first kill your side had 1 champion near the fight against 3."},
-   {"refs": ["F10"], "text": "The enemy team took the Baron Nashor at minute 20.8."},
-   {"refs": ["F3", "F5", "F7"], "text": "Ambessa was level 16 to your 13, though your gold was close, about 9,375 to about 9,549, and your items were worth about 8,733 to 8,700."}],
-  "read": "Losing the first kill and then the Baron Nashor while trading evenly on kills could mean the enemy used the fight as cover for the objective, so tracking where the enemy jungler stands could have helped your team answer.",
-  "check": ["Was your team zoned from the Baron Nashor when Pantheon killed Zeri?", "Where were you when Kled killed Ambessa?"],
-  "encouragement": ""}},
- {"n": 72, "note": {
-  "headline": "You were killed alone by Volibear at minute 15.1 even though you were ahead in level.",
-  "factors": [
-   {"refs": ["F8"], "text": "In the last seconds Volibear dealt 734 damage to you and you dealt 430 to Volibear."},
-   {"refs": ["F3"], "text": "When you died at minute 15.1, no teammate was within 2,500 map units of you."},
-   {"refs": ["F4", "F7"], "text": "You were level 11 to Volibear's 9, but Volibear's items were worth about 4,750 gold to your 3,025."},
-   {"refs": ["F9"], "text": "At the first kill your side had 1 champion near the fight against 2."}],
-  "read": "A level lead helps less when you have fewer items, and Volibear's Dusk and Dawn and Mercury's Treads could have made him hard to burst, so fighting him near a teammate may have been safer.",
-  "check": ["Did you try to fight Volibear alone in the jungle or in lane?", "Was Ahri near when Volibear reached you?"],
-  "encouragement": ""}},
- {"n": 73, "note": {
-  "headline": "This big fight ended even on kills, 3 to 3: you killed Ahri at minute 17.1 and Viktor killed you right after.",
-  "factors": [
-   {"refs": ["F2"], "text": "Jayce killed Camille, Darius killed Ashe and Vladimir killed Darius at minute 16.9, then Viktor killed Jayce at minute 17.0, before you killed Ahri and Viktor killed you at minute 17.1."},
-   {"refs": ["F9", "F8"], "text": "Ahri took 907 damage from you before dying, and in your last seconds Viktor dealt 677 damage to you while you dealt 0 to Viktor."},
-   {"refs": ["F3", "F5", "F7"], "text": "Viktor was level 11 to your 10, with about 7,985 gold to your 6,333 and items worth about 6,600 to your 3,850."},
-   {"refs": ["F11", "F12"], "text": "In the 180 seconds before the first kill the enemy placed 15 wards to your team's 10, and your team took the Chemtech Dragon at minute 16.9."}],
-  "read": "In a fight this even, killing a mage and then dying to another mage right away could mean you ran out of escape tools, so staying out of Viktor's range after the Ahri kill might have kept you alive.",
-  "check": ["Did you use your escape before Viktor reached you?", "How much health did you have after killing Ahri?"],
-  "encouragement": "Killing Ahri in the middle of a big fight was a strong play."}},
- {"n": 74, "note": {
-  "headline": "Your side lost this early fight 2 kills to 1 after Renekton killed you at minute 8.0, even though you out-damaged him.",
-  "factors": [
-   {"refs": ["F2"], "text": "Renekton killed you at minute 8.0, Briar killed Renekton at minute 8.1 and Kindred killed Briar at minute 8.2."},
-   {"refs": ["F8"], "text": "In the last seconds Renekton dealt 318 damage to you and you dealt 605 to Renekton."},
-   {"refs": ["F3", "F5", "F7"], "text": "Renekton was level 7 to your 6, with about 3,009 gold to about 2,957 and items worth about 2,525 to 2,400."},
-   {"refs": ["F9"], "text": "At the first kill your side had 2 champions near the fight against 1."}],
-  "read": "Dealing more damage than you took and still dying could mean the damage listed is only part of what hit you, such as minions or a second champion, so checking what else was nearby could explain it.",
-  "check": ["Did you or Renekton start the trade?", "Was Briar close enough to help before you died?"],
-  "encouragement": ""}},
- {"n": 75, "note": {
-  "headline": "Your side won this fight 3 kills to 1 after the enemy took the first kill, while outnumbered, and you contributed 2 assists without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Nocturne killed Zilean at minute 13.9, then Trundle killed Ashe at minute 14.2 and Lux killed Yone and Nautilus at minutes 14.3 and 14.4."},
-   {"refs": ["F8", "F9"], "text": "At the first kill your side had 3 champions near the fight against 4, and still came out ahead."},
-   {"refs": ["F5", "F7"], "text": "You had about 6,155 gold to Yone's 4,545 and items worth about 5,183 to Yone's 3,900."},
-   {"refs": ["F12"], "text": "In the 180 seconds before the first kill the enemy placed 7 wards to your team's 4."}],
-  "read": "Losing a teammate first and still winning the fight 3 to 1 usually means the enemy overextended after their pick, and a marksman who stays behind the front line and keeps hitting could have been what punished them.",
-  "check": ["Were you hitting from behind your team when Lux killed Yone?", "Did Nocturne's kill on Zilean come from outside your vision?"],
-  "encouragement": "Staying alive through a fight that started badly and winning it is a strong result."}},
- {"n": 76, "note": {
-  "headline": "This early fight ended even on kills, 1 to 1: Qiyana killed you at minute 9.0 and Katarina answered at minute 9.2.",
-  "factors": [
-   {"refs": ["F2"], "text": "Qiyana killed you at minute 9.0 and Katarina killed Qiyana at minute 9.2."},
-   {"refs": ["F8"], "text": "In the last seconds Qiyana dealt 953 damage to you and you dealt 302 to Qiyana."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 8 to Qiyana's 7, but Qiyana had about 3,690 gold to your 3,135 and items worth about 2,700 to your 2,325."},
-   {"refs": ["F10", "F11"], "text": "Your team took the Horde at minute 9.0 and again at minute 9.1."}],
-  "read": "Dying first with 953 damage taken could mean Qiyana burst you before you could act, so waiting for Kha'Zix or Katarina to arrive might have helped while your team took the Horde.",
-  "check": ["Did you have an escape ready when Qiyana jumped on you?", "Were Kha'Zix and Katarina on their way when you died?"],
-  "encouragement": ""}},
- {"n": 77, "note": {
-  "headline": "Your side won this fight 4 kills to 0 and you contributed an assist without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Tahm Kench killed Galio at minute 24.6, Braum and Ezreal at minute 24.7, and Caitlyn killed Urgot at minute 24.7."},
-   {"refs": ["F6"], "text": "Your side's 5 champions averaged about 10,082 gold against about 9,045 for the enemy's 4."},
-   {"refs": ["F3", "F5", "F7"], "text": "Urgot was level 15 to your 14, with about 9,123 gold to about 9,050 and items worth about 8,750 to your 8,000, so the matchup itself was close."}],
-  "read": "A clean 4 to 0 usually comes from the whole team engaging at the same time, so as a mage you could have added the damage that let Tahm Kench and Caitlyn finish their targets quickly.",
-  "check": ["Did your team engage together, or did Tahm Kench start alone?", "What did you cast first when the fight began?"],
-  "encouragement": "A clean win without dying is a great fight."}},
- {"n": 78, "note": {
-  "headline": "This early fight ended even on kills, 2 to 2, with you killing Jinx at minute 4.4 and staying alive.",
-  "factors": [
-   {"refs": ["F2"], "text": "Jinx killed Thresh at minute 3.7, you killed Jinx at minute 4.4, Aphelios killed Malphite at minute 4.6 and Malphite killed Thresh at minute 4.7."},
-   {"refs": ["F8"], "text": "Jinx took only 175 damage from you before dying."},
-   {"refs": ["F9"], "text": "At the first kill your side had 0 champions near the fight against 2."},
-   {"refs": ["F3", "F5", "F7"], "text": "You and Jinx were level 4, with about 1,593 gold to Jinx's 1,648 and items worth about 450 to Jinx's 700."}],
-  "read": "A jungler who punishes a carry that just got a kill is a good way to even a fight, and the low damage you dealt could mean Jinx was already weakened by Thresh.",
-  "check": ["Did you arrive after Thresh died or did you see Jinx coming?", "Was Heimerdinger close enough to help?"],
-  "encouragement": "Punishing the enemy carry right after their kill was a good read."}},
- {"n": 79, "note": {
-  "headline": "You were killed by Locke at minute 2.1, in the first minutes of the game, and your side lost this early fight.",
-  "factors": [
-   {"refs": ["F7"], "text": "In the last seconds Locke dealt 333 damage to you and you dealt 55 to Locke."},
-   {"refs": ["F3"], "text": "Locke was level 3 and you were level 2 at minute 2.1."},
-   {"refs": ["F6", "F5"], "text": "Your items were worth about 450 gold to about 400 for Locke, with about 776 gold to Locke's 835."},
-   {"refs": ["F8"], "text": "At the first kill your side had 2 champions near the fight against 1."}],
-  "read": "At level 2 against a level 3 opponent, a single level of difference is a real advantage for the damage trade, so with Master Yi near, waiting for him to arrive before fighting could have changed this.",
-  "check": ["Did you start the fight or did Locke?", "Was Master Yi on his way when you died?"],
-  "encouragement": ""}},
- {"n": 80, "note": {
-  "headline": "This fight ended even on kills, 1 to 1: you killed Veigar at minute 16.3 and Sona killed you at minute 16.4.",
-  "factors": [
-   {"refs": ["F9"], "text": "Veigar took 616 damage from you before dying."},
-   {"refs": ["F8"], "text": "In the last seconds before your death Sona dealt 360 damage to you and you dealt 727 to Sona."},
-   {"refs": ["F3", "F5"], "text": "You were level 12 to Sona's 9, with about 5,567 gold to about 4,828."},
-   {"refs": ["F6"], "text": "Your side's 3 champions averaged about 6,062 gold against about 5,550 for the enemy's 3."}],
-  "read": "Being ahead in level and gold and still trading a life for a life could mean the follow-up kill came from outside the listed damage, so checking what else hit you could show how you were caught.",
-  "check": ["What else hit you besides Sona when you died?", "Could you have backed off after killing Veigar?"],
-  "encouragement": "Killing Veigar while ahead was a good play."}},
- {"n": 81, "note": {
-  "headline": "This early fight ended even on kills, 1 to 1: Nasus killed you and Vayne killed Nasus at minute 5.4.",
-  "factors": [
-   {"refs": ["F2"], "text": "Nasus killed you at minute 5.4 and Vayne killed Nasus in the same minute."},
-   {"refs": ["F7"], "text": "In the last seconds Nasus dealt 375 damage to you and you dealt 296 to Nasus."},
-   {"refs": ["F3", "F5", "F6"], "text": "Nasus was level 5 to your 4, with about 1,825 gold to your 1,913 and items worth about 450 gold to 450."},
-   {"refs": ["F8"], "text": "At the first kill your side had 1 champion near the fight against 0."}],
-  "read": "Trading your life for an enemy champion early can be fair if your damage lets a teammate finish the kill, and the 296 damage you dealt to Nasus could have helped Vayne finish him.",
-  "check": ["Did you start the fight on Nasus or did he find you?", "Was Vayne ready to finish Nasus when you engaged?"],
-  "encouragement": "Your damage helped your team trade a life for a life."}},
- {"n": 82, "note": {
-  "headline": "This level 1 fight ended even on kills, 1 to 1: you killed Camille at minute 1.1 and Twitch killed Tristana at the same time.",
-  "factors": [
-   {"refs": ["F2"], "text": "You killed Camille at minute 1.1 while Twitch killed Tristana at minute 1.1."},
-   {"refs": ["F8"], "text": "Camille took 265 damage from you before dying."},
-   {"refs": ["F3", "F5"], "text": "You and Camille were level 1, with about 536 gold to about 519."}],
-  "read": "A level 1 kill that is answered by a kill on your lane partner leaves the lane even in experience, so the trade could come down to who recalls first with better items.",
-  "check": ["Did you start the fight with a spell on Camille or did she engage you?", "Could you have saved Tristana from Twitch?"],
-  "encouragement": "Getting a kill in the very first minutes as a support is a good start."}},
- {"n": 83, "note": {
-  "headline": "You were killed alone by Garen at minute 27.3 even though you dealt more damage to him than he dealt to you.",
-  "factors": [
-   {"refs": ["F8"], "text": "In the last seconds Garen dealt 2,140 damage to you and you dealt 2,719 to Garen."},
-   {"refs": ["F3"], "text": "When you died at minute 27.3, no teammate was within 2,500 map units of you."},
-   {"refs": ["F4", "F6", "F7"], "text": "Garen was level 17 to your 15, with about 12,142 gold to your 10,301 and items worth about 10,150 to your 9,400."}],
-  "read": "Out-damaging a bruiser and still dying usually means he had far more health and a way to close the gap, so a mage like Vex could have been safer kiting near teammates.",
-  "check": ["Did Garen reach you with a speed boost or was he already close?", "Were you pushing a lane alone when he found you?"],
-  "encouragement": ""}},
- {"n": 84, "note": {
-  "headline": "Your side lost this big fight 4 kills to 3 after taking the first kill, and you died to Swain at minute 32.8.",
-  "factors": [
-   {"refs": ["F2"], "text": "LeBlanc killed Miss Fortune at minute 32.3 and Cho'Gath killed Garen at minute 32.4, before Swain killed you at minute 32.8 and the fight ended with Draven killing Viego at minute 33.0."},
-   {"refs": ["F3", "F9"], "text": "Your death at minute 32.8 came 27 seconds after Garen was killed, and Swain dealt only 92 damage to you while you dealt 0 to Swain."},
-   {"refs": ["F4", "F6", "F7"], "text": "Swain was level 17 to your 16, with about 16,249 gold to your 14,544, and your side's 5 champions averaged about 12,836 gold against about 13,996."},
-   {"refs": ["F12"], "text": "In the 180 seconds before the first kill the enemy placed 7 wards to your team's 3."}],
-  "read": "A fight lost 4 to 3 after taking the first kill could mean your team did not commit together, and a split-pushing carry like Tryndamere who joins 27 seconds after a teammate falls could be arriving too late to change it.",
-  "check": ["Were you splitting a lane when Garen fell?", "Did your team commit to the fight after Miss Fortune died, or wait for you?"],
-  "encouragement": ""}},
- {"n": 85, "note": {
-  "headline": "Your side won this fight 1 kill to 0 at minute 10.4, with you assisting and not dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Samira killed Kai'Sa at minute 10.4."},
-   {"refs": ["F3", "F5"], "text": "Kai'Sa was level 7 to your 6, with about 3,200 gold to your 3,260."},
-   {"refs": ["F6"], "text": "Your Locket of the Iron Solari was part of items worth about 2,200 gold to about 2,775 for Kai'Sa."}],
-  "read": "A support who is a level behind can still enable a kill by landing the first crowd control on the target, and your assist could mean your engage held Kai'Sa still for Samira.",
-  "check": ["Did your engage land on Kai'Sa before Samira jumped in?", "How much health did you have after the kill?"],
-  "encouragement": "Setting up the kill and staying alive is exactly what an engage support should do."}},
- {"n": 86, "note": {
-  "headline": "Your side lost this early fight 2 kills to 1, with Olaf killing Xin Zhao and Veigar before you killed Ahri without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Olaf killed Xin Zhao at minute 10.2 and Veigar at minute 10.3, and you killed Ahri at minute 10.7."},
-   {"refs": ["F8"], "text": "Ahri took 1,203 damage from you before dying."},
-   {"refs": ["F3", "F5", "F7"], "text": "You and Ahri were level 9, with about 4,516 gold to Ahri's 3,918 and items worth about 3,600 to 2,750."},
-   {"refs": ["F10"], "text": "The enemy team took the Horde at minute 10.7."}],
-  "read": "Arriving after Olaf had already killed Xin Zhao and Veigar could mean you were too late to change the fight, and killing Ahri afterwards at least gave your team a kill back.",
-  "check": ["Where were you when Olaf started the fight on Xin Zhao?", "Could you have arrived before Veigar fell?"],
-  "encouragement": "Killing Ahri after arriving late was a good recovery."}},
- {"n": 87, "note": {
-  "headline": "This fight ended even on kills, 1 to 1: you killed Locke at minute 6.2 and your team took the Water Dragon at the same time.",
-  "factors": [
-   {"refs": ["F2"], "text": "You killed Locke at minute 6.2 and Samira killed Galio at minute 6.4."},
-   {"refs": ["F5", "F7"], "text": "You had about 2,858 gold to Locke's 2,152 and items worth about 2,225 to Locke's 1,200."},
-   {"refs": ["F9", "F11"], "text": "At the first kill your side had 3 champions near the fight against 0, and your team took the Water Dragon at minute 6.2."},
-   {"refs": ["F6"], "text": "Your side's 4 champions averaged about 2,214 gold against about 2,557 for the enemy's 3."}],
-  "read": "A numbers edge at the dragon let you kill Locke, but losing Galio right after could mean the enemy answered once your team was busy, so watching Samira's position after the kill might have saved him.",
-  "check": ["Were you the one starting the fight at the dragon?", "Where was Samira when Galio died?"],
-  "encouragement": "A kill that helps secure a dragon without dying is a good result for a marksman."}},
- {"n": 88, "note": {
-  "headline": "Your side won this fight 1 kill to 0 at minute 28.7, with you assisting and not dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Twisted Fate killed LeBlanc at minute 28.7."},
-   {"refs": ["F3", "F5", "F6"], "text": "LeBlanc was level 16 to your 12, with about 13,385 gold to your 9,542 and items worth about 12,250 to your 7,500."},
-   {"refs": ["F7"], "text": "At the first kill your side had 2 champions near the fight against 1."}],
-  "read": "A support facing a much richer mage can still win the fight by keeping the damage dealer alive and shielding him from the first burst, and your assist could mean your spell helped Twisted Fate reach LeBlanc.",
-  "check": ["Did you use your shield on Twisted Fate before LeBlanc could hit him?", "Was LeBlanc already focused when you arrived?"],
-  "encouragement": "Helping take down a much richer enemy and staying alive is a strong support game."}},
- {"n": 89, "note": {
-  "headline": "Your side lost this fight 4 kills to 1, and your only kill was yours: Nami at minute 28.5, with you staying alive.",
-  "factors": [
-   {"refs": ["F2"], "text": "Renekton killed Nautilus and you killed Nami at minute 28.5, then Lissandra killed Lee Sin and Samira at minute 28.6 and Renekton killed Ambessa at minute 28.7."},
-   {"refs": ["F8"], "text": "Nami took 2,353 damage from you before dying."},
-   {"refs": ["F3", "F5", "F7"], "text": "You were level 15 to Nami's 13, with about 11,576 gold to about 8,257 and items worth about 10,300 to 6,600."},
-   {"refs": ["F6"], "text": "Your side's 5 champions averaged about 11,306 gold against about 12,771 for the enemy's 5."}],
-  "read": "Killing the enemy support while your teammates fell around you could mean the enemy carries stayed free to fight, so aiming your burst at Renekton or Lissandra might have changed the trade.",
-  "check": ["Why did you choose Nami over Renekton or Lissandra?", "Did Renekton's first kill on Nautilus come from outside your vision?"],
-  "encouragement": ""}},
- {"n": 90, "note": {
-  "headline": "Your side won this early fight 2 kills to 0 at minute 4.6, with you contributing 2 assists without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Pantheon killed Poppy at minute 4.6 and Qiyana at minute 4.7."},
-   {"refs": ["F5", "F7"], "text": "Qiyana had about 2,120 gold to your 1,624 and items worth about 1,450 to your 850."},
-   {"refs": ["F6"], "text": "Your side's 2 champions averaged about 1,819 gold against about 1,632 for the enemy's 3."}],
-  "read": "Winning an early fight while behind the enemy mid laner in gold usually comes from your jungler or side lane joining, and your 2 assists could mean you used your burst on the same target as Pantheon.",
-  "check": ["Did Pantheon arrive from a side lane or from the jungle?", "Which of the enemies did you hit first?"],
-  "encouragement": "Contributing to a clean early win without dying is a good result."}}
+ {
+  "n": 71,
+  "note": {
+   "headline": "This fight ended even on kills, 1 to 1, but the enemy took the first kill and then the Baron Nashor at minute 20.8.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F9"
+     ],
+     "text": "Pantheon killed Zeri at minute 20.2 for the first kill, and Kled killed Ambessa at minute 20.9."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "At the first kill your side had 1 champion near the fight against 3."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "The enemy team took the Baron Nashor at minute 20.8."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Ambessa was level 16 to your 13, though your gold was close, about 9,375 to about 9,549, and your items were worth about 8,733 to 8,700."
+    }
+   ],
+   "read": "Losing the first kill and then the Baron Nashor while trading evenly on kills could mean the enemy used the fight as cover for the objective, so tracking where the enemy jungler stands could have helped your team answer.",
+   "check": [
+    "Was your team zoned from the Baron Nashor when Pantheon killed Zeri?",
+    "Where were you when Kled killed Ambessa?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 72,
+  "note": {
+   "headline": "You were killed alone by Volibear at minute 15.1 even though you were ahead in level.",
+   "factors": [
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Volibear dealt 734 damage to you and you dealt 430 to Volibear."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died at minute 15.1, no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F4",
+      "F7"
+     ],
+     "text": "You were level 11 to Volibear's 9, but Volibear's items were worth about 4,750 gold to your 3,025."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "At the first kill your side had 1 champion near the fight against 2."
+    }
+   ],
+   "read": "A level lead helps less when you have fewer items, and Volibear's Dusk and Dawn and Mercury's Treads could have made him hard to burst, so fighting him near a teammate may have been safer.",
+   "check": [
+    "Did you try to fight Volibear alone in the jungle or in lane?",
+    "Was Ahri near when Volibear reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 73,
+  "note": {
+   "headline": "This big fight ended even on kills, 3 to 3: you killed Ahri at minute 17.1 and Viktor killed you right after.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Jayce killed Camille, Darius killed Ashe and Vladimir killed Darius at minute 16.9, then Viktor killed Jayce at minute 17.0, before you killed Ahri and Viktor killed you at minute 17.1."
+    },
+    {
+     "refs": [
+      "F9",
+      "F8"
+     ],
+     "text": "Ahri took 907 damage from you before dying, and in your last seconds Viktor dealt 677 damage to you while you dealt 0 to Viktor."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Viktor was level 11 to your 10, with about 7,985 gold to your 6,333 and items worth about 6,600 to your 3,850."
+    },
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 15 wards to your team's 10, and your team took the Chemtech Dragon at minute 16.9."
+    }
+   ],
+   "read": "In a fight this even, killing a mage and then dying to another mage right away could mean you ran out of escape tools, so staying out of Viktor's range after the Ahri kill might have kept you alive.",
+   "check": [
+    "Did you use your escape before Viktor reached you?",
+    "How much health did you have after killing Ahri?"
+   ],
+   "encouragement": "Killing Ahri in the middle of a big fight was a strong play."
+  }
+ },
+ {
+  "n": 74,
+  "note": {
+   "headline": "Your side lost this early fight 2 kills to 1 after Renekton killed you at minute 8.0, even though you out-damaged him.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Renekton killed you at minute 8.0, Briar killed Renekton at minute 8.1 and Kindred killed Briar at minute 8.2."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Renekton dealt 318 damage to you and you dealt 605 to Renekton."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Renekton was level 7 to your 6, with about 3,009 gold to about 2,957 and items worth about 2,525 to 2,400."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 1."
+    }
+   ],
+   "read": "Dealing more damage than you took and still dying could mean the damage listed is only part of what hit you, such as minions or a second champion, so checking what else was nearby could explain it.",
+   "check": [
+    "Did you or Renekton start the trade?",
+    "Was Briar close enough to help before you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 75,
+  "note": {
+   "headline": "Your side won this fight 3 kills to 1 after the enemy took the first kill, while outnumbered, and you contributed 2 assists without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Nocturne killed Zilean at minute 13.9, then Trundle killed Ashe at minute 14.2 and Lux killed Yone and Nautilus at minutes 14.3 and 14.4."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "At the first kill your side had 3 champions near the fight against 4, and still came out ahead."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "You had about 6,155 gold to Yone's 4,545 and items worth about 5,183 to Yone's 3,900."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 7 wards to your team's 4."
+    }
+   ],
+   "read": "Losing a teammate first and still winning the fight 3 to 1 usually means the enemy overextended after their pick, and a marksman who stays behind the front line and keeps hitting could have been what punished them.",
+   "check": [
+    "Were you hitting from behind your team when Lux killed Yone?",
+    "Did Nocturne's kill on Zilean come from outside your vision?"
+   ],
+   "encouragement": "Staying alive through a fight that started badly and winning it is a strong result."
+  }
+ },
+ {
+  "n": 76,
+  "note": {
+   "headline": "This early fight ended even on kills, 1 to 1: Qiyana killed you at minute 9.0 and Katarina answered at minute 9.2.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Qiyana killed you at minute 9.0 and Katarina killed Qiyana at minute 9.2."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Qiyana dealt 953 damage to you and you dealt 302 to Qiyana."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 8 to Qiyana's 7, but Qiyana had about 3,690 gold to your 3,135 and items worth about 2,700 to your 2,325."
+    },
+    {
+     "refs": [
+      "F10",
+      "F11"
+     ],
+     "text": "Your team took the Horde at minute 9.0 and again at minute 9.1."
+    }
+   ],
+   "read": "Dying first with 953 damage taken could mean Qiyana burst you before you could act, so waiting for Kha'Zix or Katarina to arrive might have helped while your team took the Horde.",
+   "check": [
+    "Did you have an escape ready when Qiyana jumped on you?",
+    "Were Kha'Zix and Katarina on their way when you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 77,
+  "note": {
+   "headline": "Your side won this fight 4 kills to 0 and you contributed an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Tahm Kench killed Galio at minute 24.6, Braum and Ezreal at minute 24.7, and Caitlyn killed Urgot at minute 24.7."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 5 champions averaged about 10,082 gold against about 9,045 for the enemy's 4."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Urgot was level 15 to your 14, with about 9,123 gold to about 9,050 and items worth about 8,750 to your 8,000, so the matchup itself was close."
+    }
+   ],
+   "read": "A clean 4 to 0 usually comes from the whole team engaging at the same time, so as a mage you could have added the damage that let Tahm Kench and Caitlyn finish their targets quickly.",
+   "check": [
+    "Did your team engage together, or did Tahm Kench start alone?",
+    "What did you cast first when the fight began?"
+   ],
+   "encouragement": "A clean win without dying is a great fight."
+  }
+ },
+ {
+  "n": 78,
+  "note": {
+   "headline": "This early fight ended even on kills, 2 to 2, with you killing Jinx at minute 4.4 and staying alive.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Jinx killed Thresh at minute 3.7, you killed Jinx at minute 4.4, Aphelios killed Malphite at minute 4.6 and Malphite killed Thresh at minute 4.7."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Jinx took only 175 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "At the first kill your side had 0 champions near the fight against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You and Jinx were level 4, with about 1,593 gold to Jinx's 1,648 and items worth about 450 to Jinx's 700."
+    }
+   ],
+   "read": "A jungler who punishes a carry that just got a kill is a good way to even a fight, and the low damage you dealt could mean Jinx was already weakened by Thresh.",
+   "check": [
+    "Did you arrive after Thresh died or did you see Jinx coming?",
+    "Was Heimerdinger close enough to help?"
+   ],
+   "encouragement": "Punishing the enemy carry right after their kill was a good read."
+  }
+ },
+ {
+  "n": 79,
+  "note": {
+   "headline": "You were killed by Locke at minute 2.1, in the first minutes of the game, and your side lost this early fight.",
+   "factors": [
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "In the last seconds Locke dealt 333 damage to you and you dealt 55 to Locke."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "Locke was level 3 and you were level 2 at minute 2.1."
+    },
+    {
+     "refs": [
+      "F6",
+      "F5"
+     ],
+     "text": "Your items were worth about 450 gold to about 400 for Locke, with about 776 gold to Locke's 835."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 1."
+    }
+   ],
+   "read": "At level 2 against a level 3 opponent, a single level of difference is a real advantage for the damage trade, so with Master Yi near, waiting for him to arrive before fighting could have changed this.",
+   "check": [
+    "Did you start the fight or did Locke?",
+    "Was Master Yi on his way when you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 80,
+  "note": {
+   "headline": "This fight ended even on kills, 1 to 1: you killed Veigar at minute 16.3 and Sona killed you at minute 16.4.",
+   "factors": [
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "Veigar took 616 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds before your death Sona dealt 360 damage to you and you dealt 727 to Sona."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 12 to Sona's 9, with about 5,567 gold to about 4,828."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 3 champions averaged about 6,062 gold against about 5,550 for the enemy's 3."
+    }
+   ],
+   "read": "Being ahead in level and gold and still trading a life for a life could mean the follow-up kill came from outside the listed damage, so checking what else hit you could show how you were caught.",
+   "check": [
+    "What else hit you besides Sona when you died?",
+    "Could you have backed off after killing Veigar?"
+   ],
+   "encouragement": "Killing Veigar while ahead was a good play."
+  }
+ },
+ {
+  "n": 81,
+  "note": {
+   "headline": "This early fight ended even on kills, 1 to 1: Nasus killed you and Vayne killed Nasus at minute 5.4.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Nasus killed you at minute 5.4 and Vayne killed Nasus in the same minute."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "In the last seconds Nasus dealt 375 damage to you and you dealt 296 to Nasus."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F6"
+     ],
+     "text": "Nasus was level 5 to your 4, with about 1,825 gold to your 1,913 and items worth about 450 gold to 450."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "At the first kill your side had 1 champion near the fight against 0."
+    }
+   ],
+   "read": "Trading your life for an enemy champion early can be fair if your damage lets a teammate finish the kill, and the 296 damage you dealt to Nasus could have helped Vayne finish him.",
+   "check": [
+    "Did you start the fight on Nasus or did he find you?",
+    "Was Vayne ready to finish Nasus when you engaged?"
+   ],
+   "encouragement": "Your damage helped your team trade a life for a life."
+  }
+ },
+ {
+  "n": 82,
+  "note": {
+   "headline": "This level 1 fight ended even on kills, 1 to 1: you killed Camille at minute 1.1 and Twitch killed Tristana at the same time.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "You killed Camille at minute 1.1 while Twitch killed Tristana at minute 1.1."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Camille took 265 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You and Camille were level 1, with about 536 gold to about 519."
+    }
+   ],
+   "read": "A level 1 kill that is answered by a kill on your lane partner leaves the lane even in experience, so the trade could come down to who recalls first with better items.",
+   "check": [
+    "Did you start the fight with a spell on Camille or did she engage you?",
+    "Could you have saved Tristana from Twitch?"
+   ],
+   "encouragement": "Getting a kill in the very first minutes as a support is a good start."
+  }
+ },
+ {
+  "n": 83,
+  "note": {
+   "headline": "You were killed alone by Garen at minute 27.3 even though you dealt more damage to him than he dealt to you.",
+   "factors": [
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Garen dealt 2,140 damage to you and you dealt 2,719 to Garen."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died at minute 27.3, no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F7"
+     ],
+     "text": "Garen was level 17 to your 15, with about 12,142 gold to your 10,301 and items worth about 10,150 to your 9,400."
+    }
+   ],
+   "read": "Out-damaging a bruiser and still dying usually means he had far more health and a way to close the gap, so a mage like Vex could have been safer kiting near teammates.",
+   "check": [
+    "Did Garen reach you with a speed boost or was he already close?",
+    "Were you pushing a lane alone when he found you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 84,
+  "note": {
+   "headline": "Your side lost this big fight 4 kills to 3 after taking the first kill, and you died to Swain at minute 32.8.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "LeBlanc killed Miss Fortune at minute 32.3 and Cho'Gath killed Garen at minute 32.4, before Swain killed you at minute 32.8 and the fight ended with Draven killing Viego at minute 33.0."
+    },
+    {
+     "refs": [
+      "F3",
+      "F9"
+     ],
+     "text": "Your death at minute 32.8 came 27 seconds after Garen was killed, and Swain dealt only 92 damage to you while you dealt 0 to Swain."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F7"
+     ],
+     "text": "Swain was level 17 to your 16, with about 16,249 gold to your 14,544, and your side's 5 champions averaged about 12,836 gold against about 13,996."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 7 wards to your team's 3."
+    }
+   ],
+   "read": "A fight lost 4 to 3 after taking the first kill could mean your team did not commit together, and a split-pushing carry like Tryndamere who joins 27 seconds after a teammate falls could be arriving too late to change it.",
+   "check": [
+    "Were you splitting a lane when Garen fell?",
+    "Did your team commit to the fight after Miss Fortune died, or wait for you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 85,
+  "note": {
+   "headline": "Your side won this fight 1 kill to 0 at minute 10.4, with you assisting and not dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Samira killed Kai'Sa at minute 10.4."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Kai'Sa was level 7 to your 6, with about 3,200 gold to your 3,260."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your Locket of the Iron Solari was part of items worth about 2,200 gold to about 2,775 for Kai'Sa."
+    }
+   ],
+   "read": "A support who is a level behind can still enable a kill by landing the first crowd control on the target, and your assist could mean your engage held Kai'Sa still for Samira.",
+   "check": [
+    "Did your engage land on Kai'Sa before Samira jumped in?",
+    "How much health did you have after the kill?"
+   ],
+   "encouragement": "Setting up the kill and staying alive is exactly what an engage support should do."
+  }
+ },
+ {
+  "n": 86,
+  "note": {
+   "headline": "Your side lost this early fight 2 kills to 1, with Olaf killing Xin Zhao and Veigar before you killed Ahri without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Olaf killed Xin Zhao at minute 10.2 and Veigar at minute 10.3, and you killed Ahri at minute 10.7."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Ahri took 1,203 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You and Ahri were level 9, with about 4,516 gold to Ahri's 3,918 and items worth about 3,600 to 2,750."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "The enemy team took the Horde at minute 10.7."
+    }
+   ],
+   "read": "Arriving after Olaf had already killed Xin Zhao and Veigar could mean you were too late to change the fight, and killing Ahri afterwards at least gave your team a kill back.",
+   "check": [
+    "Where were you when Olaf started the fight on Xin Zhao?",
+    "Could you have arrived before Veigar fell?"
+   ],
+   "encouragement": "Killing Ahri after arriving late was a good recovery."
+  }
+ },
+ {
+  "n": 87,
+  "note": {
+   "headline": "This fight ended even on kills, 1 to 1: you killed Locke at minute 6.2 and your team took the Water Dragon at the same time.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "You killed Locke at minute 6.2 and Samira killed Galio at minute 6.4."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "You had about 2,858 gold to Locke's 2,152 and items worth about 2,225 to Locke's 1,200."
+    },
+    {
+     "refs": [
+      "F9",
+      "F11"
+     ],
+     "text": "At the first kill your side had 3 champions near the fight against 0, and your team took the Water Dragon at minute 6.2."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 4 champions averaged about 2,214 gold against about 2,557 for the enemy's 3."
+    }
+   ],
+   "read": "A numbers edge at the dragon let you kill Locke, but losing Galio right after could mean the enemy answered once your team was busy, so watching Samira's position after the kill might have saved him.",
+   "check": [
+    "Were you the one starting the fight at the dragon?",
+    "Where was Samira when Galio died?"
+   ],
+   "encouragement": "A kill that helps secure a dragon without dying is a good result for a marksman."
+  }
+ },
+ {
+  "n": 88,
+  "note": {
+   "headline": "Your side won this fight 1 kill to 0 at minute 28.7, with you assisting and not dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Twisted Fate killed LeBlanc at minute 28.7."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F6"
+     ],
+     "text": "LeBlanc was level 16 to your 12, with about 13,385 gold to your 9,542 and items worth about 12,250 to your 7,500."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 1."
+    }
+   ],
+   "read": "A support facing a much richer mage can still win the fight by keeping the damage dealer alive and shielding him from the first burst, and your assist could mean your spell helped Twisted Fate reach LeBlanc.",
+   "check": [
+    "Did you use your shield on Twisted Fate before LeBlanc could hit him?",
+    "Was LeBlanc already focused when you arrived?"
+   ],
+   "encouragement": "Helping take down a much richer enemy and staying alive is a strong support game."
+  }
+ },
+ {
+  "n": 89,
+  "note": {
+   "headline": "Your side lost this fight 4 kills to 1, and your only kill was yours: Nami at minute 28.5, with you staying alive.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Renekton killed Nautilus and you killed Nami at minute 28.5, then Lissandra killed Lee Sin and Samira at minute 28.6 and Renekton killed Ambessa at minute 28.7."
+    },
+    {
+     "refs": [
+      "F8",
+      "F11"
+     ],
+     "text": "Nami took 2,353 damage from you before dying, including 576 from your ultimate."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 15 to Nami's 13, with about 11,576 gold to about 8,257 and items worth about 10,300 to 6,600."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 5 champions averaged about 11,306 gold against about 12,771 for the enemy's 5."
+    }
+   ],
+   "read": "Killing the enemy support while your teammates fell around you could mean the enemy carries stayed free to fight, so aiming your burst at Renekton or Lissandra might have changed the trade.",
+   "check": [
+    "Why did you choose Nami over Renekton or Lissandra?",
+    "Did Renekton's first kill on Nautilus come from outside your vision?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 90,
+  "note": {
+   "headline": "Your side won this early fight 2 kills to 0 at minute 4.6, with you contributing 2 assists without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Pantheon killed Poppy at minute 4.6 and Qiyana at minute 4.7."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7"
+     ],
+     "text": "Qiyana had about 2,120 gold to your 1,624 and items worth about 1,450 to your 850."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 2 champions averaged about 1,819 gold against about 1,632 for the enemy's 3."
+    }
+   ],
+   "read": "Winning an early fight while behind the enemy mid laner in gold usually comes from your jungler or side lane joining, and your 2 assists could mean you used your burst on the same target as Pantheon.",
+   "check": [
+    "Did Pantheon arrive from a side lane or from the jungle?",
+    "Which of the enemies did you hit first?"
+   ],
+   "encouragement": "Contributing to a clean early win without dying is a good result."
+  }
+ }
 ]

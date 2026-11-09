@@ -1,128 +1,506 @@
 [
- {"n": 1, "note": {
-  "headline": "Your side won this fight 4 to 0 while outnumbered near it, and you came out without dying.",
-  "factors": [
-   {"refs": ["F1"], "text": "Your side took all 4 kills and gave up none; you added 2 assists without dying."},
-   {"refs": ["F8", "F9"], "text": "At the first kill your side had 2 champions near the fight against 4, and it still came out ahead on kills."},
-   {"refs": ["F3", "F7"], "text": "You were level 14 against Ambessa's level 16, and your items were worth about 7,850 gold against about 9,125, so the matchup itself leaned toward the enemy."}],
-  "read": "Winning when outnumbered often comes from a better engage or from the enemy arriving in pieces, and a durable support could have helped by soaking the first burst.",
-  "check": ["Did your side engage first, or did the enemy walk into your team?", "Where were you standing when the first kill happened?"],
-  "encouragement": "Coming out of an outnumbered start with a clean win is a good result for your team."}},
- {"n": 2, "note": {
-  "headline": "Your side won this fight 2 to 0 and then took the Baron Nashor.",
-  "factors": [
-   {"refs": ["F2", "F8"], "text": "You killed Sett after dealing 1,540 damage to him in his last seconds, while Riven killed Aurelion Sol in the same moment."},
-   {"refs": ["F3", "F5"], "text": "You were level 16 against Sett's level 15 and had about 12,295 gold to his 11,358, a small edge in the matchup."},
-   {"refs": ["F9", "F10"], "text": "Your side had 5 champions near the fight against 4, and you took part without dying."},
-   {"refs": ["F12"], "text": "Your team converted the fight into the Baron Nashor at minute 28.9."}],
-  "read": "Killing the main frontliner quickly could have opened the way for the objective that followed, which is how a won skirmish usually turns into a map advantage.",
-  "check": ["How much health did Sett have when you engaged?", "Did you jump in first or follow a teammate's engage?"],
-  "encouragement": "A clean fight and a strong follow-up, well played."}},
- {"n": 3, "note": {
-  "headline": "Your side lost this early skirmish: Ashe killed Karma and then you, after you had taken Leona down.",
-  "factors": [
-   {"refs": ["F2"], "text": "Ashe killed Karma at minute 1.5, you killed Leona at minute 1.6, and Ashe then killed you at minute 1.7."},
-   {"refs": ["F9"], "text": "In the last seconds Ashe dealt 681 damage to you while you dealt 225 to Ashe, a trade that favoured Ashe."},
-   {"refs": ["F3"], "text": "When you died at minute 1.7, no teammate was within 2,500 map units of you."}],
-  "read": "Once your teammate had fallen, staying to fight on against Ashe could have been the costly choice, since a level 1 trade with nobody near rarely goes well.",
-  "check": ["Did you have enough health to keep fighting after Leona died?", "Was a teammate close enough to help before you committed?"],
-  "encouragement": ""}},
- {"n": 4, "note": {
-  "headline": "This fight ended even on kills: your team got the first one, and Miss Fortune then killed you.",
-  "factors": [
-   {"refs": ["F2"], "text": "Janna killed Taric at minute 9.0 and Miss Fortune killed you at minute 9.1."},
-   {"refs": ["F8"], "text": "Before you died you dealt 819 damage to Miss Fortune and took 508 from Miss Fortune."},
-   {"refs": ["F3", "F6"], "text": "Miss Fortune was level 7 to your 6, while your side's 2 champions averaged about 3,344 gold against about 2,715."}],
-  "read": "Out-dealing an enemy and still dying could mean the damage came after you were already low, or that someone else finished you, so your health and who else was in range are worth checking.",
-  "check": ["How much health did you have when Miss Fortune started trading with you?", "Was Janna close enough to help after Taric fell?"],
-  "encouragement": "Your trading was strong, which is a good base to build on."}},
- {"n": 5, "note": {
-  "headline": "Your side won this fight 4 to 1, and you opened it with a double kill without dying.",
-  "factors": [
-   {"refs": ["F9", "F2"], "text": "You killed 2 champions within 2.2 seconds of each other, Nautilus first and then Caitlyn."},
-   {"refs": ["F3", "F5"], "text": "You were level 16 against Nautilus at level 12, with about 11,908 gold to his 8,831."},
-   {"refs": ["F7"], "text": "Your Blade of The Ruined King and Phantom Dancer were worth more than Nautilus's tank items, about 8,025 gold against about 6,800."},
-   {"refs": ["F8"], "text": "Nautilus took 1,292 damage from you before dying, and Caitlyn took 217."}],
-  "read": "Catching the frontline first can turn a skirmish quickly, and your level and item lead could be what let the engage work.",
-  "check": ["Did you start the fight yourself or follow a teammate's engage?", "How much health did you have when the double kill landed?"],
-  "encouragement": "That was a strong, clean fight."}},
- {"n": 6, "note": {
-  "headline": "You were killed alone by Ambessa at minute 18.2, even though you were ahead in gold.",
-  "factors": [
-   {"refs": ["F3"], "text": "When you died at minute 18.2, no teammate was within 2,500 map units of you."},
-   {"refs": ["F4"], "text": "Ambessa was level 12 and you were level 10 at minute 18.2."},
-   {"refs": ["F6", "F7"], "text": "You had about 8,499 gold to Ambessa's 6,068 and items worth about 5,300 to Ambessa's 5,200, so the economy was on your side."},
-   {"refs": ["F8"], "text": "In the last seconds you dealt 663 damage to Ambessa and took 412 from Ambessa."}],
-  "read": "A gold lead can be wasted when a marksman is caught alone by a fighter, so staying near a teammate or an escape could matter more than squeezing out extra damage.",
-  "check": ["Where were you standing when Ambessa reached you?", "Did you have an escape or a teammate's help available at that moment?"],
-  "encouragement": ""}},
- {"n": 7, "note": {
-  "headline": "You lost an early duel to Pantheon at minute 1.4.",
-  "factors": [
-   {"refs": ["F8"], "text": "In the last seconds Pantheon dealt 675 damage to you and you dealt 461 to Pantheon."},
-   {"refs": ["F4"], "text": "You and Pantheon were level 1 at minute 1.4."},
-   {"refs": ["F6"], "text": "Estimated gold was about 562 for you and about 776 for Pantheon at that moment."},
-   {"refs": ["F3"], "text": "When you died, no teammate was within 2,500 map units of you."}],
-  "read": "Pantheon is a strong early duelist, so at level 1 a lane fight without a lead can be risky, and staying close to your wave with an escape ready could keep you alive.",
-  "check": ["Did you or Pantheon start the trade?", "Did you have a spell or an escape available when Pantheon reached you?"],
-  "encouragement": ""}},
- {"n": 8, "note": {
-  "headline": "Your side lost this fight 2 kills to 0 while you were far away and took no part in it.",
-  "factors": [
-   {"refs": ["F9"], "text": "You were 4,252 map units from the centre of this fight when it began and took no part in it."},
-   {"refs": ["F2"], "text": "Kha'Zix killed Locke at minute 23.4 and Zyra killed Soraka at minute 23.5; Locke and Soraka were your teammates."},
-   {"refs": ["F6"], "text": "Your side's 3 champions near the fight averaged about 9,345 gold, while the enemy side's 5 averaged about 10,916."},
-   {"refs": ["F10"], "text": "Your team took the Earth Dragon at minute 23.4, so the fight may have been the price of that objective."}],
-  "read": "Master Yi is strongest when he joins a fight to clean up, so being far away could have left your team short of damage and champions, which is hard to recover from.",
-  "check": ["Were you on a side objective or cut off from your team?", "Could you have reached the fight before the first kill?"],
-  "encouragement": ""}},
- {"n": 9, "note": {
-  "headline": "You were killed alone by Twitch at minute 21.2, even though you were ahead in level, gold and items.",
-  "factors": [
-   {"refs": ["F8"], "text": "In the last seconds Twitch dealt 1,942 damage to you and you dealt 0 to Twitch."},
-   {"refs": ["F3", "F9"], "text": "When you died at minute 21.2, no teammate was within 2,500 map units of you, while 2 enemy champions were near."},
-   {"refs": ["F4", "F6", "F7"], "text": "You were level 14 against Twitch at level 11, with about 10,795 gold to 8,085 and items worth about 9,750 to 7,550."}],
-  "read": "Being ahead matters less when you are caught without your team, since a marksman like Twitch can burst quickly with first contact, so grouping or watching the bushes could have changed how this ended.",
-  "check": ["Did Twitch come out of stealth before he hit you?", "Were you split from your team on purpose, for example to push a lane?"],
-  "encouragement": ""}},
- {"n": 10, "note": {
-  "headline": "Your side lost this fight 4 kills to 1, even though it had more champions near the fight when it began.",
-  "factors": [
-   {"refs": ["F2", "F11"], "text": "Your side had 4 champions near the fight against 2 at the start, but Zac killed Wukong at minute 26.8 and the enemy kept winning the exchanges."},
-   {"refs": ["F3"], "text": "Your death at minute 27.0 came 3 seconds after Jhin was killed."},
-   {"refs": ["F4"], "text": "When you died, no teammate was within 2,500 map units of you."},
-   {"refs": ["F9", "F10"], "text": "Zac dealt 1,810 damage to you while you dealt 252 to Zac, and Zac's items were worth about 12,200 gold to your 8,450."}],
-  "read": "Starting with more champions nearby only helps if they stay together, so when the first teammates fell, backing off or regrouping could have kept the numbers on your side.",
-  "check": ["Did your team start the fight, or did the enemy engage first?", "Where were you when Jhin was killed, and could you have reached him?"],
-  "encouragement": ""}},
- {"n": 11, "note": {
-  "headline": "Your side lost this fight 4 kills to 1, and you were the last teammate to fall.",
-  "factors": [
-   {"refs": ["F2"], "text": "Lee Sin killed Aurora at minute 18.3 and Renekton killed Caitlyn at minute 18.7, so your side was losing teammates before you died."},
-   {"refs": ["F3", "F4"], "text": "Your death at minute 18.9 came 2 seconds after Nidalee was killed, with no teammate within 2,500 map units of you."},
-   {"refs": ["F5", "F7", "F9"], "text": "You were level 9 against Tristana at level 12, with about 6,720 gold to Tristana's 10,671 and items worth about 5,550 to Tristana's 8,900."},
-   {"refs": ["F10"], "text": "Tristana dealt 371 damage to you in the last seconds and you dealt 43 to Tristana."}],
-  "read": "A support who is several levels behind usually cannot do much once the damage dealers have fallen, so the choices earlier in the fight, such as peeling for a carry, could have mattered more.",
-  "check": ["Who were you protecting when Lee Sin started the fight?", "Was there a safer place for you to be once Aurora fell?"],
-  "encouragement": ""}},
- {"n": 12, "note": {
-  "headline": "Your side got the first kill but lost the fight 5 kills to 1, and all 5 champions on your side died.",
-  "factors": [
-   {"refs": ["F2", "F12"], "text": "Vex killed Syndra at minute 20.9 for the first kill, then Talon and Twitch took down Jhin, Leona and Vex within a few seconds."},
-   {"refs": ["F3"], "text": "Your death at minute 21.6 came 33 seconds after Vex was killed."},
-   {"refs": ["F10"], "text": "All 5 champions on your side died in this fight, within 46 seconds of each other."},
-   {"refs": ["F7", "F8"], "text": "Your side's 5 champions averaged about 8,133 gold against about 10,425 for the enemy's 4, and your items were worth about 5,100 gold to Twitch's 8,025."}],
-  "read": "Taking the first kill and then losing the follow-up often means the enemy had the stronger engage or better positioning, and fighting while behind in gold could make every trade harder.",
-  "check": ["Who started the fight after Vex got the first kill?", "Did you walk into Twitch, or was Twitch already there when you arrived?"],
-  "encouragement": ""}},
- {"n": 13, "note": {
-  "headline": "Your side lost this fight 2 kills to 1 even though it had more champions near it, with Gangplank far ahead in level, gold and items.",
-  "factors": [
-   {"refs": ["F2"], "text": "Gangplank killed Corki and Graves, and Graves killed Thresh, all around minute 19.2."},
-   {"refs": ["F3", "F5", "F7"], "text": "Gangplank was level 15 to your 11, with about 12,538 gold to your 6,668 and items worth about 11,300 to your 6,100."},
-   {"refs": ["F8"], "text": "At the first kill your side had 4 champions near the fight against 2."},
-   {"refs": ["F10"], "text": "In the 180 seconds before the first kill the enemy placed 9 wards to your team's 5."}],
-  "read": "When an enemy carry is far ahead in gold and levels, he can win several exchanges in a row, so focusing him first or staying out of his range could have helped.",
-  "check": ["Were you in range to help when Gangplank reached Corki?", "Was the Earth Dragon the reason your team stayed near this spot?"],
-  "encouragement": ""}}
+ {
+  "n": 1,
+  "note": {
+   "headline": "Your side won this fight 4 to 0 while outnumbered near it, and you came out without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1"
+     ],
+     "text": "Your side took all 4 kills and gave up none; you added 2 assists without dying."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 4, and it still came out ahead on kills."
+    },
+    {
+     "refs": [
+      "F3",
+      "F7"
+     ],
+     "text": "You were level 14 against Ambessa's level 16, and your items were worth about 7,850 gold against about 9,125, so the matchup itself leaned toward the enemy."
+    }
+   ],
+   "read": "Winning when outnumbered often comes from a better engage or from the enemy arriving in pieces, and a durable support could have helped by soaking the first burst.",
+   "check": [
+    "Did your side engage first, or did the enemy walk into your team?",
+    "Where were you standing when the first kill happened?"
+   ],
+   "encouragement": "Coming out of an outnumbered start with a clean win is a good result for your team."
+  }
+ },
+ {
+  "n": 2,
+  "note": {
+   "headline": "Your side won this fight 2 to 0 and then took the Baron Nashor.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F8"
+     ],
+     "text": "You killed Sett after dealing 1,540 damage to him in his last seconds, while Riven killed Aurelion Sol in the same moment."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 16 against Sett's level 15 and had about 12,295 gold to his 11,358, a small edge in the matchup."
+    },
+    {
+     "refs": [
+      "F9",
+      "F10"
+     ],
+     "text": "Your side had 5 champions near the fight against 4, and you took part without dying."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "Your team converted the fight into the Baron Nashor at minute 28.9."
+    }
+   ],
+   "read": "Killing the main frontliner quickly could have opened the way for the objective that followed, which is how a won skirmish usually turns into a map advantage.",
+   "check": [
+    "How much health did Sett have when you engaged?",
+    "Did you jump in first or follow a teammate's engage?"
+   ],
+   "encouragement": "A clean fight and a strong follow-up, well played."
+  }
+ },
+ {
+  "n": 3,
+  "note": {
+   "headline": "Your side lost this early skirmish: Ashe killed Karma and then you, after you had taken Leona down.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Ashe killed Karma at minute 1.5, you killed Leona at minute 1.6, and Ashe then killed you at minute 1.7."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "In the last seconds Ashe dealt 681 damage to you while you dealt 225 to Ashe, a trade that favoured Ashe."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died at minute 1.7, no teammate was within 2,500 map units of you."
+    }
+   ],
+   "read": "Once your teammate had fallen, staying to fight on against Ashe could have been the costly choice, since a level 1 trade with nobody near rarely goes well.",
+   "check": [
+    "Did you have enough health to keep fighting after Leona died?",
+    "Was a teammate close enough to help before you committed?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 4,
+  "note": {
+   "headline": "This fight ended even on kills: your team got the first one, and Miss Fortune then killed you.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Janna killed Taric at minute 9.0 and Miss Fortune killed you at minute 9.1."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Before you died you dealt 819 damage to Miss Fortune and took 508 from Miss Fortune."
+    },
+    {
+     "refs": [
+      "F3",
+      "F6"
+     ],
+     "text": "Miss Fortune was level 7 to your 6, while your side's 2 champions averaged about 3,344 gold against about 2,715."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "Your ultimate dealt 696 damage to Taric before the kill at minute 9.0."
+    }
+   ],
+   "read": "Out-dealing an enemy and still dying could mean the damage came after you were already low, or that someone else finished you, so your health and who else was in range are worth checking.",
+   "check": [
+    "How much health did you have when Miss Fortune started trading with you?",
+    "Was Janna close enough to help after Taric fell?",
+    "Did your ultimate start before or after Miss Fortune engaged?"
+   ],
+   "encouragement": "Your trading was strong, which is a good base to build on."
+  }
+ },
+ {
+  "n": 5,
+  "note": {
+   "headline": "Your side won this fight 4 to 1, and you opened it with a double kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F9",
+      "F2"
+     ],
+     "text": "You killed 2 champions within 2.2 seconds of each other, Nautilus first and then Caitlyn."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 16 against Nautilus at level 12, with about 11,908 gold to his 8,831."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "Your Blade of The Ruined King and Phantom Dancer were worth more than Nautilus's tank items, about 8,025 gold against about 6,800."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Nautilus took 1,292 damage from you before dying, and Caitlyn took 217."
+    }
+   ],
+   "read": "Catching the frontline first can turn a skirmish quickly, and your level and item lead could be what let the engage work.",
+   "check": [
+    "Did you start the fight yourself or follow a teammate's engage?",
+    "How much health did you have when the double kill landed?"
+   ],
+   "encouragement": "That was a strong, clean fight."
+  }
+ },
+ {
+  "n": 6,
+  "note": {
+   "headline": "You were killed alone by Ambessa at minute 18.2, even though you were ahead in gold.",
+   "factors": [
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died at minute 18.2, no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F4"
+     ],
+     "text": "Ambessa was level 12 and you were level 10 at minute 18.2."
+    },
+    {
+     "refs": [
+      "F6",
+      "F7"
+     ],
+     "text": "You had about 8,499 gold to Ambessa's 6,068 and items worth about 5,300 to Ambessa's 5,200, so the economy was on your side."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds you dealt 663 damage to Ambessa and took 412 from Ambessa."
+    }
+   ],
+   "read": "A gold lead can be wasted when a marksman is caught alone by a fighter, so staying near a teammate or an escape could matter more than squeezing out extra damage.",
+   "check": [
+    "Where were you standing when Ambessa reached you?",
+    "Did you have an escape or a teammate's help available at that moment?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 7,
+  "note": {
+   "headline": "You lost an early duel to Pantheon at minute 1.4.",
+   "factors": [
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Pantheon dealt 675 damage to you and you dealt 461 to Pantheon."
+    },
+    {
+     "refs": [
+      "F4"
+     ],
+     "text": "You and Pantheon were level 1 at minute 1.4."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Estimated gold was about 562 for you and about 776 for Pantheon at that moment."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died, no teammate was within 2,500 map units of you."
+    }
+   ],
+   "read": "Pantheon is a strong early duelist, so at level 1 a lane fight without a lead can be risky, and staying close to your wave with an escape ready could keep you alive.",
+   "check": [
+    "Did you or Pantheon start the trade?",
+    "Did you have a spell or an escape available when Pantheon reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 8,
+  "note": {
+   "headline": "Your side lost this fight 2 kills to 0 while you were far away and took no part in it.",
+   "factors": [
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "You were 4,252 map units from the centre of this fight when it began and took no part in it."
+    },
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Kha'Zix killed Locke at minute 23.4 and Zyra killed Soraka at minute 23.5; Locke and Soraka were your teammates."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 3 champions near the fight averaged about 9,345 gold, while the enemy side's 5 averaged about 10,916."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "Your team took the Earth Dragon at minute 23.4, so the fight may have been the price of that objective."
+    }
+   ],
+   "read": "Master Yi is strongest when he joins a fight to clean up, so being far away could have left your team short of damage and champions, which is hard to recover from.",
+   "check": [
+    "Were you on a side objective or cut off from your team?",
+    "Could you have reached the fight before the first kill?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 9,
+  "note": {
+   "headline": "You were killed alone by Twitch at minute 21.2, even though you were ahead in level, gold and items.",
+   "factors": [
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Twitch dealt 1,942 damage to you and you dealt 0 to Twitch."
+    },
+    {
+     "refs": [
+      "F3",
+      "F9"
+     ],
+     "text": "When you died at minute 21.2, no teammate was within 2,500 map units of you, while 2 enemy champions were near."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F7"
+     ],
+     "text": "You were level 14 against Twitch at level 11, with about 10,795 gold to 8,085 and items worth about 9,750 to 7,550."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "The ultimate of Twitch dealt 1,347 damage to you before the kill at minute 21.2."
+    }
+   ],
+   "read": "Being ahead matters less when you are caught without your team, and since most of the damage came from Twitch's ultimate, grouping or watching the bushes could have changed how this ended.",
+   "check": [
+    "Did Twitch come out of stealth before he hit you?",
+    "Were you split from your team on purpose, for example to push a lane?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 10,
+  "note": {
+   "headline": "Your side lost this fight 4 kills to 1, even though it had more champions near the fight when it began.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Your side had 4 champions near the fight against 2 at the start, but Zac killed Wukong at minute 26.8 and the enemy kept winning the exchanges."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "Your death at minute 27.0 came 3 seconds after Jhin was killed."
+    },
+    {
+     "refs": [
+      "F4"
+     ],
+     "text": "When you died, no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F9",
+      "F10"
+     ],
+     "text": "Zac dealt 1,810 damage to you while you dealt 252 to Zac, and Zac's items were worth about 12,200 gold to your 8,450."
+    }
+   ],
+   "read": "Starting with more champions nearby only helps if they stay together, so when the first teammates fell, backing off or regrouping could have kept the numbers on your side.",
+   "check": [
+    "Did your team start the fight, or did the enemy engage first?",
+    "Where were you when Jhin was killed, and could you have reached him?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 11,
+  "note": {
+   "headline": "Your side lost this fight 4 kills to 1, and you were the last teammate to fall.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Lee Sin killed Aurora at minute 18.3 and Renekton killed Caitlyn at minute 18.7, so your side was losing teammates before you died."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 18.9 came 2 seconds after Nidalee was killed, with no teammate within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F5",
+      "F7",
+      "F9"
+     ],
+     "text": "You were level 9 against Tristana at level 12, with about 6,720 gold to Tristana's 10,671 and items worth about 5,550 to Tristana's 8,900."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "Tristana dealt 371 damage to you in the last seconds and you dealt 43 to Tristana."
+    }
+   ],
+   "read": "A support who is several levels behind usually cannot do much once the damage dealers have fallen, so the choices earlier in the fight, such as peeling for a carry, could have mattered more.",
+   "check": [
+    "Who were you protecting when Lee Sin started the fight?",
+    "Was there a safer place for you to be once Aurora fell?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 12,
+  "note": {
+   "headline": "Your side got the first kill but lost the fight 5 kills to 1, and all 5 champions on your side died.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Vex killed Syndra at minute 20.9 for the first kill, then Talon and Twitch took down Jhin, Leona and Vex within a few seconds."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "Your death at minute 21.6 came 33 seconds after Vex was killed."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "All 5 champions on your side died in this fight, within 46 seconds of each other."
+    },
+    {
+     "refs": [
+      "F7",
+      "F8"
+     ],
+     "text": "Your side's 5 champions averaged about 8,133 gold against about 10,425 for the enemy's 4, and your items were worth about 5,100 gold to Twitch's 8,025."
+    }
+   ],
+   "read": "Taking the first kill and then losing the follow-up often means the enemy had the stronger engage or better positioning, and fighting while behind in gold could make every trade harder.",
+   "check": [
+    "Who started the fight after Vex got the first kill?",
+    "Did you walk into Twitch, or was Twitch already there when you arrived?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 13,
+  "note": {
+   "headline": "Your side lost this fight 2 kills to 1 even though it had more champions near it, with Gangplank far ahead in level, gold and items.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Gangplank killed Corki and Graves, and Graves killed Thresh, all around minute 19.2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Gangplank was level 15 to your 11, with about 12,538 gold to your 6,668 and items worth about 11,300 to your 6,100."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "At the first kill your side had 4 champions near the fight against 2."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 9 wards to your team's 5."
+    }
+   ],
+   "read": "When an enemy carry is far ahead in gold and levels, he can win several exchanges in a row, so focusing him first or staying out of his range could have helped.",
+   "check": [
+    "Were you in range to help when Gangplank reached Corki?",
+    "Was the Earth Dragon the reason your team stayed near this spot?"
+   ],
+   "encouragement": ""
+  }
+ }
 ]

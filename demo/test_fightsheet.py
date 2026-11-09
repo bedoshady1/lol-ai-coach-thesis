@@ -86,4 +86,22 @@ def test_one_second_is_singular():
     assert "came 1 second after Kayn (your teammate) was killed" in T["death_gap"]["text"]
 
 
+ULT = [fx.kill(580, 6, 2), fx.kill(600, 6, 1, assists=[7], received=[(6, 400, 3), (6, 90, 0), (7, 60, 3)], dealt=[(6, 120, 3)])]
+
+
+def test_ultimate_fact_lists_big_ultimates_only_and_is_last():
+    s = sheet_for(events=ULT)
+    last = s["items"][-1]
+    assert last["theme"] == "ultimate" and last["kind"] == "ctx"
+    assert "the ultimate of Vex dealt 400 damage to you before the kill at minute 10.0" in last["text"]
+    assert "your own ultimate dealt 120 damage to Vex" in last["text"]
+    assert "60 damage" not in last["text"] and "ultimate of Caitlyn" not in last["text"]
+    assert "not in the data" in last["text"] and {400.0, 120.0} <= set(last["numbers"])
+    assert "Vex" in last["names"]
+
+
+def test_no_ultimate_fact_without_ultimate_damage():
+    assert all(i["theme"] != "ultimate" for i in sheet_for(events=LOST, total_gold=LOST_GOLD)["items"])
+
+
 testkit.run(globals())

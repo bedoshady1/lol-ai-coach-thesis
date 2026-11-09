@@ -1,120 +1,475 @@
 [
- {"n": 14, "note": {
-  "headline": "Your side won this fight 5 kills to 2 and wiped out all 5 enemy champions, with you taking part and not dying.",
-  "factors": [
-   {"refs": ["F8", "F2"], "text": "All 5 enemy champions died within 41 seconds, from Sett killing Seraphine at minute 20.1 to Sett killing Zed at minute 20.8."},
-   {"refs": ["F1"], "text": "You took part in the fight with 3 assists and no deaths."},
-   {"refs": ["F3", "F5", "F7"], "text": "Zed was level 13 to your 10, with about 9,667 gold to your 6,868 and items worth about 8,800 to your 5,800, yet your team won the fight anyway."},
-   {"refs": ["F11"], "text": "In the 180 seconds before the first kill the enemy placed 10 wards to your team's 7."}],
-  "read": "A team that wins against better individual stats usually does it by fighting together and focusing the same targets, which could be what your 3 assists reflect.",
-  "check": ["Who started the fight, and did you follow the engage or begin it?", "Were you playing for Sett and Viktor, or hunting Zed?"],
-  "encouragement": "Wiping out the whole enemy team is a great result for your side."}},
- {"n": 15, "note": {
-  "headline": "Your side won this fight 3 kills to 0 while outnumbered, and you added a kill and 2 assists without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Sylas killed Alistar at minute 26.6, then Sett killed Singed and you killed Qiyana at minute 27.2."},
-   {"refs": ["F9", "F10"], "text": "At the first kill your side had 4 champions near the fight against 5, and still took all the kills."},
-   {"refs": ["F3", "F5", "F7"], "text": "Qiyana was level 16 to your 13 and had about 16,128 gold to your 9,308, with items worth about 14,350 to your 8,400, so killing Qiyana was a big swing."},
-   {"refs": ["F13"], "text": "In the 180 seconds before the first kill your team placed 12 wards to the enemy's 3."}],
-  "read": "Picking off a rich, high level carry like Qiyana tends to swing a fight, and the ward lead could have given your side the information to take it on good terms.",
-  "check": ["Did you or Sylas make the first move on Alistar?", "Was your ward lead what showed you where Qiyana was?"],
-  "encouragement": "Winning while outnumbered and staying alive is excellent work from the support seat."}},
- {"n": 16, "note": {
-  "headline": "You won this early fight by killing Lux at minute 4.2 without dying.",
-  "factors": [
-   {"refs": ["F3"], "text": "You were level 5 and Lux was level 4 at minute 4.2."},
-   {"refs": ["F5", "F6"], "text": "Your items were worth about 1,325 gold against about 800 for Lux, and your total gold was about 1,618 to about 1,402."},
-   {"refs": ["F7"], "text": "You dealt 949 damage to Lux in Lux's last seconds."},
-   {"refs": ["F10"], "text": "In the 180 seconds before the first kill the enemy placed 3 wards to your team's 0."}],
-  "read": "Winning an early mid lane kill with a level lead could have given you control of the wave and an earlier recall for items, which is where small leads grow.",
-  "check": ["Did you hit your first spell before Lux used hers?", "Was your jungler nearby, or did you win the fight alone?"],
-  "encouragement": "A clean early kill is a great way to start building a lead."}},
- {"n": 17, "note": {
-  "headline": "This fight ended even on kills, 2 to 2, after your team opened it with the first kill.",
-  "factors": [
-   {"refs": ["F2"], "text": "Varus killed Viego at minute 18.3; at minute 18.4 Locke killed Varus, Yunara killed Cho'Gath and Jinx killed Cassiopeia."},
-   {"refs": ["F8", "F9"], "text": "At the first kill your side had 3 champions near the fight against 0, so the opening kill came from a clear numbers edge."},
-   {"refs": ["F6"], "text": "Your side's 5 champions averaged about 7,146 gold against about 8,391 for the enemy's 5."},
-   {"refs": ["F7"], "text": "Your items were worth about 5,200 gold to Cassiopeia's 6,650."}],
-  "read": "Opening with the first kill and a numbers edge but ending even often means the enemy answered quickly with burst, so tracking which enemy carries can still answer could have helped hold the lead.",
-  "check": ["How much health did Varus have when Locke killed him?", "Were you in range to help Varus and Cho'Gath when they went down?"],
-  "encouragement": ""}},
- {"n": 18, "note": {
-  "headline": "Your side lost this fight 3 kills to 1 even though it had 4 champions near it against 1 at the start.",
-  "factors": [
-   {"refs": ["F2"], "text": "Yone killed Vel'Koz and Ekko killed Twitch at minute 19.8, then Shaco killed Yone and Lulu killed Shaco at minute 20.2."},
-   {"refs": ["F8", "F9"], "text": "The enemy got the first kill at minute 19.8 although your side had 4 champions near the fight against 1."},
-   {"refs": ["F3", "F5", "F7"], "text": "Yone was level 15 to your 13, with about 11,004 gold to your 8,320 and items worth about 9,775 to your 7,650."}],
-  "read": "When your side is near the fight but the enemy lands the opening kills, it could mean the engage caught you off guard or that crowd control was missed, which only the clip can confirm.",
-  "check": ["Did Yone and Ekko engage from outside your vision?", "Was your long range spell available when Vel'Koz was caught?"],
-  "encouragement": ""}},
- {"n": 19, "note": {
-  "headline": "You won this early fight by killing Kassadin at minute 7.4 without dying.",
-  "factors": [
-   {"refs": ["F3", "F5"], "text": "You were level 8 against Kassadin at level 7, with about 3,461 gold to his 2,188."},
-   {"refs": ["F6"], "text": "Your items were worth about 2,350 gold to about 1,700 for Kassadin."},
-   {"refs": ["F8", "F9"], "text": "At the first kill the data shows 0 champions of your side near the fight and 2 enemy champions, so you won while outnumbered."},
-   {"refs": ["F12"], "text": "In the 180 seconds before the first kill your team placed 10 wards to the enemy's 3."}],
-  "read": "Winning while outnumbered often means you caught one champion out of position with a level and gold lead, and your ward lead could have helped you see him coming.",
-  "check": ["Was Talon near when you killed Kassadin, or did he arrive later?", "How much health did you have when you went in?"],
-  "encouragement": "Winning an early skirmish while outnumbered and staying alive is a good play."}},
- {"n": 20, "note": {
-  "headline": "You were killed by Caitlyn at minute 4.2 and your side lost this early fight.",
-  "factors": [
-   {"refs": ["F8"], "text": "In the last seconds Caitlyn dealt 172 damage to you and you dealt 0 to Caitlyn."},
-   {"refs": ["F3"], "text": "When you died at minute 4.2, no teammate was within 2,500 map units of you."},
-   {"refs": ["F9", "F5"], "text": "At the first kill your side had 1 champion near the fight against 2, with Blitzcrank on the enemy side."},
-   {"refs": ["F6", "F7"], "text": "You had about 1,136 gold to Caitlyn's 1,548 and items worth about 0 to Caitlyn's 400."}],
-  "read": "A support caught alone against a marksman and a hook champion has little to fight with at level 4, so staying close to your carry could have kept you alive.",
-  "check": ["Were you roaming or warding when Caitlyn caught you?", "Where was your carry when you died?"],
-  "encouragement": ""}},
- {"n": 21, "note": {
-  "headline": "Your side lost this fight 4 kills to 0, and you were the second teammate to fall.",
-  "factors": [
-   {"refs": ["F3"], "text": "Your death at minute 29.0 came 19 seconds after Caitlyn was killed."},
-   {"refs": ["F9"], "text": "In the last seconds Locke dealt 1,965 damage to you and you dealt 0 to Locke."},
-   {"refs": ["F4", "F6", "F8"], "text": "Locke was level 15 to your 13, with about 13,335 gold to your 9,120 and items worth about 11,150 to your 8,150."},
-   {"refs": ["F12"], "text": "The enemy team took the Fire Dragon at minute 29.2, right after the fight."}],
-  "read": "A mage like Lux is easy to burst once an enemy carry reaches you, so staying behind a front line or next to a teammate who can peel could have kept you alive longer.",
-  "check": ["Did you see Locke coming before he reached you?", "Was your team contesting the dragon when Seraphine killed Caitlyn?"],
-  "encouragement": ""}},
- {"n": 22, "note": {
-  "headline": "This fight ended even on kills, 1 to 1, but you were the one who died, to Urgot at minute 33.4.",
-  "factors": [
-   {"refs": ["F2"], "text": "Urgot killed you at minute 33.4 and Yunara killed Pantheon at minute 33.5."},
-   {"refs": ["F8"], "text": "In the last seconds Urgot dealt 1,808 damage to you while you dealt 394 to Urgot."},
-   {"refs": ["F3", "F5", "F7"], "text": "Urgot was level 18 to your 15, with about 14,883 gold to your 12,524 and items worth about 14,450 to your 11,733."},
-   {"refs": ["F9"], "text": "At the first kill your side had 2 champions near the fight against 3."}],
-  "read": "Trading your life for an enemy champion can be acceptable late in the game, but being several levels behind Urgot could have made your fight with him hard to win.",
-  "check": ["Did you engage Urgot yourself or did he find you?", "Were Yunara and Pantheon already fighting when you died?"],
-  "encouragement": ""}},
- {"n": 23, "note": {
-  "headline": "Your side won this fight 2 kills to 0 and you contributed an assist without dying.",
-  "factors": [
-   {"refs": ["F2"], "text": "Tahm Kench killed Lee Sin and then Vayne at minute 18.6."},
-   {"refs": ["F3", "F5", "F7"], "text": "Vayne was level 13 to your 10, with about 7,408 gold to your 6,018 and items worth about 6,900 to your 4,650, so the enemy had the stronger matchup on paper."},
-   {"refs": ["F8", "F9"], "text": "At the first kill your side had 0 champions near the fight against 1, yet your team still took the kills."}],
-  "read": "A tanky engage champion catching the enemy carry out of position can swing a fight quickly, and following up from range, as a marksman support can, could have helped.",
-  "check": ["Did Tahm Kench start the fight, and were you in range to follow up?", "How much health did Vayne have when Tahm Kench reached her?"],
-  "encouragement": "Staying alive and helping your tank win while behind is solid support play."}},
- {"n": 24, "note": {
-  "headline": "Your side won this fight 2 kills to 0, and you took both kills yourself without dying.",
-  "factors": [
-   {"refs": ["F9", "F2"], "text": "You killed 2 champions within 6.9 seconds of each other, Sylas first and then Yuumi."},
-   {"refs": ["F3", "F5"], "text": "You were level 10 against Sylas at level 9, with about 6,184 gold to his 4,947."},
-   {"refs": ["F6", "F7"], "text": "Your side's 3 champions averaged about 5,526 gold to the enemy's 2 at about 4,528, and your items were worth about 6,200 gold to 4,500 for Sylas."},
-   {"refs": ["F8"], "text": "Sylas took 992 damage from you and Yuumi took 1,021 before dying."}],
-  "read": "Quick kills on a mage and an enchanter usually leave the rest of the enemy team with nothing to play around, so following the double kill with an objective or a push could turn it into a bigger lead.",
-  "check": ["Did you start the fight yourself or follow Elise's engage?", "How much health did you have after the double kill?"],
-  "encouragement": "A fast, clean pair of kills without dying is a great result."}},
- {"n": 25, "note": {
-  "headline": "Your side won this fight 3 kills to 0, all 3 of them yours, and you did not die.",
-  "factors": [
-   {"refs": ["F9", "F2"], "text": "You killed Sylas and Caitlyn within 0.4 seconds of each other at minute 19.2 and Jayce at minute 19.8."},
-   {"refs": ["F3", "F5"], "text": "You were level 11 against Sylas at level 8, with about 9,365 gold to his 5,709."},
-   {"refs": ["F8"], "text": "Sylas took 1,669 damage, Caitlyn 1,275 and Jayce 854 from you before dying."},
-   {"refs": ["F12"], "text": "In the 180 seconds before the first kill the enemy placed 9 wards to your team's 3."}],
-  "read": "Kills that close together usually come from one area ability landing on several weakened champions, which could be what happened here.",
-  "check": ["Which ability landed the double kill?", "Were the enemies already low before you jumped in?"],
-  "encouragement": "Taking every kill in the fight without dying is excellent work."}}
+ {
+  "n": 14,
+  "note": {
+   "headline": "Your side won this fight 5 kills to 2 and wiped out all 5 enemy champions, with you taking part and not dying.",
+   "factors": [
+    {
+     "refs": [
+      "F8",
+      "F2"
+     ],
+     "text": "All 5 enemy champions died within 41 seconds, from Sett killing Seraphine at minute 20.1 to Sett killing Zed at minute 20.8."
+    },
+    {
+     "refs": [
+      "F1"
+     ],
+     "text": "You took part in the fight with 3 assists and no deaths."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Zed was level 13 to your 10, with about 9,667 gold to your 6,868 and items worth about 8,800 to your 5,800, yet your team won the fight anyway."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 10 wards to your team's 7."
+    }
+   ],
+   "read": "A team that wins against better individual stats usually does it by fighting together and focusing the same targets, which could be what your 3 assists reflect.",
+   "check": [
+    "Who started the fight, and did you follow the engage or begin it?",
+    "Were you playing for Sett and Viktor, or hunting Zed?"
+   ],
+   "encouragement": "Wiping out the whole enemy team is a great result for your side."
+  }
+ },
+ {
+  "n": 15,
+  "note": {
+   "headline": "Your side won this fight 3 kills to 0 while outnumbered, and you added a kill and 2 assists without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Sylas killed Alistar at minute 26.6, then Sett killed Singed and you killed Qiyana at minute 27.2."
+    },
+    {
+     "refs": [
+      "F9",
+      "F10"
+     ],
+     "text": "At the first kill your side had 4 champions near the fight against 5, and still took all the kills."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Qiyana was level 16 to your 13 and had about 16,128 gold to your 9,308, with items worth about 14,350 to your 8,400, so killing Qiyana was a big swing."
+    },
+    {
+     "refs": [
+      "F13"
+     ],
+     "text": "In the 180 seconds before the first kill your team placed 12 wards to the enemy's 3."
+    }
+   ],
+   "read": "Picking off a rich, high level carry like Qiyana tends to swing a fight, and the ward lead could have given your side the information to take it on good terms.",
+   "check": [
+    "Did you or Sylas make the first move on Alistar?",
+    "Was your ward lead what showed you where Qiyana was?"
+   ],
+   "encouragement": "Winning while outnumbered and staying alive is excellent work from the support seat."
+  }
+ },
+ {
+  "n": 16,
+  "note": {
+   "headline": "You won this early fight by killing Lux at minute 4.2 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "You were level 5 and Lux was level 4 at minute 4.2."
+    },
+    {
+     "refs": [
+      "F5",
+      "F6"
+     ],
+     "text": "Your items were worth about 1,325 gold against about 800 for Lux, and your total gold was about 1,618 to about 1,402."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "You dealt 949 damage to Lux in Lux's last seconds."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 3 wards to your team's 0."
+    }
+   ],
+   "read": "Winning an early mid lane kill with a level lead could have given you control of the wave and an earlier recall for items, which is where small leads grow.",
+   "check": [
+    "Did you hit your first spell before Lux used hers?",
+    "Was your jungler nearby, or did you win the fight alone?"
+   ],
+   "encouragement": "A clean early kill is a great way to start building a lead."
+  }
+ },
+ {
+  "n": 17,
+  "note": {
+   "headline": "This fight ended even on kills, 2 to 2, after your team opened it with the first kill.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Varus killed Viego at minute 18.3; at minute 18.4 Locke killed Varus, Yunara killed Cho'Gath and Jinx killed Cassiopeia."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "At the first kill your side had 3 champions near the fight against 0, so the opening kill came from a clear numbers edge."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 5 champions averaged about 7,146 gold against about 8,391 for the enemy's 5."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "Your items were worth about 5,200 gold to Cassiopeia's 6,650."
+    }
+   ],
+   "read": "Opening with the first kill and a numbers edge but ending even often means the enemy answered quickly with burst, so tracking which enemy carries can still answer could have helped hold the lead.",
+   "check": [
+    "How much health did Varus have when Locke killed him?",
+    "Were you in range to help Varus and Cho'Gath when they went down?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 18,
+  "note": {
+   "headline": "Your side lost this fight 3 kills to 1 even though it had 4 champions near it against 1 at the start.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Yone killed Vel'Koz and Ekko killed Twitch at minute 19.8, then Shaco killed Yone and Lulu killed Shaco at minute 20.2."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "The enemy got the first kill at minute 19.8 although your side had 4 champions near the fight against 1."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Yone was level 15 to your 13, with about 11,004 gold to your 8,320 and items worth about 9,775 to your 7,650."
+    }
+   ],
+   "read": "When your side is near the fight but the enemy lands the opening kills, it could mean the engage caught you off guard or that crowd control was missed, which only the clip can confirm.",
+   "check": [
+    "Did Yone and Ekko engage from outside your vision?",
+    "Was your long range spell available when Vel'Koz was caught?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 19,
+  "note": {
+   "headline": "You won this early fight by killing Kassadin at minute 7.4 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 8 against Kassadin at level 7, with about 3,461 gold to his 2,188."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your items were worth about 2,350 gold to about 1,700 for Kassadin."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "At the first kill the data shows 0 champions of your side near the fight and 2 enemy champions, so you won while outnumbered."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill your team placed 10 wards to the enemy's 3."
+    }
+   ],
+   "read": "Winning while outnumbered often means you caught one champion out of position with a level and gold lead, and your ward lead could have helped you see him coming.",
+   "check": [
+    "Was Talon near when you killed Kassadin, or did he arrive later?",
+    "How much health did you have when you went in?"
+   ],
+   "encouragement": "Winning an early skirmish while outnumbered and staying alive is a good play."
+  }
+ },
+ {
+  "n": 20,
+  "note": {
+   "headline": "You were killed by Caitlyn at minute 4.2 and your side lost this early fight.",
+   "factors": [
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Caitlyn dealt 172 damage to you and you dealt 0 to Caitlyn."
+    },
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "When you died at minute 4.2, no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F9",
+      "F5"
+     ],
+     "text": "At the first kill your side had 1 champion near the fight against 2, with Blitzcrank on the enemy side."
+    },
+    {
+     "refs": [
+      "F6",
+      "F7"
+     ],
+     "text": "You had about 1,136 gold to Caitlyn's 1,548 and items worth about 0 to Caitlyn's 400."
+    }
+   ],
+   "read": "A support caught alone against a marksman and a hook champion has little to fight with at level 4, so staying close to your carry could have kept you alive.",
+   "check": [
+    "Were you roaming or warding when Caitlyn caught you?",
+    "Where was your carry when you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 21,
+  "note": {
+   "headline": "Your side lost this fight 4 kills to 0, and you were the second teammate to fall.",
+   "factors": [
+    {
+     "refs": [
+      "F3"
+     ],
+     "text": "Your death at minute 29.0 came 19 seconds after Caitlyn was killed."
+    },
+    {
+     "refs": [
+      "F9",
+      "F13"
+     ],
+     "text": "In the last seconds Locke dealt 1,965 damage to you and you dealt 0 to Locke, and the ultimate of Locke dealt 610 damage to you before the kill at minute 29.0."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "text": "Locke was level 15 to your 13, with about 13,335 gold to your 9,120 and items worth about 11,150 to your 8,150."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "The enemy team took the Fire Dragon at minute 29.2, right after the fight."
+    }
+   ],
+   "read": "A mage like Lux is easy to burst once an enemy carry reaches you, so staying behind a front line or next to a teammate who can peel could have kept you alive longer.",
+   "check": [
+    "Did you see Locke coming before he reached you?",
+    "Was your team contesting the dragon when Seraphine killed Caitlyn?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 22,
+  "note": {
+   "headline": "This fight ended even on kills, 1 to 1, but you were the one who died, to Urgot at minute 33.4.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Urgot killed you at minute 33.4 and Yunara killed Pantheon at minute 33.5."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Urgot dealt 1,808 damage to you while you dealt 394 to Urgot."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Urgot was level 18 to your 15, with about 14,883 gold to your 12,524 and items worth about 14,450 to your 11,733."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "At the first kill your side had 2 champions near the fight against 3."
+    }
+   ],
+   "read": "Trading your life for an enemy champion can be acceptable late in the game, but being several levels behind Urgot could have made your fight with him hard to win.",
+   "check": [
+    "Did you engage Urgot yourself or did he find you?",
+    "Were Yunara and Pantheon already fighting when you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 23,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 0 and you contributed an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Tahm Kench killed Lee Sin and then Vayne at minute 18.6."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Vayne was level 13 to your 10, with about 7,408 gold to your 6,018 and items worth about 6,900 to your 4,650, so the enemy had the stronger matchup on paper."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "At the first kill your side had 0 champions near the fight against 1, yet your team still took the kills."
+    }
+   ],
+   "read": "A tanky engage champion catching the enemy carry out of position can swing a fight quickly, and following up from range, as a marksman support can, could have helped.",
+   "check": [
+    "Did Tahm Kench start the fight, and were you in range to follow up?",
+    "How much health did Vayne have when Tahm Kench reached her?"
+   ],
+   "encouragement": "Staying alive and helping your tank win while behind is solid support play."
+  }
+ },
+ {
+  "n": 24,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 0, and you took both kills yourself without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F9",
+      "F2"
+     ],
+     "text": "You killed 2 champions within 6.9 seconds of each other, Sylas first and then Yuumi."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 10 against Sylas at level 9, with about 6,184 gold to his 4,947."
+    },
+    {
+     "refs": [
+      "F6",
+      "F7"
+     ],
+     "text": "Your side's 3 champions averaged about 5,526 gold to the enemy's 2 at about 4,528, and your items were worth about 6,200 gold to 4,500 for Sylas."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Sylas took 992 damage from you and Yuumi took 1,021 before dying."
+    }
+   ],
+   "read": "Quick kills on a mage and an enchanter usually leave the rest of the enemy team with nothing to play around, so following the double kill with an objective or a push could turn it into a bigger lead.",
+   "check": [
+    "Did you start the fight yourself or follow Elise's engage?",
+    "How much health did you have after the double kill?"
+   ],
+   "encouragement": "A fast, clean pair of kills without dying is a great result."
+  }
+ },
+ {
+  "n": 25,
+  "note": {
+   "headline": "Your side won this fight 3 kills to 0, all 3 of them yours, and you did not die.",
+   "factors": [
+    {
+     "refs": [
+      "F9",
+      "F2"
+     ],
+     "text": "You killed Sylas and Caitlyn within 0.4 seconds of each other at minute 19.2 and Jayce at minute 19.8."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "You were level 11 against Sylas at level 8, with about 9,365 gold to his 5,709."
+    },
+    {
+     "refs": [
+      "F8",
+      "F13"
+     ],
+     "text": "Sylas took 1,669 damage, Caitlyn 1,275 and Jayce 854 from you before dying, and your ultimate dealt 560 of Sylas's and 585 of Caitlyn's."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "In the 180 seconds before the first kill the enemy placed 9 wards to your team's 3."
+    }
+   ],
+   "read": "Kills this close together could come from your ultimate landing on several weakened champions, which the damage on Caitlyn and Sylas could mean here.",
+   "check": [
+    "Did the ultimate land before or after the enemies were weakened?",
+    "Were the enemies already low before you jumped in?"
+   ],
+   "encouragement": "Taking every kill in the fight without dying is excellent work."
+  }
+ }
 ]
