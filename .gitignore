@@ -13,3 +13,5 @@ demo/facts.json
 # Vision proof (EXECUTION_VLM_PLAN.md): clips, frames, raw files, hosted-model key
 vision_data/
 .gemini_key
+
+unsloth_compiled_cache/
