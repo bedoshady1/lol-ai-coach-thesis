@@ -1,0 +1,45 @@
+{
+ "version": "v2",
+ "written_by": "Claude (owner decision 2026-11-09)",
+ "n_notes": 25,
+ "n_rejected": 0,
+ "outcomes": {
+  "won": 10,
+  "lost": 12,
+  "even": 3
+ },
+ "roles": {
+  "support": 6,
+  "jungle": 2,
+  "bottom": 5,
+  "middle": 7,
+  "top": 5
+ },
+ "keys": [
+  "00496bbae775cc07",
+  "00b45180fe0f8d0a",
+  "0221586bab498b3d",
+  "0230d3cb8e84d7bf",
+  "032faa07c292673f",
+  "0482f34d3a43350e",
+  "05550b95f6a8f9d8",
+  "06847a9a067059e5",
+  "06fb89e4c049fa18",
+  "0841a370ef573817",
+  "08d4a9b206eefa22",
+  "08dab2d5611d2440",
+  "0a4589aa954aa300",
+  "0bcfec96fe54736e",
+  "0df41b03705dbf5f",
+  "0f3f9e9b0a9479bd",
+  "1312529685cfe808",
+  "13d04855f735dd63",
+  "14406c3cc557faf3",
+  "1487b7fc6850f84d",
+  "15266ed82d6f5d2d",
+  "15d31c36fdf1c03f",
+  "161e026b1c44b6c6",
+  "16274bb0ce305968",
+  "16aff5239b224ec1"
+ ]
+}

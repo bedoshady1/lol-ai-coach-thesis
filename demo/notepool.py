@@ -70,8 +70,9 @@ def load_pool():
 
 def build(n_matches, n, seed=1):
     import coach, fights, fightdata, fightfacts2, fightsheet, items as itemlib
-    manifest = json.loads(trainkit.MANIFEST.read_text(encoding="utf-8"))
-    mids = sorted(manifest["train_matches"], key=lambda m: trainkit.order_key(m, SALT))[:n_matches]
+    # the committed manifest holds only opaque ids; the real match ids of the training side of the v1 freeze are in the private frozen file
+    train = {r["match"] for r in trainkit.read_jsonl(trainkit.PRIVATE / "frozen_train.jsonl")}
+    mids = sorted(train, key=lambda m: trainkit.order_key(m, SALT))[:n_matches]
     db = sqlite3.connect(f"file:{fightdata.DS / 'state.db'}?mode=ro", uri=True)
     grp = dict(db.execute("select match_id, grp from matches"))
     db.close()
