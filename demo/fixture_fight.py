@@ -9,6 +9,14 @@ CHAMPS = ["Lux", "Kayn", "Ezreal", "Morgana", "Gangplank", "Vex", "Caitlyn", "Ra
 FAR_US, FAR_THEM, FIGHT = (1000, 1000), (14000, 14000), (8000, 8000)
 DEFAULT_POS = {1: FIGHT, 2: (8200, 8000), 3: FAR_US, 4: FAR_US, 5: FAR_US, 6: (8100, 8100), 7: (8100, 7900), 8: (7900, 8100), 9: FAR_THEM, 10: FAR_THEM}
 
+# a tiny item database in the shape of items.load_items(): {id: {name, total, into, tags, grievous}}
+ITEMS = {
+    1001: {"name": "Boots", "total": 300, "into": [3006], "tags": ["Boots"], "grievous": False},
+    3006: {"name": "Berserker's Greaves", "total": 1100, "into": [], "tags": ["Boots"], "grievous": False},
+    3031: {"name": "Infinity Edge", "total": 3400, "into": [], "tags": [], "grievous": False},
+    2003: {"name": "Health Potion", "total": 50, "into": [], "tags": ["Consumable"], "grievous": False},
+}
+
 
 def make_world(positions=None, levels=None, total_gold=None, current_gold=None, events=(), minutes=30, duration=1800):
     pos = {**DEFAULT_POS, **(positions or {})}
@@ -29,9 +37,15 @@ def make_world(positions=None, levels=None, total_gold=None, current_gold=None, 
     return match, {"info": {"frames": frames}}
 
 
-def kill(t_s, killer, victim, assists=(), pos=FIGHT):
-    return {"type": "CHAMPION_KILL", "timestamp": int(t_s * 1000), "killerId": killer, "victimId": victim,
-            "assistingParticipantIds": list(assists), "position": {"x": pos[0], "y": pos[1]}}
+def kill(t_s, killer, victim, assists=(), pos=FIGHT, received=None, dealt=None):
+    """received: [(participantId, damage)] the victim took; dealt: [(participantId, damage)] the victim dealt (physical damage only)."""
+    e = {"type": "CHAMPION_KILL", "timestamp": int(t_s * 1000), "killerId": killer, "victimId": victim,
+         "assistingParticipantIds": list(assists), "position": {"x": pos[0], "y": pos[1]}}
+    if received is not None:
+        e["victimDamageReceived"] = [{"participantId": q, "physicalDamage": d, "magicDamage": 0, "trueDamage": 0} for q, d in received]
+    if dealt is not None:
+        e["victimDamageDealt"] = [{"participantId": q, "physicalDamage": d, "magicDamage": 0, "trueDamage": 0} for q, d in dealt]
+    return e
 
 
 def ward(t_s, creator, ward_type="SIGHT_WARD"):
@@ -41,6 +55,20 @@ def ward(t_s, creator, ward_type="SIGHT_WARD"):
 def elite(t_s, killer, team, pos=FIGHT, kind="DRAGON", sub="FIRE_DRAGON"):
     return {"type": "ELITE_MONSTER_KILL", "timestamp": int(t_s * 1000), "killerId": killer, "killerTeamId": team,
             "assistingParticipantIds": [], "monsterType": kind, "monsterSubType": sub, "position": {"x": pos[0], "y": pos[1]}}
+
+
+def levelup(t_s, pid, level):
+    return {"type": "LEVEL_UP", "timestamp": int(t_s * 1000), "participantId": pid, "level": level}
+
+
+def item(t_s, pid, item_id, kind="ITEM_PURCHASED"):
+    """kind: ITEM_PURCHASED, ITEM_SOLD, ITEM_DESTROYED or ITEM_UNDO (an undo carries the undone item as beforeId, like the real timeline)."""
+    e = {"type": kind, "timestamp": int(t_s * 1000), "participantId": pid}
+    if kind == "ITEM_UNDO":
+        e["beforeId"], e["afterId"] = item_id, 0
+    else:
+        e["itemId"] = item_id
+    return e
 
 
 # the standard lost fight: the enemy kills the player first (t=600), then an ally (t=602); the team gets one kill back (t=604)
