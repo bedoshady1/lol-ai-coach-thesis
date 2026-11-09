@@ -921,7 +921,7 @@ import fightnote as v1
 from fightsheet import sheet_text
 
 MAX_WORDS = {"headline": 30, "factor": 60, "read": 45, "check": 25, "encouragement": 25}
-WON_BAD = [r"\byou lost\b", r"\blost (?:this|the|that) fight\b", r"\b(?:enemy|their) (?:success|victory|win)\b", r"\bcontributed to (?:their|the enemy)"]
+WON_BAD = [r"\byou lost\b", r"\blost (?:this|the|that) fight\b", r"\b(?:enemy|their)(?: team| side)?(?:'s)? (?:success|victory|win)\b", r"\bcontributed to (?:their|the enemy)"]
 LOST_BAD = [r"\byou won\b", r"\bwon (?:this|the|that) fight\b", r"\byour (?:team'?s? |side'?s? )?(?:success|victory)\b"]
 
 SCHEMA = {
@@ -1080,7 +1080,7 @@ def generate_note2(sheet, vocab, model, retries=2, seed=7, temperature=0.2, chat
 - [ ] **Step 4: Run the tests to verify they pass**
 
 Run: `python demo/test_fightnote2.py`
-Expected: all tests pass (16).
+Expected: all tests pass (15).
 
 - [ ] **Step 5: Run the whole fight family together**
 
