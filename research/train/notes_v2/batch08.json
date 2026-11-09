@@ -1,0 +1,196 @@
+[
+ {"n": 111, "note": {
+  "headline": "Your side won this fight 3 kills to 1 and took the Earth Dragon at minute 30.2, but Annie killed you at minute 29.8.",
+  "factors": [
+   {"refs": ["F2"], "text": "Xerath killed Ahri at minute 29.5 and Viego killed Tristana at minute 29.8, while Annie killed you at minute 29.8 before Mordekaiser killed Annie at minute 30.2."},
+   {"refs": ["F8"], "text": "In the last seconds Annie dealt 2,495 damage to you and you dealt 171 to Annie."},
+   {"refs": ["F3", "F5", "F7"], "text": "Annie was level 17 to your 15, with about 14,458 gold to about 14,298 and items worth about 13,850 to 13,550."},
+   {"refs": ["F11"], "text": "Your team took the Earth Dragon at minute 30.2."}],
+  "read": "A marksman who deals 171 damage while taking 2,495 usually spent the fight being burst before attacking, so staying behind Mordekaiser and Viego could have given you time to use your range.",
+  "check": ["Did Annie reach you before you could attack?", "Were Mordekaiser and Viego in front of you when she started?"],
+  "encouragement": ""}},
+ {"n": 112, "note": {
+  "headline": "You were killed alone by Viego at minute 19.3 even though your items were worth far more than his.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Viego dealt 1,786 damage to you and you dealt 261 to Viego."},
+   {"refs": ["F3"], "text": "When you died at minute 19.3, no teammate was within 2,500 map units of you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Viego was level 12 to your 10, with about 8,780 gold to your 7,203, while your items were worth about 6,400 to about 1,300."}],
+  "read": "A marksman with a large item lead can still be burst when caught alone, and Viego's level lead could have been enough to close the gap, so staying near a teammate could have kept you alive.",
+  "check": ["Did Viego come from a bush or from your vision?", "Was your support close when he reached you?"],
+  "encouragement": ""}},
+ {"n": 113, "note": {
+  "headline": "This fight ended even on kills, 1 to 1: Kai'Sa killed Shen first and you killed Bard at minute 29.3 without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kai'Sa killed Shen at minute 29.1 and you killed Bard at minute 29.3."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 15 to Bard's 14, with about 12,701 gold to about 9,607 and items worth about 10,950 to 7,400."},
+   {"refs": ["F6"], "text": "Your side's 5 champions averaged about 11,964 gold against about 13,362 for the enemy's 3."},
+   {"refs": ["F8"], "text": "Bard took only 303 damage from you before dying."}],
+  "read": "Killing a support while the enemy carry Kai'Sa has already killed a teammate could mean the carry was left free to keep fighting, so aiming your burst at Kai'Sa, who is far ahead in level, might have changed the trade.",
+  "check": ["Why did you choose Bard as your target instead of Kai'Sa?", "Were you in range of Kai'Sa when Shen was killed?"],
+  "encouragement": ""}},
+ {"n": 114, "note": {
+  "headline": "Your side won this fight 2 kills to 0, with you assisting and not dying, even though the enemy took the Water Dragon at minute 29.0.",
+  "factors": [
+   {"refs": ["F2"], "text": "Jhin killed Darius at minute 29.0 and Fizz killed Rell at minute 29.2."},
+   {"refs": ["F5", "F7"], "text": "Darius had about 15,292 gold to your 13,433 and items worth about 14,000 to your 11,300, but your side still won the fight."},
+   {"refs": ["F8", "F11"], "text": "At the first kill your side had 4 champions near the fight against 2, and in the 180 seconds before it your team placed 13 wards to the enemy's 2."},
+   {"refs": ["F12"], "text": "The enemy team took the Water Dragon at minute 29.0 while the fight went on."}],
+  "read": "Winning kills while the enemy takes the dragon could mean the enemy split their attention, and the 13 to 2 ward lead could have helped your team see that and choose the fight instead of the objective.",
+  "check": ["Was your team fighting at the dragon or away from it when Jhin killed Darius?", "Did your team need to choose between the kills and the dragon?"],
+  "encouragement": "Winning a fight cleanly with a vision lead is a good sign of team play."}},
+ {"n": 115, "note": {
+  "headline": "Your side won this early fight 1 kill to 0 at minute 3.0, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Yunara killed Alistar at minute 3.0."},
+   {"refs": ["F3", "F5"], "text": "You and Kalista were level 3, with about 881 gold for you to about 1,070 for Kalista."},
+   {"refs": ["F7"], "text": "Kalista's items were worth about 400 gold against 0 for you."}],
+  "read": "A long range support like Vel'Koz can help an early kill by poking the target into range of the carry, which could be what your assist reflects.",
+  "check": ["Did your poke start the fight before Yunara engaged?", "Where was Kalista when Alistar was killed?"],
+  "encouragement": "An early kill that costs you nothing is a good way to start."}},
+ {"n": 116, "note": {
+  "headline": "Your side won this fight 1 kill to 0 at minute 9.8, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Varus killed Ashe at minute 9.8."},
+   {"refs": ["F7"], "text": "At the first kill your side had 3 champions near the fight against 1."},
+   {"refs": ["F3", "F5", "F6"], "text": "Ashe was level 7 to your 6, with about 3,578 gold to your 3,111 and items worth about 2,800 to your 2,000."}],
+  "read": "With a 3 to 1 numbers edge the kill was the likely result, and a support who stays alive behind the carry, as you did, could have been the reason the fight stayed safe.",
+  "check": ["Did your song or shield help Varus before the kill?", "Did your team take anything after Ashe died?"],
+  "encouragement": "Staying alive and supporting the kill is a good job."}},
+ {"n": 117, "note": {
+  "headline": "You won this fight by killing Irelia at minute 10.3 without dying.",
+  "factors": [
+   {"refs": ["F3", "F5"], "text": "You were level 10 against Irelia at level 8, with about 4,729 gold to about 3,498."},
+   {"refs": ["F6"], "text": "Your items were worth about 3,400 gold against about 3,075 for Irelia."},
+   {"refs": ["F7"], "text": "Irelia took 1,834 damage from you before dying."}],
+  "read": "A level and gold lead like this is usually enough to win a top lane duel, so the kill could be a sign you used the lead early before the enemy caught up.",
+  "check": ["Did you start the duel or did Irelia?", "Did you recall after the kill with your lead?"],
+  "encouragement": "A clean duel win with a lead is a good result."}},
+ {"n": 118, "note": {
+  "headline": "Your side won this big fight 5 kills to 2 and killed all 5 enemy champions, with you taking a kill and 2 assists without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "All 5 enemy champions died within 40 seconds, from you killing LeBlanc at minute 30.9 to Cassiopeia killing Senna at minute 31.6."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 18 to LeBlanc's 16, with about 16,693 gold to about 10,252 and items worth about 14,100 to 5,900."},
+   {"refs": ["F8"], "text": "LeBlanc took 1,819 damage from you before dying."},
+   {"refs": ["F13"], "text": "In the 180 seconds before the first kill your team placed 11 wards to the enemy's 7."}],
+  "read": "Opening a fight by killing a mage with a huge item lead and then finishing the whole enemy team usually means the enemy had nothing left to fight with, and a jungler who picks the first target well could have set that up.",
+  "check": ["Did you start the fight on LeBlanc yourself or follow a teammate?", "How did your team keep the enemy from escaping?"],
+  "encouragement": "Wiping out the whole enemy team without dying is a great result."}},
+ {"n": 119, "note": {
+  "headline": "Your side lost this fight 2 kills to 0, with Thresh killing you and Zeri killing Zed at minute 16.1.",
+  "factors": [
+   {"refs": ["F2"], "text": "Thresh killed you and Zeri killed Zed at minute 16.1."},
+   {"refs": ["F8"], "text": "In the last seconds Thresh dealt 397 damage to you and you dealt 153 to Thresh."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 10 to Thresh's 9, with about 6,223 gold to about 4,595 and items worth about 4,300 to 3,900."},
+   {"refs": ["F6"], "text": "Your side's 3 champions averaged about 5,036 gold against about 6,632 for the enemy's 2."}],
+  "read": "Dying with only 397 damage from Thresh could mean a hook pulled you into the enemy team, so standing behind Zed or Lulu could have kept you out of its range.",
+  "check": ["Did you see Thresh's hook coming before it landed?", "Was Lulu close enough to shield you?"],
+  "encouragement": ""}},
+ {"n": 120, "note": {
+  "headline": "Your side won this fight 2 kills to 1 while outnumbered, but you were the one who died, to LeBlanc at minute 25.9.",
+  "factors": [
+   {"refs": ["F2"], "text": "Volibear killed Smolder at minute 25.2 and Nautilus killed Master Yi at minute 25.5, then LeBlanc killed you at minute 25.9."},
+   {"refs": ["F8"], "text": "In the last seconds LeBlanc dealt 1,206 damage to you and you dealt 0 to LeBlanc."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 15 to LeBlanc's 13, with about 11,025 gold to about 9,406 and items worth about 10,100 to 8,150."},
+   {"refs": ["F9", "F10"], "text": "At the first kill your side had 1 champion near the fight against 2, and still came out ahead."}],
+  "read": "A jungler who gets burst for 1,206 without hitting back could have been caught before reacting, so staying behind your tanks while LeBlanc looks for a target might have kept you alive.",
+  "check": ["Did LeBlanc come from the fog when she killed you?", "Were Volibear and Nautilus nearby to protect you?"],
+  "encouragement": ""}},
+ {"n": 121, "note": {
+  "headline": "Your side won this fight 5 kills to 0 and killed all 5 enemy champions while outnumbered, with you taking a kill and an assist without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "All 5 enemy champions died within 35 seconds, from Yone killing Amumu at minute 33.9 to Fizz killing Annie at minute 34.5."},
+   {"refs": ["F10", "F11"], "text": "At the first kill your side had 0 champions near the fight against 3, yet your side took all the kills."},
+   {"refs": ["F3", "F5", "F7"], "text": "Locke was level 19 to your 18, but you had about 17,985 gold to about 12,721 and items worth about 15,350 to 12,200."},
+   {"refs": ["F8"], "text": "Locke took only 177 damage from you before dying."}],
+  "read": "Winning 5 to 0 from a 0 versus 3 start usually means the enemy walked into your team's range or got caught out, and the low damage on Locke could mean he was already weakened by teammates.",
+  "check": ["Did the enemy engage into your team, or did you catch them from behind?", "Which of your teammates started the first kill on Amumu?"],
+  "encouragement": "Wiping out the whole enemy team from behind at the start is a stellar fight."}},
+ {"n": 122, "note": {
+  "headline": "Your side won this fight 1 kill to 0 at minute 29.7, with you assisting and not dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Ezreal killed Sett at minute 29.7."},
+   {"refs": ["F3", "F5", "F6"], "text": "Sett was level 16 to your 13, with about 10,095 gold to your 9,762 and items worth about 8,650 to 8,000."},
+   {"refs": ["F7", "F8"], "text": "At the first kill your side had 0 champions near the fight against 1, and still took the kill."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the first kill the enemy placed 11 wards to your team's 6."}],
+  "read": "A kill that appears from outside the nearby radius could mean Ezreal used range or a long-range ability to catch Sett from a distance, and your assist could be part of that.",
+  "check": ["Did Ezreal hit Sett from long range, or did you pull him in?", "Were you the one who started the pick?"],
+  "encouragement": "A pick that costs your team nothing is a good result."}},
+ {"n": 123, "note": {
+  "headline": "Your side lost this fight 2 kills to 0, with Kai'Sa killing you at minute 10.9 and Jhin at minute 11.0.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Kai'Sa dealt 886 damage to you and you dealt 113 to Kai'Sa."},
+   {"refs": ["F3", "F5", "F7"], "text": "Kai'Sa was level 8 to your 7, with about 4,951 gold to your 3,395 and items worth about 4,500 to 2,500."},
+   {"refs": ["F9", "F6"], "text": "At the first kill your side had 2 champions near the fight against 3, and your side's 2 champions averaged about 3,716 gold against about 4,191."}],
+  "read": "Kai'Sa kills quickly once she has her first items, so a jungler a level behind could have been safer waiting for Jhin before engaging.",
+  "check": ["Did you or Kai'Sa start the fight?", "Was Jhin close enough to help when Kai'Sa reached you?"],
+  "encouragement": ""}},
+ {"n": 124, "note": {
+  "headline": "Your side won this fight 3 kills to 1 after the enemy took the first kill, and you answered with a triple kill without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "You killed Miss Fortune, Sejuani and Swain at minute 14.4, 3 kills within 2.6 seconds of each other."},
+   {"refs": ["F8"], "text": "Miss Fortune took 408 damage from you, Sejuani 766 and Swain 1,079 before dying."},
+   {"refs": ["F3", "F5"], "text": "You were level 11 to Miss Fortune's 9, with about 5,882 gold to about 5,528."},
+   {"refs": ["F13"], "text": "In the 180 seconds before the first kill your team placed 10 wards to the enemy's 1."}],
+  "read": "A triple kill in under 3 seconds usually comes from a burst that hits several weakened champions at once, and the ward lead could have let you wait for the enemy to cluster before casting.",
+  "check": ["Did you wait for the enemy to group before you used your burst?", "Which spell landed first on Miss Fortune?"],
+  "encouragement": "Turning a fight around with a burst of kills and no deaths is a fantastic result."}},
+ {"n": 125, "note": {
+  "headline": "This fight ended even on kills, 2 to 2, but you were the one who died, to Jhin at minute 17.1.",
+  "factors": [
+   {"refs": ["F2"], "text": "Brand killed Pyke at minute 16.7, Ziggs killed Brand at minute 16.9, and at minute 17.1 Jhin killed you and Gangplank killed Fizz."},
+   {"refs": ["F8"], "text": "In the last seconds Jhin dealt 308 damage to you and you dealt 0 to Jhin."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 12 to Jhin's 10, with about 8,404 gold to about 7,456 and items worth about 7,400 to 6,075."},
+   {"refs": ["F9"], "text": "At the first kill your side had 4 champions near the fight against 3."}],
+  "read": "Dying to only 308 damage from Jhin could mean other enemies, such as Fizz, also hit you, so checking who else was near might explain how a level and item lead did not keep you alive.",
+  "check": ["Who else hit you besides Jhin?", "Were you trying to reach Jhin or Fizz at that moment?"],
+  "encouragement": ""}},
+ {"n": 126, "note": {
+  "headline": "Your side won this fight 5 kills to 2, with you getting 2 kills and 2 assists without dying.",
+  "factors": [
+   {"refs": ["F9", "F2"], "text": "You killed Swain at minute 20.4 and Caitlyn at minute 20.5, 2 kills within 5.0 seconds of each other."},
+   {"refs": ["F8"], "text": "Swain took 1,114 damage and Caitlyn 1,722 from you before dying."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 13 to Swain's 9, with about 9,044 gold to about 5,827 and items worth about 6,800 to 4,500."},
+   {"refs": ["F6"], "text": "Your side's 3 champions averaged about 8,679 gold against about 6,976 for the enemy's 4."}],
+  "read": "Jinx's kills at minute 20.3 started the swing, and a jungler with this level lead who arrives right after could have turned it into a win by picking the weakened targets.",
+  "check": ["Did you arrive right after Jinx's double kill?", "Which of Swain and Caitlyn was already low when you reached them?"],
+  "encouragement": "Taking part in a big win and finishing weakened targets without dying is a strong game."}},
+ {"n": 127, "note": {
+  "headline": "You won this fight by killing Zed at minute 14.5 without dying.",
+  "factors": [
+   {"refs": ["F3", "F5"], "text": "You were level 12 against Zed at level 11, with about 5,863 gold to about 5,466."},
+   {"refs": ["F6"], "text": "Your items were worth about 3,950 gold against about 4,350 for Zed."},
+   {"refs": ["F7"], "text": "Zed took 1,637 damage from you before dying."},
+   {"refs": ["F8"], "text": "At the first kill your side had 2 champions near the fight against 1."}],
+  "read": "Beating an assassin with a slightly weaker item build usually means you saw him first and kept your spells for him, so keeping Lillia near could have made it safer.",
+  "check": ["Did you hit Zed with your first spell before he reached you?", "Was Lillia close enough to help?"],
+  "encouragement": "Beating an assassin without dying is a strong play."}},
+ {"n": 128, "note": {
+  "headline": "Your side won this fight 2 kills to 1, with you killing Lux at minute 22.3 without dying.",
+  "factors": [
+   {"refs": ["F2"], "text": "Kai'Sa killed Zed and you killed Lux at minute 22.3, then Singed killed Lissandra at minute 22.4."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 13 to Lux's 10, with about 8,747 gold to about 6,692 and items worth about 7,550 to 5,750."},
+   {"refs": ["F8"], "text": "Lux took 1,566 damage from you before dying."},
+   {"refs": ["F9"], "text": "At the first kill your side had 4 champions near the fight against 2."}],
+  "read": "A level and item lead over a mage lets a jungler win the dive, but losing Lissandra right after could mean Singed answered while your team was busy, so asking who was near her may help next time.",
+  "check": ["Did you dive Lux before Singed reached your team?", "Where was Lissandra when Singed killed her?"],
+  "encouragement": "Winning your own fight with a clear lead is a good result."}},
+ {"n": 129, "note": {
+  "headline": "You won this fight by killing Olaf at minute 11.5 without dying, even though Olaf had the level and item lead.",
+  "factors": [
+   {"refs": ["F3", "F5"], "text": "Olaf was level 9 to your 8, with about 4,885 gold to your 4,538."},
+   {"refs": ["F6"], "text": "Olaf's items were worth about 4,600 gold to about 2,775 for you."},
+   {"refs": ["F7"], "text": "Olaf took only 212 damage from you before dying."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the kill the enemy placed 5 wards to your team's 2."}],
+  "read": "A kill with only 212 damage from you could mean Olaf was already low from an earlier fight or a camp, so a jungler who tracks that health could have found the opening.",
+  "check": ["Was Olaf already low when you arrived?", "Did Singed help in the kill?"],
+  "encouragement": "Finishing a stronger enemy at the right moment is a smart play."}},
+ {"n": 130, "note": {
+  "headline": "You were killed alone by Pantheon at minute 13.2 while behind in level, gold and items.",
+  "factors": [
+   {"refs": ["F8"], "text": "In the last seconds Pantheon dealt 1,645 damage to you and you dealt 356 to Pantheon."},
+   {"refs": ["F3"], "text": "When you died at minute 13.2, no teammate was within 2,500 map units of you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Pantheon was level 11 to your 9, with about 4,752 gold to your 3,699 and items worth about 4,100 to your 2,775."}],
+  "read": "Fighting a stronger champion alone while behind in everything is risky, so keeping your distance and waiting for help could have kept you alive until you caught up.",
+  "check": ["Did you try to fight Pantheon or did he find you?", "Was your jungler nearby?"],
+  "encouragement": ""}}
+]
