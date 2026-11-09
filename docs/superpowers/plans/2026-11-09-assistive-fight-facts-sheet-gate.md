@@ -393,7 +393,7 @@ def fight_facts2(match, timeline, pid, fight, items_db):
         return fights.position_at(timeline, q, t)
 
     def dead_at(t_ms):
-        return {k["victim_pid"] for k in krec if 0 <= t_ms - k["t_ms"] < P2["dead_s"] * 1000}
+        return {k["victim_pid"] for k in krec if 0 < t_ms - k["t_ms"] < P2["dead_s"] * 1000}   # strictly before: the victim of a kill at t_ms is alive just before it
 
     t_ref = krec[0]["t_ms"]
     centre = (sum(k["pos"][0] for k in krec) / len(krec), sum(k["pos"][1] for k in krec) / len(krec))
