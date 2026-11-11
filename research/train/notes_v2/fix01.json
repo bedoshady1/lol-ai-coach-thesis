@@ -1,0 +1,763 @@
+[
+ {
+  "n": 1,
+  "note": {
+   "headline": "Your side won this team fight 4 kills to 0, and you assisted on 2 of the kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Mordekaiser killed Yasuo, Bel'Veth and Ambessa and Jinx killed Soraka between minute 28.4 and minute 28.5, and you assisted on Yasuo and Ambessa."
+    },
+    {
+     "refs": [
+      "F12",
+      "F13"
+     ],
+     "text": "It was a team fight of 5 against 4: Mordekaiser (top laner), Rammus (jungler), Gragas (mid laner), Jinx (ADC, bottom lane) and you as support against Ambessa, Bel'Veth, Yasuo and Soraka."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 14 to Ambessa's 16, with about 9,240 gold to about 10,206 and items worth about 7,850 to 9,125."
+    }
+   ],
+   "read": "A support who stays alive and adds assists while behind in level and items is doing the job of keeping the carries safe, and the kills by Mordekaiser could mean the front line led the fight.",
+   "check": [
+    "Did you use your peel on Mordekaiser or on Jinx?",
+    "Were you in range of Rammus when the fight started?"
+   ],
+   "encouragement": "Staying alive while helping on kills was exactly what the fight needed from you."
+  }
+ },
+ {
+  "n": 3,
+  "note": {
+   "headline": "You lost this small 2 against 2 fight at minute 1.7, killing Leona before Ashe killed you.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Ashe killed Karma (assisted by Leona) at minute 1.5, you killed Leona (assisted by Karma) at minute 1.6, and Ashe killed you at minute 1.7."
+    },
+    {
+     "refs": [
+      "F13",
+      "F14"
+     ],
+     "text": "It was a small fight, 2 against 2: you (ADC, bottom lane) and Karma (support) against Ashe (ADC, bottom lane) and Leona (support), so Ashe is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F9"
+     ],
+     "text": "Ashe dealt 681 damage to you while you dealt 225 to Ashe, and no teammate was within 2,500 map units of you when you died."
+    }
+   ],
+   "read": "A level 1 fight often turns on who lands the first burst, and being caught away from Karma after the kill on Leona could be what cost you, so staying with Karma might have kept the trade even.",
+   "check": [
+    "Did you push forward after killing Leona?",
+    "Where was Karma when Ashe killed you?"
+   ],
+   "encouragement": "Killing Leona that early was a strong play."
+  }
+ },
+ {
+  "n": 4,
+  "note": {
+   "headline": "This small fight ended even on kills, 1 to 1: Janna killed Taric with your assist and Miss Fortune killed you.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Janna killed Taric (assisted by you) at minute 9.0 and Miss Fortune killed you at minute 9.1."
+    },
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "It was a small fight, 2 against 2: you (ADC, bottom lane) and Janna (support) against Miss Fortune (ADC, bottom lane), your direct lane opponent, and Taric (support)."
+    },
+    {
+     "refs": [
+      "F8",
+      "F10"
+     ],
+     "text": "Miss Fortune dealt 508 damage to you and you dealt 819 to Miss Fortune, and your ultimate dealt 696 damage to Taric before the kill at minute 9.0."
+    }
+   ],
+   "read": "Out-damaging Miss Fortune and still dying could mean the duel ended when you were already low or that damage from another source is missing, so your health at the start of the trade is worth checking.",
+   "check": [
+    "How much health did you have when Miss Fortune started trading?",
+    "Did Janna's help arrive before or after Taric fell?"
+   ],
+   "encouragement": "Your ultimate helped take down Taric, which was a real contribution."
+  }
+ },
+ {
+  "n": 6,
+  "note": {
+   "headline": "You lost this 1 versus 1 duel to Ambessa at minute 18.2 even though you dealt more damage than you took.",
+   "factors": [
+    {
+     "refs": [
+      "F10",
+      "F11"
+     ],
+     "text": "It was a 1 versus 1 duel between you (ADC, bottom lane) and Ambessa (top laner)."
+    },
+    {
+     "refs": [
+      "F3",
+      "F8"
+     ],
+     "text": "Ambessa dealt 412 damage to you and you dealt 663 to Ambessa, and no teammate was within 2,500 map units of you when you died."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F7"
+     ],
+     "text": "Ambessa was level 12 to your 10, but you had about 8,499 gold to about 6,068 and items worth about 5,300 to 5,200."
+    }
+   ],
+   "read": "An ADC caught alone by a higher level top laner could lose a duel even with more gold, and staying near a teammate or keeping distance could have kept you alive.",
+   "check": [
+    "Did Ambessa reach you with a dash before you could kite?",
+    "How much health did you have before the duel started?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 7,
+  "note": {
+   "headline": "You lost a level 1 duel to Pantheon at minute 1.4, with Pantheon also playing top laner.",
+   "factors": [
+    {
+     "refs": [
+      "F10",
+      "F11"
+     ],
+     "text": "It was a 1 versus 1 duel between you and Pantheon, who plays top laner like you and is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds Pantheon dealt 675 damage to you and you dealt 461 to Pantheon."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6"
+     ],
+     "text": "You and Pantheon were at level 1, with about 562 gold for you to about 776 for Pantheon."
+    }
+   ],
+   "read": "Teemo usually wins early trades by poking from a distance, so closing the gap on Pantheon could have made the trade worse for you.",
+   "check": [
+    "Who started the duel, you or Pantheon?",
+    "Did Pantheon's stun land before your blind?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 8,
+  "note": {
+   "headline": "Your side lost this team fight 0 kills to 2 while you were 4,252 map units away and took no part, as your team took the Earth Dragon.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Kha'Zix killed Locke at minute 23.4 and Zyra killed Soraka at minute 23.5, in a team fight of 2 against 5."
+    },
+    {
+     "refs": [
+      "F10",
+      "F11"
+     ],
+     "text": "You were 4,252 map units from the centre of the fight and took no part, and your team took the Earth Dragon at minute 23.4."
+    },
+    {
+     "refs": [
+      "F13"
+     ],
+     "text": "Locke (jungler) and Soraka (support) faced Sejuani (top laner, your lane opponent), Kha'Zix (jungler), Zyra (mid laner), Seraphine (ADC, bottom lane) and Senna (support)."
+    }
+   ],
+   "read": "A top laner far from a fight that ends 2 against 5 may have been taking the dragon or pushing a wave, and if the dragon was the plan, the loss of 2 teammates could have been the price.",
+   "check": [
+    "Were you on your way to the Earth Dragon when Kha'Zix started the fight?",
+    "Could you have reached Locke and Soraka in time?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 9,
+  "note": {
+   "headline": "You were caught by 4 enemy champions and killed by Twitch at minute 21.2, the only kill of the fight.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Twitch killed you with assists from Shen, Hecarim and Senna, a fight of 1 against 4."
+    },
+    {
+     "refs": [
+      "F8",
+      "F12"
+     ],
+     "text": "Twitch dealt 1,942 damage to you while you dealt 0, and the ultimate of Twitch dealt 1,347 damage to you before the kill."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F7"
+     ],
+     "text": "You were level 14 against Twitch at level 11, with about 10,795 gold to about 8,085 and items worth about 9,750 to 7,550."
+    }
+   ],
+   "read": "Being ahead matters less when 4 champions reach you with no teammate near, and the ultimate of Twitch doing most of the damage could mean the fight was decided as soon as Twitch arrived.",
+   "check": [
+    "Did the enemy champions come out of the fog?",
+    "Were you pushing a side lane when it happened?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 10,
+  "note": {
+   "headline": "Your side lost this team fight 1 kill to 4, and Zac killed you at minute 27.0, 3 seconds after Jhin was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F14"
+     ],
+     "text": "The enemy took the first kill when Zac killed Wukong at minute 26.8, and the fight became a team fight of 4 against 5 in which Zac killed you at minute 27.0."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death came 3 seconds after Jhin was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F7",
+      "F9",
+      "F10"
+     ],
+     "text": "Zac had about 13,653 gold to your 9,184 and items worth about 12,200 to 8,450, and dealt 1,810 damage to you while you dealt 252 to Zac."
+    }
+   ],
+   "read": "A top laner left alone after teammates fall faces a jungler with a big item lead, and Locke's ultimate on Rammus could mean your team lost a front line early, so staying near Wukong and Rammus might have changed it.",
+   "check": [
+    "Where were you when Wukong was killed?",
+    "Did you try to help Jhin or fall back?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 14,
+  "note": {
+   "headline": "Your side won this team fight 5 kills to 2, killing all 5 enemy champions within 41 seconds, and you got 3 assists without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F8",
+      "F15"
+     ],
+     "text": "All 5 enemy champions died within 41 seconds in a team fight of 5 against 5."
+    },
+    {
+     "refs": [
+      "F2",
+      "F1"
+     ],
+     "text": "You assisted on Sett's kills of Volibear and Zed and Viktor's kill of Miss Fortune, and your side took the first kill when Sett killed Seraphine at minute 20.1."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 10 to Zed's 13, with about 6,868 gold to about 9,667 and items worth about 5,800 to 8,800."
+    },
+    {
+     "refs": [
+      "F10",
+      "F13"
+     ],
+     "text": "Your side got more kills while outnumbered near the fight, and the enemy placed 10 wards to your team's 7."
+    }
+   ],
+   "read": "A support behind in level and gold who still adds assists in a wipe could have used crowd control on Zed or Volibear at the right moment while Sett played front line.",
+   "check": [
+    "Which of the kills did your crowd control start?",
+    "Did the ward gap hide the enemy at the start?"
+   ],
+   "encouragement": "Staying alive and helping on kills in a wipe is a great support game."
+  }
+ },
+ {
+  "n": 15,
+  "note": {
+   "headline": "Your side won this team fight 3 kills to 0, with you killing Qiyana and assisting on 2 more without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Sylas killed Alistar (assisted by you) at minute 26.6, Sett killed Singed (assisted by Sylas, Galio and you) and you killed Qiyana at minute 27.2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "Qiyana was level 16 to your 13, with about 16,128 gold to your 9,308 and items worth about 14,350 to 8,400."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Qiyana took 623 damage from you before dying."
+    },
+    {
+     "refs": [
+      "F13",
+      "F14"
+     ],
+     "text": "It was a team fight of 4 against 3: Sett (top laner), Sylas (jungler), Galio (mid laner) and you as support against Singed, Qiyana (jungler) and Alistar (support)."
+    }
+   ],
+   "read": "A support who finishes the richest enemy while teammates stack the damage can win a fight with a far lower gold total, and the ward lead could have let your team choose the moment.",
+   "check": [
+    "Did you hit Qiyana first or finish a weakened target?",
+    "How did your team use the wards?"
+   ],
+   "encouragement": "Finishing off the richest enemy while helping on every kill is a fantastic result."
+  }
+ },
+ {
+  "n": 16,
+  "note": {
+   "headline": "You won this 1 versus 1 duel in mid lane, killing Lux at minute 4.2 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "It was a 1 versus 1 duel between you and Lux, who also plays mid laner, so Lux is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F6"
+     ],
+     "text": "You were level 5 to Lux's 4, with about 1,618 gold to about 1,402 and items worth about 1,325 to 800."
+    },
+    {
+     "refs": [
+      "F7",
+      "F9"
+     ],
+     "text": "Lux took 949 damage from you before dying, and your team got the only kill of the fight."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "In the 180 seconds before the kill the enemy placed 3 wards to your team's 0."
+    }
+   ],
+   "read": "A level and item lead in the first minutes could mean you won the duel by trading when your spells were ready, and the missing wards on your side might mean the kill came in the fog of the lane.",
+   "check": [
+    "Did you start the duel with your own spell or answer Lux's?",
+    "How much health did Lux have before the trade?"
+   ],
+   "encouragement": "Winning a solo duel in your own lane with no help is a strong start."
+  }
+ },
+ {
+  "n": 17,
+  "note": {
+   "headline": "This team fight ended even on kills, 2 to 2, and you assisted on 1 kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Varus killed Viego at minute 18.3, Locke killed Varus and Yunara killed Cho'Gath at minute 18.4, and Jinx killed Cassiopeia (assisted by Cho'Gath and you) at minute 18.4."
+    },
+    {
+     "refs": [
+      "F12",
+      "F13"
+     ],
+     "text": "It was a team fight of 4 against 5, and Locke plays your role as mid laner, so Locke is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F10",
+      "F11"
+     ],
+     "text": "Your team placed 13 wards to the enemy's 7, and your ultimate dealt 426 damage to Cassiopeia before the kill at minute 18.4."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "Your side's 5 champions averaged about 7,146 gold against about 8,391 for the enemy's 5."
+    }
+   ],
+   "read": "Landing your ultimate on Cassiopeia and staying alive could have been decisive in an even fight, and the ward lead might have let your team start the trade on its own terms.",
+   "check": [
+    "Did your ultimate start the fight or finish Cassiopeia?",
+    "Why was Locke free to kill Varus?"
+   ],
+   "encouragement": "Landing your ultimate and surviving a fight against more champions shows good positioning."
+  }
+ },
+ {
+  "n": 18,
+  "note": {
+   "headline": "Your side lost this team fight 1 kill to 3, and you assisted on Shaco's kill of Yone at minute 20.2 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Yone killed Vel'Koz and Ekko killed Twitch at minute 19.8, Shaco killed Yone (assisted by Viego and you) at minute 20.2, and Lulu killed Shaco at minute 20.2."
+    },
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "It was a team fight of 5 against 4, and Ekko plays your role as mid laner, so Ekko is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 13 to Yone's 15, with about 8,320 gold to about 11,004 and items worth about 7,650 to 9,775."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "The ultimate of Twitch dealt 772 damage to Yone in the last seconds before Twitch was killed at minute 19.8."
+    }
+   ],
+   "read": "Losing Vel'Koz and Twitch in the same seconds usually decides a fight, so staying out of reach of Yone and Ekko until they used their abilities could have kept the numbers even for longer.",
+   "check": [
+    "Where were you when Yone and Ekko jumped on Vel'Koz and Twitch?",
+    "Did you use a spell on Ekko or hold it?"
+   ],
+   "encouragement": "Surviving and helping Shaco take down Yone was a solid contribution."
+  }
+ },
+ {
+  "n": 19,
+  "note": {
+   "headline": "You won this 1 versus 1 mid lane duel, killing Kassadin at minute 7.4 without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F14",
+      "F15"
+     ],
+     "text": "It was a 1 versus 1 duel between you and Kassadin, who also plays mid laner, so Kassadin is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F6"
+     ],
+     "text": "You were level 8 to Kassadin's 7, with about 3,461 gold to about 2,188 and items worth about 2,350 to 1,700."
+    },
+    {
+     "refs": [
+      "F7",
+      "F13"
+     ],
+     "text": "Kassadin took 459 damage from you, and your ultimate dealt 137 damage to Kassadin before the kill."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "Your side had 1 champion near the fight against 2 and still took the only kill."
+    }
+   ],
+   "read": "Winning a duel while another enemy is nearby could mean your ward lead, 10 to 3, showed the jungle, and keeping out of reach of Talon after the kill is worth checking.",
+   "check": [
+    "Did you use your ultimate early or to finish?",
+    "Where was Talon when Kassadin died?"
+   ],
+   "encouragement": "Winning your mid lane duel with another enemy nearby is a strong play."
+  }
+ },
+ {
+  "n": 20,
+  "note": {
+   "headline": "You were killed by Caitlyn at minute 4.2, with Blitzcrank assisting, in a small fight of 1 against 2 where no teammate was within reach.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Caitlyn killed you (assisted by Blitzcrank) at minute 4.2, the only kill, in a small fight of 1 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F8"
+     ],
+     "text": "No teammate was within 2,500 map units of you, and Caitlyn dealt 172 damage to you while you dealt 0."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F12"
+     ],
+     "text": "You and Caitlyn were level 4, with about 1,136 gold to about 1,548, and Blitzcrank plays your role as support, so Blitzcrank is your direct lane opponent."
+    }
+   ],
+   "read": "A support caught alone at minute 4.2 by a Caitlyn and Blitzcrank pair could have been hit by a hook and a trap, and staying next to your ADC or out of range of the lane might have kept you alive.",
+   "check": [
+    "Did Blitzcrank's hook land before Caitlyn attacked?",
+    "Where was your ADC when you died?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 21,
+  "note": {
+   "headline": "Your side lost this team fight 0 kills to 4, and Locke killed you at minute 29.0, 19 seconds after Caitlyn was killed.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F15"
+     ],
+     "text": "Seraphine killed Caitlyn at minute 28.7, Locke killed you at minute 29.0, Volibear killed Yone and Locke killed Tryndamere at minute 29.1, in a team fight of 5 against 4."
+    },
+    {
+     "refs": [
+      "F9",
+      "F14"
+     ],
+     "text": "Locke dealt 1,965 damage to you while you dealt 0, and the ultimate of Locke dealt 610 damage to you before the kill at minute 29.0."
+    },
+    {
+     "refs": [
+      "F4",
+      "F6",
+      "F8"
+     ],
+     "text": "You were level 13 to Locke's 15, with about 9,120 gold to about 13,335 and items worth about 8,150 to 11,150."
+    },
+    {
+     "refs": [
+      "F13"
+     ],
+     "text": "The enemy team took the Fire Dragon at minute 29.2."
+    }
+   ],
+   "read": "Losing Caitlyn first could have left Locke free to reach you, and staying behind Tryndamere and Yone might have kept you alive longer.",
+   "check": [
+    "Did you see Locke coming before Caitlyn died?",
+    "Were Tryndamere and Yone in front of you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 22,
+  "note": {
+   "headline": "This team fight ended even on kills, 1 to 1, and Urgot killed you at minute 33.4 before Yunara killed Pantheon.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Urgot killed you (assisted by Ryze and Vel'Koz) at minute 33.4 and Yunara killed Pantheon (assisted by Karma) at minute 33.5, in a team fight of 3 against 4."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "Urgot dealt 1,808 damage to you and you dealt 394 to Urgot, and your side had 2 champions near the fight against 4."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 15 to Urgot's 18, with about 12,524 gold to about 14,883 and items worth about 11,733 to 14,450."
+    }
+   ],
+   "read": "A jungler caught first by 4 champions while behind in level and items could be a pick, and Yunara trading back with Pantheon suggests the carries lived while attention was on you.",
+   "check": [
+    "Were you alone when Urgot and Ryze reached you?",
+    "Did your team follow you in or stay back?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 23,
+  "note": {
+   "headline": "Your side won this fight 2 kills to 0, with Tahm Kench taking each kill and you assisting on Vayne without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Tahm Kench killed Lee Sin and Vayne at minute 18.6, with Vayne's kill assisted by Shaco, Kai'Sa and you, in a team fight of 4 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 10 to Vayne's 13, with about 6,018 gold to about 7,408 and items worth about 4,650 to 6,900."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "The ultimate of Shaco dealt 155 damage to Vayne before the kill at minute 18.6."
+    }
+   ],
+   "read": "A support behind in level, gold and items who adds an assist and stays alive is doing a good job in a 4 against 2, and the damage from Shaco before the kill could mean Shaco started it.",
+   "check": [
+    "Did you slow or shield Vayne's escape?",
+    "Who started the fight, Shaco or Tahm Kench?"
+   ],
+   "encouragement": "Adding an assist in a fight your side dominated while staying alive is exactly what a support should do."
+  }
+ },
+ {
+  "n": 24,
+  "note": {
+   "headline": "Your side won this small fight 2 kills to 0 and you killed Sylas and Yuumi within 6.9 seconds without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F9"
+     ],
+     "text": "You killed Sylas (assisted by Elise and Nautilus) at minute 13.9 and Yuumi (assisted by Elise) at minute 14.1, within 6.9 seconds of each other."
+    },
+    {
+     "refs": [
+      "F14",
+      "F15"
+     ],
+     "text": "It was a small fight of 3 against 2, and Sylas plays your role as mid laner, so Sylas is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 10 to Sylas's 9, with about 6,184 gold to about 4,947 and items worth about 6,200 to 4,500."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "Sylas took 992 damage from you and Yuumi took 1,021 before dying."
+    }
+   ],
+   "read": "A mid laner with a level and item lead can finish a pair of targets in one dive when the jungler follows, and Elise assisting each kill could mean the dive was planned with Elise.",
+   "check": [
+    "Did Elise start the dive or follow your jump?",
+    "Was Nautilus close when Sylas died?"
+   ],
+   "encouragement": "Taking down Sylas and Yuumi in a single dive and surviving is a great result."
+  }
+ },
+ {
+  "n": 26,
+  "note": {
+   "headline": "This small fight ended even on kills, 1 to 1, with Talon killing Nautilus (assisted by Corki and you) before Smolder killed Corki.",
+   "factors": [
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Talon killed Nautilus (assisted by Corki and you) at minute 9.2 and Smolder killed Corki (assisted by Jarvan IV) at minute 9.5."
+    },
+    {
+     "refs": [
+      "F11",
+      "F12"
+     ],
+     "text": "It was a small fight, 3 against 3, and Nautilus plays your role as support, so Nautilus is your direct lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5",
+      "F7"
+     ],
+     "text": "You were level 6 to Jarvan IV's 7, with about 2,596 gold to about 3,893 and items worth about 1,400 to 3,000."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "The ultimate of Jarvan IV dealt 221 damage to Corki before the kill at minute 9.5."
+    }
+   ],
+   "read": "A small fight that trades one carry for another usually turns on the cleaner follow-up, and Jarvan IV's ultimate on Corki could mean the answer came from the side after Nautilus fell.",
+   "check": [
+    "Did you see Jarvan IV coming from the side?",
+    "Did your shield cover Corki after the kill on Nautilus?"
+   ],
+   "encouragement": "Helping take down Nautilus without dying was a good contribution."
+  }
+ }
+]

@@ -39,7 +39,7 @@ YOUR JOB
 2. "factors": two to four entries. Each has "refs" (the ids of the facts it is based on, one to three; you may combine facts) and "text" (at most 60 words) that uses ONLY numbers and names found in those facts. Choose what matters most for THIS fight.
 3. "read": one sentence (at most 45 words) with your coach's judgement. You may use general League knowledge here (for example how level leads, numbers, items, health or chasing change fights), but do not add numbers or names that are not in the sheet. Hedge it with "may", "might" or "could".
 4. "check": one to three short questions (each ends with "?") about things only the video clip can show, for example health, who chased whom, or where you stood.
-5. "encouragement": one short sentence with no digits, ONLY if the player did something good (a multikill, a win while outnumbered, a win without dying); otherwise an empty string.
+5. "encouragement": one short sentence with no digits, ONLY if the player did something good (a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, surviving a fight that went badly while helping); otherwise an empty string.
 
 FIGHT SHAPE AND ROLES
 - The context line and the fight-size fact say whether this was a duel, a small fight or a team fight. Describe it that way: a duel between two champions is not a team fight, and an assist or a nearby teammate is not a reason to call it one.

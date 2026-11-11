@@ -133,6 +133,19 @@ def resheet():
 BOILERPLATE = re.compile(r"\s\((?:exact|interpolated|your death position|positions are|counts only|small numbers)[^)]*\)")
 
 
+def show_list(ns, compact=True):
+    """Like show, for a list of item numbers."""
+    import fightsheet
+    pool = load_pool()
+    for n in ns:
+        r = pool[n]
+        print(f"### n={n} role={r['role']} group={r['grp']} patch={r['patch']}")
+        text = fightsheet.sheet_text(r["sheet"])
+        if compact:
+            text = BOILERPLATE.sub("", text.split("\n\nHINTS")[0])
+        print(text, "\n")
+
+
 def show(first, last, compact=False):
     """Print sheets; compact drops the long caveat parentheticals and the hints line (for reading many at once; ids and numbers stay)."""
     import fightsheet
@@ -147,10 +160,12 @@ def show(first, last, compact=False):
 
 
 def batches():
-    out = []
-    for f in sorted(PUBLIC.glob("batch*.json")):
-        out += json.loads(f.read_text(encoding="utf-8"))
-    return out
+    """All notes, one per item: batch*.json first, then fix*.json files (a later file replaces the note of the same item, the way facts v3 replaced notes)."""
+    by_n = {}
+    for f in sorted(PUBLIC.glob("batch*.json")) + sorted(PUBLIC.glob("fix*.json")):
+        for e in json.loads(f.read_text(encoding="utf-8")):
+            by_n[e["n"]] = e
+    return [by_n[n] for n in sorted(by_n)]
 
 
 def export():
@@ -188,6 +203,8 @@ if __name__ == "__main__":
     if cmd == "build":
         a = sys.argv[2:]
         build(int(a[a.index("--matches") + 1]) if "--matches" in a else 900, int(a[a.index("--n") + 1]) if "--n" in a else 200)
+    elif cmd == "shows":   # python demo/notepool.py shows 1,3,4
+        show_list([int(x) for x in sys.argv[2].split(",")])
     elif cmd == "show":
         show(int(sys.argv[2]), int(sys.argv[3]), compact="--compact" in sys.argv)
     elif cmd == "check":

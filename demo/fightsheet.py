@@ -114,7 +114,7 @@ def build_sheet(facts, vocab):
     wd = F["wards_enemy_before"] - F["wards_team_before"]
     if abs(wd) >= T["ward_gap"]:
         add("vision", "cause" if wd > 0 else "help", 3,
-            f"In the {facts['params']['ward_window_s']} seconds before the first kill, wards placed: {F['wards_team_before']} by your team and {F['wards_enemy_before']} by the enemy team "
+            f"In the {facts['params']['ward_window_s']} seconds before the {'kill' if len(K) == 1 else 'first kill'}, wards placed: {F['wards_team_before']} by your team and {F['wards_enemy_before']} by the enemy team "
             "(counts only; where the wards were placed is not in the data).")
     for o in F["objectives"]:
         if o["name"]:
