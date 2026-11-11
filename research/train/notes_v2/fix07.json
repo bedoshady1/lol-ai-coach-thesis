@@ -1,0 +1,192 @@
+[
+ {"n": 154, "note": {
+  "headline": "This 1 versus 1 mid lane duel ended even on kills, 1 to 1: you killed Zed alone at minute 14.2 and a non-champion source killed you at minute 14.8.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "You killed Zed at minute 14.2 with no teammate assisting, and a non-champion source killed you at minute 14.8."},
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Zed plays mid laner like you and is your direct lane opponent."},
+   {"refs": ["F4", "F6", "F7"], "text": "You were level 11 to Zed's 10, with about 6,598 gold to about 5,380 and items worth about 5,000 to 4,500."},
+   {"refs": ["F8", "F10"], "text": "Zed took 1,650 damage from you, and your ultimate dealt 135 damage to Zed before the kill."}],
+  "read": "Dying to a non-champion source after the kill could mean minions or a monster finished you while you were low, so checking your health before moving on might have kept the lead.",
+  "check": ["What killed you at minute 14.8, a monster or a minion wave?", "How much health did you have after killing Zed?"],
+  "encouragement": "Killing Zed on your own with a level lead was a strong play."}},
+ {"n": 155, "note": {
+  "headline": "You were killed by Ryze at minute 13.3, with Teemo assisting, in a small fight of 1 against 2.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Ryze killed you (assisted by Teemo) at minute 13.3, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F3", "F8"], "text": "No teammate was within 2,500 map units of you, and Ryze dealt 542 damage to you while you dealt 0."},
+   {"refs": ["F4", "F6", "F7"], "text": "You and Ryze were level 10, with about 5,357 gold to about 4,634 and items worth about 3,100 to 3,600."},
+   {"refs": ["F11", "F13"], "text": "Your team placed 10 wards to the enemy's 6, and Ryze plays your own role as mid laner while Teemo is the enemy jungler."}],
+  "read": "A mage ahead in gold who is caught by the mid lane opponent and the jungler could have been dived, and the ward lead might mean the jungle route was seen too late.",
+  "check": ["Did Teemo come from the jungle or the river?", "Did you see the wards ping before the dive?"],
+  "encouragement": ""}},
+ {"n": 156, "note": {
+  "headline": "Your side won this team fight 2 kills to 0 after starting with fewer champions near, with Lux taking each kill and you assisting on Xerath's kill without dying.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Lux killed Gnar at minute 25.8 and Xerath (assisted by you and Seraphine) at minute 26.4, in a team fight of 4 against 2."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 1 champion near the fight against 4 and still got more kills."},
+   {"refs": ["F13"], "text": "The ultimate of Lux dealt 692 damage to Gnar, your ultimate dealt 290 damage to Xerath, and the ultimate of Seraphine dealt 158 damage to Xerath."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 13 to Gnar's 16, with about 10,304 gold to about 9,228 and items worth about 9,750 to 8,233."}],
+  "read": "Winning after starting with fewer champions near could mean the ultimate of Lux did a lot of the work on Gnar, and your ultimate on Xerath might have been what let Lux finish the next kill.",
+  "check": ["Did you use your ultimate before or after Lux's?", "Where was Zed when Gnar fell?"],
+  "encouragement": "Adding your ultimate to the kill on Xerath and staying alive was a strong ADC play."}},
+ {"n": 158, "note": {
+  "headline": "You lost this 1 versus 1 mid lane duel to Brand at minute 16.5, when Brand was level 12 to your 10.",
+  "factors": [
+   {"refs": ["F12", "F13"], "text": "It was a 1 versus 1 duel, and Brand plays mid laner like you and is your direct lane opponent."},
+   {"refs": ["F8", "F11"], "text": "Brand dealt 2,178 damage to you and you dealt 585 to Brand, and the ultimate of Brand dealt 434 damage to you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Brand had about 6,941 gold to your 4,619 and items worth about 4,650 to 3,700."},
+   {"refs": ["F3", "F10"], "text": "No teammate was within 2,500 map units of you, and the enemy placed 8 wards to your team's 3."}],
+  "read": "A mage taking 2,178 damage in a few seconds from another mage could have been caught in a combo after being poked, so keeping your health high and waiting for a teammate might have kept the lane even.",
+  "check": ["Did Brand poke you before the combo?", "Did the wards show where Brand was standing?"],
+  "encouragement": ""}},
+ {"n": 159, "note": {
+  "headline": "You were killed in a 1 versus 1 duel by Seraphine at minute 7.1, with Seraphine a level ahead.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel between you (support) and Seraphine (ADC, bottom lane), while Morgana plays your own role as support."},
+   {"refs": ["F3", "F7"], "text": "Seraphine was level 6 to your 5 and dealt 155 damage to you while you dealt 0."},
+   {"refs": ["F5", "F6"], "text": "Seraphine had about 2,208 gold to your 1,728 and items worth about 1,050 to 700."},
+   {"refs": ["F8", "F10"], "text": "Your side had 2 champions near the fight against 1, and the enemy placed 5 wards to your team's 2."}],
+  "read": "A death with only 155 damage listed from Seraphine could mean minions or another source did most of the damage, so checking what else hit you might show how a 2 against 1 start turned bad.",
+  "check": ["What else damaged you before Seraphine killed you?", "Was Warwick close enough to help?"],
+  "encouragement": ""}},
+ {"n": 161, "note": {
+  "headline": "Your side won this small fight 2 kills to 0, with you killing Thresh alone at minute 13.6 without dying.",
+  "factors": [
+   {"refs": ["F2", "F15"], "text": "Pantheon killed Kai'Sa (assisted by Jhin) at minute 13.4, and you killed Thresh at minute 13.6 with no teammate assisting."},
+   {"refs": ["F13", "F14"], "text": "It was a small fight of 3 against 2, and Nidalee plays your own role as jungler and was not in the fight."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 9 to Thresh's 7, with about 5,549 gold to about 3,799 and items worth about 5,250 to 2,500."},
+   {"refs": ["F8", "F12"], "text": "Thresh took only 310 damage from you, and the ultimate of Jhin dealt 464 damage to Kai'Sa."}],
+  "read": "Killing Thresh after Pantheon and Jhin took out Kai'Sa could mean you arrived as the cleanup, and Thresh taking only 310 damage from you suggests Thresh was already weak.",
+  "check": ["Was Thresh already low when you arrived?", "Where was Nidalee during the fight?"],
+  "encouragement": "Cleaning up Thresh on your own after the opening kill was a strong play."}},
+ {"n": 162, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with Ashe killing Brand at minute 9.2 and you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Ashe killed Brand (assisted by you) at minute 9.2, the only kill, in a small fight of 2 against 1."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Draven were level 6, with about 2,514 gold to about 2,834 and items worth about 1,600 to 2,175."},
+   {"refs": ["F10", "F11"], "text": "Your team placed 9 wards to the enemy's 5, and the ultimate of Ashe dealt 148 damage to Brand before the kill."},
+   {"refs": ["F13"], "text": "Brand plays your own role as support, so Brand is your direct lane opponent."}],
+  "read": "A support who helps kill the enemy support with the ADC could mean the engage came with the ultimate of Ashe, and the ward lead might have let your lane move first.",
+  "check": ["Did you or Ashe start the engage?", "Where was Draven when Brand died?"],
+  "encouragement": "Helping kill Brand and staying alive was a good support play."}},
+ {"n": 163, "note": {
+  "headline": "You lost this 1 versus 1 top lane duel to Sett at minute 10.5 in a close trade.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Sett plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F8", "F10"], "text": "Sett dealt 1,412 damage to you and you dealt 934 to Sett, and the ultimate of Sett dealt 230 damage to you."},
+   {"refs": ["F4", "F6", "F7"], "text": "You and Sett were level 9, with about 3,717 gold to about 3,752 and items worth about 2,550 to 2,850."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "In an even duel the small item gap could be what tipped it, so taking the fight when the abilities of Sett were used might have gone your way.",
+  "check": ["Who started the fight, you or Sett?", "Did you have a spell ready when Sett engaged?"],
+  "encouragement": ""}},
+ {"n": 164, "note": {
+  "headline": "Your side lost this small fight 1 kill to 2, with Katarina killing you at minute 10.1 before Sett killed Katarina with your assist.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Katarina killed Veigar at minute 9.8 and you at minute 10.1, then Sett killed Katarina (assisted by you), in a small fight of 3 against 3."},
+   {"refs": ["F3", "F9", "F11"], "text": "Your death came 15 seconds after Veigar was killed, Katarina dealt 1,100 damage to you while you dealt 106, and the ultimate of Katarina dealt 421 damage to you."},
+   {"refs": ["F4", "F6", "F8"], "text": "Katarina was level 9 to your 5, with about 5,717 gold to your 3,001 and items worth about 3,650 to 1,950."},
+   {"refs": ["F13"], "text": "Seraphine plays your own role as support, so Seraphine is your direct lane opponent."}],
+  "read": "A support far behind in level who is caught by a Katarina with a big lead could be killed in seconds, and your assist on Katarina's death might show you still dealt damage before falling.",
+  "check": ["Did you step forward after Veigar fell?", "Did your crowd control help Sett reach Katarina?"],
+  "encouragement": "Dealing damage that helped Sett kill Katarina was a real contribution."}},
+ {"n": 165, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: Warwick killed Naafiri at minute 25.9 and Caitlyn killed Warwick with your assist.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Warwick killed Naafiri at minute 25.9, and Caitlyn killed Warwick (assisted by Naafiri and you) at minute 26.0, in a small fight of 3 against 1."},
+   {"refs": ["F8", "F10"], "text": "Your side had 4 champions near the fight against 2, and the enemy placed 8 wards to your team's 5."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 11 to Warwick's 14, with about 8,956 gold to about 10,585 and items worth about 8,975 to 8,675."},
+   {"refs": ["F11", "F13"], "text": "The ultimate of Warwick dealt 548 damage to Naafiri, and Tahm Kench plays your own role as support."}],
+  "read": "A support who helps trade the jungler for the enemy bruiser keeps the fight even, and with a numbers edge, a hook on Warwick before Warwick reached Naafiri might have prevented the first kill.",
+  "check": ["Did you use your hook on Warwick after Naafiri fell?", "Why did Warwick reach Naafiri first?"],
+  "encouragement": "Helping kill Warwick right after Naafiri fell and staying alive was a good support play."}},
+ {"n": 166, "note": {
+  "headline": "Your side lost this team fight 0 kills to 2, and Kai'Sa killed you at minute 19.5, 8 seconds after Viego was killed.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Kai'Sa killed Viego (assisted by Jayce, FiddleSticks and Janna) at minute 19.4 and you (assisted by FiddleSticks and Janna) at minute 19.5, in a team fight of 2 against 4."},
+   {"refs": ["F3", "F9"], "text": "Your death came 8 seconds after Viego was killed, and Kai'Sa dealt 633 damage to you while you dealt 373."},
+   {"refs": ["F4", "F6", "F8"], "text": "You and Kai'Sa were level 11, with about 7,058 gold to about 8,367 and items worth about 5,650 to 7,750."},
+   {"refs": ["F10", "F13"], "text": "Your side had 3 champions near the fight against 4, and Kai'Sa plays your own role as ADC, so Kai'Sa is your direct lane opponent."}],
+  "read": "Being left with only Viego and you against 4 champions could mean the fight started before your team grouped, and Kai'Sa's quick next kill suggests you were close behind Viego.",
+  "check": ["Did Locke and Qiyana join before Viego fell?", "Were you standing behind Viego when Kai'Sa attacked?"],
+  "encouragement": ""}},
+ {"n": 167, "note": {
+  "headline": "You lost this 1 versus 1 mid lane duel to Ahri at minute 10.8 after dealing 632 damage.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Ahri plays mid laner like you and is your direct lane opponent."},
+   {"refs": ["F7", "F10"], "text": "Ahri dealt 1,530 damage to you and you dealt 632 to Ahri, and your own ultimate dealt 183 damage to Ahri."},
+   {"refs": ["F3", "F5", "F6"], "text": "Ahri was level 9 to your 8, with about 3,708 gold to your 3,255 and items worth about 3,100 to 2,550."},
+   {"refs": ["F8"], "text": "Your side had 2 champions near the fight against 1."}],
+  "read": "A close duel where you deal 632 damage and take 1,530 could mean the charm of Ahri decided who had the initiative, so waiting for Ambessa to arrive before engaging might have kept the numbers on your side.",
+  "check": ["Did the charm of Ahri land before your first spell?", "Was Ambessa close enough to help?"],
+  "encouragement": ""}},
+ {"n": 168, "note": {
+  "headline": "Your side lost this small fight 1 kill to 2, and Rengar killed you at minute 18.1 before you assisted on Galio's kill of Kai'Sa.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Rengar killed you, Galio killed Kai'Sa (assisted by you and Nautilus) and Pyke killed Nautilus, all at minute 18.1, in a small fight of 3 against 3."},
+   {"refs": ["F8", "F11"], "text": "Rengar dealt 1,874 damage to you while you dealt 0, and the ultimate of Rengar dealt 235 damage to you."},
+   {"refs": ["F3", "F5", "F7"], "text": "Rengar was level 13 to your 10, with about 9,933 gold to your 6,455 and items worth about 8,950 to 4,500."},
+   {"refs": ["F13"], "text": "Kai'Sa plays your own role as ADC, so Kai'Sa is your direct lane opponent, and Kai'Sa died in the same minute."}],
+  "read": "Being killed in one burst by a high damage assassin before casting a spell could mean Rengar reached you from a bush, so keeping Galio or Nautilus between you and the fog might have helped.",
+  "check": ["Did Rengar jump from a bush before your team could see Rengar?", "Were Galio and Nautilus in front of you when the fight began?"],
+  "encouragement": ""}},
+ {"n": 169, "note": {
+  "headline": "You were killed in a 1 versus 1 duel by Shyvana at minute 15.0, and the enemy took the Riftherald at minute 15.3.",
+  "factors": [
+   {"refs": ["F13", "F14"], "text": "It was a 1 versus 1 duel between you (top laner) and Shyvana (jungler), while Ambessa plays your own role."},
+   {"refs": ["F8", "F12"], "text": "Shyvana dealt 2,448 damage to you and you dealt 1,059 to Shyvana, and your own ultimate dealt 292 damage."},
+   {"refs": ["F4", "F6", "F7"], "text": "Shyvana was level 12 to your 11, with about 7,381 gold to about 5,404 and items worth about 5,683 to 4,350."},
+   {"refs": ["F3", "F11"], "text": "No teammate was within 2,500 map units of you, and the enemy team took the Riftherald at minute 15.3."}],
+  "read": "Dealing 1,059 damage before dying could mean you were close to winning the duel, and fighting when the abilities of Shyvana were down might have turned it.",
+  "check": ["Did Shyvana start the fight or did you?", "Was your team going for the Riftherald when you were killed?"],
+  "encouragement": ""}},
+ {"n": 170, "note": {
+  "headline": "Your side won this small fight 3 kills to 0 and took the Earth Dragon at minute 23.6, while you were 6,636 map units away and took no part.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Sylas killed Rengar and Nami (assisted by Lulu) at minute 22.9 and 23.0, and Hwei killed Smolder at minute 23.6, in a small fight of 3 against 3."},
+   {"refs": ["F11", "F12"], "text": "You were 6,636 map units from the centre of the fight and took no part, and your team took the Earth Dragon at minute 23.6."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 2 champions near the fight against 3 and still got more kills."},
+   {"refs": ["F13", "F15"], "text": "The ultimate of Hwei dealt 753 damage to Smolder, and Rengar plays your own role as jungler, so Rengar is your direct lane opponent."}],
+  "read": "A jungler who is not at the fight gives up the chance to start it, so with your team winning without you, being nearer the dragon might have let you add crowd control for the objective.",
+  "check": ["Were you clearing a camp or heading to the dragon?", "Could you have reached the Earth Dragon in time to help?"],
+  "encouragement": ""}},
+ {"n": 172, "note": {
+  "headline": "You were killed by Malzahar at minute 13.2, with Corki and Zyra assisting, in a small fight of 1 against 3.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Malzahar killed you (assisted by Corki and Zyra) at minute 13.2, the only kill, in a small fight of 1 against 3."},
+   {"refs": ["F8", "F11"], "text": "Malzahar dealt 527 damage to you while you dealt 0, and the ultimate of Malzahar dealt 268 damage to you and the ultimate of Corki 247."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 8 to Malzahar's 10, with about 3,945 gold to about 4,784 and items worth about 3,450 to 4,700."},
+   {"refs": ["F13"], "text": "Cho'Gath plays your own role as jungler and was not in the fight, while Malzahar, Corki and Zyra are the mid laner, ADC and support."}],
+  "read": "A jungler caught by a mid laner, an ADC and a support while behind in level and items could have been picked in the fog, and Poppy staying close might have helped.",
+  "check": ["Did the enemy trio come from the fog?", "Where was Poppy when you were caught?"],
+  "encouragement": ""}},
+ {"n": 173, "note": {
+  "headline": "Your side won this small fight 2 kills to 0, with you killing Orianna at minute 30.5 and Xerath killing Xayah at minute 30.6.",
+  "factors": [
+   {"refs": ["F2", "F15"], "text": "You killed Orianna (assisted by Xerath and Zoe) at minute 30.5, and Xerath killed Xayah at minute 30.6."},
+   {"refs": ["F13", "F14"], "text": "It was a small fight of 3 against 2, and Xayah plays your own role as ADC, so Xayah is your direct lane opponent."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Orianna were level 16, with about 14,003 gold to about 10,140 and items worth about 13,200 to 7,950."},
+   {"refs": ["F8", "F12"], "text": "Orianna took 1,384 damage from you, and the ultimate of Xerath dealt 2,795 damage to Xayah and 979 to Orianna."}],
+  "read": "A marksman with this item lead can win a fight by staying out of Orianna's burst and finishing the kill, and Xerath's ultimate on Xayah and Orianna could mean the enemy lost its damage dealers quickly.",
+  "check": ["Did you hit Orianna before Orianna used the spells?", "Which enemy was closest to you when you attacked?"],
+  "encouragement": "Killing Orianna with Xerath and Zoe helping and staying alive was a strong play."}},
+ {"n": 174, "note": {
+  "headline": "You won this 1 versus 1 mid lane duel, killing Ahri alone at minute 10.8 without dying.",
+  "factors": [
+   {"refs": ["F14", "F15"], "text": "It was a 1 versus 1 duel, and Ahri plays mid laner like you and is your direct lane opponent."},
+   {"refs": ["F2", "F16"], "text": "You killed Ahri at minute 10.8 and no teammate assisted, a solo kill."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 9 to Ahri's 8, with about 4,039 gold to about 3,041 and items worth about 2,875 to 2,300."},
+   {"refs": ["F7", "F8", "F12"], "text": "Ahri took 1,334 damage from you, your side had 1 champion near the fight against 2, and the enemy placed 6 wards to your team's 2."}],
+  "read": "Winning a duel with a level and gold lead while another enemy was near could mean you caught Ahri first, and the enemy ward lead did not stop you.",
+  "check": ["Did you start the duel or answer Ahri?", "Who was the other enemy near the fight?"],
+  "encouragement": "Winning a duel against Ahri on your own while another enemy was near is a strong play."}},
+ {"n": 175, "note": {
+  "headline": "You were killed alone by Sejuani at minute 13.6 even though you dealt far more damage to Sejuani than Sejuani dealt to you.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Sejuani plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F8", "F10"], "text": "Sejuani dealt 446 damage to you and you dealt 2,120 to Sejuani, and your own ultimate dealt 279 damage."},
+   {"refs": ["F4", "F6", "F7"], "text": "You and Sejuani were level 11, with about 5,409 gold to about 4,881 and items worth about 4,700 to 3,850."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "Dealing 2,120 damage while taking 446 and still dying could mean the listed damage is only part of what hit you, such as crowd control and other champions, so checking what else was nearby might explain it.",
+  "check": ["Did the crowd control of Sejuani hold you in place?", "Who else hit you at minute 13.6?"],
+  "encouragement": ""}}
+]
