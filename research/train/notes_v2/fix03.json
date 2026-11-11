@@ -1,0 +1,171 @@
+[
+ {"n": 52, "note": {
+  "headline": "You were killed by Nunu & Willump at minute 10.8, with Zilean assisting, in a small fight of 1 against 2.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Nunu & Willump killed you (assisted by Zilean) at minute 10.8, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F3", "F8"], "text": "No teammate was within 2,500 map units of you, and Nunu & Willump dealt 181 damage to you while you dealt 0."},
+   {"refs": ["F13", "F6"], "text": "Zilean also plays top laner, so Zilean is your direct lane opponent, and Nunu & Willump (jungler) had about 4,602 gold to your 3,202."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the kill the enemy placed 8 wards to your team's 4."}],
+  "read": "A top laner caught by the enemy jungler and the lane opponent together could have been hit by a gank, and the enemy ward lead might have hidden the approach.",
+  "check": ["Did Nunu & Willump come from a bush or from the river?", "Did you see Zilean move up before the gank?"],
+  "encouragement": ""}},
+ {"n": 53, "note": {
+  "headline": "You won this small fight 1 kill to 0, killing Zed at minute 5.1 with Locke assisting and without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "You killed Zed at minute 5.1, and Locke assisted on the kill."},
+   {"refs": ["F11", "F12"], "text": "It was a small fight of 2 against 2: you (top laner) and Locke (jungler) against Zed (top laner, your direct lane opponent) and Kha'Zix (jungler)."},
+   {"refs": ["F5", "F6"], "text": "You had about 2,082 gold to Zed's 1,528 and items worth about 1,150 to 450."},
+   {"refs": ["F7"], "text": "Zed took only 94 damage from you before dying."}],
+  "read": "Zed dying after only 94 damage from you could mean Locke dealt most of the damage, so the kill may have come from a jungler and top laner trade with the item lead on your side.",
+  "check": ["Did Locke arrive before or after you started the trade?", "Where was Kha'Zix when Zed died?"],
+  "encouragement": "Winning an early fight together with your jungler and surviving is a strong start."}},
+ {"n": 54, "note": {
+  "headline": "Your side won this small fight 2 kills to 0, with you killing Pyke and assisting on Annie's death without dying.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Pyke at minute 10.0 with Jarvan IV assisting, and Twisted Fate killed Annie at minute 10.1 with you and Jarvan IV assisting."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 3 against 2: you (top laner), Jarvan IV (jungler) and Twisted Fate (mid laner) against Annie (mid laner) and Pyke (support)."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 8 to Pyke's 6, with about 3,453 gold to about 2,943 and items worth about 2,450 to 2,000."},
+   {"refs": ["F11"], "text": "In the 180 seconds before the first kill your team placed 10 wards to the enemy's 7."}],
+  "read": "A top laner arriving with the jungler and the mid laner in a small fight could mean a coordinated dive, and Jarvan IV assisting your kill suggests Jarvan IV engaged before you.",
+  "check": ["Did you teleport in or walk to the fight?", "Did Jarvan IV engage before you reached Pyke?"],
+  "encouragement": "Joining the fight, getting a kill and surviving is a great result."}},
+ {"n": 55, "note": {
+  "headline": "Your side won this small fight 2 kills to 1 even though you were the first to die, killed by Taric at minute 29.0.",
+  "factors": [
+   {"refs": ["F2", "F15"], "text": "Taric killed you (assisted by Viego and Veigar) at minute 29.0, then Caitlyn killed Taric (assisted by you) at minute 29.2 and Veigar at minute 29.3, in a small fight of 2 against 3."},
+   {"refs": ["F9", "F14"], "text": "Taric dealt 436 damage to you while you dealt 751 to Taric, and the ultimate of Veigar dealt 951 damage to you."},
+   {"refs": ["F3", "F10"], "text": "No teammate was within 2,500 map units of you, and your side had 1 champion near the fight against 3."},
+   {"refs": ["F6", "F8"], "text": "You had about 14,140 gold to Taric's 8,847 and items worth about 13,150 to 7,100."}],
+  "read": "A jungler with a big item lead who dies first can still see the team punish the enemy, and Veigar's ultimate doing most of the damage could mean Taric only finished the kill.",
+  "check": ["Were you caught alone by Taric, or did you jump in first?", "Did Caitlyn have vision when she killed Taric and Veigar?"],
+  "encouragement": ""}},
+ {"n": 57, "note": {
+  "headline": "You won this small fight 1 kill to 0, killing Veigar at minute 14.0 with Ahri assisting and without dying.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Veigar at minute 14.0, with Ahri assisting."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 2 against 1: you (jungler) and Ahri (mid laner) against Veigar (mid laner), while Viego plays your own role and is your direct lane opponent."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 9 to Veigar's 10, with about 5,543 gold to about 4,616 and items worth about 4,533 to 3,150."},
+   {"refs": ["F8", "F11"], "text": "Veigar took 760 damage from you, and the enemy placed 9 wards to your team's 4 before the kill."}],
+  "read": "A jungler joining the mid lane to kill an enemy mid laner a level ahead could mean the gank arrived by a route the enemy wards did not cover.",
+  "check": ["Did you gank from the river or from behind?", "Where was Viego when Veigar died?"],
+  "encouragement": "Joining your mid laner to kill Veigar and surviving was a good gank."}},
+ {"n": 58, "note": {
+  "headline": "Your side lost this team fight 1 kill to 2 after Yone took the first kill, and Lee Sin killed you at minute 12.5.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Yone killed Ekko at minute 12.4, Lee Sin killed you (assisted by Caitlyn) and Caitlyn killed Morgana at minute 12.5, in a team fight of 3 against 4."},
+   {"refs": ["F8", "F12"], "text": "Lee Sin dealt 656 damage to you while you dealt 0, and the ultimate of Lee Sin dealt 232 damage to you before the kill."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 8 to Lee Sin's 9, with about 4,247 gold to about 5,287 and items worth about 3,225 to 4,500."},
+   {"refs": ["F14"], "text": "Caitlyn is the ADC in your own role, so Caitlyn is your direct lane opponent, and Caitlyn assisted Lee Sin's kill on you."}],
+  "read": "An ADC reached by the enemy jungler with the enemy ADC close could have been caught by a flank, and the first kill by your team might have pulled you forward.",
+  "check": ["Did Lee Sin come from the side after Yone's kill?", "Were you in front of Morgana or behind her?"],
+  "encouragement": ""}},
+ {"n": 59, "note": {
+  "headline": "You lost this 1 versus 1 top lane duel to Mordekaiser at minute 11.5 after trading almost equal damage.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel between you and Mordekaiser, who also plays top laner and is your direct lane opponent."},
+   {"refs": ["F8", "F10"], "text": "Mordekaiser dealt 738 damage to you and you dealt 734 to Mordekaiser, and your own ultimate dealt 153 damage."},
+   {"refs": ["F4", "F6", "F7"], "text": "You and Mordekaiser were level 10, with about 3,282 gold to about 4,186 and items worth about 2,050 to 2,850."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "An even damage trade that ends in a death could mean Mordekaiser's item and gold lead was the margin, and waiting until your ultimate was ready might have changed it.",
+  "check": ["Was your ultimate ready when Mordekaiser started the trade?", "Who started the duel, you or Mordekaiser?"],
+  "encouragement": ""}},
+ {"n": 61, "note": {
+  "headline": "Your side lost this small fight 1 kill to 2, with you killing Shaco alone at minute 5.3 before Ezreal killed you at minute 5.5.",
+  "factors": [
+   {"refs": ["F2", "F16"], "text": "You killed Shaco at minute 5.3 with no teammate assisting, then Lillia killed Jinx and Ezreal killed you at minute 5.5."},
+   {"refs": ["F14", "F15"], "text": "It was a small fight of 2 against 3: you (jungler) and Jinx (ADC) against Lillia (jungler, your direct lane opponent), Ezreal (ADC) and Shaco (support)."},
+   {"refs": ["F3", "F4"], "text": "Your death came 14 seconds after Jinx was killed, and no teammate was within 2,500 map units of you."},
+   {"refs": ["F5", "F9"], "text": "You were level 4 to Ezreal's 5, with items worth about 450 gold to about 1,100."}],
+  "read": "Killing the enemy support alone and then being caught after Jinx fell could mean you were chasing deeper, and falling back after the kill might have kept the fight even.",
+  "check": ["Did you chase Shaco into the enemy side?", "Where was Lillia when Jinx fell?"],
+  "encouragement": "Killing Shaco on your own that early was a strong play."}},
+ {"n": 62, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: you killed Bel'Veth alone at minute 16.3 and Warwick killed you at minute 16.4.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Bel'Veth at minute 16.3 with no teammate assisting, and Warwick killed you (assisted by Bel'Veth) at minute 16.4."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 1 against 2: Bel'Veth plays top laner like you and is your direct lane opponent, and Warwick is the jungler."},
+   {"refs": ["F8", "F11"], "text": "Warwick dealt 1,509 damage to you while you dealt 572 to Warwick, and the ultimate of Warwick dealt 252 damage to you."},
+   {"refs": ["F6", "F7"], "text": "Warwick had about 6,879 gold to your 4,765 and items worth about 5,200 to 3,800."}],
+  "read": "Winning the lane duel and then being killed by the jungler right away could mean Warwick was waiting nearby, and backing off after the kill might have kept your lead.",
+  "check": ["Did you see Warwick before you killed Bel'Veth?", "Did you chase Bel'Veth after the fight started?"],
+  "encouragement": "Winning the duel with Bel'Veth on your own was a strong play."}},
+ {"n": 63, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Vayne killed you at minute 13.9, 7 seconds after Miss Fortune was killed.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Vayne killed Miss Fortune (assisted by Nami) at minute 13.8 and you (assisted by Nami) at minute 13.9, in a small fight of 2 against 2."},
+   {"refs": ["F10", "F13"], "text": "Vayne dealt 1,321 damage to you while you dealt 156, and your own ultimate dealt 110 damage to Nami."},
+   {"refs": ["F5", "F7", "F9"], "text": "You were level 7 to Vayne's 9, with about 3,710 gold to about 6,198 and items worth about 2,500 to 3,650."},
+   {"refs": ["F15"], "text": "Nami plays your own role as support, so Nami is your direct lane opponent, and Miss Fortune is your ADC."}],
+  "read": "Losing Miss Fortune first could leave a support alone against Vayne and Nami, and stepping back after Miss Fortune fell might have kept you alive.",
+  "check": ["Did you step forward after Miss Fortune was killed?", "Where was Nami when Vayne reached you?"],
+  "encouragement": ""}},
+ {"n": 64, "note": {
+  "headline": "Your side lost this small fight 2 kills to 3, with Yasuo killing you at minute 3.7 before you assisted on Katarina's kill of Yasuo.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Yasuo killed you (assisted by Teemo) and Kayn at minute 3.7, Katarina killed Teemo at minute 3.8 and Yasuo (assisted by Kayn and you) at minute 3.9, and Yasuo killed Katarina at minute 3.9, in a small fight of 3 against 2."},
+   {"refs": ["F8", "F5"], "text": "Yasuo dealt 535 damage to you and you dealt 228 to Yasuo, with about 1,854 gold for Yasuo to your 1,423."},
+   {"refs": ["F11"], "text": "Teemo plays your own role as jungler, so Teemo is your direct lane opponent, and Yasuo and Katarina play mid laner."}],
+  "read": "An early 3 against 2 that ends 2 to 3 could mean the enemy's first burst on you and Kayn decided it, and the late trades suggest the fight was close.",
+  "check": ["Who started the fight, your team or the enemy?", "Did you use your crowd control on Yasuo?"],
+  "encouragement": ""}},
+ {"n": 65, "note": {
+  "headline": "Your side won this small fight 2 kills to 0 with Nasus taking each kill, and your team took the Hextech Dragon while you were 3,154 map units away.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Nasus killed Jhin at minute 29.9 and Vel'Koz at minute 30.0, in a small fight of 2 against 2."},
+   {"refs": ["F10", "F11"], "text": "You were 3,154 map units from the centre of the fight and took no part, and your team took the Hextech Dragon at minute 30.6."},
+   {"refs": ["F12"], "text": "The ultimate of Vel'Koz dealt 621 damage to Nasus before Vel'Koz was killed, and the ultimate of Nasus dealt 268 damage to Vel'Koz."},
+   {"refs": ["F14"], "text": "Nasus (top laner) killed Jhin (ADC) and Vel'Koz (support), while Viego plays your own role as jungler."}],
+  "read": "A jungler 3,154 map units away from a fight that Nasus wins could have been starting the dragon, and arriving sooner might have helped the team take it faster.",
+  "check": ["Were you clearing a camp or starting the dragon?", "Did Nasus have vision of Jhin before the kill?"],
+  "encouragement": ""}},
+ {"n": 66, "note": {
+  "headline": "Your side won this small fight 2 kills to 0 at minute 4.1, with you killing Tristana and Alistar within 9.4 seconds without dying.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Tristana at minute 4.1 and Alistar at minute 4.2, and Soraka assisted on each kill."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 2 against 2: you (ADC) and Soraka (support) against Tristana (ADC, your direct lane opponent) and Alistar (support)."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 4 to Tristana's 3, with about 1,447 gold to about 1,281 and items worth about 1,000 to 700."},
+   {"refs": ["F8"], "text": "Tristana took 733 damage and Alistar 634 from you before dying."}],
+  "read": "An early double kill with your support helping on each kill could mean a good level 4 trade, and Soraka's heal might have kept you healthy.",
+  "check": ["Did Soraka heal you during the trade?", "Who started the fight, you or Tristana?"],
+  "encouragement": "Taking down the whole enemy bottom lane without dying is a great early game."}},
+ {"n": 67, "note": {
+  "headline": "You were killed in a 1 versus 1 duel by Cho'Gath at minute 19.3, who was level 15 to your 10.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel between you (ADC, bottom lane) and Cho'Gath (top laner), while Samira plays your own role."},
+   {"refs": ["F8", "F10"], "text": "Cho'Gath dealt 1,164 damage to you and you dealt 456 to Cho'Gath, and the ultimate of Cho'Gath dealt 450 damage to you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Cho'Gath was level 15 to your 10, but you had about 9,020 gold to about 8,462 and items worth about 7,200 to 6,750."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "An ADC caught alone by a much higher level tank could lose even with more gold and Infinity Edge, and staying near Thresh or Zaahen might have changed the fight.",
+  "check": ["Did Cho'Gath jump on you from the fog?", "Where was Thresh when you were caught?"],
+  "encouragement": ""}},
+ {"n": 69, "note": {
+  "headline": "Your side lost this small fight 1 kill to 2 after Nasus killed you at minute 9.9, in a very close duel.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Nasus killed you (assisted by Lee Sin and Orianna) at minute 9.9 and Karthus at minute 10.0, and Karthus killed Nasus at minute 10.1, in a small fight of 2 against 3."},
+   {"refs": ["F8", "F11"], "text": "Nasus dealt 2,395 damage to you and you dealt 1,695 to Nasus, with the ultimate of Nasus dealing 526 damage to you."},
+   {"refs": ["F5", "F7"], "text": "You and Nasus had about equal gold, about 3,567 to 3,558, and your items were worth about 3,050 gold against about 2,050."},
+   {"refs": ["F13"], "text": "Nasus also plays top laner, so Nasus is your direct lane opponent."}],
+  "read": "Losing the first trade after Lee Sin and Orianna joined could mean being outnumbered decided it, and Karthus killing Nasus right after suggests the trade was close.",
+  "check": ["Who started the duel, you or Nasus?", "Was Karthus in range when Lee Sin and Orianna arrived?"],
+  "encouragement": ""}},
+ {"n": 70, "note": {
+  "headline": "You won this small fight 3 against 1, killing Amumu at minute 7.6 with Miss Fortune and Seraphine assisting, without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "You killed Amumu at minute 7.6, with Miss Fortune and Seraphine assisting."},
+   {"refs": ["F11", "F12"], "text": "It was a small fight of 3 against 1: you (jungler), Miss Fortune (ADC) and Seraphine (support) against Amumu, who plays your own role as jungler."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 6 to Amumu's 5, with about 3,237 gold to about 2,192 and items worth about 2,550 to 1,050."},
+   {"refs": ["F7"], "text": "Amumu took 655 damage from you before dying."}],
+  "read": "A kill assisted by your bottom lane could mean a bottom lane dive on the enemy jungler, and arriving 3 against 1 might have made the kill safe.",
+  "check": ["Did you start the fight on Amumu or follow Miss Fortune?", "Did Seraphine's shield matter before the kill?"],
+  "encouragement": "Getting the kill on Amumu with your bottom lane and staying alive is a great early game."}},
+ {"n": 72, "note": {
+  "headline": "You were killed by Volibear at minute 15.1, with Ahri assisting, in a small fight of 1 against 2.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Volibear killed you (assisted by Ahri) at minute 15.1, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F3", "F8"], "text": "No teammate was within 2,500 map units of you, and Volibear dealt 734 damage to you while you dealt 430."},
+   {"refs": ["F4", "F6", "F7"], "text": "You were level 11 to Volibear's 9, with about 5,634 gold to about 5,720 and items worth about 3,025 to 4,750."},
+   {"refs": ["F11", "F13"], "text": "Your team placed 7 wards to the enemy's 4, and Ahri plays your own role as mid laner, so Ahri is your direct lane opponent."}],
+  "read": "A mid laner ahead in level but behind in items who is caught by the jungler and the lane opponent could have been dived, and the ward lead might mean the gank used a route your wards did not cover.",
+  "check": ["Did Volibear jump from the jungle or the river?", "Where was Lee Sin when you were caught?"],
+  "encouragement": ""}}
+]
