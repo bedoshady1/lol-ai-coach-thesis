@@ -184,6 +184,9 @@ def fight_facts2(match, timeline, pid, fight, items_db):
         took |= {x for x in [k["killer_pid"], k["victim_pid"], *k["assist_pids"], *k["dmg_pids"]] if x}
     out["took_part"] = {"us": [champ[q] for q in sorted(took) if team_of[q] == me_team], "them": [champ[q] for q in sorted(took) if team_of[q] != me_team]}
     out["took_part_roles"] = {champ[q]: role[q] for q in took}
+    order = {"top": 0, "jungle": 1, "middle": 2, "bottom": 3, "support": 4}
+    everyone = sorted((q for q in team_of if role[q]), key=lambda q: order[role[q]])
+    out["all_roles"] = {"us": [(champ[q], role[q]) for q in everyone if team_of[q] == me_team], "them": [(champ[q], role[q]) for q in everyone if team_of[q] != me_team]}
     out["outnumbered_win"] = out["outcome"] == "won" and out["side_us"] < out["side_them"]
     out["no_death_win"] = out["outcome"] == "won" and out["involved"] and not out["died"]
 

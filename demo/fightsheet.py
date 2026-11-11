@@ -142,13 +142,13 @@ def build_sheet(facts, vocab):
         kind_word = "a 1 versus 1 duel" if n == 1 and m == 1 else f"a small fight, {n} against {m}" if max(n, m) <= 3 else f"a team fight, {n} against {m}"
         add("fight_size", "ctx", 5, f"Champions that took part in this fight (a kill, an assist, or damage in a victim's last seconds): your side {n} ({', '.join(tp['us']) or 'none'}); "
             f"the enemy side {m} ({', '.join(tp['them']) or 'none'}). So this looks like {kind_word}.")
-    roles = F.get("took_part_roles") or {}
-    if roles and all(roles.get(c) for c in tp["us"] + tp["them"]):
-        side_roles = lambda names: ", ".join(f"{c} ({ROLE_LABEL[roles[c]]})" for c in names)
+    ar = F.get("all_roles") or {"us": [], "them": []}
+    if len(ar["us"]) + len(ar["them"]) >= 2:
+        side_roles = lambda pairs: ", ".join(f"{c} ({ROLE_LABEL[r]})" for c, r in pairs)
         my_role_key = facts["match"].get("role")
-        direct = [c for c in tp["them"] if roles.get(c) == my_role_key and my_role_key]
-        extra = f" {' and '.join(direct)} {'is' if len(direct) == 1 else 'are'} playing your own role, so {'that champion is' if len(direct) == 1 else 'they are'} your direct lane opponent." if direct else ""
-        add("roles", "ctx", 3, f"Roles of the champions that took part: your side: {side_roles(tp['us'])}; the enemy side: {side_roles(tp['them'])}. The role is the position the match data gives each player.{extra}")
+        direct = [c for c, r in ar["them"] if r == my_role_key and my_role_key]
+        extra = f" {direct[0]} plays your own role, so {direct[0]} is your direct lane opponent." if len(direct) == 1 else ""
+        add("roles", "ctx", 3, f"Roles of all players in the match (the position the match data gives each player): your side: {side_roles(ar['us'])}; the enemy side: {side_roles(ar['them'])}.{extra}")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):

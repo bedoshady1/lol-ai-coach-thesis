@@ -131,12 +131,14 @@ def test_a_killer_is_never_counted_as_absent_from_his_own_kill():
     assert "absent" not in T and s["items"][0]["text"].startswith("Kills in this fight: 1 for your side")
 
 
-def test_roles_fact_and_the_direct_lane_opponent():
+def test_roles_fact_lists_all_ten_players_and_the_direct_lane_opponent():
     s = sheet_for(events=LOST, total_gold=LOST_GOLD)
     T = by_theme(s)
     assert "you played Lux (top laner)" in s["context"]
-    assert "your side: Lux (top laner), Kayn (jungler)" in T["roles"]["text"] and "the enemy side: Vex (top laner), Caitlyn (jungler)" in T["roles"]["text"]
-    assert "Vex are playing" not in T["roles"]["text"] and "Vex is playing your own role" in T["roles"]["text"] and "direct lane opponent" in T["roles"]["text"]
+    r = T["roles"]["text"]
+    assert "your side: Lux (top laner), Kayn (jungler), Ezreal (mid laner), Morgana (ADC, bottom lane), Gangplank (support)" in r
+    assert "the enemy side: Vex (top laner), Caitlyn (jungler), Rammus (mid laner), Malzahar (ADC, bottom lane), Tryndamere (support)" in r
+    assert "Vex plays your own role, so Vex is your direct lane opponent." in r
 
 
 testkit.run(globals())
