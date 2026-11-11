@@ -91,8 +91,9 @@ ULT = [fx.kill(580, 6, 2), fx.kill(600, 6, 1, assists=[7], received=[(6, 400, 3)
 
 def test_ultimate_fact_lists_big_ultimates_only_and_is_last():
     s = sheet_for(events=ULT)
-    last = s["items"][-1]
-    assert last["theme"] == "ultimate" and last["kind"] == "ctx"
+    last = [i for i in s["items"] if i["theme"] == "ultimate"][0]
+    themes = [i["theme"] for i in s["items"]]
+    assert last["kind"] == "ctx" and themes.index("ultimate") < themes.index("fight_size")
     assert "the ultimate of Vex dealt 400 damage to you before the kill at minute 10.0" in last["text"]
     assert "your own ultimate dealt 120 damage to Vex" in last["text"]
     assert "60 damage" not in last["text"] and "ultimate of Caitlyn" not in last["text"]
@@ -102,6 +103,40 @@ def test_ultimate_fact_lists_big_ultimates_only_and_is_last():
 
 def test_no_ultimate_fact_without_ultimate_damage():
     assert all(i["theme"] != "ultimate" for i in sheet_for(events=LOST, total_gold=LOST_GOLD)["items"])
+
+
+ONE_KILL = [fx.kill(600, 1, 6, assists=[2])]
+
+
+def test_single_kill_fight_says_only_kill_and_lists_assists():
+    s = sheet_for(events=ONE_KILL)
+    T = by_theme(s)
+    assert "whose only kill came" in s["context"] and "first kill" not in s["context"]
+    assert "only kill of this fight" in T["first_kill"]["text"] and "first kill" not in T["first_kill"]["text"]
+    assert "you killed Vex (assisted by Kayn)" in T["sequence"]["text"]
+
+
+def test_fight_size_names_who_took_part_and_the_shape():
+    s = sheet_for(events=LOST, total_gold=LOST_GOLD)
+    T = by_theme(s)
+    assert "your side 2 (Lux, Kayn)" in T["fight_size"]["text"] and "the enemy side 2 (Vex, Caitlyn)" in T["fight_size"]["text"]
+    assert "small fight, 2 against 2" in T["fight_size"]["text"] and "It looks like a small fight." in s["context"]
+    duel = sheet_for(events=[fx.kill(600, 1, 6)])
+    assert "1 versus 1 duel" in by_theme(duel)["fight_size"]["text"] and "It looks like a duel." in duel["context"]
+
+
+def test_a_killer_is_never_counted_as_absent_from_his_own_kill():
+    s = sheet_for(events=ONE_KILL)
+    T = by_theme(s)
+    assert "absent" not in T and s["items"][0]["text"].startswith("Kills in this fight: 1 for your side")
+
+
+def test_roles_fact_and_the_direct_lane_opponent():
+    s = sheet_for(events=LOST, total_gold=LOST_GOLD)
+    T = by_theme(s)
+    assert "you played Lux (top laner)" in s["context"]
+    assert "your side: Lux (top laner), Kayn (jungler)" in T["roles"]["text"] and "the enemy side: Vex (top laner), Caitlyn (jungler)" in T["roles"]["text"]
+    assert "Vex are playing" not in T["roles"]["text"] and "Vex is playing your own role" in T["roles"]["text"] and "direct lane opponent" in T["roles"]["text"]
 
 
 testkit.run(globals())

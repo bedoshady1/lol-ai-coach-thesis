@@ -41,6 +41,11 @@ YOUR JOB
 4. "check": one to three short questions (each ends with "?") about things only the video clip can show, for example health, who chased whom, or where you stood.
 5. "encouragement": one short sentence with no digits, ONLY if the player did something good (a multikill, a win while outnumbered, a win without dying); otherwise an empty string.
 
+FIGHT SHAPE AND ROLES
+- The context line and the fight-size fact say whether this was a duel, a small fight or a team fight. Describe it that way: a duel between two champions is not a team fight, and an assist or a nearby teammate is not a reason to call it one.
+- The roles fact gives every role. Use those roles and never guess one (a champion who takes a dragon is not automatically a jungler). When one enemy plays your own role, that champion is your lane opponent.
+- If the sheet says "only kill", write "the only kill"; write "first kill" only when the sheet lists more than one kill.
+
 HARD RULES
 - Never invent or estimate a number, champion, item, objective or event. Copy numbers exactly as written (keep commas and decimals).
 - These are possible contributing factors, not proven causes. Never write "because", "led to", "due to" or "resulted in", and never blame the player or teammates.

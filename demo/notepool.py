@@ -107,7 +107,7 @@ def resheet():
     import fights, fightdata, fightfacts2, fightsheet, items as itemlib
     rows = trainkit.read_jsonl(POOL)
     (PRIVATE / "note_pool_before_resheet.jsonl").write_text(POOL.read_text(encoding="utf-8"), encoding="utf-8")
-    items_cache, changed, out = {}, [], []
+    items_cache, changed, shifted, out = {}, [], [], []
     for r in rows:
         match, tl = fightdata.load(r["match"])
         pid = random.Random(f"{SALT}-player|{r['match']}").choice(match["info"]["participants"])["participantId"]
@@ -118,14 +118,16 @@ def resheet():
         sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch]), trainkit.vocab_for(patch))
         old = r["sheet"]["items"]
         new = sheet["items"]
-        assert [(i["id"], i["text"]) for i in new[:len(old)]] == [(i["id"], i["text"]) for i in old] or len(new) == len(old), f"n={r['n']}: existing facts moved"
-        if len(new) != len(old):
+        old_t, new_t = [i["theme"] for i in old], [i["theme"] for i in new]
+        if new_t[:len(old_t)] != old_t:
+            shifted.append(r["n"])   # a fact appeared or disappeared in the middle: the notes' fact ids may no longer point at the same facts
+        if [i["text"] for i in new] != [i["text"] for i in old]:
             changed.append(r["n"])
         out.append({**r, "sheet": sheet})
     with open(POOL, "w", encoding="utf-8") as fh:
         for r in out:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print("sheets with a new fact:", len(changed), changed)
+    print("sheets whose facts changed:", len(changed), "| sheets where an id points at a different fact now:", len(shifted), shifted)
 
 
 BOILERPLATE = re.compile(r"\s\((?:exact|interpolated|your death position|positions are|counts only|small numbers)[^)]*\)")

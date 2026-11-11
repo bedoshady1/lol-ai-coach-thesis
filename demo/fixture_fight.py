@@ -26,7 +26,8 @@ def make_world(positions=None, levels=None, total_gold=None, current_gold=None, 
     gold.update(total_gold or {})
     cur = {q: 100 for q in range(1, 11)}
     cur.update(current_gold or {})
-    ps = [{"participantId": i + 1, "championName": c, "teamId": 100 if i < 5 else 200, "puuid": f"p{i + 1}"} for i, c in enumerate(CHAMPS)]
+    positions = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"]   # participant 1 Lux plays top, 6 Vex plays top for the enemy, and so on
+    ps = [{"participantId": i + 1, "championName": c, "teamId": 100 if i < 5 else 200, "puuid": f"p{i + 1}", "teamPosition": positions[i % 5]} for i, c in enumerate(CHAMPS)]
     match = {"metadata": {"matchId": "TEST_1"}, "info": {"gameDuration": duration, "gameVersion": "16.21.1", "participants": ps}}
     frames = []
     for k in range(minutes + 1):

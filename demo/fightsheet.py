@@ -7,10 +7,11 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
+ROLE_LABEL = {"top": "top laner", "jungle": "jungler", "middle": "mid laner", "bottom": "ADC, bottom lane", "support": "support"}
 MULTI = {2: "a double kill", 3: "a triple kill", 4: "a quadra kill", 5: "a penta kill"}
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 
@@ -49,7 +50,8 @@ def build_sheet(facts, vocab):
     for k in K[:T["max_sequence"]]:
         killer = "you" if k["me_killer"] else (k["killer"] or "a non-champion source")
         victim = k["victim"] + (" (you)" if k["me_victim"] else " (your teammate)" if k["victim_side"] == "us" else "")
-        seq.append(f"minute {_m(k['t_s'])}: {killer} killed {victim}")
+        helpers = ["you" if q == me_p["pid"] else n for q, n in zip(k["assist_pids"], k["assists"])]
+        seq.append(f"minute {_m(k['t_s'])}: {killer} killed {victim}" + (f" (assisted by {', '.join(helpers)})" if helpers else ""))
     add("sequence", "ctx", 2, "Kills in order: " + "; ".join(seq) + ("; and more" if len(K) > T["max_sequence"] else "") + ".")
     if D and D["prev_gap_s"] is not None and D["prev_gap_s"] <= 60 and D["prev_victim_side"] == "us":
         add("death_gap", "cause", 6, f"Your death at minute {_m(D['t_s'])} came {D['prev_gap_s']} second{'' if D['prev_gap_s'] == 1 else 's'} after {D['prev_victim']} (your teammate) was killed.")
@@ -96,16 +98,17 @@ def build_sheet(facts, vocab):
         add("wipe", "cause", 10, f"All 5 champions on your side died in this fight, within {F['us_wipe_span_s']} second{'' if F['us_wipe_span_s'] == 1 else 's'} of each other.")
     if F["side_them"] != F["side_us"]:
         add("numbers_near", "ctx", 5 + 2 * abs(F["side_them"] - F["side_us"]),
-            f"When the first kill happened, your side had {F['side_us']} and the enemy side had {F['side_them']} champions within {R:,} map units of where the fight took place "
+            f"When the {'only' if len(K) == 1 else 'first'} kill happened, your side had {F['side_us']} and the enemy side had {F['side_them']} champions within {R:,} map units of where the fight took place "
             "(positions are interpolated between minute snapshots, so this is approximate).")
     if F["outnumbered_win"]:
         add("outnumbered_win", "help", 8, "Your side got more kills while outnumbered near the fight.")
     if F["no_death_win"]:
         add("no_death_win", "help", 7, "You took part in this fight and did not die.")
+    which = "the only kill" if len(K) == 1 else "the first kill"
     if F["first_kill_enemy"]:
-        add("first_kill", "cause", 4, f"The enemy team got the first kill of this fight, at minute {_m(F['first_kill_s'])}.")
+        add("first_kill", "cause", 4, f"The enemy team got {which} of this fight, at minute {_m(F['first_kill_s'])}.")
     else:
-        add("first_kill", "help", 4, f"Your team got the first kill of this fight, at minute {_m(F['first_kill_s'])}.")
+        add("first_kill", "help", 4, f"Your team got {which} of this fight, at minute {_m(F['first_kill_s'])}.")
     if not F["involved"] and F["me_dist"] is not None and F["me_dist"] > R:
         add("absent", "cause", 6, f"You were {F['me_dist']:,} map units from the centre of this fight when it began and took no part in it (interpolated position).")
     wd = F["wards_enemy_before"] - F["wards_team_before"]
@@ -133,6 +136,19 @@ def build_sheet(facts, vocab):
         top = sorted(ults, key=lambda u: -u[0])[:T["ult_max_entries"]]
         add("ultimate", "ctx", 4, "Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that "
             "dealt no damage are not in the data): " + "; ".join(t for _, t in top) + ".")
+    tp = F.get("took_part")
+    if tp and (tp["us"] or tp["them"]):
+        n, m = len(tp["us"]), len(tp["them"])
+        kind_word = "a 1 versus 1 duel" if n == 1 and m == 1 else f"a small fight, {n} against {m}" if max(n, m) <= 3 else f"a team fight, {n} against {m}"
+        add("fight_size", "ctx", 5, f"Champions that took part in this fight (a kill, an assist, or damage in a victim's last seconds): your side {n} ({', '.join(tp['us']) or 'none'}); "
+            f"the enemy side {m} ({', '.join(tp['them']) or 'none'}). So this looks like {kind_word}.")
+    roles = F.get("took_part_roles") or {}
+    if roles and all(roles.get(c) for c in tp["us"] + tp["them"]):
+        side_roles = lambda names: ", ".join(f"{c} ({ROLE_LABEL[roles[c]]})" for c in names)
+        my_role_key = facts["match"].get("role")
+        direct = [c for c in tp["them"] if roles.get(c) == my_role_key and my_role_key]
+        extra = f" {' and '.join(direct)} {'is' if len(direct) == 1 else 'are'} playing your own role, so {'that champion is' if len(direct) == 1 else 'they are'} your direct lane opponent." if direct else ""
+        add("roles", "ctx", 3, f"Roles of the champions that took part: your side: {side_roles(tp['us'])}; the enemy side: {side_roles(tp['them'])}. The role is the position the match data gives each player.{extra}")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):
@@ -141,7 +157,13 @@ def build_sheet(facts, vocab):
                       "numbers": sorted(set(_nums(text))), "names": sorted(vocab.find(text))})
     first = float(_m(K[0]["t_s"]))
     hints = [i["id"] for i in sorted((i for i in items if i["kind"] != "ctx"), key=lambda i: -i["score"])[:3]]
-    return {"context": f"A fight whose first kill came at minute {_m(K[0]['t_s'])}; you played {vocab.display(me)}. By kills, {OUTCOME_WORDS[F['outcome']]}.",
+    my_role = facts["match"].get("role")
+    role_txt = f" ({ROLE_LABEL[my_role]})" if my_role in ROLE_LABEL else ""
+    kill_word = "only kill" if len(K) == 1 else "first kill"
+    tp = F.get("took_part") or {"us": [], "them": []}
+    n_us, n_them = len(tp["us"]), len(tp["them"])
+    shape = "" if not (n_us or n_them) else " It looks like a duel." if n_us == 1 and n_them == 1 else " It looks like a small fight." if max(n_us, n_them) <= 3 else " It looks like a team fight."
+    return {"context": f"A fight whose {kill_word} came at minute {_m(K[0]['t_s'])}; you played {vocab.display(me)}{role_txt}. By kills, {OUTCOME_WORDS[F['outcome']]}.{shape}",
             "outcome": F["outcome"], "ctx_numbers": sorted({first, float(round(first))}), "ctx_names": [vocab.display(me)], "items": items, "hints": hints}
 
 

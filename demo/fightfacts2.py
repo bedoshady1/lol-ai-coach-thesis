@@ -140,7 +140,8 @@ def fight_facts2(match, timeline, pid, fight, items_db):
                      "assists": [champ[x] for x in helpers], "assist_pids": list(helpers), "victim_side": side(victim),
                      "me_killer": killer == pid, "me_victim": victim == pid, "me_assist": pid in helpers,
                      "damage_in": _damage(e.get("victimDamageReceived"), champ), "damage_out": _damage(e.get("victimDamageDealt"), champ),
-                     "ult_in": _ult(e.get("victimDamageReceived"), champ), "ult_out": _ult(e.get("victimDamageDealt"), champ)})
+                     "ult_in": _ult(e.get("victimDamageReceived"), champ), "ult_out": _ult(e.get("victimDamageDealt"), champ),
+                     "dmg_pids": sorted({x["participantId"] for key in ("victimDamageReceived", "victimDamageDealt") for x in e.get(key) or [] if x.get("participantId") in champ})})
     out = facts["fight"]
     out["team_kills"] = sum(1 for k in krec if k["victim_side"] == "them")
     out["enemy_kills"] = len(krec) - out["team_kills"]
@@ -172,7 +173,17 @@ def fight_facts2(match, timeline, pid, fight, items_db):
     near_foes = [q for q in foes if q not in dead_at(t_ref) and v1._dist(at(q, t_ref), centre) <= R]
     me_dist = v1._dist(at(pid, t_ref), centre)
     out["me_dist"] = round(me_dist) if me_dist != float("inf") else None
-    out["side_us"], out["side_them"] = len(near_allies) + (1 if me_dist <= R else 0), len(near_foes)
+    first_k = krec[0]   # the killer, the victim and the assisters of the first kill were at that kill by definition, whatever the interpolated positions say
+    at_first = {q for q in [first_k["killer_pid"], first_k["victim_pid"], *first_k["assist_pids"]] if q}
+    near_us = {q for q in near_allies} | {q for q in at_first if team_of[q] == me_team and q != pid}
+    near_them = {q for q in near_foes} | {q for q in at_first if team_of[q] != me_team}
+    me_here = me_dist <= R or pid in at_first
+    out["side_us"], out["side_them"] = len(near_us) + (1 if me_here else 0), len(near_them)
+    took = {pid} if out["involved"] else set()   # who took part in the whole fight: a kill, an assist, or damage in a victim's last seconds
+    for k in krec:
+        took |= {x for x in [k["killer_pid"], k["victim_pid"], *k["assist_pids"], *k["dmg_pids"]] if x}
+    out["took_part"] = {"us": [champ[q] for q in sorted(took) if team_of[q] == me_team], "them": [champ[q] for q in sorted(took) if team_of[q] != me_team]}
+    out["took_part_roles"] = {champ[q]: role[q] for q in took}
     out["outnumbered_win"] = out["outcome"] == "won" and out["side_us"] < out["side_them"]
     out["no_death_win"] = out["outcome"] == "won" and out["involved"] and not out["died"]
 
