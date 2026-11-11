@@ -38,6 +38,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* A top laner left alone after teammates fall faces a jungler with a big item lead, and Locke's ultimate on Rammus could mean your team lost a front line early, so staying near Wukong and Rammus might have changed it.
 
+*What you could have done differently:* You could have stayed next to Wukong and Rammus so you were not alone when Zac reached you. You might have fallen back when Jhin died instead of moving forward by yourself.
+
 *Check in the clip:* Where were you when Wukong was killed? / Did you try to help Jhin or fall back?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -72,6 +74,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F4, F6, F12] You and Caitlyn were level 4, with about 1,136 gold to about 1,548, and Blitzcrank plays your role as support, so Blitzcrank is your direct lane opponent.
 
 *Coach's read:* A support caught alone at minute 4.2 by a Caitlyn and Blitzcrank pair could have been hit by a hook and a trap, and staying next to your ADC or out of range of the lane might have kept you alive.
+
+*What you could have done differently:* You could have stayed next to your ADC or out of range of the hook of Blitzcrank instead of being alone in the lane.
 
 *Check in the clip:* Did Blitzcrank's hook land before Caitlyn attacked? / Where was your ADC when you died?
 
@@ -109,6 +113,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F13] Locke (jungler), Akali (mid laner), Yuumi (support) and you as ADC caught Nunu & Willump (jungler).
 
 *Coach's read:* Catching the enemy jungler with 4 champions before the dragon could mean your team took the objective with a numbers edge, and your ADC damage from range might have helped finish the pick.
+
+*What you could have done differently:* You could repeat starting your damage on Nunu & Willump from range before Locke arrives, and stay with Yuumi afterwards for the Fire Dragon.
 
 *Check in the clip:* Did you hit Nunu & Willump before Locke arrived? / Did Yuumi stay attached to you or to Akali?
 
@@ -151,6 +157,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* A Pyke who finishes the enemy support after a jungler kill can turn the bottom lane into a dragon lead, and the ward lead could have let the team arrive first.
 
+*What you could have done differently:* You could repeat finishing Lux right after the kill by Master Yi, since your hook and the ward lead let the team arrive first. You might use that lead to start the Air Dragon quickly.
+
 *Check in the clip:* Did your hook start the kill on Lux? / Was Master Yi already on Shyvana when you arrived?
 
 *Encouragement:* Killing Lux and helping on Shyvana in the same fight without dying is a great Pyke performance.
@@ -191,6 +199,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* Dying first and alone in a fight your team then turned around could mean you were the split target, and a champion like Teemo has little to fight with against a duelist like Yasuo unless a teammate is close.
 
+*What you could have done differently:* You could have stayed near a teammate instead of being alone, since Yasuo dealt much more damage to you in the duel. You might have kept your distance from Yasuo and waited for your team to start the fight.
+
 *Check in the clip:* Were you splitting a lane when Yasuo found you? / Did your team start the fight to save you, or after you died?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -228,6 +238,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F3, F5, F7] You and FiddleSticks were level 16, but FiddleSticks had about 13,909 gold to your 10,954 and items worth about 12,400 to your 9,900.
 
 *Coach's read:* Ending a long fight by killing the enemy's rich damage dealer is often how a jungler turns a close fight, and waiting for FiddleSticks to use his ultimate before diving could have made it possible.
+
+*What you could have done differently:* You could repeat waiting for FiddleSticks to use the ultimate before diving, then finishing FiddleSticks. You might check where Dr. Mundo is first so the dive has support.
 
 *Check in the clip:* Did you wait for FiddleSticks to use his ultimate before you jumped in? / Was Dr. Mundo already on Yasuo when you decided to dive?
 
@@ -267,6 +279,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F7] Amumu took 655 damage from you before dying.
 
 *Coach's read:* A kill assisted by your bottom lane could mean a bottom lane dive on the enemy jungler, and arriving 3 against 1 might have made the kill safe.
+
+*What you could have done differently:* You could repeat diving the enemy jungler together with Miss Fortune and Seraphine when the numbers are 3 against 1.
 
 *Check in the clip:* Did you start the fight on Amumu or follow Miss Fortune? / Did Seraphine's shield matter before the kill?
 
@@ -308,6 +322,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* Winning the mid lane duel and then dying to Sona and Warwick could mean you stayed in the fight after your ultimate, and stepping back after the kill might have kept your lead.
 
+*What you could have done differently:* You could have stepped back after killing Veigar, since Sona and Warwick were close. You might have checked where Warwick was before staying in the fight.
+
 *Check in the clip:* Did you stay in the fight after killing Veigar? / Where was Warwick when Sona reached you?
 
 *Encouragement:* Killing Veigar, your direct lane opponent, with Teemo and Xerath helping was a strong play.
@@ -343,6 +359,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F11] Qiyana plays mid laner like you and is your direct lane opponent, and Pantheon is your jungler.
 
 *Coach's read:* A mid laner behind in gold who helps the jungler take each kill could mean a good gank on mid lane, and removing Qiyana took away the enemy's lead.
+
+*What you could have done differently:* You could repeat joining the jungle gank by Pantheon with your first spell on Qiyana, even when behind in gold.
 
 *Check in the clip:* Did Pantheon gank from the river or from behind? / Did you use your first spell on Qiyana?
 
@@ -382,6 +400,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* Pantheon dying to a non-champion source such as a monster or minions could mean your support was moving alone, and your kill on Syndra with a big lead suggests you punished the gap.
 
+*What you could have done differently:* You could have kept Pantheon closer, since Pantheon died alone before your kill on Syndra. You might repeat punishing Syndra with your lead after checking that the area is safe.
+
 *Check in the clip:* What killed Pantheon at minute 19.1? / Did you reach Syndra before or after Pantheon fell?
 
 *Encouragement:* Killing Syndra on your own with a big lead was a strong play.
@@ -420,6 +440,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F13] Naafiri plays your own role as ADC, so Naafiri is your direct lane opponent.
 
 *Coach's read:* An ADC far ahead in items who helps on one kill while the team loses its top laner could have been waiting for the right target, and the ward lead might have let your team trade evenly.
+
+*What you could have done differently:* You could repeat waiting for the engage of Viego before attacking, and use your item lead on the first target in range. You might use your ward lead to start trades before Gwen engages.
 
 *Check in the clip:* Did you wait for Viego's engage before attacking? / Who did you target first?
 
@@ -461,6 +483,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* A jungler who gets burst for 1,206 without hitting back could have been caught before reacting, so staying behind your tanks while LeBlanc looks for a target might have kept you alive.
 
+*What you could have done differently:* You could have stayed behind Volibear and Nautilus while LeBlanc looked for a target, so you were not burst alone. You might have used a spell on LeBlanc before the burst, since you dealt 0.
+
 *Check in the clip:* Did LeBlanc come from the fog when she killed you? / Were Volibear and Nautilus nearby to protect you?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -495,6 +519,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* Dueling a Pantheon who leads in levels and items could mean the fight was lost before it started, so waiting for Warwick or backing off might have saved the death.
 
+*What you could have done differently:* You could have waited for Warwick or backed off, since Pantheon led you in level and items and no teammate was near.
+
 *Check in the clip:* Who started the duel, you or Pantheon? / Where was Warwick when you were caught?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -528,6 +554,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F3, F5, F6] You were level 13 to LeBlanc's 15, with about 7,202 gold to about 10,537 and items worth about 6,400 to 8,550.
 
 *Coach's read:* Catching your richer lane opponent with 4 champions could mean the team found LeBlanc away from Hecarim, and your assist as a top laner suggests you rotated to help.
+
+*What you could have done differently:* You could repeat joining the pick with your team, and check where Hecarim is so the rotation stays safe.
 
 *Check in the clip:* Did you teleport or walk to join the pick? / Where was Hecarim when LeBlanc was caught?
 
@@ -568,6 +596,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* A support who helps open the fight and then dies to the enemy jungler could have been targeted first, and the late trades between Zed and Kai'Sa suggest the fight stayed close.
 
+*What you could have done differently:* You could have kept your spells for yourself after helping on the kill on Nautilus, since Zyra reached you right away. You might have checked where Zyra was before helping Zed.
+
 *Check in the clip:* Did you use your spells to protect Zed or yourself? / Where was Zyra when you helped kill Nautilus?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -603,6 +633,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F6] Your side's 5 champions averaged about 13,009 gold against about 13,340 for the enemy's 5.
 
 *Coach's read:* Losing a carry to the first pick and then trading back at an even rate could mean the enemy used the ward lead to find Qiyana, so more vision near your front line might have changed who got the first kill.
+
+*What you could have done differently:* You could have placed more vision near your front line before the fight, since the enemy placed 10 wards to your team's 4. You might have kept Qiyana closer to the rest of your team.
 
 *Check in the clip:* Was Qiyana alone when Zyra reached her? / Where were you when Lucian killed Akali?
 
@@ -643,6 +675,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* A jungler who is not at the fight gives up the chance to start it, so with your team winning without you, being nearer the dragon might have let you add crowd control for the objective.
 
+*What you could have done differently:* You could have moved closer to the Earth Dragon earlier so you were near the fight, since your team won without you. You might have added crowd control for the objective.
+
 *Check in the clip:* Were you clearing a camp or heading to the dragon? / Could you have reached the Earth Dragon in time to help?
 
 **Your mark:** OK / FIX / BAD, comment: 
@@ -679,6 +713,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F8, F10] Your side had 2 champions near the fight against 1, and your team placed 4 wards to the enemy's 1.
 
 *Coach's read:* Taking 1,049 damage and dealing none could mean you were hit by spells from range before you could respond, and Nunu & Willump being near might have been close enough to help.
+
+*What you could have done differently:* You could have stayed next to Nunu & Willump instead of facing Xerath alone, since your ward lead showed the lane. You might have stepped back when Xerath started poking.
 
 *Check in the clip:* Was Nunu & Willump close enough to reach you? / Did Xerath hit you with a spell from far away?
 
@@ -719,6 +755,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Coach's read:* Dealing nearly twice the damage you took and still dying means the duel was close, and a heal or shield from Zilean could have swung it.
 
+*What you could have done differently:* You could have stayed within range of Zilean for a heal or shield before the last trade, since the duel with Mordekaiser was close. You might have stepped back after killing Ziggs until Zilean was in range.
+
 *Check in the clip:* How much health did Mordekaiser have left? / Was Zilean in range to help you?
 
 *Encouragement:* Dealing more damage than your killer in a hard fight shows strong output.
@@ -758,6 +796,8 @@ HINTS (what the rules think matters most, most important first; you may choose d
 - [F8, F13] Your side had 2 champions near the fight against 1, and Caitlyn plays your own role as ADC, so Caitlyn is your direct lane opponent.
 
 *Coach's read:* Killing a lane opponent far behind in gold and items could mean the fight was lopsided from the start, and Seraphine's help might have made the kill quick.
+
+*What you could have done differently:* You could repeat catching Caitlyn with Seraphine close, and check where Leona is.
 
 *Check in the clip:* Was Caitlyn alone when you caught Caitlyn? / Did Seraphine start the fight?
 
