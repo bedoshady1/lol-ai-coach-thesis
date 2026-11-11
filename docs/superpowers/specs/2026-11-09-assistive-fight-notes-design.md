@@ -83,3 +83,20 @@ Gate v2 (as built in `demo/fightnote2.py`): a factor cites one to three fact ids
 - A model trained on 200 notes may copy phrasing. Mitigation: vary the notes, check repetition.
 - More freedom means more unverifiable statements; the user study is where that would show up.
 - The frozen 600-brief test set uses v1 facts and cannot judge v2; a new test set is needed.
+
+
+---
+
+## Addendum 2026-11-11: facts v3 (after the owner's blind read of the v2 experiment)
+
+The v2 experiment (tuned Qwen3-4B vs stock Qwen3-8B, 100 frozen sheets) ended with verdict DROP (the owner preferred stock in 12 of 20 blind pairs). The owner's written feedback showed that the weak points were in the facts, not only in the models. Changes (in `demo/fightfacts2.py` and `demo/fightsheet.py`; new themes are appended last so fact ids of existing notes do not move):
+
+1. **Role of the player in the context line** and a **roles fact for all ten players** (positions from the match data) that names the direct lane opponent (the enemy with the player's own role). Reason: an ADC was called a jungler.
+2. **Fight shape**: the context line says "It looks like a duel / a small fight / a team fight" and a fight-size fact lists who took part (a kill, an assist, or damage in a victim's last seconds): a duel is exactly one champion per side, a small fight at most three per side, otherwise a team fight. Reason: duels in top and mid lane were read as team fights (105 of the 200 pool fights are duels or small fights).
+3. **Assists** appear in the kill sequence ("killed X (assisted by you, Y)") and a **kill-help fact** lists who assisted the kills the player got and marks solo kills (owner: "could signify an engage").
+4. **Only kill**: "first kill" wording is used only when the fight has more than one kill.
+5. **Presence fix**: the killer, victim and assisters of the first kill count as near the fight (the killer's interpolated position had put a 1v1 killer outside the radius and produced a false "outnumbered").
+6. **Ultimate damage** (spell slot 3 in the damage lists of the kill events) as one fact; revives, shields and ultimates that dealt no damage are not in the data.
+7. **System prompt** rules: describe the fight shape, use the given roles and never guess one, "only kill" vs "first kill"; encouragement is earned by a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, or surviving a bad fight while helping.
+
+Consequences: all 200 pool sheets changed; 150 of the 200 Claude-written notes are rewritten (files `fix*.json`); the v2 test set and rule stay as a finished experiment; a v3 test set, a new keep-or-drop rule (committed before training), a retrain and a new blind read follow.
