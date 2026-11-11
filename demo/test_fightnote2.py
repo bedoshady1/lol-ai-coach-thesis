@@ -28,6 +28,7 @@ def faithful_lost():
                         {"refs": [LT["damage"]["id"]], "text": LT["damage"]["text"]},
                         {"refs": [LT["death_gap"]["id"]], "text": LT["death_gap"]["text"]}],
             "read": "A level lead plus an earlier kill could give a champion a clear edge when you fight alone.",
+            "advice": ["You could have stayed closer to your teammate so the fight started 2 against 1 instead of alone."],
             "check": ["Were you and Vex both low on health before you committed?"],
             "encouragement": ""}
 
@@ -37,6 +38,7 @@ def faithful_won():
             "factors": [{"refs": [WT["multikill"]["id"]], "text": WT["multikill"]["text"]},
                         {"refs": [WT["wipe"]["id"]], "text": WT["wipe"]["text"]}],
             "read": "Taking down the squishiest champions first could be how a fight like this turns around.",
+            "advice": ["You could repeat this by focusing the squishiest champion first."],
             "check": ["How low were the enemies when you engaged?"],
             "encouragement": "That was a clean, strong fight."}
 
@@ -133,6 +135,18 @@ def test_direction_of_the_note_must_match_the_result():
     assert "direction" in types(run(lambda n: n["factors"][0].__setitem__("text", "The enemy's success started here."), faithful_won, WON))
     assert "direction" in types(run(lambda n: n.__setitem__("headline", "You won this fight easily."), faithful_lost, LOST))
     assert run(lambda n: n.__setitem__("headline", "You lost this fight."))["ok"]
+
+
+def test_advice_is_required_hedged_short_and_grounded():
+    assert "structure" in types(run(lambda n: n.pop("advice")))
+    assert "structure" in types(run(lambda n: n.__setitem__("advice", [])))
+    assert "structure" in types(run(lambda n: n.__setitem__("advice", ["a could b", "c could d", "e could f"])))
+    assert "hedge" in types(run(lambda n: n.__setitem__("advice", ["Stay next to your teammate."])))
+    assert "too_long" in types(run(lambda n: n.__setitem__("advice", ["You could stay close " + "again " * 40])))
+    assert "number" in types(run(lambda n: n.__setitem__("advice", ["You could have waited 99 seconds."])))
+    assert "name" in types(run(lambda n: n.__setitem__("advice", ["You could have focused Zilean."])))
+    assert "tone" in types(run(lambda n: n.__setitem__("advice", ["You could have lived, and you must always stay back."])))
+    assert fightnote2.check_note2({k: v for k, v in faithful_lost().items() if k != "advice"}, LOST, VOCAB, require_advice=False)["ok"]
 
 
 def test_generate_note2_uses_the_sheet_text_and_the_gate():

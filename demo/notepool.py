@@ -165,6 +165,10 @@ def batches():
     for f in sorted(PUBLIC.glob("batch*.json")) + sorted(PUBLIC.glob("fix*.json")):
         for e in json.loads(f.read_text(encoding="utf-8")):
             by_n[e["n"]] = e
+    for f in sorted(PUBLIC.glob("advice*.json")):   # advice added 2026-11-11: [{"n": N, "advice": [...]}], placed right after "read"
+        for a in json.loads(f.read_text(encoding="utf-8")):
+            note = by_n[a["n"]]["note"]
+            by_n[a["n"]]["note"] = {k2: v2 for k, v in note.items() if k != "advice" for k2, v2 in ([(k, v), ("advice", a["advice"])] if k == "read" else [(k, v)])}
     return [by_n[n] for n in sorted(by_n)]
 
 
@@ -215,6 +219,12 @@ if __name__ == "__main__":
                 print(f"n={n} FAIL")
                 for v in g["violations"]:
                     print("   ", v["where"], v["type"], v["detail"])
+        print(f"{sum(g['ok'] for _, g in res)}/{len(res)} notes pass the gate")
+    elif cmd == "checkall":   # gate over the merged notes (batches + fixes + advice)
+        res = check_batch(batches(), load_pool(), trainkit.vocab_for)
+        for n, g in res:
+            if not g["ok"]:
+                print(f"n={n} FAIL", [(v["where"], v["type"], v["detail"]) for v in g["violations"]][:4])
         print(f"{sum(g['ok'] for _, g in res)}/{len(res)} notes pass the gate")
     elif cmd == "resheet":
         resheet()

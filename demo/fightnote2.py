@@ -1,7 +1,7 @@
 """Fight note v2: schema, system prompt and gate (spec 2026-11-09-assistive-fight-notes-design.md, section 6).
 
 The model gets a FIGHT sheet (fightsheet.py): numbered facts plus hints. It may combine facts, judge, and add a labelled "read" that may
-use general League knowledge. The gate checks FACTS and TONE only:
+use general League knowledge. The gate checks FACTS and TONE only (the "advice" entries, added 2026-11-11 at the owner's request, follow the same rules as the read):
 - factors: every number and champion/item name must come from the facts the factor cites (up to three ids may be cited);
 - headline, read, check: numbers and names must exist somewhere in the sheet; encouragement: no digits at all;
 - the read must be hedged; no causal wording, blame or ordering words; event terms (dragon, baron ...) only if the sheet mentions them;
@@ -13,7 +13,7 @@ import coach, llm
 import fightnote as v1
 from fightsheet import sheet_text
 
-MAX_WORDS = {"headline": 30, "factor": 60, "read": 45, "check": 25, "encouragement": 25}
+MAX_WORDS = {"headline": 30, "factor": 60, "read": 45, "advice": 40, "check": 25, "encouragement": 25}
 WON_BAD = [r"\byou lost\b", r"\blost (?:this|the|that) fight\b", r"\b(?:enemy|their)(?: team| side)?(?:'s)? (?:success|victory|win)\b", r"\bcontributed to (?:their|the enemy)"]
 LOST_BAD = [r"\byou won\b", r"\bwon (?:this|the|that) fight\b", r"\byour (?:team'?s? |side'?s? )?(?:success|victory)\b"]
 
@@ -24,10 +24,11 @@ SCHEMA = {
         "factors": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "object", "properties": {
             "refs": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}}, "text": {"type": "string"}}, "required": ["refs", "text"]}},
         "read": {"type": "string"},
+        "advice": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string"}},
         "check": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string"}},
         "encouragement": {"type": "string"},
     },
-    "required": ["headline", "factors", "read", "check", "encouragement"],
+    "required": ["headline", "factors", "read", "advice", "check", "encouragement"],
 }
 
 SYSTEM = """You are a warm, honest League of Legends coach explaining ONE team fight to ONE player. Address the player as "you".
@@ -38,8 +39,9 @@ YOUR JOB
 1. "headline": one sentence (at most 30 words) stating the result of the fight from the player's point of view. If the player's side won, say so and credit what the player did; if it lost, say what most plausibly worked against it.
 2. "factors": two to four entries. Each has "refs" (the ids of the facts it is based on, one to three; you may combine facts) and "text" (at most 60 words) that uses ONLY numbers and names found in those facts. Choose what matters most for THIS fight.
 3. "read": one sentence (at most 45 words) with your coach's judgement. You may use general League knowledge here (for example how level leads, numbers, items, health or chasing change fights), but do not add numbers or names that are not in the sheet. Hedge it with "may", "might" or "could".
-4. "check": one to three short questions (each ends with "?") about things only the video clip can show, for example health, who chased whom, or where you stood.
-5. "encouragement": one short sentence with no digits, ONLY if the player did something good (a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, surviving a fight that went badly while helping); otherwise an empty string.
+4. "advice": one or two entries, each one sentence of at most 40 words, naming a concrete thing the player could have done differently (or could repeat, if the fight went well) that the facts make plausible: where to stand or who to stay near, when to engage or wait, whether to join or skip a fight, what to spend gold on, how to use the ultimate, which target to focus. Hedge each with "could have", "might have" or "could". Use only numbers and names from the sheet. Offer options, not orders.
+5. "check": one to three short questions (each ends with "?") about things only the video clip can show, for example health, who chased whom, or where you stood.
+6. "encouragement": one short sentence with no digits, ONLY if the player did something good (a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, surviving a fight that went badly while helping); otherwise an empty string.
 
 FIGHT SHAPE AND ROLES
 - The context line and the fight-size fact say whether this was a duel, a small fight or a team fight. Describe it that way: a duel between two champions is not a team fight, and an assist or a nearby teammate is not a reason to call it one.
@@ -54,7 +56,7 @@ HARD RULES
 Return only JSON in the requested format."""
 
 
-def check_note2(note, sheet, vocab):
+def check_note2(note, sheet, vocab, require_advice=True):
     """Returns {'ok': bool, 'violations': [{type, where, detail}], 'stats': {...}} like fightnote.check_note(). Never raises on malformed model output."""
     V = []
     by_id = {i["id"]: i for i in sheet["items"]}
@@ -148,6 +150,16 @@ def check_note2(note, sheet, vocab):
         spoken.append(read)
         if not v1.HEDGE.search(read):
             viol("hedge", "read", "the read must be hedged (may, might, could ...)")
+    if require_advice:
+        advice = note.get("advice")
+        if not isinstance(advice, list) or not 1 <= len(advice) <= 2 or not all(isinstance(a, str) and a.strip() for a in advice):
+            viol("structure", "advice", "needs one or two non-empty sentences")
+        else:
+            for n, a in enumerate(advice, start=1):
+                check_text(a, f"advice:{n}", "advice")
+                spoken.append(a)
+                if not v1.HEDGE.search(a):
+                    viol("hedge", f"advice:{n}", "advice must be hedged (could have, might have, could ...)")
     checks = note.get("check")
     if not isinstance(checks, list) or not 1 <= len(checks) <= 3 or not all(isinstance(c, str) and c.strip() for c in checks):
         viol("structure", "check", "needs one to three non-empty questions")

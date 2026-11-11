@@ -21,7 +21,7 @@ def faithful_chat(sheet):
     """A model that writes a gate-passing note for the sheet."""
     ids = [i["id"] for i in sheet["items"]]
     note = {"headline": "Your side lost this fight.", "factors": [{"refs": [ids[0]], "text": sheet["items"][0]["text"]}, {"refs": [ids[1]], "text": sheet["items"][1]["text"]}],
-            "read": "This could mean the enemy was ahead.", "check": ["Where were you standing?"], "encouragement": ""}
+            "read": "This could mean the enemy was ahead.", "advice": ["You could have stayed closer to your team."], "check": ["Where were you standing?"], "encouragement": ""}
 
     def chat(model, system, user, schema, temperature=0.2, seed=7):
         return note, json.dumps(note), {"seconds": 2.0, "prompt_tokens": 500, "output_tokens": 120, "tokens_per_s": 60.0}

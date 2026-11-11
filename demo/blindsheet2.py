@@ -23,7 +23,7 @@ def render_note(note):
     for f in note.get("factors", []):
         if isinstance(f, dict):
             lines.append(f"- [{', '.join(f.get('refs', []))}] {f.get('text', '')}")
-    lines += ["", f"*Coach's read:* {note.get('read', '')}", "", "*Check in the clip:* " + " / ".join(note.get("check", []))]
+    lines += ["", f"*Coach's read:* {note.get('read', '')}", ""] + ([f"*What you could have done differently:* {' '.join(note['advice'])}", ""] if note.get("advice") else []) + ["*Check in the clip:* " + " / ".join(note.get("check", []))]
     if note.get("encouragement"):
         lines += ["", f"*Encouragement:* {note['encouragement']}"]
     return "\n".join(lines)

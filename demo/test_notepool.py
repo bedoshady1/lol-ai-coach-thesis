@@ -43,7 +43,7 @@ def test_check_batch_runs_the_gate_and_reports_unknown_items():
     T = {i["theme"]: i for i in sheet["items"]}
     note = {"headline": "Your side won this fight and you took part in both kills.",
             "factors": [{"refs": [T["multikill"]["id"]], "text": T["multikill"]["text"]}, {"refs": [T["no_death_win"]["id"]], "text": T["no_death_win"]["text"]}],
-            "read": "Taking the first target quickly could be what made this fight easy.", "check": ["How low were they when you engaged?"], "encouragement": "Nicely done."}
+            "read": "Taking the first target quickly could be what made this fight easy.", "advice": ["You could repeat this by hitting the first target quickly."], "check": ["How low were they when you engaged?"], "encouragement": "Nicely done."}
     pool = {1: {"sheet": sheet, "patch": "16.21"}}
     res = notepool.check_batch([{"n": 1, "note": note}, {"n": 2, "note": note}], pool, lambda patch: VOCAB)
     assert res[0][0] == 1 and res[0][1]["ok"], res[0][1]["violations"]
