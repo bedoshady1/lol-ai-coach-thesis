@@ -8,7 +8,7 @@
 Private (git-ignored): dataset/train/v2/test_fight2.jsonl (holds match ids). Public (committed): research/train/freeze_v2.json, fewshot_v2.json.
 The test set is frozen BEFORE training: load_test() refuses a row whose sheet text no longer matches the committed hash.
 """
-import collections, json, pathlib, random, statistics, sys
+import collections, json, os, pathlib, random, statistics, sys
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
@@ -16,11 +16,12 @@ import notepool, trainkit
 
 ROOT = HERE.parent
 PRIVATE = notepool.PRIVATE
-TEST = PRIVATE / "test_fight2.jsonl"
-MANIFEST = trainkit.PUBLIC / "freeze_v2.json"
-FEWSHOT = trainkit.PUBLIC / "fewshot_v2.json"
-NOTES = notepool.PUBLIC / "train_notes_v2.jsonl"
-SALT = "fight2-test"
+VERSION = os.environ.get("FIGHT_SET_VERSION", "2")   # "3" = the facts-v3 test set with advice (set FIGHT_SET_VERSION=3); default keeps the v2 files
+TEST = PRIVATE / f"test_fight{VERSION}.jsonl"
+MANIFEST = trainkit.PUBLIC / f"freeze_v{VERSION}.json"
+FEWSHOT = trainkit.PUBLIC / f"fewshot_v{VERSION}.json"
+NOTES = notepool.PUBLIC / "train_notes_v2.jsonl"   # the 200 training notes (rewritten for facts v3 and given advice on 2026-11-11; the file name is kept)
+SALT = f"fight{VERSION}-test"
 
 
 def sheet_hash(sheet):
@@ -59,7 +60,7 @@ def build(n=100, seed=1):
         for i, c in enumerate(chosen, start=1):
             fh.write(json.dumps({"n": i, **rows[c["key"]]}, ensure_ascii=False) + "\n")
     train_keys = sorted(json.loads((notepool.PUBLIC / "manifest.json").read_text(encoding="utf-8"))["keys"])
-    man = {"version": 2, "what": "frozen test sheets for the v2 fight notes (one fight per test match; sheets with the ultimate fact)",
+    man = {"version": int(VERSION), "what": f"frozen test sheets for the v{VERSION} fight notes (one fight per test match)",
            "salt": SALT, "n_test": len(chosen), "from_test_matches": len(test_matches),
            "outcomes": dict(collections.Counter(c["outcome"] for c in chosen)), "roles": dict(collections.Counter(c["role"] for c in chosen)),
            "test": [[c["key"], sheet_hash(rows[c["key"]]["sheet"])] for c in chosen],

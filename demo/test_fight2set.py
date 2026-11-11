@@ -92,4 +92,16 @@ def test_blind_sheet_hides_the_labels_and_keeps_a_private_key():
     assert all({i["note_a"], i["note_b"]} == {"tuned", "stock"} for i in key["items"])
 
 
+def test_blind_sheet_final_mode_shows_accepted_notes_and_only_fights_where_both_passed():
+    rows = [row(f"k{i}") for i in range(6)]
+    mk = lambda ok, t: {"final_ok": ok, "first_output": {"headline": "FIRST" + t, "factors": [{"refs": ["F1"], "text": "x"}], "read": "could", "check": ["q?"], "encouragement": ""},
+                        "final_output": {"headline": "FINAL" + t, "factors": [{"refs": ["F1"], "text": "x"}], "read": "could", "check": ["q?"], "encouragement": ""}}
+    a = {(r["key"], 1): mk(True, "A") for r in rows}
+    b = {(r["key"], 1): mk(i % 2 == 0, "B") for i, r in enumerate(rows)}   # stock failed the gate on 3 of the 6
+    md, key = blindsheet2.build(rows, a, b, "tuned", "stock", 20, 5, shown="final")
+    assert len(key["items"]) == 3 and "FIRST" not in md and md.count("FINALA") == 3 and md.count("FINALB") == 3
+    md2, key2 = blindsheet2.build(rows, a, b, "tuned", "stock", 20, 5)
+    assert len(key2["items"]) == 6 and "FINAL" not in md2
+
+
 testkit.run(globals())
