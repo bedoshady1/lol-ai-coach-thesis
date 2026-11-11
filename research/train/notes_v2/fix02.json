@@ -1,0 +1,192 @@
+[
+ {"n": 27, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1, while you took no part, and your team took the Hextech Dragon at minute 19.9.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Qiyana killed Twitch at minute 19.3 and Vex killed Shen at minute 19.5, in a small fight of 2 against 2."},
+   {"refs": ["F11"], "text": "Shen (top laner) and Qiyana (jungler) faced Vex (mid laner) and Twitch (ADC, bottom lane), and Twitch plays your own role, so Twitch is your direct lane opponent."},
+   {"refs": ["F8", "F9"], "text": "Your team got the first kill at minute 19.3 and took the Hextech Dragon at minute 19.9."}],
+  "read": "Not being in the fight while Twitch, your lane opponent, died could mean you were moving to the Hextech Dragon, and being a little nearer might have turned an even trade into a bigger win.",
+  "check": ["Were you on your way to the dragon when Qiyana killed Twitch?", "Could you have joined before Vex killed Shen?"],
+  "encouragement": ""}},
+ {"n": 28, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Kha'Zix killed you at minute 12.0 with Tristana and Milio assisting.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Kha'Zix killed you at minute 12.0 and Tristana killed Karma at minute 12.1, in a small fight of 2 against 3."},
+   {"refs": ["F3", "F8"], "text": "Kha'Zix was level 9 to your 8 and dealt 938 damage to you while you dealt 104 to Kha'Zix."},
+   {"refs": ["F14"], "text": "You and Karma (support) faced Kha'Zix (jungler), Tristana (ADC, your direct lane opponent) and Milio (support)."},
+   {"refs": ["F9", "F11"], "text": "Your side had 2 champions near the fight against 3, and the enemy placed 9 wards to your team's 6."}],
+  "read": "Being caught by a jungler plus the whole enemy bottom lane could mean the dive came out of the fog, and the ward gap might have hidden it.",
+  "check": ["Did Kha'Zix jump on you from a bush?", "Was Karma close enough to shield you?"],
+  "encouragement": ""}},
+ {"n": 29, "note": {
+  "headline": "Your side won this 4 against 1 pick on Zoe at minute 25.4 and took Baron Nashor at minute 26.0, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Sivir killed Zoe (assisted by you and Janna), the only kill, in a fight of 4 against 1."},
+   {"refs": ["F8", "F11"], "text": "Your side had 5 champions near the fight against 3, and your team placed 11 wards to the enemy's 5 before the kill."},
+   {"refs": ["F12"], "text": "Your team took Baron Nashor at minute 26.0."}],
+  "read": "A top laner who helps catch the enemy support and then moves to Baron with a ward lead could have set up the objective, which is a good use of vision.",
+  "check": ["Did you teleport or walk to join the pick?", "Did your wards show Zoe before the kill?"],
+  "encouragement": "Helping catch Zoe and staying alive before Baron was good teamwork."}},
+ {"n": 30, "note": {
+  "headline": "Your side won this 4 against 1 pick on Nunu & Willump at minute 22.5 and took the Fire Dragon, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Locke killed Nunu & Willump (assisted by Akali, you and Yuumi), the only kill, in a fight of 4 against 1."},
+   {"refs": ["F8", "F6"], "text": "Your side had 4 champions near the fight against 3, with your 4 champions averaging about 7,476 gold against about 7,703."},
+   {"refs": ["F11"], "text": "Your team took the Fire Dragon at minute 22.8."},
+   {"refs": ["F13"], "text": "Locke (jungler), Akali (mid laner), Yuumi (support) and you as ADC caught Nunu & Willump (jungler)."}],
+  "read": "Catching the enemy jungler with 4 champions before the dragon could mean your team took the objective with a numbers edge, and your ADC damage from range might have helped finish the pick.",
+  "check": ["Did you hit Nunu & Willump before Locke arrived?", "Did Yuumi stay attached to you or to Akali?"],
+  "encouragement": "Adding your damage to the pick on Nunu & Willump and staying alive was what an ADC should do."}},
+ {"n": 31, "note": {
+  "headline": "Your side won this team fight 2 kills to 1 after Sylas killed Darius first, with you killing Orianna and Yone within 2.2 seconds without dying.",
+  "factors": [
+   {"refs": ["F2", "F9"], "text": "Sylas killed Darius at minute 27.1, then you killed Orianna at minute 27.3 and Yone (assisted by Syndra, Jinx and Swain) at minute 27.4, within 2.2 seconds of each other."},
+   {"refs": ["F15", "F16"], "text": "It was a team fight of 5 against 5, and Sylas plays your role as jungler, so Sylas is your direct lane opponent."},
+   {"refs": ["F5", "F7"], "text": "You had about 14,180 gold to Orianna's 9,075 and items worth about 12,700 to 8,250."},
+   {"refs": ["F8", "F14"], "text": "Orianna took 2,033 damage and Yone 597 from you, and the ultimate of Syndra dealt 1,197 damage to Yone before the kill."}],
+  "read": "A jungler with a big item lead who cleans up after a lost opening can turn a team fight, and Syndra's ultimate on Yone could mean Yone was already low when you reached.",
+  "check": ["Did you wait for Sylas to commit before jumping on Orianna?", "How much health did Yone have when you arrived?"],
+  "encouragement": "Cleaning up the fight with kills in quick succession and no deaths is a great result."}},
+ {"n": 32, "note": {
+  "headline": "Your side won this 1 versus 1 duel when Blitzcrank killed Ezreal at minute 14.3, while you were 5,158 map units away.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Blitzcrank killed Ezreal at minute 14.3, the only kill, in a 1 versus 1 duel."},
+   {"refs": ["F10", "F11"], "text": "You were 5,158 map units from the centre of the fight and took no part, and your team took the Chemtech Dragon at minute 14.7."},
+   {"refs": ["F14"], "text": "Blitzcrank (support) killed Ezreal (ADC, bottom lane), and Viktor plays your own role, so Viktor is your direct lane opponent."}],
+  "read": "A mid laner far from a bottom lane kill might have been watching the dragon or the jungle, and being nearer could have helped your team take the Chemtech Dragon faster.",
+  "check": ["Where were you going when Blitzcrank caught Ezreal?", "Did your team need you at the dragon?"],
+  "encouragement": ""}},
+ {"n": 33, "note": {
+  "headline": "Your side won this team fight 3 kills to 0 after starting with fewer champions near, and you assisted on 2 kills without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Akali killed Mel and Lillia and Dr. Mundo killed Akshan between minute 22.1 and 22.2, in a team fight of 4 against 3, and you assisted on Akshan and Lillia."},
+   {"refs": ["F8", "F9"], "text": "At the first kill your side had 2 champions near the fight against 3 and still took all the kills."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 11 to Lillia's 14, with about 6,750 gold to about 9,773 and items worth about 5,700 to 8,150."},
+   {"refs": ["F13"], "text": "Mel (support) plays your own role, so Mel is your direct lane opponent."}],
+  "read": "A support who adds shields or speed to the front line while behind in level and items could help a smaller group win, and Mel falling first might have removed the enemy's peel.",
+  "check": ["Did you shield Akali or Dr. Mundo?", "Did Mel fall before Lillia and Akshan could react?"],
+  "encouragement": "Staying alive and helping on kills while behind in items is a strong support game."}},
+ {"n": 34, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with Xerath killing Ryze at minute 9.0 and you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F11"], "text": "Xerath killed Ryze (assisted by you) at minute 9.0, the only kill, in a small fight of 2 against 1."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 7 to Ryze's 8, with about 4,552 gold to about 3,195 and items worth about 3,600 to 2,100."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the kill the enemy placed 6 wards to your team's 3."},
+   {"refs": ["F12"], "text": "Xerath and Ryze play mid laner, and Shyvana plays your own role as jungler."}],
+  "read": "A jungler who joins a mid lane kill with an item lead could be ganking, and arriving from an angle the wards did not cover might have helped beat the enemy's ward lead.",
+  "check": ["Did you gank from the river or from behind?", "Where was Shyvana when Ryze died?"],
+  "encouragement": "Joining the mid lane kill and staying safe was a good gank."}},
+ {"n": 35, "note": {
+  "headline": "You were killed by Ornn at minute 17.9 in a small fight of 2 against 1, even though you dealt more damage than you took.",
+  "factors": [
+   {"refs": ["F2", "F11"], "text": "Ornn killed you at minute 17.9, the only kill, in a small fight of 2 against 1 with Shaco taking part."},
+   {"refs": ["F8", "F10"], "text": "Ornn dealt 1,800 damage to you and you dealt 2,319 to Ornn, and your own ultimate dealt 676 damage to Ornn."},
+   {"refs": ["F4", "F6", "F7"], "text": "Ornn was level 14 to your 11, with about 7,818 gold to about 6,426 and items worth about 7,300 to 5,600."}],
+  "read": "Out-damaging a tank and still dying could mean Ornn's large health pool with Thornmail and Sunfire Aegis decided it, so a mage might have been better off with an escape ready or a teammate close.",
+  "check": ["Did Ornn catch you with a knock-up or did you walk into him?", "Where was Shaco when you were caught?"],
+  "encouragement": ""}},
+ {"n": 39, "note": {
+  "headline": "Your side won this fight 2 kills to 0, with Kayle taking each kill and you assisting on Volibear without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Kayle killed Ekko at minute 37.3 and Volibear (assisted by you, Akshan and Morgana) at minute 37.5, in a team fight of 4 against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 18 to Volibear's 19, with about 15,620 gold to about 15,177 and items worth about 14,350 to 14,000."},
+   {"refs": ["F10", "F11"], "text": "Your team placed 7 wards to the enemy's 3, and your ultimate dealt 176 damage to Volibear before the kill."}],
+  "read": "A jungler even in items who adds an assist and an ultimate to Kayle's kills could have been a useful extra engage, and the ward lead might have let your team reach Volibear first.",
+  "check": ["Did your ultimate start the fight on Volibear?", "Did the wards show Ekko and Volibear before the fight?"],
+  "encouragement": "Landing your ultimate on Volibear and staying alive helped Kayle close the fight."}},
+ {"n": 40, "note": {
+  "headline": "Your side won this small fight 2 kills to 0, with you assisting on Shyvana and killing Lux at minute 7.8, and your team took the Air Dragon.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Master Yi killed Shyvana (assisted by you) at minute 7.5 and you killed Lux (assisted by Caitlyn) at minute 7.8, in a small fight of 3 against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Lux were level 5, with about 2,761 gold to about 2,298 and items worth about 1,350 to 1,200."},
+   {"refs": ["F8", "F11"], "text": "Lux took 690 damage from you, and your team placed 9 wards to the enemy's 5."},
+   {"refs": ["F14"], "text": "Lux plays your own role as support, so Lux is your direct lane opponent."}],
+  "read": "A Pyke who finishes the enemy support after a jungler kill can turn the bottom lane into a dragon lead, and the ward lead could have let the team arrive first.",
+  "check": ["Did your hook start the kill on Lux?", "Was Master Yi already on Shyvana when you arrived?"],
+  "encouragement": "Killing Lux and helping on Shyvana in the same fight without dying is a great Pyke performance."}},
+ {"n": 41, "note": {
+  "headline": "Your side won this early team fight 2 kills to 0 at minute 3.7, and you assisted on Ashe's kill of Zeri without dying.",
+  "factors": [
+   {"refs": ["F2", "F11"], "text": "Teemo killed Warwick at minute 3.5 and Ashe killed Zeri (assisted by Ahri and you) at minute 3.7, in a team fight of 4 against 2."},
+   {"refs": ["F3", "F5"], "text": "You and Warwick were level 3, with about 1,053 gold to about 1,240."},
+   {"refs": ["F8", "F12"], "text": "Your side had 2 champions near the fight against 1, and Yuumi plays your own role as support, so Yuumi is your direct lane opponent."}],
+  "read": "An early fight where Teemo and Ahri join the bottom lane could mean a coordinated gank, and a support adding crowd control or damage might have made the kill on Zeri safe.",
+  "check": ["Did you start the fight or follow Ashe?", "Where was Yuumi when Zeri died?"],
+  "encouragement": "Joining the early fight and staying alive helped your lane get ahead."}},
+ {"n": 42, "note": {
+  "headline": "You lost this 1 versus 1 duel to Volibear at minute 6.0, with Volibear also playing top laner.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Volibear plays your own role, so Volibear is your direct lane opponent."},
+   {"refs": ["F8", "F10"], "text": "Volibear dealt 2,211 damage to you and you dealt 1,450 to Volibear, and the ultimate of Volibear dealt 227 damage to you before the kill."},
+   {"refs": ["F4", "F6", "F7"], "text": "Volibear was level 7 to your 6, with about 2,444 gold to about 2,142 and items worth about 1,300 to 1,650."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "Dealing 1,450 damage and still losing the duel could mean Volibear's extra level and health decided the last seconds, so your health before the trade is worth checking.",
+  "check": ["Who started the duel, you or Volibear?", "Did you use your ultimate before or after Volibear's?"],
+  "encouragement": ""}},
+ {"n": 43, "note": {
+  "headline": "You were killed by Locke at minute 21.2, with Karma assisting, in a small fight of 1 against 2.",
+  "factors": [
+   {"refs": ["F2", "F11"], "text": "Locke killed you (assisted by Karma) at minute 21.2, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F8", "F10"], "text": "Locke dealt 2,170 damage to you and you dealt 548 to Locke, and the ultimate of Locke dealt 496 damage to you before the kill."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 13 to Locke's 12, with about 9,360 gold to about 8,626 and items worth about 8,750 to 7,950."}],
+  "read": "Being caught by a mage and a support while ahead in level and gold could mean you were away from Thresh, and staying within reach of your support might have kept the fight 2 against 2.",
+  "check": ["Where was Thresh when Locke reached you?", "Did Karma's crowd control stop you from escaping?"],
+  "encouragement": ""}},
+ {"n": 44, "note": {
+  "headline": "Your side won this small fight 2 kills to 0 at minutes 12.3 and 12.4, with you assisting on each kill without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Kayn killed Yunara and Ashe (assisted by Xerath and you each time), in a small fight of 3 against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 7 to Yunara's 8, with about 2,866 gold to about 5,142 and items worth about 1,700 to 4,100."},
+   {"refs": ["F11", "F12"], "text": "Your team placed 9 wards to the enemy's 5, and the ultimate of Kayn dealt 210 damage to Yunara before the kill."},
+   {"refs": ["F14"], "text": "Ashe plays your own role as support, so Ashe is your direct lane opponent."}],
+  "read": "A support far behind in gold and items who still helps on each kill could have used shields or crowd control during the jungle dive, and the ward lead might have let Kayn arrive unseen.",
+  "check": ["Did you shield Kayn or Xerath?", "Did the wards show where Yunara and Ashe stood?"],
+  "encouragement": "Helping on each kill while far behind in items is a great support game."}},
+ {"n": 45, "note": {
+  "headline": "Your side won this small fight 2 kills to 1, with Lee Sin killing Briar and Katarina before Briar killed you at minute 14.8.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Lee Sin killed Briar at minute 14.1 and Katarina at minute 14.2, with Xin Zhao assisting, before Briar killed you at minute 14.8, in a small fight of 3 against 2."},
+   {"refs": ["F5", "F7", "F8"], "text": "Briar dealt 1,346 damage to you and you dealt 766 to Briar, and Briar had about 6,332 gold to your 4,890 and items worth about 5,987 to 3,500."},
+   {"refs": ["F13"], "text": "Katarina plays your own role as mid laner, so Katarina is your direct lane opponent and died early."}],
+  "read": "Dying to Briar after the fight looked won could mean Briar's item lead decided the late trade, and waiting for Lee Sin before chasing might have kept you alive.",
+  "check": ["Did you chase Briar after the kills?", "Where were Lee Sin and Xin Zhao when Briar reached you?"],
+  "encouragement": ""}},
+ {"n": 46, "note": {
+  "headline": "Your side won this 4 against 1 pick on Pyke at minute 19.7, with you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Caitlyn killed Pyke (assisted by Rammus, you and Nami), the only kill, in a fight of 4 against 1."},
+   {"refs": ["F8", "F11"], "text": "Your side had 4 champions near the fight against 2, even though the enemy placed 13 wards to your team's 10."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 13 to Nocturne's 11, with about 7,933 gold to about 7,002."}],
+  "read": "Catching a lone enemy support with 4 champions while the enemy leads in wards could mean your team came through an angle the wards did not cover.",
+  "check": ["Did you start the pick with a spell or follow Rammus?", "How did your team get past the enemy wards?"],
+  "encouragement": "Adding to the pick on Pyke and staying alive was a good team play."}},
+ {"n": 47, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1, and your team took the Elder Dragon at minute 36.8 while you were 4,791 map units away.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Zed killed Kayn at minute 36.6 and Veigar killed Ahri at minute 36.8, in a small fight of 2 against 3."},
+   {"refs": ["F10", "F12"], "text": "You were 4,791 map units from the centre of the fight and took no part, and your team took the Elder Dragon at minute 36.8."},
+   {"refs": ["F13"], "text": "The ultimate of Zed dealt 1,106 damage to Kayn before the kill at minute 36.6."}],
+  "read": "An ADC far from a fight that ends with the Elder Dragon taken could have been where the team needed a second damage source, and being nearer might have kept Ahri alive.",
+  "check": ["Where were you when Zed jumped on Kayn?", "Could you have joined to save Ahri?"],
+  "encouragement": ""}},
+ {"n": 48, "note": {
+  "headline": "You won this 1 versus 1 duel against Lucian at minute 23.9 without dying, even though Lucian had more gold and items.",
+  "factors": [
+   {"refs": ["F12", "F13"], "text": "It was a 1 versus 1 duel between you (mid laner) and Lucian (ADC, bottom lane)."},
+   {"refs": ["F5", "F6"], "text": "You had about 8,937 gold to Lucian's 10,020 and items worth about 7,500 to 8,450."},
+   {"refs": ["F7", "F11"], "text": "Lucian took 2,040 damage from you, 988 of it from your ultimate, and the ultimate of Lucian dealt 898 damage to you."},
+   {"refs": ["F10"], "text": "In the 180 seconds before the kill your team placed 13 wards to the enemy's 6."}],
+  "read": "Killing an ADC who is richer than you could mean you caught Lucian first, and surviving the ultimate of Lucian could mean your health was high enough to win the last seconds.",
+  "check": ["Did you hit Lucian first or answer his engage?", "How much health did you have after the ultimate?"],
+  "encouragement": "Beating a richer ADC in a duel and surviving the ultimate is a strong play."}},
+ {"n": 51, "note": {
+  "headline": "Your side lost this small fight 0 kills to 3, and Malzahar killed you at minute 9.2, 5 seconds after Pyke was killed.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Viego killed Pyke at minute 9.2, Malzahar killed you at minute 9.2 and Teemo at minute 9.3, in a small fight of 3 against 2."},
+   {"refs": ["F3", "F9"], "text": "Your death came 5 seconds after Pyke was killed, and Malzahar dealt 1,085 damage to you while you dealt 0 to Malzahar."},
+   {"refs": ["F4", "F6"], "text": "You were level 9 to Malzahar's 8, with about 3,427 gold to about 3,213."},
+   {"refs": ["F14"], "text": "Malzahar plays your own role as mid laner, so Malzahar is your direct lane opponent."}],
+  "read": "A mid laner who steps in after the first teammate falls could be walking into a jungler and mid pair, and waiting for Teemo to arrive might have kept it 3 against 2.",
+  "check": ["Did you step in to save Pyke or get caught?", "Where was Teemo when Pyke fell?"],
+  "encouragement": ""}}
+]
