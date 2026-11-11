@@ -7,7 +7,7 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
@@ -142,6 +142,13 @@ def build_sheet(facts, vocab):
         kind_word = "a 1 versus 1 duel" if n == 1 and m == 1 else f"a small fight, {n} against {m}" if max(n, m) <= 3 else f"a team fight, {n} against {m}"
         add("fight_size", "ctx", 5, f"Champions that took part in this fight (a kill, an assist, or damage in a victim's last seconds): your side {n} ({', '.join(tp['us']) or 'none'}); "
             f"the enemy side {m} ({', '.join(tp['them']) or 'none'}). So this looks like {kind_word}.")
+    mine_k = [k for k in K if k["me_killer"]]
+    if mine_k:   # who helped on the kills you got (a kill with several helpers can mean an engage or a team dive, a kill with none was solo)
+        parts_txt = []
+        for k in mine_k:
+            helpers = [n for q, n in zip(k["assist_pids"], k["assists"]) if q != me_p["pid"]]
+            parts_txt.append(f"{k['victim']} at minute {_m(k['t_s'])}: " + (f"assisted by {', '.join(helpers)}" if helpers else "no teammate assisted (a solo kill)"))
+        add("kill_help", "ctx", 4, "Help on the kills you got: " + "; ".join(parts_txt) + ".")
     ar = F.get("all_roles") or {"us": [], "them": []}
     if len(ar["us"]) + len(ar["them"]) >= 2:
         side_roles = lambda pairs: ", ".join(f"{c} ({ROLE_LABEL[r]})" for c, r in pairs)

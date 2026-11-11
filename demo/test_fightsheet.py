@@ -141,4 +141,11 @@ def test_roles_fact_lists_all_ten_players_and_the_direct_lane_opponent():
     assert "Vex plays your own role, so Vex is your direct lane opponent." in r
 
 
+def test_kill_help_fact_lists_helpers_and_solo_kills():
+    s = sheet_for(events=[fx.kill(600, 1, 6, assists=[2, 3]), fx.kill(604, 1, 7)])
+    T = by_theme(s)
+    assert "Help on the kills you got: Vex at minute 10.0: assisted by Kayn, Ezreal; Caitlyn at minute 10.1: no teammate assisted (a solo kill)." == T["kill_help"]["text"]
+    assert "kill_help" not in by_theme(sheet_for(events=LOST, total_gold=LOST_GOLD))
+
+
 testkit.run(globals())

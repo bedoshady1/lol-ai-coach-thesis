@@ -5,7 +5,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
 import coach, fights, fightfacts2, fightsheet, fightnote2, fixture_fight as fx, testkit
 
-VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS})
+VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS + ["Zilean"]})   # Zilean is in no fixture fight, so the name check can be tested
 
 
 def sheet_for(events, **world):
@@ -95,7 +95,7 @@ def test_number_words_are_checked_too():
 
 
 def test_names_must_be_in_the_sheet():
-    assert "name" in types(run(lambda n: n.__setitem__("read", "Malzahar could have changed this fight.")))
+    assert "name" in types(run(lambda n: n.__setitem__("read", "Zilean could have changed this fight.")))
     assert "name" in types(run(lambda n: n["factors"][0].__setitem__("text", "Lux was level 3 and Caitlyn was level 4.")))
 
 
