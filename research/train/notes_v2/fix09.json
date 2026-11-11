@@ -1,0 +1,12 @@
+[
+ {"n": 176, "note": {
+  "headline": "Your side lost this team fight 0 kills to 3, outnumbered 3 against 5, and Kayn killed you at minute 25.0, 3 seconds after Jayce fell.",
+  "factors": [
+   {"refs": ["F2", "F3"], "text": "Lux killed Caitlyn at minute 24.3, Viktor killed Jayce at minute 25.0, and Kayn killed you (assisted by Aatrox, Lux, Viktor and Bard) 3 seconds after Jayce."},
+   {"refs": ["F10", "F14"], "text": "At the first kill your side had 2 champions near the fight against 4, and the fight was 3 against 5."},
+   {"refs": ["F4", "F6", "F8"], "text": "You were level 11 to Kayn's 15, with about 7,337 gold to about 12,575 and items worth about 5,900 to 11,650."},
+   {"refs": ["F9", "F13"], "text": "Kayn dealt 803 damage to you while you dealt 0, and the ultimate of Lux dealt 881 damage to Caitlyn and 418 to Jayce before their kills."}],
+  "read": "A fight that began with fewer champions near could mean your side was caught first, and the enemy ward lead might have let them find the fight before your team saw them coming.",
+  "check": ["Were you attached to Jayce or Caitlyn when the fight began?", "Did the wards of the enemy show your team's position?"],
+  "encouragement": ""}}
+]
