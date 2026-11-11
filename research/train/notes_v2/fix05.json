@@ -1,0 +1,200 @@
+[
+ {"n": 97, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: you killed Garen alone at minute 15.1 and Shaco killed you at minute 15.2.",
+  "factors": [
+   {"refs": ["F2", "F15"], "text": "You killed Garen at minute 15.1 with no teammate assisting, and Shaco killed you (assisted by Garen) at minute 15.2."},
+   {"refs": ["F13", "F14"], "text": "It was a small fight of 1 against 2: Garen plays top laner like you and is your direct lane opponent, and Shaco is the enemy support."},
+   {"refs": ["F8", "F9"], "text": "Shaco dealt 1,257 damage to you while you dealt 817 to Shaco, and Garen took 2,083 damage from you."},
+   {"refs": ["F4", "F6", "F7"], "text": "You were level 13 to Shaco's 9, with about 7,094 gold to about 6,891 and items worth about 5,850 to 6,100."}],
+  "read": "Winning the lane duel and then being killed by the enemy support right after could mean Shaco was waiting close to Garen, and backing off after the kill might have kept your lead.",
+  "check": ["Did you see Shaco before you killed Garen?", "Did you chase Garen away from your side?"],
+  "encouragement": "Killing Garen on your own was a strong play."}},
+ {"n": 99, "note": {
+  "headline": "You killed Kalista alone at minute 15.7 in a small fight of 1 against 2, without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "You killed Kalista at minute 15.7 with no teammate assisting, a solo kill."},
+   {"refs": ["F10", "F11"], "text": "It was a small fight of 1 against 2, with Talon (jungler) also taking part, and Kalista plays your own role as ADC, so Kalista is your direct lane opponent."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 11 to Kalista's 9, with about 9,302 gold to about 5,683 and items worth about 5,775 to 5,300."},
+   {"refs": ["F7"], "text": "Kalista took 1,398 damage from you before dying."}],
+  "read": "A solo kill with a level and gold lead could mean you won the trade before Talon could help, and leaving the fight quickly after the kill might have kept you safe.",
+  "check": ["Where was Talon when you killed Kalista?", "Did you use your dash to escape afterwards?"],
+  "encouragement": "Winning the duel against Kalista on your own with Talon nearby is a strong play."}},
+ {"n": 100, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: a non-champion source killed Pantheon at minute 19.1 and you killed Syndra alone at minute 19.6.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "A non-champion source killed Pantheon at minute 19.1, and you killed Syndra at minute 19.6 with no teammate assisting."},
+   {"refs": ["F10", "F11"], "text": "It was a small fight of 2 against 1: you (top laner) and Pantheon (support) against Syndra (mid laner), and Mordekaiser plays your own role."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 14 to Syndra's 10, with about 8,780 gold to about 5,076 and items worth about 7,300 to 4,550."},
+   {"refs": ["F7"], "text": "Syndra took 1,697 damage from you before dying."}],
+  "read": "Pantheon dying to a non-champion source such as a monster or minions could mean your support was moving alone, and your kill on Syndra with a big lead suggests you punished the gap.",
+  "check": ["What killed Pantheon at minute 19.1?", "Did you reach Syndra before or after Pantheon fell?"],
+  "encouragement": "Killing Syndra on your own with a big lead was a strong play."}},
+ {"n": 101, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: you killed Heimerdinger at minute 21.0 and Heimerdinger killed you at minute 21.1.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Heimerdinger at minute 21.0 with Master Yi assisting, and Heimerdinger killed you at minute 21.1."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 2 against 1, and Heimerdinger plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F7", "F8", "F11"], "text": "Heimerdinger took 1,384 damage from you, 981 of it from your ultimate, and dealt 2,742 damage to you."},
+   {"refs": ["F3", "F5", "F6"], "text": "You and Heimerdinger were level 14, with about 6,942 gold to about 6,868 and items worth about 6,300 to 5,350."}],
+  "read": "Dying right after killing Heimerdinger, with 2,742 damage taken, could mean turrets or another source finished you after the kill, so checking what else dealt damage might explain the trade.",
+  "check": ["What else dealt damage to you after the kill?", "Was Master Yi close enough to help?"],
+  "encouragement": "Killing Heimerdinger with Master Yi's help and your ultimate was a good play."}},
+ {"n": 102, "note": {
+  "headline": "You were killed by Vladimir at minute 13.9, with Kayn assisting, in a small fight of 1 against 2.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Vladimir killed you (assisted by Kayn) at minute 13.9, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F8", "F12"], "text": "Vladimir dealt 1,694 damage to you while you dealt 1,499 to Vladimir, and the ultimate of Vladimir dealt 232 damage to you."},
+   {"refs": ["F3", "F9"], "text": "No teammate was within 2,500 map units of you, and your side had 1 champion near the fight against 2."},
+   {"refs": ["F4", "F6", "F7"], "text": "You and Vladimir were level 11, with about 4,816 gold to about 6,793 and items worth about 4,483 to 5,050."}],
+  "read": "Trading almost evenly with Vladimir and still dying to Vladimir plus Kayn could mean you were outnumbered in the last seconds, and a teammate nearby might have turned it.",
+  "check": ["Did Kayn join the fight at the end?", "Did you push forward before the trade?"],
+  "encouragement": ""}},
+ {"n": 103, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Briar killed you at minute 19.7, followed by Teemo at minute 19.8.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "Briar killed you at minute 19.7 and Teemo at minute 19.8, with Camille assisting each time, in a small fight of 2 against 2."},
+   {"refs": ["F9", "F4"], "text": "Briar dealt 1,686 damage to you while you dealt 356, and you and Briar were at level 13."},
+   {"refs": ["F6", "F8"], "text": "Briar had about 9,570 gold to your 8,351 and items worth about 8,050 to 5,575."},
+   {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you, and Lissandra plays your own role as mid laner."}],
+  "read": "A mid laner caught by the enemy jungler while behind in items could have been picked off, and Teemo dying right after suggests your side was split.",
+  "check": ["Where was Teemo when Briar reached you?", "Did the wards show Briar before the fight?"],
+  "encouragement": ""}},
+ {"n": 104, "note": {
+  "headline": "Your side lost this team fight 0 kills to 3, and Talon killed you at minute 27.5, 4 seconds after Katarina was killed.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Seraphine killed Amumu at minute 27.3, Vel'Koz killed Katarina at minute 27.4, and Talon killed you at minute 27.5, in a team fight of 3 against 4."},
+   {"refs": ["F3", "F4"], "text": "Your death came 4 seconds after Katarina was killed, and no teammate was within 2,500 map units of you."},
+   {"refs": ["F10", "F13"], "text": "Talon dealt 392 damage to you while you dealt 0, and the ultimate of Vel'Koz dealt 487 damage to you and the ultimate of Ahri 236."},
+   {"refs": ["F5", "F7", "F9"], "text": "You were level 14 to Talon's 16, with about 9,441 gold to about 12,182 and items worth about 6,000 to 9,950."}],
+  "read": "A jungler left alone after Amumu and Katarina fell faces the whole enemy group at lower levels and items, and falling back after Katarina died might have kept you alive.",
+  "check": ["Where were you when Seraphine killed Amumu?", "Did you try to save Katarina or fall back?"],
+  "encouragement": ""}},
+ {"n": 106, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Ashe killed you at minute 17.1 after trading almost equal damage.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Ashe killed you (assisted by Neeko) and Rakan (assisted by Neeko) at minute 17.1, in a small fight of 2 against 2."},
+   {"refs": ["F8", "F3"], "text": "Ashe dealt 1,028 damage to you and you dealt 968 to Ashe, and you and Ashe were level 10."},
+   {"refs": ["F5", "F7"], "text": "You had about 7,735 gold to Ashe's 6,438 and items worth about 7,025 to 4,700."},
+   {"refs": ["F11"], "text": "Ashe plays your own role as ADC, so Ashe is your direct lane opponent, and Neeko and Rakan are the supports."}],
+  "read": "An ADC ahead in items who trades evenly and still loses could mean Neeko's crowd control decided the duel, and Rakan dying in the same minute suggests your lane was caught together.",
+  "check": ["Did Neeko's crowd control land before the trade ended?", "Were you and Rakan together when Ashe attacked?"],
+  "encouragement": ""}},
+ {"n": 107, "note": {
+  "headline": "Your side lost this team fight 0 kills to 4, and Smolder killed you at minute 19.5, 1 second after Nautilus was killed.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Smolder killed Aurelion Sol at minute 19.4, Lux killed Nautilus and Smolder killed you at minute 19.5, and Trundle killed Twisted Fate at minute 19.6, in a team fight of 4 against 4."},
+   {"refs": ["F9", "F3"], "text": "Smolder dealt 331 damage to you while you dealt 611 to Smolder, and your death came 1 second after Nautilus was killed."},
+   {"refs": ["F4", "F6", "F8"], "text": "You and Smolder were level 11, with about 7,456 gold to about 7,669 and items worth about 5,550 to 6,500."},
+   {"refs": ["F13"], "text": "Trundle plays your own role as jungler, so Trundle is your direct lane opponent."}],
+  "read": "Losing Aurelion Sol and Nautilus in seconds could mean the enemy burst the front first, and out-damaging Smolder suggests you had value if you had engaged earlier.",
+  "check": ["Where were you when Smolder killed Aurelion Sol?", "Did you wait for Twisted Fate before engaging?"],
+  "encouragement": ""}},
+ {"n": 110, "note": {
+  "headline": "This team fight ended even on kills, 1 to 1, and you assisted on Viego's kill of Vi without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Gwen killed Yone at minute 20.2, and Viego killed Vi (assisted by Ahri and you) at minute 20.4, in a team fight of 4 against 4."},
+   {"refs": ["F8", "F10"], "text": "Your side had 3 champions near the fight against 4, and your team placed 10 wards to the enemy's 5."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 12 to Gwen's 14, with about 10,404 gold to about 7,444 and items worth about 8,800 to 5,700."},
+   {"refs": ["F13"], "text": "Naafiri plays your own role as ADC, so Naafiri is your direct lane opponent."}],
+  "read": "An ADC far ahead in items who helps on one kill while the team loses its top laner could have been waiting for the right target, and the ward lead might have let your team trade evenly.",
+  "check": ["Did you wait for Viego's engage before attacking?", "Who did you target first?"],
+  "encouragement": "Staying alive and helping on Vi's kill with a big item lead was a solid ADC game."}},
+ {"n": 111, "note": {
+  "headline": "Your side won this team fight 3 kills to 1, but Annie killed you at minute 29.8 and your team took the Earth Dragon at minute 30.2.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Xerath killed Ahri at minute 29.5, Viego killed Tristana and Annie killed you at minute 29.8, and Mordekaiser killed Annie at minute 30.2, in a team fight of 5 against 3."},
+   {"refs": ["F8", "F11"], "text": "Annie dealt 2,495 damage to you and you dealt 171 to Annie, and the ultimate of Annie dealt 731 damage to you before the kill."},
+   {"refs": ["F3", "F5", "F7"], "text": "Annie was level 17 to your 15, with about 14,458 gold to about 14,298 and items worth about 13,850 to 13,550."},
+   {"refs": ["F10", "F13"], "text": "Your team took the Earth Dragon at minute 30.2, and Tristana plays your own role as ADC, so Tristana is your direct lane opponent."}],
+  "read": "An ADC who deals 171 damage while taking 2,495 usually spent the fight being burst before attacking, so staying behind Mordekaiser and Viego could have given you time to use your range.",
+  "check": ["Did Annie reach you before you could attack?", "Were Mordekaiser and Viego in front of you when she started?"],
+  "encouragement": ""}},
+ {"n": 112, "note": {
+  "headline": "You were killed in a 1 versus 1 duel by Viego at minute 19.3 even though your items were worth far more.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel between you (ADC) and Viego (jungler), while Smolder plays your own role."},
+   {"refs": ["F8", "F10"], "text": "Viego dealt 1,786 damage to you and you dealt 261 to Viego, and the ultimate of Viego dealt 313 damage to you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Viego was level 12 to your 10, with about 8,780 gold to your 7,203, but your items were worth about 6,400 to Viego's 1,300."},
+   {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."}],
+  "read": "An ADC with a large item lead caught alone by a jungler could lose when the jungler reaches the first attack, and staying next to Mel or Dr. Mundo might have changed it.",
+  "check": ["Did Viego jump on you from the fog?", "Where was Mel when you were caught?"],
+  "encouragement": ""}},
+ {"n": 115, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with Yunara killing Alistar at minute 3.0 and you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Yunara killed Alistar (assisted by you) at minute 3.0, the only kill, in a small fight of 2 against 1."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Kalista were level 3, with about 881 gold to Kalista's 1,070."},
+   {"refs": ["F11"], "text": "Alistar plays your own role as support, so Alistar is your direct lane opponent, and Yunara is your ADC."}],
+  "read": "An early kill on the enemy support with your ADC could mean your spells landed first, and Kalista being away from Alistar might have made the kill safe.",
+  "check": ["Did your first spell hit Alistar?", "Where was Kalista when Alistar died?"],
+  "encouragement": "Helping take down Alistar early and staying alive is a good start for a support."}},
+ {"n": 116, "note": {
+  "headline": "Your side won this small fight 3 against 1, with Varus killing Ashe at minute 9.8 and you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Varus killed Ashe (assisted by Twisted Fate and you) at minute 9.8, the only kill, in a small fight of 3 against 1."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 6 to Ashe's 7, with about 3,111 gold to about 3,578 and items worth about 2,000 to 2,800."},
+   {"refs": ["F7", "F11"], "text": "Your side had 4 champions near the fight against 1, and Lulu plays your own role as support, so Lulu is your direct lane opponent."}],
+  "read": "A pick on the enemy ADC with a numbers edge could mean Twisted Fate rotated to the bottom lane, and your support spells might have helped Varus finish.",
+  "check": ["Did Twisted Fate arrive before or after you engaged?", "Did your shield cover Varus during the kill?"],
+  "encouragement": "Helping catch Ashe and staying alive was a good support play."}},
+ {"n": 117, "note": {
+  "headline": "You won this 1 versus 1 top lane duel, killing Irelia alone at minute 10.3 without dying.",
+  "factors": [
+   {"refs": ["F11", "F12"], "text": "It was a 1 versus 1 duel, and Irelia plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F2", "F13"], "text": "You killed Irelia at minute 10.3 with no teammate assisting, a solo kill."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 10 to Irelia's 8, with about 4,729 gold to about 3,498 and items worth about 3,400 to 3,075."},
+   {"refs": ["F7", "F10"], "text": "Irelia took 1,834 damage from you, and your ultimate dealt 224 damage to Irelia before the kill."}],
+  "read": "A level and gold lead at minute 10.3 could mean you won through your extra levels, and using your ultimate at the end might have sealed the duel.",
+  "check": ["Did you start the duel or answer Irelia's trade?", "Was your ultimate the last hit?"],
+  "encouragement": "Winning your top lane duel on your own with a level lead is a strong play."}},
+ {"n": 119, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Thresh killed you at minute 16.1, with Zeri assisting.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Thresh killed you (assisted by Zeri) and Zeri killed Zed (assisted by Thresh) at minute 16.1, in a small fight of 2 against 3."},
+   {"refs": ["F8", "F11"], "text": "Thresh dealt 397 damage to you while you dealt 153, and the ultimate of Zeri dealt 145 damage to you."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 10 to Thresh's 9, with about 6,223 gold to about 4,595 and items worth about 4,300 to 3,900."},
+   {"refs": ["F13"], "text": "Zeri plays your own role as ADC, so Zeri is your direct lane opponent, and Thresh is the enemy support."}],
+  "read": "An ADC ahead in gold who is caught by the enemy support and ADC could have been hooked, and Lulu staying close might have helped your side.",
+  "check": ["Did Thresh's hook land before you could move?", "Where was Lulu when you were killed?"],
+  "encouragement": ""}},
+ {"n": 121, "note": {
+  "headline": "Your side won this team fight 5 kills to 0, killing all 5 enemy champions within 35 seconds, and you killed Locke and assisted on 1 more without dying.",
+  "factors": [
+   {"refs": ["F9", "F15"], "text": "All 5 enemy champions died within 35 seconds in a team fight of 5 against 5."},
+   {"refs": ["F2", "F17"], "text": "You killed Locke at minute 34.4 with FiddleSticks and Bard assisting, and you assisted on Fizz's kill of Lissandra."},
+   {"refs": ["F10", "F11"], "text": "At the first kill your side had 2 champions near the fight against 4, and still got more kills."},
+   {"refs": ["F14"], "text": "The ultimate of FiddleSticks dealt 1,551 damage to Locke and 808 damage to Lissandra before their kills."}],
+  "read": "A wipe won from a start with fewer champions near could mean the ultimate of FiddleSticks on grouped targets did a lot of the work, and your damage could have helped finish Locke.",
+  "check": ["Did you wait for FiddleSticks's ultimate before attacking?", "Which of the enemy carries did you focus first?"],
+  "encouragement": "Finishing Locke and helping on another kill during a full wipe, without dying, is a great ADC game."}},
+ {"n": 122, "note": {
+  "headline": "Your side won this 4 against 1 pick on Sett at minute 29.7, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Ezreal killed Sett (assisted by Urgot, Lee Sin and you) at minute 29.7, the only kill, in a fight of 4 against 1."},
+   {"refs": ["F7", "F10"], "text": "Your side had 4 champions near the fight against 1, even though the enemy placed 11 wards to your team's 6."},
+   {"refs": ["F11"], "text": "The ultimate of Sett dealt 650 damage to you, and the ultimate of Urgot dealt 145 damage to Sett."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 13 to Sett's 16, with about 9,762 gold to about 10,095 and items worth about 8,000 to 8,650."}],
+  "read": "Catching Sett with a numbers edge could mean your team found Sett out of position despite the enemy ward lead, and surviving the ultimate of Sett suggests your health was high enough.",
+  "check": ["Did you engage on Sett or follow Urgot?", "Where was Leona when Sett was caught?"],
+  "encouragement": "Helping catch Sett and staying alive through the ultimate was a good support play."}},
+ {"n": 123, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Kai'Sa killed you at minute 10.9, with Morgana assisting.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Kai'Sa killed you (assisted by Morgana) at minute 10.9 and Jhin at minute 11.0, in a small fight of 2 against 2."},
+   {"refs": ["F8", "F11"], "text": "Kai'Sa dealt 886 damage to you while you dealt 113, and the ultimate of Morgana dealt 179 damage to you."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 7 to Kai'Sa's 8, with about 3,395 gold to about 4,951 and items worth about 2,500 to 4,500."},
+   {"refs": ["F13"], "text": "Lee Sin plays your own role as jungler and was not in the fight, while Kai'Sa is the enemy ADC and Morgana the support."}],
+  "read": "A jungler caught by the enemy ADC and support while behind in items could have been diving the bottom lane, and Jhin dying a moment later suggests the dive was not backed up.",
+  "check": ["Were you diving the bottom lane or defending it?", "Where was Lee Sin when you were killed?"],
+  "encouragement": ""}},
+ {"n": 124, "note": {
+  "headline": "Your side won this small fight 3 kills to 1 after Miss Fortune killed Karma first, with you killing 3 champions within 2.6 seconds without dying.",
+  "factors": [
+   {"refs": ["F2", "F18"], "text": "You killed Miss Fortune, Sejuani and Swain at minute 14.4, and Ezreal and Karma assisted on each kill."},
+   {"refs": ["F16", "F17"], "text": "It was a small fight of 3 against 3: you (top laner), Ezreal (ADC) and Karma (support) against Sejuani (jungler), Miss Fortune (ADC) and Swain (support)."},
+   {"refs": ["F8", "F15"], "text": "Miss Fortune took 408 damage from you, Sejuani 766 and Swain 1,079, and your ultimate dealt 589 damage to Swain and 538 to Sejuani."},
+   {"refs": ["F10", "F11", "F14"], "text": "Your side had 2 champions near the fight against 3 and still got more kills, with your team placing 10 wards to the enemy's 1."}],
+  "read": "A triple kill in under 3 seconds usually comes from an area ultimate hitting several weakened champions at once, and the ward lead could have let you wait for the enemy to cluster before casting.",
+  "check": ["Did you wait for the enemy to group before you used your ultimate?", "Which spell landed first on Miss Fortune?"],
+  "encouragement": "Turning a fight around with a burst of kills and no deaths is a fantastic result."}}
+]
