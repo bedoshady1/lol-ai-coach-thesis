@@ -1,0 +1,189 @@
+[
+ {"n": 127, "note": {
+  "headline": "You won this 1 versus 1 mid lane duel, killing Zed alone at minute 14.5 without dying.",
+  "factors": [
+   {"refs": ["F12", "F13"], "text": "It was a 1 versus 1 duel, and Zed plays mid laner like you and is your direct lane opponent."},
+   {"refs": ["F2", "F14"], "text": "You killed Zed at minute 14.5 and no teammate assisted, a solo kill."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 12 to Zed's 11, with about 5,863 gold to about 5,466 and items worth about 3,950 to 4,350."},
+   {"refs": ["F7", "F11"], "text": "Zed took 1,637 damage from you, and your ultimate dealt 359 damage to Zed before the kill."}],
+  "read": "Winning a duel with fewer items than Zed could mean your level lead and ultimate decided the exchange, and Lillia nearby might have made Zed careful.",
+  "check": ["Did you start the duel or answer Zed's jump?", "Was your ultimate used to finish the kill?"],
+  "encouragement": "Winning the mid lane duel against Zed on your own was a strong play."}},
+ {"n": 129, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with you killing Olaf at minute 11.5 with Singed assisting, without dying.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "You killed Olaf at minute 11.5, and Singed assisted on the kill."},
+   {"refs": ["F12", "F13"], "text": "It was a small fight of 2 against 1: Singed and Olaf both play top laner, and Wukong plays your own role as jungler."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 8 to Olaf's 9, with about 4,538 gold to about 4,885 and items worth about 2,775 to 4,600."},
+   {"refs": ["F7", "F11"], "text": "Olaf took only 212 damage from you, and the enemy placed 5 wards to your team's 2."}],
+  "read": "Killing Olaf after only 212 damage from you could mean Singed had already hurt Olaf, and a Warwick who finishes low targets fits the jungler role.",
+  "check": ["Was Olaf already low when you arrived?", "Did you come from a side the wards did not show?"],
+  "encouragement": "Finishing Olaf after Singed's damage and staying alive was a strong gank."}},
+ {"n": 130, "note": {
+  "headline": "You lost this 1 versus 1 top lane duel to Pantheon at minute 13.2, when Pantheon was level 11 to your 9.",
+  "factors": [
+   {"refs": ["F10", "F11"], "text": "It was a 1 versus 1 duel, and Pantheon plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F8", "F3"], "text": "Pantheon dealt 1,645 damage to you and you dealt 356, and no teammate was within 2,500 map units of you."},
+   {"refs": ["F4", "F6", "F7"], "text": "Pantheon was level 11 to your 9, with about 4,752 gold to about 3,699 and items worth about 4,100 to 2,775."}],
+  "read": "Dueling a Pantheon who leads in levels and items could mean the fight was lost before it started, so waiting for Warwick or backing off might have saved the death.",
+  "check": ["Who started the duel, you or Pantheon?", "Where was Warwick when you were caught?"],
+  "encouragement": ""}},
+ {"n": 131, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with you killing Caitlyn at minute 16.5 and your team taking the Earth Dragon at minute 17.1.",
+  "factors": [
+   {"refs": ["F2", "F15"], "text": "You killed Caitlyn at minute 16.5, and Gangplank assisted on the kill."},
+   {"refs": ["F13", "F14"], "text": "It was a small fight of 2 against 1: Gangplank (top laner) and you (jungler) against Caitlyn (ADC), while Pantheon plays your own role."},
+   {"refs": ["F5", "F6"], "text": "Caitlyn had about 7,906 gold to your 6,324 and items worth about 5,825 to 4,300."},
+   {"refs": ["F7", "F12"], "text": "Caitlyn took 1,389 damage from you, and your ultimate dealt 225 damage to Caitlyn before the kill."}],
+  "read": "Killing a richer ADC with Gangplank before the Earth Dragon could mean you used a flank to catch Caitlyn, and the kill might have made the dragon safe to take.",
+  "check": ["Did you flank Caitlyn from the fog?", "Where was Pantheon when Caitlyn died?"],
+  "encouragement": "Killing Caitlyn while behind in items, with your team taking the dragon, was a smart play."}},
+ {"n": 133, "note": {
+  "headline": "Your side lost this 1 against 4 fight at minute 35.9 when Annie killed Aurelion Sol, while you were 7,287 map units away and your team took the Hextech Dragon.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Annie killed Aurelion Sol (assisted by Leona) at minute 35.9, the only kill, in a fight of 1 against 4."},
+   {"refs": ["F10", "F12"], "text": "You were 7,287 map units from the centre of the fight and took no part, and your team took the Hextech Dragon at minute 35.8."},
+   {"refs": ["F13"], "text": "The ultimate of Aurelion Sol dealt 435 damage to Zeri, 425 to Annie and 374 to Yasuo before Aurelion Sol was killed."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Annie were level 19, with about 14,051 gold to about 14,224 and items worth about 12,250 to 12,000."}],
+  "read": "A top laner far from a fight while the team takes the Hextech Dragon could be split pushing, and Aurelion Sol being caught by 4 enemies suggests the ADC was alone.",
+  "check": ["Were you split pushing or heading to the dragon?", "Why was Aurelion Sol alone when Annie arrived?"],
+  "encouragement": ""}},
+ {"n": 135, "note": {
+  "headline": "Your side lost this small fight 0 kills to 2, and Viego killed you at minute 6.0, 15 seconds after Thresh was killed.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Samira killed Thresh (assisted by Viego) at minute 5.8 and Viego killed you at minute 6.0, in a small fight of 2 against 2."},
+   {"refs": ["F3", "F9"], "text": "Your death came 15 seconds after Thresh was killed, and Viego dealt 400 damage to you while you dealt 55."},
+   {"refs": ["F4", "F6"], "text": "You were level 6 to Viego's 5, with about 2,175 gold to about 2,555."},
+   {"refs": ["F13"], "text": "Xerath plays your own role as mid laner, so Xerath is your direct lane opponent, and Viego is the enemy jungler."}],
+  "read": "A mid laner who joins after the support dies could meet the jungler and ADC with little damage dealt, and staying back with Teemo might have kept the fight even.",
+  "check": ["Did you step in to save Thresh?", "Where was Teemo when Viego reached you?"],
+  "encouragement": ""}},
+ {"n": 138, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: Malzahar killed Teemo at minute 16.2 and you killed Malzahar at minute 16.3.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Malzahar killed Teemo at minute 16.2, and you killed Malzahar (assisted by Teemo) at minute 16.3."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 9 to Malzahar's 12, with about 4,455 gold to about 6,453 and items worth about 3,500 to 5,600."},
+   {"refs": ["F7", "F9"], "text": "Malzahar took 231 damage from you, and the ultimate of Malzahar dealt 522 damage to Teemo before the kill."},
+   {"refs": ["F11"], "text": "Blitzcrank plays your own role as support, and Malzahar plays mid laner."}],
+  "read": "Finishing Malzahar after the ultimate of Malzahar killed Teemo could mean Teemo hurt Malzahar first and your damage closed the kill, so you traded your top laner for the enemy mid laner.",
+  "check": ["Was Malzahar already low when you hit him?", "Did you see Teemo fall before you engaged?"],
+  "encouragement": "Finishing off Malzahar right after Teemo fell was a quick answer."}},
+ {"n": 139, "note": {
+  "headline": "Your side won this team fight 2 kills to 0, with Ornn taking each kill and you assisting on each without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Ornn killed Mel (assisted by you and Lux) at minute 14.5 and Thresh (assisted by Kha'Zix, you and Lux) at minute 14.6, in a team fight of 4 against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 8 to Mel's 10, with about 3,601 gold to about 7,215 and items worth about 2,500 to 5,150."},
+   {"refs": ["F8", "F13"], "text": "Your side had 3 champions near the fight against 2, and Mel plays your own role as ADC, so Mel is your direct lane opponent."},
+   {"refs": ["F11"], "text": "Your ultimate dealt 289 damage to Mel and 189 to Thresh, and the ultimate of Lux dealt 304 damage to Thresh."}],
+  "read": "An ADC far behind in gold who adds ultimate damage to each kill could help a team win with Ornn as the front line, and Lux and Kha'Zix supporting could have kept the fight safe.",
+  "check": ["Did Ornn's engage start the fight?", "Which target did you ultimate first?"],
+  "encouragement": "Adding your ultimate to each kill while far behind in gold and staying alive was a strong play."}},
+ {"n": 140, "note": {
+  "headline": "Your side won this 4 against 1 pick on LeBlanc at minute 22.9, and you assisted without dying.",
+  "factors": [
+   {"refs": ["F2", "F10"], "text": "Xerath killed LeBlanc (assisted by you, Elise and Nautilus) at minute 22.9, the only kill, in a fight of 4 against 1."},
+   {"refs": ["F7", "F11"], "text": "Your side had 4 champions near the fight against 1, and LeBlanc plays top laner like you and is your direct lane opponent."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 13 to LeBlanc's 15, with about 7,202 gold to about 10,537 and items worth about 6,400 to 8,550."}],
+  "read": "Catching your richer lane opponent with 4 champions could mean the team found LeBlanc away from Hecarim, and your assist as a top laner suggests you rotated to help.",
+  "check": ["Did you teleport or walk to join the pick?", "Where was Hecarim when LeBlanc was caught?"],
+  "encouragement": "Joining the pick on your richer lane opponent and staying alive was a good team play."}},
+ {"n": 141, "note": {
+  "headline": "Your side won this 1 versus 1 mid lane duel when Vel'Koz killed Syndra at minute 8.4, while you were 4,031 map units away and your team took the Horde.",
+  "factors": [
+   {"refs": ["F2", "F14"], "text": "Vel'Koz killed Syndra at minute 8.4, the only kill, in a 1 versus 1 duel."},
+   {"refs": ["F8", "F10"], "text": "You were 4,031 map units from the centre of the fight and took no part, and your team took the Horde at minute 8.5."},
+   {"refs": ["F13", "F15"], "text": "The ultimate of Vel'Koz dealt 496 damage to Syndra, and Vel'Koz and Syndra play mid laner, while Tryndamere plays your own role as jungler."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 6 to Syndra's 7, with about 3,416 gold to about 2,119 and items worth about 2,450 to 1,500."}],
+  "read": "A jungler away from a mid lane kill while the team takes the Horde could have been on the objective, and Vel'Koz winning alone with an ultimate suggests the lane did not need a gank.",
+  "check": ["Were you starting the Horde when the duel began?", "Did the enemy wards show where you were going?"],
+  "encouragement": ""}},
+ {"n": 142, "note": {
+  "headline": "This team fight ended even on kills, 1 to 1, with you assisting on Aurelion Sol's kill of Akshan without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Aurelion Sol killed Akshan (assisted by you) at minute 18.3 and Teemo killed Aatrox (assisted by Master Yi and Leona) at minute 18.4, in a team fight of 3 against 4."},
+   {"refs": ["F8", "F10"], "text": "Your side had 3 champions near the fight against 1, and the enemy placed 8 wards to your team's 5."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 10 to Teemo's 13, with about 6,108 gold to about 6,382 and items worth about 6,050 to 5,300."},
+   {"refs": ["F13"], "text": "Leona plays your own role as support, so Leona is your direct lane opponent, and Aurelion Sol is your ADC."}],
+  "read": "A support who helps pick off the enemy mid laner could be protecting the ADC, and Aatrox dying right after to Teemo and Master Yi suggests the fight turned on a quick engage.",
+  "check": ["Did you use your crowd control on Akshan?", "Where was Aatrox when Teemo reached him?"],
+  "encouragement": "Helping kill Akshan and staying alive was a good support play."}},
+ {"n": 144, "note": {
+  "headline": "Your side won this team fight 4 kills to 0, with you killing Sett and Mel within 4.3 seconds and assisting on Nami without dying.",
+  "factors": [
+   {"refs": ["F2", "F16"], "text": "You killed Sett (assisted by Viego, Ahri and Vel'Koz) at minute 35.7 and Mel (assisted by Garen) at minute 35.8, and assisted on Ahri's kill of Nami."},
+   {"refs": ["F14", "F15"], "text": "It was a team fight of 5 against 5, and Ezreal plays your own role as ADC, so Ezreal is your direct lane opponent."},
+   {"refs": ["F8", "F13"], "text": "Sett took 990 damage and Mel 1,658 from you, and the ultimate of Vel'Koz dealt 435 damage to Sett and the ultimate of Garen 872 to Ezreal."},
+   {"refs": ["F3", "F5", "F12"], "text": "You and Sett were level 18, with about 15,485 gold to about 13,847, and your team placed 7 wards to the enemy's 3."}],
+  "read": "An ADC who finishes Sett and Mel after Ahri and Vel'Koz started could mean your team opened with burst, and the ward lead might have let your team start the fight cleanly.",
+  "check": ["Did you wait for Garen's engage before attacking?", "Which of the enemy carries did you aim at first?"],
+  "encouragement": "Finishing a full team fight with a quick pair of kills and no deaths is a great ADC game."}},
+ {"n": 145, "note": {
+  "headline": "You won this small fight 1 kill to 0, killing Xerath at minute 4.1 with Tristana assisting, without dying.",
+  "factors": [
+   {"refs": ["F2", "F13"], "text": "You killed Xerath at minute 4.1, and Tristana assisted on the kill."},
+   {"refs": ["F11", "F12"], "text": "It was a small fight of 2 against 1, and Xerath plays your own role as support, so Xerath is your direct lane opponent, while Jhin is the enemy ADC."},
+   {"refs": ["F3", "F5", "F7"], "text": "You and Xerath were level 3, with about 1,469 gold to about 1,382 and items worth about 800 to 700."},
+   {"refs": ["F8"], "text": "Xerath took 320 damage from you before dying."}],
+  "read": "A support kill at minute 4.1 with your ADC helping could come from a good crowd control and an ADC follow-up, and Xerath taking only 320 damage from you suggests Tristana did most of the damage.",
+  "check": ["Did your crowd control start the kill?", "Where was Jhin when Xerath died?"],
+  "encouragement": "Getting an early kill on the enemy support with your ADC and surviving is a great start."}},
+ {"n": 146, "note": {
+  "headline": "This level 1 fight ended even on kills, 1 to 1: Miss Fortune killed you at minute 0.8 and Twitch killed Miss Fortune with your assist.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Miss Fortune killed you (assisted by Rell) at minute 0.8 and Twitch killed Miss Fortune (assisted by you), in a small fight of 2 against 2."},
+   {"refs": ["F3", "F9"], "text": "No teammate was within 2,500 map units of you, and Miss Fortune dealt 480 damage to you while you dealt 123."},
+   {"refs": ["F6", "F8"], "text": "Miss Fortune had about 821 gold to your 561 and items worth about 450 to 0."},
+   {"refs": ["F13"], "text": "Rell plays your own role as support, so Rell is your direct lane opponent, and Twitch is your ADC."}],
+  "read": "A level 1 trade where you died but still assisted could mean Twitch arrived and finished Miss Fortune, and standing closer to Twitch from the start might have kept you alive.",
+  "check": ["Where was Twitch when Miss Fortune attacked you?", "Did your first spell hit Miss Fortune?"],
+  "encouragement": "Dealing damage that helped Twitch kill Miss Fortune was a real contribution."}},
+ {"n": 147, "note": {
+  "headline": "Your side lost this small fight 0 kills to 1 when K'Sante killed Illaoi at minute 10.4, and you took no part while your team took the Horde.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "K'Sante killed Illaoi (assisted by Viego) at minute 10.4, the only kill, in a small fight of 1 against 2."},
+   {"refs": ["F9", "F10"], "text": "Your team took the Horde at minute 10.3 and at minute 10.5."},
+   {"refs": ["F13"], "text": "Viego plays your own role as jungler, so Viego is your direct lane opponent, and Viego helped kill Illaoi."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 7 to K'Sante's 9, with about 4,083 gold to about 3,531 and items worth about 3,700 to 3,100."}],
+  "read": "A jungler who is not in a side lane fight while the team takes the Horde could have been on the objective, and Viego joining the kill on Illaoi suggests the enemy jungler chose the lane.",
+  "check": ["Were you taking the Horde when Illaoi was caught?", "Could you have reached Illaoi in time?"],
+  "encouragement": ""}},
+ {"n": 148, "note": {
+  "headline": "Your side won this small fight 1 kill to 0, with Warwick killing Varus at minute 15.7 and you assisting without dying.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Warwick killed Varus (assisted by you) at minute 15.7, the only kill, in a small fight of 2 against 1."},
+   {"refs": ["F3", "F5", "F6"], "text": "You were level 9 to Varus's 10, with about 5,998 gold to about 5,015 and items worth about 5,350 to 4,200."},
+   {"refs": ["F10", "F11"], "text": "Your team placed 9 wards to the enemy's 5, and the ultimate of Warwick dealt 194 damage to Varus before the kill."},
+   {"refs": ["F13"], "text": "Varus plays your own role as ADC, so Varus is your direct lane opponent."}],
+  "read": "A jungler and ADC pair catching the enemy ADC could mean the ultimate of Warwick pinned Varus while your damage helped finish the kill.",
+  "check": ["Did Warwick arrive before you attacked?", "Did the wards show Varus alone?"],
+  "encouragement": "Helping catch Varus with your jungler and staying alive was a good ADC play."}},
+ {"n": 149, "note": {
+  "headline": "This small fight ended even on kills, 1 to 1: Tristana killed Aphelios with your assist and Zilean killed Tristana.",
+  "factors": [
+   {"refs": ["F2", "F11"], "text": "Tristana killed Aphelios (assisted by you) and Zilean killed Tristana (assisted by Aphelios) at minute 9.3, in a small fight of 2 against 2."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 6 to Aphelios's 7, with about 2,456 gold to about 3,467 and items worth about 1,000 to 2,225."},
+   {"refs": ["F10", "F12"], "text": "Your ultimate dealt 172 damage to Aphelios before the kill, and Zilean plays your own role as support, so Zilean is your direct lane opponent."}],
+  "read": "Trading your ADC for the enemy ADC could mean Zilean punished the kill right away, and your ultimate on Aphelios shows you added damage before it.",
+  "check": ["Did you use your ultimate before or after Tristana's burst?", "Where was Zilean when Tristana killed Aphelios?"],
+  "encouragement": "Adding your ultimate to the kill on Aphelios was a real contribution."}},
+ {"n": 150, "note": {
+  "headline": "Your side lost this team fight 2 kills to 3, with Zyra killing you at minute 13.8 after you assisted on Zed's kill of Nautilus.",
+  "factors": [
+   {"refs": ["F2", "F12"], "text": "Zed killed Nautilus (assisted by Aurelion Sol and you) and Zyra killed you at minute 13.8, then Kai'Sa and Zed traded kills by minute 14.1, in a team fight of 3 against 4."},
+   {"refs": ["F8", "F11"], "text": "Zyra dealt 629 damage to you while you dealt 0, and the ultimate of Zyra dealt 163 damage to you."},
+   {"refs": ["F3", "F5", "F7"], "text": "You were level 7 to Zyra's 10, with about 3,673 gold to about 5,598 and items worth about 2,700 to 4,100."},
+   {"refs": ["F9", "F10"], "text": "Your side had 3 champions near the fight against 2 and took the first kill."}],
+  "read": "A support who helps open the fight and then dies to the enemy jungler could have been targeted first, and the late trades between Zed and Kai'Sa suggest the fight stayed close.",
+  "check": ["Did you use your spells to protect Zed or yourself?", "Where was Zyra when you helped kill Nautilus?"],
+  "encouragement": ""}},
+ {"n": 152, "note": {
+  "headline": "Your side won this big fight 5 kills to 1, killing all 5 enemy champions while outnumbered, though Fizz killed you at minute 31.3.",
+  "factors": [
+   {"refs": ["F10", "F14"], "text": "All 5 enemy champions died within 36 seconds in a team fight of 4 against 5."},
+   {"refs": ["F2", "F16"], "text": "You killed Aatrox (assisted by Lillia and Morgana) at minute 31.1, Fizz killed you at minute 31.3, and you assisted on Lillia's kills of Yasuo and Fizz."},
+   {"refs": ["F9", "F13"], "text": "Aatrox took 3,389 damage from you, and your ultimate dealt 1,308 damage to Aatrox."},
+   {"refs": ["F3", "F5", "F8"], "text": "You were level 17 to Fizz's 15, with about 16,770 gold to about 13,016, and Fizz dealt 1,436 damage to you while you dealt 565."}],
+  "read": "Winning from behind in numbers could mean the opening kill on Aatrox and Lillia's chain of kills did most of the work, and Fizz's kill on you came after the key target was gone.",
+  "check": ["Did you start the fight on Aatrox from stealth or from range?", "Could you have avoided Fizz after your kill?"],
+  "encouragement": "Opening a fight with a kill and seeing your team wipe the enemy is a great result."}}
+]
