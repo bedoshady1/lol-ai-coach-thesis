@@ -7,7 +7,7 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
@@ -156,6 +156,25 @@ def build_sheet(facts, vocab):
         direct = [c for c, r in ar["them"] if r == my_role_key and my_role_key]
         extra = f" {direct[0]} plays your own role, so {direct[0]} is your direct lane opponent." if len(direct) == 1 else ""
         add("roles", "ctx", 3, f"Roles of all players in the match (the position the match data gives each player): your side: {side_roles(ar['us'])}; the enemy side: {side_roles(ar['them'])}.{extra}")
+    if D and D.get("zone"):
+        z = D["zone"]
+        add("death_zone", "cause" if D["allies_near"] == 0 and z["side"] == "enemy" else "ctx", 5,
+            f"You died at minute {_m(D['t_s'])} in {z['where']} (the position of a kill is exact in the data; where wards, allies and enemies were is not part of this fact).")
+    if me_p.get("spells"):
+        def sp(p):
+            return " and ".join(f"{n} (cast {c} time{'' if c == 1 else 's'} in the whole match)" for n, c in p["spells"])
+        txt = f"Summoner spells (the counts cover the whole match, not this fight; when each spell was cast, and whether it was ready in this fight, is not in the data): you ({me}): {sp(me_p)}"
+        if opp and opp.get("spells"):
+            txt += f"; {opp['champion']}: {sp(opp)}"
+        add("spells", "ctx", 3, txt + ".")
+    E = F.get("edge")
+    if E:
+        phrase = ("the two sides were about even" if E["side"] == "even"
+                  else f"{'your side' if E['side'] == 'us' else 'the enemy side'} had {'a clear' if E['strength'] == 'clear' else 'a slight'} edge")
+        add("edge", "ctx" if E["side"] == "even" else "help" if E["side"] == "us" else "cause", 6 if E["side"] != "even" else 2,
+            f"Before the {'only' if len(K) == 1 else 'first'} kill, the champions that took part were, on average, level {E['level_us']} and about {E['gold_us']:,} gold on your side "
+            f"({E['n_us']} champion{'' if E['n_us'] == 1 else 's'}) and level {E['level_them']} and about {E['gold_them']:,} gold on the enemy side ({E['n_them']}) "
+            f"(interpolated). Judged on levels and gold alone, {phrase}.")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):
@@ -171,7 +190,9 @@ def build_sheet(facts, vocab):
     n_us, n_them = len(tp["us"]), len(tp["them"])
     shape = "" if not (n_us or n_them) else " It looks like a duel." if n_us == 1 and n_them == 1 else " It looks like a small fight." if max(n_us, n_them) <= 3 else " It looks like a team fight."
     return {"context": f"A fight whose {kill_word} came at minute {_m(K[0]['t_s'])}; you played {vocab.display(me)}{role_txt}. By kills, {OUTCOME_WORDS[F['outcome']]}.{shape}",
-            "outcome": F["outcome"], "ctx_numbers": sorted({first, float(round(first))}), "ctx_names": [vocab.display(me)], "items": items, "hints": hints}
+            "outcome": F["outcome"], "edge": ({"side": F["edge"]["side"], "strength": F["edge"]["strength"]} if F.get("edge") else None),
+            "died": F["died"], "involved": F["involved"], "far": bool(not F["involved"] and F["me_dist"] is not None and F["me_dist"] > R),
+            "lane_opp_took_part": F.get("lane_opp_took_part"), "ctx_numbers": sorted({first, float(round(first))}), "ctx_names": [vocab.display(me)], "items": items, "hints": hints}
 
 
 def sheet_text(sheet):

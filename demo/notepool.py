@@ -85,9 +85,9 @@ def build(n_matches, n, seed=1):
             items_cache[patch] = itemlib.load_items(match["info"]["gameVersion"])[0]
         vocab = trainkit.vocab_for(patch)
         for w in fights.fight_windows(match, tl, pid):
-            facts = fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch])
+            facts = fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch], spell_names=fightfacts2.default_spell_names())
             sheet = fightsheet.build_sheet(facts, vocab)
-            if sheet is None:
+            if sheet is None or not fightfacts2.keep_fight(facts):
                 continue
             key = trainkit.opaque(mid + "|" + w["fight_id"])
             cands.append({"key": key, "match": mid, "outcome": sheet["outcome"], "role": facts["match"]["role"], "themes": {i["theme"] for i in sheet["items"]}})
@@ -115,7 +115,7 @@ def resheet():
         if patch not in items_cache:
             items_cache[patch] = itemlib.load_items(match["info"]["gameVersion"])[0]
         w = next(x for x in fights.fight_windows(match, tl, pid) if x["fight_id"] == r["fight_id"])
-        sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch]), trainkit.vocab_for(patch))
+        sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, w, items_cache[patch], spell_names=fightfacts2.default_spell_names()), trainkit.vocab_for(patch))
         old = r["sheet"]["items"]
         new = sheet["items"]
         old_t, new_t = [i["theme"] for i in old], [i["theme"] for i in new]

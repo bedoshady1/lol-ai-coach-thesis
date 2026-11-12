@@ -14,7 +14,7 @@ def main(mid, fid):
     pid = next(p["participantId"] for p in match["info"]["participants"] if p["championName"] == ff["roster"]["player"])
     fight = next(f for f in ff["fights"] if f["fight_id"].endswith(fid))
     db, _ = itemlib.load_items(match["info"]["gameVersion"])
-    sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, fight, db), coach.Vocab(db))
+    sheet = fightsheet.build_sheet(fightfacts2.fight_facts2(match, tl, pid, fight, db, spell_names=fightfacts2.default_spell_names()), coach.Vocab(db))
     print(fightsheet.sheet_text(sheet) if sheet else "no kills in this window")
 
 

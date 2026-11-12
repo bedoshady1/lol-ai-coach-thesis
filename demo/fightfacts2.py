@@ -101,8 +101,81 @@ def longest_chain(times, gap):
     return best, span
 
 
-def fight_facts2(match, timeline, pid, fight, items_db):
-    """{'params', 'match', 'fight', 'kills', 'participants', 'death'} for one window dict from fights.fight_windows (same pid)."""
+MAP = (14870, 14980)   # Summoner's Rift, map units (x, y); team 100 starts bottom-left, team 200 top-right
+P3 = {"edge_gold": 1000, "edge_cap": 2, "edge_clear": 3.0, "edge_slight": 1.5}   # PROPOSED: edge score = gold gap per champion / 1000 + level gap, each capped at +-2; on 2,178 real fights this gives clear 14%, slight 27%, even 59%
+
+
+def zone_of(x, y, team_id):
+    """Where on the map a point is, from the point of view of team_id: {'where': text, 'side': 'own'|'middle'|'enemy', 'kind': 'base'|'lane'|'river'|'jungle'}.
+    Coarse regions by geometry (PROPOSED, checked on real deaths by role in test_fightfacts3 / the validation script), not exact lane polygons."""
+    nx, ny = x / MAP[0], y / MAP[1]
+    s = (nx + ny) / 2                       # 0 = blue base, 1 = red base
+    depth = s if team_id == 100 else 1 - s  # 0 = own base, 1 = enemy base
+    side = "own" if depth < 0.4 else "enemy" if depth > 0.6 else "middle"
+    if (nx < 0.22 and ny < 0.22) or (nx > 0.78 and ny > 0.78):
+        kind, lane = "base", None
+    elif abs(nx - ny) < 0.10:
+        kind, lane = "lane", "mid lane"
+    elif nx < 0.17 or (ny > 0.83 and nx < 0.7):
+        kind, lane = "lane", "top lane"
+    elif ny < 0.17 or (nx > 0.83 and ny < 0.7):
+        kind, lane = "lane", "bottom lane"
+    elif abs(s - 0.5) < 0.07:
+        kind, lane = "river", None
+    else:
+        kind, lane = "jungle", None
+    half = {"own": "on your own side of the map", "enemy": "on the enemy's side of the map", "middle": "near the middle of the map"}[side]
+    if kind == "base":
+        where = "your own base area" if side == "own" else "the enemy base area"
+    elif kind == "lane":
+        where = f"the {lane}" if side == "middle" else f"the {lane}, {half}"
+    elif kind == "river":
+        where = "the river"
+    else:
+        where = {"own": "your own jungle", "enemy": "the enemy jungle", "middle": "the jungle near the river"}[side]
+    return {"where": where, "side": side, "kind": kind}
+
+
+def edge_of(us, them):
+    """Level-and-gold edge of one side over the other for the champions that took part: us, them = lists of (level, gold).
+    score > 0 favours 'us'. None when a side is empty. Clear >= 3.0, slight >= 1.5 (PROPOSED thresholds)."""
+    if not us or not them:
+        return None
+    lv_us, lv_th = sum(x[0] for x in us) / len(us), sum(x[0] for x in them) / len(them)
+    g_us, g_th = sum(x[1] for x in us) / len(us), sum(x[1] for x in them) / len(them)
+    cap = P3["edge_cap"]
+    clamp = lambda v: max(-cap, min(cap, v))
+    score = clamp((g_us - g_th) / P3["edge_gold"]) + clamp(lv_us - lv_th)
+    strength = "clear" if abs(score) >= P3["edge_clear"] else "slight" if abs(score) >= P3["edge_slight"] else "even"
+    side = "even" if strength == "even" else "us" if score > 0 else "them"
+    return {"n_us": len(us), "n_them": len(them), "level_us": round(lv_us, 1), "level_them": round(lv_th, 1),
+            "gold_us": round(g_us), "gold_them": round(g_th), "score": round(score, 2), "side": side, "strength": strength}
+
+
+_NAMES = {}
+
+
+def default_spell_names():
+    """{summoner spell id: name} from Data Dragon (cached in demo/ddragon), loaded once."""
+    if "spell" not in _NAMES:
+        import ddnames
+        _NAMES["spell"] = ddnames.Names.load().spell
+    return _NAMES["spell"]
+
+
+def keep_fight(facts):
+    """Selection rule (owner, 2026-11-12): drop fights the player took no part in and was far from, unless the player's direct lane
+    opponent took part (then the note is about a missed fight). Everything else with kills stays."""
+    F = facts["fight"]
+    if not F.get("has_kills"):
+        return False
+    far = F["me_dist"] is not None and F["me_dist"] > facts["params"]["r_near"]
+    return F["involved"] or not far or bool(F.get("lane_opp_took_part"))
+
+
+def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
+    """{'params', 'match', 'fight', 'kills', 'participants', 'death'} for one window dict from fights.fight_windows (same pid).
+    spell_names: {summoner spell id: name} (ddnames.Names.load().spell); without it the facts carry no spell data."""
     ps = match["info"]["participants"]
     team_of = {p["participantId"]: p["teamId"] for p in ps}
     champ = {p["participantId"]: p["championName"] for p in ps}
@@ -210,7 +283,8 @@ def fight_facts2(match, timeline, pid, fight, items_db):
         facts["death"] = {"t_s": death_k["t_s"], "killer": death_k["killer"],
                           "allies_near": sum(1 for q in allies if q not in dead_at(death_k["t_ms"]) and v1._dist(at(q, death_k["t_ms"]), death_k["pos"]) <= R),
                           "prev_gap_s": round((death_k["t_ms"] - prev["t_ms"]) / 1000) if prev else None,
-                          "prev_victim": prev["victim"] if prev else None, "prev_victim_side": prev["victim_side"] if prev else None}
+                          "prev_victim": prev["victim"] if prev else None, "prev_victim_side": prev["victim_side"] if prev else None,
+                          "pos": death_k["pos"], "zone": zone_of(death_k["pos"][0], death_k["pos"][1], me_team)}
 
     involved = {pid} | set(near_allies) | set(near_foes)
     for k in krec:
@@ -239,6 +313,21 @@ def fight_facts2(match, timeline, pid, fight, items_db):
         first_mine = next((k for k in krec if k["me_killer"]), None)
         foes_here = sorted((p for p in parts if p["side"] == "them"), key=lambda p: -p["level"])
         out["opponent_pid"] = first_mine["victim_pid"] if first_mine else (foes_here[0]["pid"] if foes_here else None)
+
+    out["edge"] = edge_of([(level_at(ups, frames, q, t_ref), gold_at(frames, q, t_ref)) for q in sorted(took) if team_of[q] == me_team],
+                          [(level_at(ups, frames, q, t_ref), gold_at(frames, q, t_ref)) for q in sorted(took) if team_of[q] != me_team])
+    lane_opp = [q for q in team_of if team_of[q] != me_team and role[q] and role[q] == role[pid]]
+    out["lane_opp"] = champ[lane_opp[0]] if len(lane_opp) == 1 else None
+    out["lane_opp_took_part"] = bool(len(lane_opp) == 1 and lane_opp[0] in took)
+    if spell_names:
+        by_pid = {p["participantId"]: p for p in ps}
+
+        def spells_of(q):
+            p = by_pid[q]
+            pair = [(p.get("summoner1Id"), p.get("summoner1Casts")), (p.get("summoner2Id"), p.get("summoner2Casts"))]
+            return [(spell_names[i], c) for i, c in pair if i in spell_names and isinstance(c, int)]
+        for part in parts:
+            part["spells"] = spells_of(part["pid"])   # [(name, casts in the WHOLE match)]; when each cast happened is not in the data
 
     w0 = t_ref - P2["ward_window_s"] * 1000
     wards = [e for e in events if e["type"] == "WARD_PLACED" and e.get("wardType") in v1.REAL_WARDS and w0 <= e["timestamp"] <= t_ref and e.get("creatorId")]
