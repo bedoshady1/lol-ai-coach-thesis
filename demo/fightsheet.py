@@ -190,7 +190,7 @@ def build_sheet(facts, vocab):
     n_us, n_them = len(tp["us"]), len(tp["them"])
     shape = "" if not (n_us or n_them) else " It looks like a duel." if n_us == 1 and n_them == 1 else " It looks like a small fight." if max(n_us, n_them) <= 3 else " It looks like a team fight."
     return {"context": f"A fight whose {kill_word} came at minute {_m(K[0]['t_s'])}; you played {vocab.display(me)}{role_txt}. By kills, {OUTCOME_WORDS[F['outcome']]}.{shape}",
-            "outcome": F["outcome"], "edge": ({"side": F["edge"]["side"], "strength": F["edge"]["strength"]} if F.get("edge") else None),
+            "outcome": F["outcome"], "edge": ({"side": F["edge"]["side"], "strength": F["edge"]["strength"], "n_us": F["edge"]["n_us"], "n_them": F["edge"]["n_them"]} if F.get("edge") else None),
             "died": F["died"], "involved": F["involved"], "far": bool(not F["involved"] and F["me_dist"] is not None and F["me_dist"] > R),
             "lane_opp_took_part": F.get("lane_opp_took_part"), "ctx_numbers": sorted({first, float(round(first))}), "ctx_names": [vocab.display(me)], "items": items, "hints": hints}
 

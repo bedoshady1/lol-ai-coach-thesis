@@ -90,16 +90,17 @@ def check_note4(note, sheet, vocab):
             edge, themes = sheet.get("edge"), {i["theme"] for i in sheet["items"]}
             far, died = bool(sheet.get("far")), bool(sheet.get("died"))
             side, strength = (edge["side"], edge["strength"]) if edge else (None, None)
+            n_us, n_them = (edge.get("n_us", 0), edge.get("n_them", 0)) if edge else (0, 0)   # the edge compares AVERAGES: a 4 against 1 fight can be worth taking against one far stronger champion
             if far and verdict != "not_your_fight":
                 viol("verdict", "verdict", "the player took no part and was far away: the verdict must be not_your_fight")
             if verdict == "not_your_fight" and not far:
                 viol("verdict", "verdict", "not_your_fight needs a player who took no part and was far from the fight")
-            if verdict == "good_fight" and side == "them" and strength == "clear":
-                viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge)")
+            if verdict == "good_fight" and side == "them" and strength == "clear" and n_us <= n_them:
+                viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge and your side was not the larger one)")
             if verdict == "should_have_skipped" and side == "us":
                 viol("verdict", "verdict", "should_have_skipped contradicts the EDGE fact (your side had the edge)")
-            if verdict == "even_trade" and strength == "clear":
-                viol("verdict", "verdict", "even_trade contradicts the EDGE fact (one side had a clear edge)")
+            if verdict == "even_trade" and strength == "clear" and n_us == n_them:
+                viol("verdict", "verdict", "even_trade contradicts the EDGE fact (one side had a clear edge with equal numbers)")
             if verdict == "caught_out_of_position" and not (died and "died_alone" in themes):
                 viol("verdict", "verdict", "caught_out_of_position needs a death with no teammate near (the died-alone fact)")
         read = note.get("read")

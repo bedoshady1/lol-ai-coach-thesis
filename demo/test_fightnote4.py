@@ -36,9 +36,9 @@ def base(verdict="should_have_skipped"):
     return n
 
 
-def sheet(edge=("them", "slight"), far=False, died=True, base_sheet=LOST):
+def sheet(edge=("them", "slight"), far=False, died=True, base_sheet=LOST, n=(2, 2)):
     s = copy.deepcopy(base_sheet)
-    s["edge"] = {"side": edge[0], "strength": edge[1]} if edge else None
+    s["edge"] = {"side": edge[0], "strength": edge[1], "n_us": n[0], "n_them": n[1]} if edge else None
     s["far"], s["died"] = far, died
     return s
 
@@ -66,6 +66,10 @@ def test_verdict_must_agree_with_the_edge():
     assert "verdict" in types(n4.check_note4(base("should_have_skipped"), sheet(("us", "clear")), VOCAB))
     assert "verdict" in types(n4.check_note4(base("even_trade"), sheet(("us", "clear")), VOCAB))
     assert n4.check_note4(base("even_trade"), sheet(("even", "even")), VOCAB)["ok"]
+    # numbers matter: 4 against 1 with one far stronger enemy can still be a good fight, but not an even trade of equals
+    assert n4.check_note4(base("good_fight"), sheet(("them", "clear"), n=(4, 1)), VOCAB)["ok"]
+    assert "verdict" in types(n4.check_note4(base("good_fight"), sheet(("them", "clear"), n=(2, 2)), VOCAB))
+    assert n4.check_note4(base("even_trade"), sheet(("them", "clear"), n=(4, 1)), VOCAB)["ok"]
 
 
 def test_far_player_must_get_not_your_fight_and_only_then():

@@ -9,18 +9,21 @@
 Private (git-ignored): dataset/train/v2/note_pool.jsonl (holds match and fight ids). Public (committed): research/train/notes_v2/ (the batches,
 the training JSONL and a manifest; sheets and notes hold champion names and numbers only, and the identifier guard checks every record).
 """
-import collections, json, pathlib, random, re, sqlite3, sys
+import collections, json, os, pathlib, random, re, sqlite3, sys
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
 import trainkit
 
 ROOT = HERE.parent
-PRIVATE = ROOT / "dataset" / "train" / "v2"
-PUBLIC = ROOT / "research" / "train" / "notes_v2"
+VER = os.environ.get("NOTE_VER", "v2")   # "v4" = notes with verdicts (owner, 2026-11-12): own folders, own salt, fightnote4 gate; "v2" keeps the finished experiment as it was
+PRIVATE = ROOT / "dataset" / "train" / ("v2" if VER == "v2" else VER)
+PUBLIC = ROOT / "research" / "train" / f"notes_{VER}"
 POOL = PRIVATE / "note_pool.jsonl"
-SALT = "notes-v2"
+SALT = f"notes-{VER}"
 SPECIAL = {"multikill": 12, "wipe": 8, "outnumbered_win": 15, "died_alone": 20, "death_gap": 15, "objective": 15, "absent": 5}   # PROPOSED quotas
+if VER != "v2":   # PROPOSED quotas for the verdict notes: fight shapes and edges first, so duels, bot 2v2 and one-sided fights are all covered
+    SPECIAL = {"far": 15, "duel": 60, "small": 90, "edge_them": 60, "edge_us": 50, "died_alone": 40, "multikill": 12, "wipe": 8, "outnumbered_win": 12, "objective": 12, "death_gap": 12}
 WANT = {"won": 0.42, "lost": 0.42, "even": 0.16}
 
 
@@ -53,19 +56,33 @@ def select(cands, n, seed=1, quotas=None):
 
 def check_batch(notes, pool_by_n, vocab_for):
     """[(n, gate)] for a list of {'n', 'note'} against the pool; vocab_for(patch) gives the gate vocabulary."""
-    import fightnote2
+    import fightnote2, fightnote4
     out = []
     for e in notes:
         item = pool_by_n.get(e["n"])
         if item is None:
             out.append((e["n"], {"ok": False, "violations": [{"type": "pool", "where": "-", "detail": "no such pool item"}], "stats": {}}))
             continue
-        out.append((e["n"], fightnote2.check_note2(e["note"], item["sheet"], vocab_for(item["patch"]))))
+        check = fightnote2.check_note2 if VER == "v2" else fightnote4.check_note4
+        out.append((e["n"], check(e["note"], item["sheet"], vocab_for(item["patch"]))))
     return out
 
 
 def load_pool():
     return {r["n"]: r for r in trainkit.read_jsonl(POOL)}
+
+
+def _extra_themes(sheet):
+    """Pseudo-themes for the v4 quotas: fight shape, edge side and the far-away fight (the sheet context line and the sheet fields)."""
+    t = set()
+    ctx = sheet["context"]
+    t.add("duel" if "looks like a duel" in ctx else "small" if "small fight" in ctx else "team" if "team fight" in ctx else "")
+    e = sheet.get("edge")
+    if e and e["side"] != "even":
+        t.add("edge_us" if e["side"] == "us" else "edge_them")
+    if sheet.get("far"):
+        t.add("far")
+    return t
 
 
 def build(n_matches, n, seed=1):
@@ -90,7 +107,7 @@ def build(n_matches, n, seed=1):
             if sheet is None or not fightfacts2.keep_fight(facts):
                 continue
             key = trainkit.opaque(mid + "|" + w["fight_id"])
-            cands.append({"key": key, "match": mid, "outcome": sheet["outcome"], "role": facts["match"]["role"], "themes": {i["theme"] for i in sheet["items"]}})
+            cands.append({"key": key, "match": mid, "outcome": sheet["outcome"], "role": facts["match"]["role"], "themes": {i["theme"] for i in sheet["items"]} | _extra_themes(sheet)})
             rows[key] = {"key": key, "match": mid, "fight_id": w["fight_id"], "patch": patch, "grp": grp.get(mid), "role": facts["match"]["role"], "sheet": sheet}
     chosen = sorted(select(cands, n, seed), key=lambda c: c["key"])
     PRIVATE.mkdir(parents=True, exist_ok=True)
@@ -173,7 +190,8 @@ def batches():
 
 
 def export():
-    import fightnote2, fightsheet
+    import fightnote2, fightnote4, fightsheet
+    system = fightnote2.SYSTEM if VER == "v2" else fightnote4.SYSTEM
     pool = load_pool()
     notes = batches()
     PUBLIC.mkdir(parents=True, exist_ok=True)
@@ -185,17 +203,17 @@ def export():
         seen.add(n)
         r = pool[n]
         rec = {"key": r["key"], "task": "fight2", "messages": [
-            {"role": "system", "content": fightnote2.SYSTEM}, {"role": "user", "content": fightsheet.sheet_text(r["sheet"])},
+            {"role": "system", "content": system}, {"role": "user", "content": fightsheet.sheet_text(r["sheet"])},
             {"role": "assistant", "content": json.dumps(e["note"], ensure_ascii=False, indent=2)}]}
         problems = trainkit.identifier_problems(rec)
         if problems:
             bad.append((n, problems))
             continue
         kept.append((r, rec))
-    with open(PUBLIC / "train_notes_v2.jsonl", "w", encoding="utf-8") as fh:
+    with open(PUBLIC / f"train_notes_{VER}.jsonl", "w", encoding="utf-8") as fh:
         for _, rec in kept:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    manifest = {"version": "v2", "written_by": "Claude (owner decision 2026-11-09)", "n_notes": len(kept), "n_rejected": len(bad),
+    manifest = {"version": VER, "written_by": "Claude (owner decision 2026-11-09)", "n_notes": len(kept), "n_rejected": len(bad),
                 "outcomes": dict(collections.Counter(r["sheet"]["outcome"] for r, _ in kept)), "roles": dict(collections.Counter(r["role"] for r, _ in kept)),
                 "keys": sorted(r["key"] for r, _ in kept)}
     (PUBLIC / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
