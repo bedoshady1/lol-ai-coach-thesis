@@ -1,0 +1,119 @@
+"""Fight note v4 (owner, 2026-11-12): the coach's read is an OPINION with a verdict, not a restatement of the facts.
+
+Adds to fightnote2 (which keeps its schema and gate for the finished v2/v3 experiments):
+- "verdict": one of a closed list, checked against the sheet (edge before the fight, whether the player died alone, whether the player was far away);
+- "read": at most 55 words, at most one number, and at least three content words that are not in the sheet (a proxy for "goes beyond the facts"; thresholds PROPOSED);
+- everything else is the fightnote2 gate: numbers/names/events/tone/hedge/direction, advice, check questions, encouragement.
+The gate cannot say whether the opinion is RIGHT; it only rejects verdicts that contradict the computed facts and reads that merely repeat them.
+"""
+import re
+import coach, llm
+import fightnote2 as v2
+from fightsheet import sheet_text
+
+VERDICTS = {
+    "good_fight": "taking this fight was right",
+    "should_have_skipped": "the fight probably should not have been taken: farming or playing safe was likely better",
+    "even_trade": "the sides were close; it could have gone either way",
+    "caught_out_of_position": "you may have been caught out of position, which is a positioning problem more than a fight choice",
+    "not_your_fight": "you took no part and were far away",
+}
+READ_MAX_WORDS, READ_MAX_NUMBERS, READ_MIN_NEW_WORDS = 55, 1, 3
+STOP = set("this that with from your have been were they them their there what when which while would could might more than into also very some just only then about over after before again being does yours here other each same".split())
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "headline": v2.SCHEMA["properties"]["headline"],
+        "factors": v2.SCHEMA["properties"]["factors"],
+        "verdict": {"type": "string", "enum": sorted(VERDICTS)},
+        "read": v2.SCHEMA["properties"]["read"],
+        "advice": v2.SCHEMA["properties"]["advice"],
+        "check": v2.SCHEMA["properties"]["check"],
+        "encouragement": v2.SCHEMA["properties"]["encouragement"],
+    },
+    "required": ["headline", "factors", "verdict", "read", "advice", "check", "encouragement"],
+}
+
+SYSTEM = """You are a warm, honest League of Legends coach explaining ONE fight to ONE player. Address the player as "you".
+
+You receive a FIGHT sheet: a context line, numbered FACTS and HINTS. Each fact already contains the exact numbers and names you may use; its label says whether it may have worked against the player's side, may have helped it, or is context. HINTS are what the rules think matters most; you may disagree and use any fact.
+
+YOUR JOB
+1. "headline": one sentence (at most 30 words) stating the result of the fight from the player's point of view. If the player's side won, say so and credit what the player did; if it lost, say what most plausibly worked against it.
+2. "factors": two to four entries. Each has "refs" (the ids of the facts it is based on, one to three) and "text" (at most 60 words) that uses ONLY numbers and names found in those facts. Choose what matters most for THIS fight.
+3. "verdict": pick exactly one:
+   - "good_fight": taking this fight was right.
+   - "should_have_skipped": the fight probably should not have been taken; farming or playing safe was likely better.
+   - "even_trade": the sides were close.
+   - "caught_out_of_position": you died alone or weak and may have been out of position.
+   - "not_your_fight": you took no part and were far away.
+   Base it on the EDGE fact (levels and gold of the champions that took part, before the first kill), the fight shape and where you stood, NOT on who won: a lost fight can still have been worth taking, and a won fight can have been a bad idea.
+4. "read": your opinion as a coach, one or two sentences (at most 55 words): was this fight worth taking or wasted, what did it risk or gain for the rest of the game (for example handing a champion that was already ahead a bigger lead, or giving the enemy a free pick). It must go beyond what the facts already say: do not repeat the kill list, use at most one number, and use your general League knowledge. Do not add numbers or names that are not in the sheet. Hedge it with "may", "might" or "could".
+5. "advice": one or two entries, each one sentence of at most 40 words, naming a concrete thing the player could have done differently (or could repeat, if the fight went well): where to stand or who to stay near, when to engage or wait, whether to join or skip a fight, what to spend gold on, how to use the ultimate, which target to focus. Hedge each with "could have", "might have" or "could". Use only numbers and names from the sheet. Offer options, not orders.
+   - If the verdict is "should_have_skipped", say what to do instead (for example farm, keep the wave and vision, wait for a better moment).
+   - If the verdict is "caught_out_of_position", say that you may have been out of position and give general positioning advice for the zone in the death-zone fact (for example stay near an ally or a ward in the river, do not walk into the enemy jungle alone), without claiming to know what you could see.
+6. "check": one to three short questions (each ends with "?") about things only the video clip can show: the health bars at the start (an enemy who was poked down can make a fight worth taking), whether Flash or another summoner spell was ready, who chased whom, where you stood and what you could see.
+7. "encouragement": one short sentence with no digits, ONLY if the player did something good (a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, surviving a fight that went badly while helping); otherwise an empty string.
+
+FIGHT SHAPE AND ROLES
+- The context line and the fight-size fact say whether this was a duel, a small fight or a team fight. Describe it that way: a duel between two champions is not a team fight.
+- The roles fact gives every role. Use those roles and never guess one. When one enemy plays your own role, that champion is your lane opponent.
+- If the sheet says "only kill", write "the only kill"; write "first kill" only when the sheet lists more than one kill.
+- The sheet cannot say who started the fight or how much health anyone had. Say "may" instead of claiming it. The summoner-spell counts cover the whole match, not this fight.
+
+HARD RULES
+- Never invent or estimate a number, champion, item, objective or event. Copy numbers exactly as written (keep commas and decimals).
+- These are possible contributing factors, not proven causes. Never write "because", "led to", "due to" or "resulted in", and never blame the player or teammates.
+- Suggest, do not order. Never write "you must", "you have to", "always" or "never".
+- Do not say a fight was won when the sheet says the enemy got more kills, or lost when your side got more kills.
+Return only JSON in the requested format."""
+
+
+def _words(text):
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
+
+
+def check_note4(note, sheet, vocab):
+    """fightnote2.check_note2 plus the verdict checks and the restatement check. Never raises on malformed output."""
+    res = v2.check_note2(note, sheet, vocab, require_advice=True)
+    V = [v for v in res["violations"] if not (v["type"] == "too_long" and v["where"] == "read" and int(v["detail"].split()[0]) <= READ_MAX_WORDS)]
+
+    def viol(t, where, detail):
+        V.append({"type": t, "where": where, "detail": detail})
+
+    if isinstance(note, dict):
+        verdict = note.get("verdict")
+        if verdict not in VERDICTS:
+            viol("verdict", "verdict", f"must be one of {sorted(VERDICTS)}")
+        else:
+            edge, themes = sheet.get("edge"), {i["theme"] for i in sheet["items"]}
+            far, died = bool(sheet.get("far")), bool(sheet.get("died"))
+            side, strength = (edge["side"], edge["strength"]) if edge else (None, None)
+            if far and verdict != "not_your_fight":
+                viol("verdict", "verdict", "the player took no part and was far away: the verdict must be not_your_fight")
+            if verdict == "not_your_fight" and not far:
+                viol("verdict", "verdict", "not_your_fight needs a player who took no part and was far from the fight")
+            if verdict == "good_fight" and side == "them" and strength == "clear":
+                viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge)")
+            if verdict == "should_have_skipped" and side == "us":
+                viol("verdict", "verdict", "should_have_skipped contradicts the EDGE fact (your side had the edge)")
+            if verdict == "even_trade" and strength == "clear":
+                viol("verdict", "verdict", "even_trade contradicts the EDGE fact (one side had a clear edge)")
+            if verdict == "caught_out_of_position" and not (died and "died_alone" in themes):
+                viol("verdict", "verdict", "caught_out_of_position needs a death with no teammate near (the died-alone fact)")
+        read = note.get("read")
+        if isinstance(read, str) and read.strip():
+            nums = [n for n in v2.v1._numbers(read)]
+            if len(nums) > READ_MAX_NUMBERS:
+                viol("restates", "read", f"{len(nums)} numbers in the read (at most {READ_MAX_NUMBERS}): give an opinion, not the facts again")
+            sheet_words = _words(sheet["context"] + " " + " ".join(i["text"] for i in sheet["items"]))
+            new = _words(read) - sheet_words
+            if len(new) < READ_MIN_NEW_WORDS:
+                viol("restates", "read", f"only {len(new)} words that are not in the sheet (need {READ_MIN_NEW_WORDS}): the read repeats the facts")
+    return {"ok": not V, "violations": V, "stats": res["stats"]}
+
+
+def generate_note4(sheet, vocab, model, retries=2, seed=7, temperature=0.2, chat=llm.chat):
+    """Same result shape as coach.generate: {'report': note, 'gate', 'attempts', 'fallback'}."""
+    return coach.generate_task(sheet_text(sheet), SYSTEM, SCHEMA, lambda r: check_note4(r, sheet, vocab), model, retries, seed, temperature, chat)
