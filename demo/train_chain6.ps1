@@ -20,13 +20,15 @@ Log "chain6 started"
 Get-Process ollama* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue   # free the GPU for training
 Start-Sleep 5
 
-# 1. measure, then train
+# 1. measure, then train (resume: if run3\summary.json already exists the training finished earlier and is not repeated)
+if (-not (Test-Path "$V\run3\summary.json")) {
 & $py demo\train_qlora.py --out "$V\measure" --measure --base "$V1\qwen3-4b-bnb4" --data $DATA --epochs 3 *> "$V\measure6.log"
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$V\measure\lengths.json")) { Log "STOP: measure failed, see $V\measure6.log"; exit 1 }
 Log ("measure done: " + (Get-Content "$V\measure\lengths.json" -Raw).Replace("`n", " ").Replace("`r", ""))
 Remove-Item "$V\run3" -Recurse -Force -ErrorAction SilentlyContinue
 & $py demo\train_qlora.py --out "$V\run3" --base "$V1\qwen3-4b-bnb4" --data $DATA --epochs 3 *> "$V\run3.log"
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$V\run3\summary.json")) { Log "STOP: training failed (exit $LASTEXITCODE), see $V\run3.log"; exit 2 }
+}
 $f = Get-Content "$V\run3\summary.json" -Raw | ConvertFrom-Json
 Log "training done: steps=$($f.steps) seconds=$($f.seconds) vram_peak_mb=$($f.vram_peak_mb) final_loss=$($f.final_loss) examples=$($f.examples) dropped=$($f.dropped_too_long)"
 

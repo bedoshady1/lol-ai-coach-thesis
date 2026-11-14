@@ -1,0 +1,521 @@
+{
+  "model": "ollama:qwen3-vl:8b",
+  "fight_id": "EUN1_4019803525_F01",
+  "variant": "full",
+  "config": {
+    "PIECE_S": 2.0,
+    "FRAMES_PER_PIECE": 4,
+    "B_BEFORE_S": 0.3,
+    "B_AFTER_S": 1.2,
+    "B_STEP_S": 0.1,
+    "C_BEFORE_S": 1.0,
+    "C_STEP_S": 0.125,
+    "D_STEP_S": 0.5,
+    "IMG_WIDTH": 960
+  },
+  "A": [
+    {
+      "start": 0.0,
+      "times": [
+        0.0,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 126.59
+    },
+    {
+      "start": 2.0,
+      "times": [
+        2.0,
+        2.5,
+        3.0,
+        3.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 95.21
+    },
+    {
+      "start": 4.0,
+      "times": [
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 99.49
+    },
+    {
+      "start": 6.0,
+      "times": [
+        6.0,
+        6.5,
+        7.0,
+        7.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 74.77
+    },
+    {
+      "start": 8.0,
+      "times": [
+        8.0,
+        8.5,
+        9.0,
+        9.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 90.73
+    },
+    {
+      "start": 10.0,
+      "times": [
+        10.0,
+        10.5,
+        11.0,
+        11.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 88.1
+    },
+    {
+      "start": 12.0,
+      "times": [
+        12.0,
+        12.5,
+        13.0,
+        13.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 80.34
+    },
+    {
+      "start": 14.0,
+      "times": [
+        14.0,
+        14.5,
+        15.0,
+        15.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 80.57
+    },
+    {
+      "start": 16.0,
+      "times": [
+        16.0,
+        16.5,
+        17.0,
+        17.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 74.6
+    },
+    {
+      "start": 18.0,
+      "times": [
+        18.0,
+        18.5,
+        19.0,
+        19.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 95.28
+    },
+    {
+      "start": 20.0,
+      "times": [
+        20.0,
+        20.5,
+        21.0,
+        21.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 83.6
+    },
+    {
+      "start": 22.0,
+      "times": [
+        22.0,
+        22.5,
+        23.0,
+        23.5
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 86.41
+    },
+    {
+      "start": 24.0,
+      "times": [
+        24.0,
+        24.5,
+        25.0
+      ],
+      "answer": null,
+      "error": null,
+      "seconds": 61.72
+    }
+  ],
+  "B": [],
+  "C": [
+    {
+      "t": 0.3,
+      "answer": null,
+      "error": "TimeoutError: timed out",
+      "seconds": 900.03
+    },
+    {
+      "t": 1.4,
+      "answer": null,
+      "error": "TimeoutError: timed out",
+      "seconds": 900.1
+    },
+    {
+      "t": 2.7,
+      "answer": null,
+      "error": "TimeoutError: timed out",
+      "seconds": 900.09
+    },
+    {
+      "t": 18.9,
+      "answer": null,
+      "error": "TimeoutError: timed out",
+      "seconds": 900.12
+    },
+    {
+      "t": 19.5,
+      "answer": null,
+      "error": "TimeoutError: timed out",
+      "seconds": 900.07
+    },
+    {
+      "t": 20.1,
+      "answer": null,
+      "error": null,
+      "seconds": 555.4
+    }
+  ],
+  "D": [
+    {
+      "t": 0.0,
+      "answer": null,
+      "error": null,
+      "seconds": 53.56
+    },
+    {
+      "t": 0.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.22
+    },
+    {
+      "t": 1.0,
+      "answer": null,
+      "error": null,
+      "seconds": 55.22
+    },
+    {
+      "t": 1.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.02
+    },
+    {
+      "t": 2.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.71
+    },
+    {
+      "t": 2.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.1
+    },
+    {
+      "t": 3.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.77
+    },
+    {
+      "t": 3.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.01
+    },
+    {
+      "t": 4.0,
+      "answer": null,
+      "error": null,
+      "seconds": 53.83
+    },
+    {
+      "t": 4.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.13
+    },
+    {
+      "t": 5.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.71
+    },
+    {
+      "t": 5.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.77
+    },
+    {
+      "t": 6.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.93
+    },
+    {
+      "t": 6.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.76
+    },
+    {
+      "t": 7.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.68
+    },
+    {
+      "t": 7.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.96
+    },
+    {
+      "t": 8.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.61
+    },
+    {
+      "t": 8.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.74
+    },
+    {
+      "t": 9.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.82
+    },
+    {
+      "t": 9.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.95
+    },
+    {
+      "t": 10.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.66
+    },
+    {
+      "t": 10.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.27
+    },
+    {
+      "t": 11.0,
+      "answer": null,
+      "error": null,
+      "seconds": 53.04
+    },
+    {
+      "t": 11.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.23
+    },
+    {
+      "t": 12.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.95
+    },
+    {
+      "t": 12.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.92
+    },
+    {
+      "t": 13.0,
+      "answer": null,
+      "error": null,
+      "seconds": 53.16
+    },
+    {
+      "t": 13.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.84
+    },
+    {
+      "t": 14.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.96
+    },
+    {
+      "t": 14.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.64
+    },
+    {
+      "t": 15.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.8
+    },
+    {
+      "t": 15.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.54
+    },
+    {
+      "t": 16.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.89
+    },
+    {
+      "t": 16.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.01
+    },
+    {
+      "t": 17.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.53
+    },
+    {
+      "t": 17.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.81
+    },
+    {
+      "t": 18.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.97
+    },
+    {
+      "t": 18.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.38
+    },
+    {
+      "t": 19.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.93
+    },
+    {
+      "t": 19.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.18
+    },
+    {
+      "t": 20.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.75
+    },
+    {
+      "t": 20.5,
+      "answer": null,
+      "error": null,
+      "seconds": 52.8
+    },
+    {
+      "t": 21.0,
+      "answer": null,
+      "error": null,
+      "seconds": 52.97
+    },
+    {
+      "t": 21.5,
+      "answer": null,
+      "error": null,
+      "seconds": 53.92
+    },
+    {
+      "t": 22.0,
+      "answer": null,
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "seconds": 49.95
+    },
+    {
+      "t": 22.5,
+      "answer": null,
+      "error": null,
+      "seconds": 594.97
+    },
+    {
+      "t": 23.0,
+      "answer": null,
+      "error": null,
+      "seconds": 565.27
+    },
+    {
+      "t": 23.5,
+      "answer": null,
+      "error": null,
+      "seconds": 257.3
+    },
+    {
+      "t": 24.0,
+      "answer": null,
+      "error": null,
+      "seconds": 159.18
+    },
+    {
+      "t": 24.5,
+      "answer": null,
+      "error": null,
+      "seconds": 74.5
+    },
+    {
+      "t": 25.0,
+      "answer": null,
+      "error": null,
+      "seconds": 80.37
+    }
+  ],
+  "vlm_casts": []
+}

@@ -1,0 +1,73 @@
+{
+ "rule": "research\\train\\keep_or_drop_rule_v3.json",
+ "verdict": "KEEP",
+ "reasons": [],
+ "secondary": {
+  "p6_stock": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 24,
+    "final_ok": 37,
+    "numbers_verified": "496/506",
+    "names_verified": "800/803",
+    "output_tokens_mean": 320,
+    "words_mean": 165,
+    "seconds_first_mean": 7.38
+   }
+  },
+  "p6_tuned": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 83,
+    "final_ok": 98,
+    "numbers_verified": "1593/1611",
+    "names_verified": "1345/1345",
+    "output_tokens_mean": 425,
+    "words_mean": 182,
+    "seconds_first_mean": 7.02
+   }
+  },
+  "p6_fewshot": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 52,
+    "final_ok": 79,
+    "numbers_verified": "1485/1556",
+    "names_verified": "1379/1379",
+    "output_tokens_mean": 438,
+    "words_mean": 191,
+    "seconds_first_mean": 9.53
+   }
+  }
+ },
+ "pairwise": {},
+ "tasks": {
+  "fight2": {
+   "n": 100,
+   "first_ok_diff": 0.59,
+   "first_ok_range": [
+    0.47,
+    0.71
+   ],
+   "numbers_diff": 0.011254667116509218,
+   "numbers_range": [
+    -0.007123321123321126,
+    0.03644566544566544
+   ],
+   "slowdown": 0.9508263343267408
+  }
+ },
+ "pooled": {
+  "n": 100,
+  "first_ok_diff": 0.59,
+  "first_ok_range": [
+   0.47,
+   0.71
+  ],
+  "numbers_diff": 0.011254667116509218,
+  "numbers_range": [
+   -0.007123321123321126,
+   0.03644566544566544
+  ]
+ }
+}
