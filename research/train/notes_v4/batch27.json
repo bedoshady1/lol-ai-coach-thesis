@@ -1,0 +1,206 @@
+[
+ {
+  "n": 313,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you took part and did not die.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a team fight of 4 against 2, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F9", "F10"], "text": "You took part and did not die, and your team got the first kill at minute 17.1."},
+    {"refs": ["F16"], "text": "Before the first kill the champions that took part averaged level 10.0 and about 7,005 gold on your side against level 9.0 and about 5,458 on the enemy side, a slight edge."},
+    {"refs": ["F17", "F18"], "text": "Cho'Gath, your lane opponent, took no part in this fight and was about 900 map units from it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning with Cho'Gath outside the fight may suggest your side used the extra champions well, and the kill on Orianna may have opened the way for the kill on Twitch.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Cho'Gath when the fight started?"],
+   "encouragement": "Nice work staying alive and helping take down Orianna."
+  }
+ },
+ {
+  "n": 314,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you assisted on the kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "FiddleSticks killed Twisted Fate at minute 8.7, and the ultimate of FiddleSticks dealt 486 damage to Twisted Fate before the kill."},
+    {"refs": ["F7"], "text": "When the only kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 143 damage to enemy champions against 523 for Twisted Fate, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Joining FiddleSticks against Twisted Fate may have been a good trade, as the ultimate of FiddleSticks dealt a large share of the damage and your side had the extra champion nearby.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready for Twisted Fate when the fight began?"],
+   "encouragement": "Good timing joining the fight, you got an assist and stayed alive."
+  }
+ },
+ {
+  "n": 315,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, and you died first in the river.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 3 in a team fight of 4 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F9", "F10"], "text": "When the first kill happened, your side had 4 and the enemy side had 5 champions within 2,500 map units, and the enemy team got the first kill at minute 23.1."},
+    {"refs": ["F8", "F15"], "text": "Aphelios dealt 301 damage to you and you dealt 588 to Aphelios before you died in the river."},
+    {"refs": ["F17", "F18"], "text": "Before the first kill the sides were about even on levels and gold, and in this fight's kill events you dealt 1,694 damage against 1,747 for Ryze, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting in the river with fewer champions near may have been a fight to skip, and losing Xerath first may have given the enemy team room to take the Air Dragon.",
+   "advice": ["You could have waited for your side to gather before trading in the river, since the enemy side had the extra champion."],
+   "check": ["Who engaged first, and on whom?", "Did the enemy side gather before you reached the river?"],
+   "encouragement": "You dealt a lot of damage and assisted the kill on Aphelios."
+  }
+ },
+ {
+  "n": 316,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone to Ornn in the top lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on the enemy side of the map."},
+    {"refs": ["F8", "F17"], "text": "Ornn dealt 611 damage to you and you dealt 453 to Ornn, and in this fight's kill events you dealt 2,016 damage to enemy champions against 611 for Ornn, your lane opponent."},
+    {"refs": ["F9", "F18"], "text": "When the only kill happened, your side had 1 and the enemy side had 2 champions within 2,500 map units, and Jhin, your jungler, was about 6,900 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying alone on the enemy side of the top lane may suggest you were caught after Qiyana joined Ornn, and the damage you dealt to Qiyana with your ultimate may mean you could have backed off earlier.",
+   "advice": ["You may have been out of position, and you could have stayed nearer your own side of the top lane while Jhin was far from the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ornn and Qiyana reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 317,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 3, and you died alone 3 seconds after Master Yi was killed.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 3 in a team fight of 3 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "Your death at minute 9.4 came 3 seconds after Master Yi was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F5", "F7"], "text": "Jinx was level 5 against level 7 for Miss Fortune, and you had about 2,442 gold against about 5,100."},
+    {"refs": ["F10", "F19"], "text": "Miss Fortune dealt 454 damage to you and you dealt 70 to Miss Fortune, and in this fight's kill events you dealt 657 damage to enemy champions against 1,710 for Miss Fortune, your lane opponent."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying last after Lux and Master Yi fell may mean you were caught behind a lost fight, and with Miss Fortune ahead in level and items, staying to trade may have left you without room to leave.",
+   "advice": ["You may have been out of position, and you could have stayed further back from Miss Fortune, who was ahead in level and gold."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Miss Fortune and Swain reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 318,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Pyke alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F3", "F5"], "text": "Akali was level 16 and Pyke was level 12, and you had about 14,308 gold against about 9,582."},
+    {"refs": ["F7", "F14"], "text": "You dealt 2,452 damage to Pyke in the last seconds before the kill, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F8", "F16"], "text": "When the only kill happened, your side had 3 and the enemy side had 1 champions within 2,500 map units, and on levels and gold alone your side had a clear edge."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Pyke with a clear lead in level and items may have made this a low risk pick, and having Rakan close may have helped you commit without much danger.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Malzahar when you caught Pyke?"],
+   "encouragement": "A clean solo kill with no deaths, strong play."
+  }
+ },
+ {
+  "n": 319,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 1, and you got a triple kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F17"], "text": "Your side got 4 kills against 1 in a team fight of 5 against 4, and you had 3 kills, 1 assist and 0 deaths."},
+    {"refs": ["F9", "F10", "F11"], "text": "You killed 3 champions within 10.0 seconds of each other, and your side got more kills while having 1 champion near the fight against 3 for the enemy side."},
+    {"refs": ["F8", "F22"], "text": "You dealt 2,021 damage to Gwen, 2,846 to Miss Fortune and 569 to Nautilus in their last seconds, and in this fight's kill events 6,134 damage to enemy champions against 2,705 for Bel'Veth, your lane opponent."},
+    {"refs": ["F21"], "text": "Before the first kill the champions that took part averaged level 15.6 and about 11,324 gold on your side against level 14.0 and about 9,537 on the enemy side, a clear edge."}
+   ],
+   "verdict": "good_fight",
+   "read": "Turning the fight after Miss Fortune killed Gragas may have come from a clear lead in level and gold, and the multikill may have been possible as Thresh and Veigar stayed in the fight with you.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Did Gragas dying first pull the enemy side forward?"],
+   "encouragement": "Great work turning the fight around while outnumbered and staying alive."
+  }
+ },
+ {
+  "n": 320,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Dr. Mundo in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F12"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on your own side of the map."},
+    {"refs": ["F4", "F6"], "text": "Caitlyn was level 14 and Dr. Mundo was level 17, and you had about 13,714 gold against about 11,390."},
+    {"refs": ["F8", "F15"], "text": "Dr. Mundo dealt 2,441 damage to you and you dealt 3,896 to Dr. Mundo, while Kalista, your lane opponent, took no part and dealt 0."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dr. Mundo with Heartsteel may have been able to absorb the damage you dealt, so trading alone in the top lane may have left you short of a kill.",
+   "advice": ["You may have been out of position, and you could have stayed nearer Briar, Ziggs and Taric rather than facing Dr. Mundo alone."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Dr. Mundo reached you?"],
+   "encouragement": "You dealt strong damage to Dr. Mundo before falling."
+  }
+ },
+ {
+  "n": 321,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you assisted on Ahri without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F15"], "text": "Before the only kill the enemy side had a clear edge, at level 14.0 and about 9,197 gold against level 10.5 and about 6,146 on your side."},
+    {"refs": ["F7", "F11"], "text": "Your side had 2 champions and the enemy side had 1 within 2,500 map units, and your ultimate dealt 161 damage to Ahri before the kill."},
+    {"refs": ["F10"], "text": "Your team placed 7 wards in the 180 seconds before the kill against 4 by the enemy team."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Ahri with Seraphine nearby may have worked despite Ahri being ahead in level and gold, as the extra champion near the kill may have been what mattered.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Viktor when you joined Seraphine on Ahri?"],
+   "encouragement": "Good teamwork with Seraphine, you helped take down a stronger Ahri and stayed alive."
+  }
+ },
+ {
+  "n": 322,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you killed Garen without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a team fight of 5 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F17"], "text": "When the first kill happened, your side had 5 and the enemy side had 2 champions within 2,500 map units, while the enemy side had a slight edge on levels and gold."},
+    {"refs": ["F8", "F15"], "text": "You dealt 296 damage to Garen in the last seconds before the kill, with help from Twisted Fate, Jarvan IV and Sona."},
+    {"refs": ["F12"], "text": "The ultimate of Jarvan IV dealt 333 damage to Lux and the ultimate of Sona dealt 113 damage to Garen before the kills."}
+   ],
+   "verdict": "good_fight",
+   "read": "Fighting as a larger group may have outweighed the level and item lead of Garen, and help from Sona and Jarvan IV may have made the kill on Garen easier.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Malzahar when the fight began?"],
+   "encouragement": "You got the kill on Garen and stayed alive, nice work with the team."
+  }
+ },
+ {
+  "n": 323,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, but you were the first to die, to Tristana in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 3 kills against 2 in a team fight of 4 against 4, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F8", "F13"], "text": "Tristana dealt 920 damage to you and you dealt 0 to Tristana before you died in the mid lane."},
+    {"refs": ["F15"], "text": "Before the first kill the sides were about even, at level 10.5 and about 6,756 gold on your side against level 10.2 and about 6,634 on the enemy side."},
+    {"refs": ["F2", "F16"], "text": "Varus killed Leona with an assist from you, and in this fight's kill events you dealt 357 damage to enemy champions against 2,549 for Tristana, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Dying first without dealing damage to Tristana may have cost your side the opening, yet the trade could still end in your favour as Varus and Elise traded well.",
+   "advice": ["You could have waited for Varus and Elise to engage before stepping into range of Tristana in the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Where was Leona standing when Tristana reached you?"],
+   "encouragement": "You still got an assist on Leona in the middle of the fight."
+  }
+ },
+ {
+  "n": 324,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Mordekaiser in the top lane at minute 4.0.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane at minute 4.0."},
+    {"refs": ["F4", "F6"], "text": "Fiora was level 4 and Mordekaiser was level 5, and you had about 1,293 gold against about 1,757."},
+    {"refs": ["F8", "F16"], "text": "Mordekaiser dealt 927 damage to you and you dealt 433 to Mordekaiser."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Trading with Mordekaiser while a level behind and with fewer items may have been a duel to skip, and holding back until Master Yi arrived might have kept you alive.",
+   "advice": ["You could have held back from the trade, since Mordekaiser was ahead in level and gold."],
+   "check": ["Who engaged first, and on whom?", "Was Ignite or Flash ready when Mordekaiser reached you?"],
+   "encouragement": ""
+  }
+ }
+]
