@@ -1,4 +1,5 @@
-"""The v2 fight-note test set and the few-shot examples (Plan C of the assistive fight notes, spec 2026-11-09-assistive-fight-notes-design.md).
+"""(v4: run with NOTE_VER=v4 FIGHT_SET_VERSION=4; the pool, the notes file and the gate then are the v4 ones.)
+The v2 fight-note test set and the few-shot examples (Plan C of the assistive fight notes, spec 2026-11-09-assistive-fight-notes-design.md).
 
     python demo/fight2set.py build [--n 100]   freeze the test set: one fight per test match, from the matches of the v1 TEST side of the freeze
                                                (never a training match, never a match of the 200-note pool), balanced by outcome and role, with
@@ -20,7 +21,7 @@ VERSION = os.environ.get("FIGHT_SET_VERSION", "2")   # "3" = the facts-v3 test s
 TEST = PRIVATE / f"test_fight{VERSION}.jsonl"
 MANIFEST = trainkit.PUBLIC / f"freeze_v{VERSION}.json"
 FEWSHOT = trainkit.PUBLIC / f"fewshot_v{VERSION}.json"
-NOTES = notepool.PUBLIC / "train_notes_v2.jsonl"   # the 200 training notes (rewritten for facts v3 and given advice on 2026-11-11; the file name is kept)
+NOTES = notepool.PUBLIC / f"train_notes_{notepool.VER}.jsonl"   # v2: the 200 training notes (rewritten for facts v3, advice added 2026-11-11); v4 (NOTE_VER=v4): the 400 verdict notes
 SALT = f"fight{VERSION}-test"
 
 
@@ -101,9 +102,19 @@ def choose_fewshot(examples):
     return out
 
 
+def note_mod():
+    """The note module of this run: fightnote4 (verdicts) when NOTE_VER=v4, else fightnote2 (the finished v2/v3 experiments)."""
+    import fightnote2, fightnote4
+    return fightnote4 if notepool.VER == "v4" else fightnote2
+
+
+def check_fn(mod):
+    """The gate function of a note module: check_note4 or check_note2, same signature (note, sheet, vocab)."""
+    return getattr(mod, "check_note4", None) or mod.check_note2
+
+
 def system_prompt(chosen):
-    import fightnote2
-    parts = [fightnote2.SYSTEM, "", "WORKED EXAMPLES. Each shows a fight sheet and an answer that passed every check. They are about OTHER fights: never copy "
+    parts = [note_mod().SYSTEM, "", "WORKED EXAMPLES. Each shows a fight sheet and an answer that passed every check. They are about OTHER fights: never copy "
              "their numbers, names or facts; answer the new sheet in the same way."]
     for n, ex in enumerate(chosen, start=1):
         parts += ["", f"EXAMPLE {n} SHEET:", ex["user"], "", f"EXAMPLE {n} ANSWER:", ex["answer"]]

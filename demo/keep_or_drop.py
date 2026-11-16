@@ -92,6 +92,9 @@ def secondary(tag_rows):
                  "output_tokens_mean": round(statistics.mean(r["output_tokens"] or 0 for r in rs)),
                  "words_mean": round(statistics.mean(r["first_words"] or 0 for r in rs)),
                  "seconds_first_mean": round(statistics.mean(r["seconds_first"] or 0 for r in rs), 2)}
+            if t == "fight2":   # v4 notes: how the accepted verdicts are spread (reported only)
+                import collections
+                s["verdicts"] = dict(collections.Counter(str((r.get("final_output") or {}).get("verdict")) for r in rs if r.get("final_ok")))
             if t == "fight":
                 usable = [r for r in rs if r.get("scored", 0) > 3 and r.get("agrees_top3") is not None]
                 s["agree_top3_scored_over_3"] = f"{sum(r['agrees_top3'] for r in usable)}/{len(usable)}"

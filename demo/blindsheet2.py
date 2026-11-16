@@ -23,6 +23,8 @@ def render_note(note):
     for f in note.get("factors", []):
         if isinstance(f, dict):
             lines.append(f"- [{', '.join(f.get('refs', []))}] {f.get('text', '')}")
+    if note.get("verdict"):   # v4 notes
+        lines += ["", f"*Verdict:* {str(note['verdict']).replace('_', ' ')}"]
     lines += ["", f"*Coach's read:* {note.get('read', '')}", ""] + ([f"*What you could have done differently:* {' '.join(note['advice'])}", ""] if note.get("advice") else []) + ["*Check in the clip:* " + " / ".join(note.get("check", []))]
     if note.get("encouragement"):
         lines += ["", f"*Encouragement:* {note['encouragement']}"]

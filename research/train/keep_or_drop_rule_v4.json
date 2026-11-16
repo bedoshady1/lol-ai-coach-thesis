@@ -1,0 +1,37 @@
+{
+ "version": 4,
+ "status": "COMMITTED BEFORE THE v4 TRAINING RUN (fight notes with a verdict, facts v4, 400 training notes). Changing any value after training starts makes the verdict invalid; a new rule needs a new version number.",
+ "source": "docs/superpowers/specs/2026-11-09-assistive-fight-notes-design.md (D-019) and D-020 (verdict notes, owner 2026-11-12); same method as keep_or_drop_rule_v3.json. Differences from v3: gate v4 (fightnote4: verdict checked against the edge, died-alone, far and forced facts; read at most 55 words), test set freeze_v4.json (facts v4), 400 training notes, tuned model coach-fight-v4, and the blind sheet also shows the verdict.",
+ "baseline": "p7_stock",
+ "candidate": "p7_tuned",
+ "tasks": [
+  "fight2"
+ ],
+ "pooled_first_ok": true,
+ "min_shared": 90,
+ "ci_level": 0.95,
+ "first_ok_diff_lower_bound_above": -0.05,
+ "numbers_verified_diff_min": -0.005,
+ "max_slowdown": 1.5,
+ "speed_measure": "mean seconds of the first attempt over shared items",
+ "owner_preference": {
+  "pairs": 20,
+  "min_non_tie_pairs": 15,
+  "min_share_tuned_preferred": 0.6,
+  "blind": true,
+  "shown": "final",
+  "applied_by": "the owner marks a blinded sheet built with `blindsheet2.py --shown final` (NOTE_VER=v4 FIGHT_SET_VERSION=4); the answer key is opened only after all marks are given; if fewer than 20 fights qualify (both models passed the gate) the sheet uses all of them and the 15 non-tie minimum still applies"
+ },
+ "secondary_reported_only": [
+  "first-attempt pass with its 95% range; pass after up to 2 retries",
+  "names verified (first attempt); output tokens and words; violation types",
+  "how often the note names the ultimate fact when the sheet has one; share of notes with an encouragement line, by outcome",
+  "the few-shot variant p6_fewshot (stock model + 3 worked examples from the training notes) against stock and tuned, no verdict; a second blind sheet tuned vs few-shot may be marked by the owner, reported only",
+  "length and wording repetition: distinct headline and advice openings per 100 notes",
+  "the share of advice sentences that repeat another advice sentence of the same run almost word for word",
+  "verdict agreement: the gate already rejects a verdict that contradicts the sheet, so the first-attempt share of 'verdict' violations is reported for each model, plus how the accepted verdicts are spread (a model whose verdicts collapse onto one label, more than 70% of its accepted notes, is flagged)",
+  "share of notes whose read is rejected as a restatement of the facts (violation type 'restates')"
+ ],
+ "fewshot": "p7_fewshot",
+ "output": "comparison_v4.json"
+}

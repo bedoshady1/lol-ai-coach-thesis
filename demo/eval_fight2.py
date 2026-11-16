@@ -9,7 +9,7 @@ Usage: python demo/eval_fight2.py --model qwen3:8b --variant plain --tag p5_stoc
 import argparse, json, pathlib, socket, sys, urllib.error
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "vision"))
-import coach, fightnote2, fightsheet, fight2set, llm, trainkit
+import coach, fightnote2, fightsheet, fight2set, llm, trainkit   # fightnote4 is picked by fight2set.note_mod() when NOTE_VER=v4
 
 OUT = trainkit.ROOT / "research" / "llm_eval"
 TRANSIENT = (urllib.error.URLError, TimeoutError, ConnectionError, socket.timeout)
@@ -44,7 +44,9 @@ def record(row, sheet_text, res, raws):
             "first_output": out, "final_output": res["report"], "outcome": row["sheet"]["outcome"], "role": row["role"]}
 
 
-def run(rows, model, system, tag, seed, retries, chat=llm.chat, vocab_for=trainkit.vocab_for, out_dir=OUT, log=print):
+def run(rows, model, system, tag, seed, retries, chat=llm.chat, vocab_for=trainkit.vocab_for, out_dir=OUT, log=print, mod=None):
+    mod = mod or fightnote2
+    check = fight2set.check_fn(mod)
     jf = pathlib.Path(out_dir) / f"{tag}_fight2.jsonl"
     done = {r["match"] for r in trainkit.read_jsonl(jf)}
     transient = 0
@@ -56,7 +58,7 @@ def run(rows, model, system, tag, seed, retries, chat=llm.chat, vocab_for=traink
         cap = trainkit.capturing(chat)
         try:
             vocab = vocab_for(row["patch"])
-            res = coach.generate_task(text, system, fightnote2.SCHEMA, lambda r: fightnote2.check_note2(r, sheet, vocab), model, retries, seed + i, 0.2, cap)
+            res = coach.generate_task(text, system, mod.SCHEMA, lambda r: check(r, sheet, vocab), model, retries, seed + i, 0.2, cap)
             rec = record(row, text, res, cap.raws)
         except TRANSIENT as e:
             transient += 1
@@ -89,8 +91,9 @@ def main():
         rows = [notepool.load_pool()[n] for n in sorted(notepool.load_pool())]
     if a.limit:
         rows = rows[:a.limit]
-    system = fightnote2.SYSTEM if a.variant == "plain" else fight2set.system_prompt(json.loads(fight2set.FEWSHOT.read_text(encoding="utf-8")))
-    jf = run(rows, a.model, system, a.tag, a.seed, a.retries)
+    mod = fight2set.note_mod()
+    system = mod.SYSTEM if a.variant == "plain" else fight2set.system_prompt(json.loads(fight2set.FEWSHOT.read_text(encoding="utf-8")))
+    jf = run(rows, a.model, system, a.tag, a.seed, a.retries, mod=mod)
     print("records in", jf)
 
 

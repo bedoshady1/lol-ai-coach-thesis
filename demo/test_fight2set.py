@@ -104,4 +104,22 @@ def test_blind_sheet_final_mode_shows_accepted_notes_and_only_fights_where_both_
     assert len(key2["items"]) == 6 and "FINAL" not in md2
 
 
+def test_v4_switches_the_note_module_gate_and_notes_file():
+    import fightnote4, notepool
+    old = notepool.VER
+    try:
+        notepool.VER = "v2"
+        assert fight2set.note_mod() is fightnote2 and fight2set.check_fn(fightnote2) is fightnote2.check_note2
+        notepool.VER = "v4"
+        assert fight2set.note_mod() is fightnote4 and fight2set.check_fn(fightnote4) is fightnote4.check_note4
+    finally:
+        notepool.VER = old
+
+
+def test_blind_sheet_shows_the_verdict_of_a_v4_note():
+    note = {"headline": "H", "factors": [{"refs": ["F1"], "text": "x"}], "verdict": "caught_out_of_position", "read": "could", "advice": [], "check": ["q?"], "encouragement": ""}
+    assert "*Verdict:* caught out of position" in blindsheet2.render_note(note)
+    assert "Verdict" not in blindsheet2.render_note({k: v for k, v in note.items() if k != "verdict"})
+
+
 testkit.run(globals())
