@@ -1,0 +1,206 @@
+[
+ {
+  "n": 337,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight, and you killed Zaahen alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 1 kill against 1 in a small fight of 2 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F9"], "text": "Zaahen killed Warwick at minute 6.8 with help from Graves, and you killed Zaahen at minute 6.9."},
+    {"refs": ["F8", "F12"], "text": "You dealt 782 damage to Zaahen in his last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F7", "F14"], "text": "Your items were worth about 2,500 gold against about 1,500 for Zaahen, and before the first kill the sides were about even on levels and gold."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading a kill for a kill may be even on the scoreboard, though Zaahen was your lane opponent, and the lead in items you held may have helped you answer at once.",
+   "advice": ["You could have stayed closer to Warwick, since Zaahen and Graves got the first kill before you arrived."],
+   "check": ["Who engaged first, and on whom?", "Where was Vex when you killed Zaahen?"],
+   "encouragement": "You answered the kill on Warwick right away with a solo kill on Zaahen."
+  }
+ },
+ {
+  "n": 338,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, during a defence, and you died 2 seconds after Graves was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 4 in a team fight of 5 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F21"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost a tower 4 seconds after the first kill and another 35 seconds after it."},
+    {"refs": ["F17", "F20"], "text": "The enemy team took the Baron Nashor 28 seconds before the first kill, and before the first kill the enemy side held a clear edge, at level 14.0 and about 11,108 gold against level 12.6 and about 8,917."},
+    {"refs": ["F9", "F3"], "text": "Akshan dealt 1,924 damage to you and you dealt 16 to Akshan, and your death at minute 23.6 came 2 seconds after Graves was killed."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With the enemy side holding a clear edge after taking Baron, this may have been a defence your side could not skip, and the loss may show a gap in gold more than a mistake in the fight.",
+   "advice": ["You could have stayed behind Soraka and Orianna after Graves fell, since the enemy side held a clear edge."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Akshan reached you in the mid lane?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 339,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, and you got a double kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 2 kills against 1 in a small fight of 3 against 2, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F10", "F11"], "text": "You killed 2 champions within 3.0 seconds of each other, and your side got more kills while having 1 champion near the fight against 2 for the enemy side."},
+    {"refs": ["F8", "F14"], "text": "You dealt 417 damage to Renata Glasc and 786 to Tristana in their last seconds, and your ultimate dealt 241 and 234 damage to them before the kills."},
+    {"refs": ["F7", "F19"], "text": "Your items were worth about 3,300 gold against about 1,800 for Renata Glasc, and before the first kill the sides were about even on levels and gold."}
+   ],
+   "verdict": "good_fight",
+   "read": "Answering the kill on Jinx right away may have worked as the ultimate of Malphite hit Renata Glasc and Tristana, and help from Jinx and Lulu may have kept the fight in your favour.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Illaoi while Jinx was under attack?"],
+   "encouragement": "Great answer after Jinx fell, with kills on Renata Glasc and Tristana and no death."
+  }
+ },
+ {
+  "n": 340,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, and you died first but added 2 assists.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 1 in a team fight of 4 against 2, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F3", "F5"], "text": "Hwei was level 11 and Bel'Veth was level 12, and you had about 8,116 gold against about 9,874."},
+    {"refs": ["F8", "F12"], "text": "Bel'Veth dealt 550 damage to you and you dealt 729 to Bel'Veth, and the ultimate of Zac dealt 302 damage to you before the kill."},
+    {"refs": ["F9", "F11"], "text": "When the first kill happened, your side had 4 and the enemy side had 2 champions within 2,500 map units, and your team took the Fire Dragon at minute 24.7."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the fight with extra champions near may have been a good choice, and Caitlyn and Aatrox answering the kill on Hwei at once may suggest your side was ready to trade.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Heal ready when Bel'Veth reached you in the river?"],
+   "encouragement": "You dealt strong damage before falling and helped kill Bel'Veth and Zac."
+  }
+ },
+ {
+  "n": 341,
+  "note": {
+   "headline": "Your side won this small fight, 3 kills to 1, and you got a kill and 2 assists before dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 1 in a small fight of 2 against 3, and you had 1 kill, 2 assists and 1 death."},
+    {"refs": ["F10", "F11"], "text": "When the first kill happened, your side had 2 and the enemy side had 3 champions within 2,500 map units, and your side got more kills while outnumbered."},
+    {"refs": ["F5", "F7"], "text": "You had about 1,624 gold against about 2,439 for Warwick, and your items were worth about 300 gold against about 1,925."},
+    {"refs": ["F9", "F20"], "text": "You dealt 161 damage to Pyke in his last seconds, and in this fight's kill events you dealt 946 damage to enemy champions against 470 for Pyke, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Fighting outnumbered may have been risky, yet getting the first kill on Mel quickly may have swung it, and Ashe finishing Warwick right after your death may mean the trade favoured your side.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Warwick already near when Ashe killed Mel?"],
+   "encouragement": "Nice work killing Pyke and helping Ashe win the fight."
+  }
+ },
+ {
+  "n": 342,
+  "note": {
+   "headline": "Your side lost this team fight, 3 kills to 5, and all 5 of your champions died within 29 seconds of each other.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 3 kills against 5 in a team fight of 5 against 5, and you had 2 kills, 1 assist and 1 death."},
+    {"refs": ["F8", "F20"], "text": "Before the first kill the enemy side held a clear edge, at level 13.6 and about 10,714 gold against level 12.4 and about 8,139 on your side."},
+    {"refs": ["F3", "F4"], "text": "Your death at minute 24.7 came 3 seconds after Wukong was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F11", "F21"], "text": "You dealt 919 damage to Briar and 584 to Yasuo in their last seconds, and in this fight's kill events 3,679 damage to enemy champions against 2,036 for Yasuo, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking an even-sized fight with a clear deficit in level and gold may have been a fight to skip, even though your kills on Briar and Yasuo may suggest you played it well after it began.",
+   "advice": ["You could have waited for a better moment, since the enemy side held a clear edge in level and gold."],
+   "check": ["Who engaged first, and on whom?", "Did the first kill on Jinx come before your side was ready?"],
+   "encouragement": "You killed Briar and Yasuo and dealt strong damage in a hard fight."
+  }
+ },
+ {
+  "n": 343,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Hwei, your lane opponent, without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F10"], "text": "When the only kill happened, your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side got more kills while outnumbered."},
+    {"refs": ["F8", "F15"], "text": "You dealt 554 damage to Hwei in her last seconds, with an assist from Ashe."},
+    {"refs": ["F17"], "text": "Before the only kill the champions that took part averaged level 12.5 and about 8,332 gold on your side against level 12.0 and about 6,970 on the enemy side, a slight edge."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Hwei with Ashe while Caitlyn and Ivern were close may have been a risky pick, yet it may have paid off, as your team took the tower soon after.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Were Caitlyn and Ivern close enough to reach you after the kill?"],
+   "encouragement": "A clean kill on Hwei with Ashe and no deaths, well done."
+  }
+ },
+ {
+  "n": 344,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, and you died last, 8 seconds after Viego was killed.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F16"], "text": "Your death at minute 19.9 came 8 seconds after Viego was killed, in the mid lane on your own side of the map."},
+    {"refs": ["F10", "F18"], "text": "When the first kill happened, your side had 4 and the enemy side had 5 champions within 2,500 map units, and the enemy side had a slight edge, at level 12.0 and about 9,256 gold against level 11.0 and about 7,354."},
+    {"refs": ["F9", "F19"], "text": "Yasuo dealt 817 damage to you and you dealt 179 to Yasuo, and in this fight's kill events you dealt 1,242 damage to enemy champions against 1,352 for Tristana, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Joining a fight with fewer champions near and a slight deficit in level and gold may have been one to skip, and staying after Viego fell may have left you without a way out.",
+   "advice": ["You could have backed away toward your own side after Viego fell, since the enemy side had the extra champion."],
+   "check": ["Who engaged first, and on whom?", "Was Flash or Barrier ready when Yasuo reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 345,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Nocturne in the mid lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F12"], "text": "No teammate was within 2,500 map units of you when you died in the mid lane on the enemy side of the map."},
+    {"refs": ["F4", "F6"], "text": "Briar was level 4 and Nocturne was level 4, and you had about 1,775 gold against about 2,008."},
+    {"refs": ["F8", "F15"], "text": "Nocturne dealt 186 damage to you and you dealt 0 to Nocturne."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Meeting Nocturne in the mid lane on the enemy side may mean you were caught while moving through, and with no damage dealt, Briar may have been surprised.",
+   "advice": ["You may have been out of position, and you could have stayed nearer LeBlanc on your own side of the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Nocturne reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 346,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 1, and you killed Pyke alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 4 kills against 1 in a team fight of 5 against 4, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F10", "F12"], "text": "The enemy team got the first kill at minute 26.4, when your side had 1 and the enemy side had 2 champions within 2,500 map units, and your side then got more kills while outnumbered."},
+    {"refs": ["F8", "F13", "F16"], "text": "You dealt 1,783 damage to Pyke in his last seconds, including 439 from your ultimate, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F18"], "text": "Before the first kill the sides were about even, at level 13.8 and about 11,063 gold on your side against level 13.2 and about 10,506 on the enemy side."}
+   ],
+   "verdict": "good_fight",
+   "read": "Your side turning the fight after Kog'Maw killed Dr. Mundo may come from Viego and Morgana trading well, and the solo kill on Pyke may have kept the enemy side from regrouping.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Syndra still dead when the fight started?"],
+   "encouragement": "Strong solo kill on Pyke and no deaths in a fight that began badly."
+  }
+ },
+ {
+  "n": 347,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you got 2 assists but died in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 3 kills against 2 in a team fight of 4 against 3, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F9", "F10"], "text": "When the first kill happened, your side had 3 and the enemy side had 2 champions within 2,500 map units, and your team got the first kill at minute 8.2."},
+    {"refs": ["F8", "F17"], "text": "Rengar dealt 297 damage to you and you dealt 0 to Rengar, and in this fight's kill events you dealt 504 damage to enemy champions against 862 for Seraphine, your lane opponent."},
+    {"refs": ["F5", "F16"], "text": "You had about 2,318 gold against about 3,035 for Rengar, while the sides were about even before the first kill, at level 6.2 and about 3,085 gold against level 6.0 and about 2,526."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the fight with the numbers on your side may have been fair, and Kha'Zix finishing Rengar after your death may mean your side kept the edge in the trade.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Ignite or Flash ready when Rengar reached you?"],
+   "encouragement": "You helped kill Vex and Seraphine in the opening seconds."
+  }
+ },
+ {
+  "n": 348,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 5, during a defence, and all 5 of your champions died within 19 seconds of each other.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 5 in a team fight of 5 against 5, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F12", "F21"], "text": "Your team took the Baron Nashor at minute 36.1, and this looks like a defence that could not reasonably be skipped, as your team lost an inhibitor 45 seconds after the first kill."},
+    {"refs": ["F3", "F5"], "text": "Jinx was level 16 and Yone was level 20, and you had about 13,905 gold against about 15,465."},
+    {"refs": ["F8", "F19"], "text": "Yone dealt 2,322 damage to you and you dealt 0 to Yone, and in this fight's kill events you dealt 1,722 damage to enemy champions against 3,328 for Ashe, your lane opponent."}
+   ],
+   "verdict": "forced_fight",
+   "read": "After taking Baron, this may have been a defence your side could not skip, and being reached by Yone in the river may mean Jinx was caught before the team could cover.",
+   "advice": ["You could have stayed nearer Urgot and Xin Zhao in the river, since Yone reached you first."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Yone reached you?"],
+   "encouragement": "You helped kill Viego and Yone in a fight that went against your side."
+  }
+ }
+]
