@@ -1,0 +1,519 @@
+[
+ {
+  "n": 73,
+  "note": {
+   "headline": "You lost this duel to Zed at minute 12.3 in the bottom lane, and Zed had a clear edge in level and gold.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Zed killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F2",
+      "F15"
+     ],
+     "text": "Before the only kill you were level 7 with about 4,087 gold and Zed was level 10 with about 5,400, a clear edge for Zed."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 828 damage to enemy champions while Kalista, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Yuumi, your support, was about 1,800 map units from the fight, and Varus, your top laner, was last killed 42 seconds before the only kill and may still have been dead."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Dueling an assassin that is far ahead in levels, with your support close but not joining, may have been a fight to avoid, and the enemy tower that fell soon after shows what the lane lost.",
+   "advice": [
+    "You could have stayed next to Yuumi and avoided the fight with Zed until you had the levels to trade."
+   ],
+   "check": [
+    "Who engaged first, you or Zed?",
+    "Was Flash ready when Zed reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 74,
+  "note": {
+   "headline": "The kill count was even in this team fight, 2 kills each, and you helped on 2 kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F11"
+     ],
+     "text": "The kills were 2 each in a team fight of 4 against 4, and you had 0 kills, 2 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Cho'Gath killed Jinx, Kayn killed Lulu, Volibear killed Zaahen with your help, and Volibear killed Cho'Gath with your help."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "In this fight's kill events you dealt 1,864 damage to enemy champions while Vex, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "Before the first kill your side averaged level 13.2 and about 9,766 gold against level 12.0 and about 8,588, a slight edge for your side."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Trading your marksman and support for their top laner and support may leave the enemy carry alive, but your damage and Volibear's follow-up turned a lost start into an even result.",
+   "advice": [
+    "You might have stood closer to Jinx and Lulu before the enemy engage, so the first kills were harder to take."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Vex when the fight started?"
+   ],
+   "encouragement": "Your assists helped turn the fight around."
+  }
+ },
+ {
+  "n": 75,
+  "note": {
+   "headline": "You lost this small fight at minute 11.7 in the top lane, 0 kills to 1, with no teammate close.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Cho'Gath killed you with help from Camille, in a small fight of 1 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F14"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the top lane."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 553 damage to enemy champions against 828 for Camille, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the Earth Dragon 12 seconds after the only kill, and the enemy team took a tower 35 seconds after it."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "A jungler gank in the top lane may be a fair price if your team took the Earth Dragon right after, but dying alone without a ward still gave the enemy a free kill.",
+   "advice": [
+    "You may have been out of position, and you could have kept a ward near your lane to see the jungler coming."
+   ],
+   "check": [
+    "Who engaged first, you or Camille?",
+    "Was Flash ready when Cho'Gath reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 76,
+  "note": {
+   "headline": "The kill count was even in this small fight, 1 kill each, but you traded your support for the enemy's best-farmed champion.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Evelynn killed you, then you killed Evelynn with help from Irelia and Viktor, in a small fight of 3 against 1."
+    },
+    {
+     "refs": [
+      "F5"
+     ],
+     "text": "You had about 7,563 gold at the time and Evelynn had about 15,112."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "In this fight's kill events you dealt 648 damage to enemy champions while Thresh, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "The enemy team took the tower 16 and 18 seconds before the first kill and another tower 6 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Trading a support for the enemy's best-farmed champion may be a good result when defending, though the enemy taking another tower right after suggests the siege continued.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where were Kai'Sa, Senna and Thresh when the fight started?"
+   ],
+   "encouragement": "You killed Evelynn while defending, nicely done."
+  }
+ },
+ {
+  "n": 77,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone in the bottom lane after Viktor fell.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F14"
+     ],
+     "text": "Nilah killed Viktor, then you, with help from Twisted Fate, in a small fight of 2 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 19.0 came 13 seconds after Viktor was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "In this fight's kill events you dealt 574 damage to enemy champions while Vex, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "Zed and Lulu, your jungler and support, were last killed 1 and 20 seconds before the first kill and may still have been dead."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Walking into the bottom lane after your marksman died, with the jungler and support also recently dead, may have left you alone against Nilah and Twisted Fate, and the tower that fell right after shows the cost.",
+   "advice": [
+    "You may have been out of position, and you could have stayed in the mid lane instead of moving to the bottom lane while Zed and Lulu were dead."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Nilah reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 78,
+  "note": {
+   "headline": "You lost this small fight at minute 7.4 in the mid lane, 0 kills to 1, and no teammate was close.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Wukong killed you with help from Dr. Mundo, in a small fight of 1 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F14"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 303 damage to enemy champions against 481 for Dr. Mundo, your lane opponent."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "When the only kill happened, your side had 1 champion within 2,500 map units and the enemy side had 2."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "A jungler gank with the lane opponent joining may be hard to stop without a ward, and the lane may have needed vision on the side Wukong came from.",
+   "advice": [
+    "You may have been out of position, and you could have placed a ward on the side of the lane Wukong used, or stayed closer to your turret near Naafiri."
+   ],
+   "check": [
+    "Who engaged first, you or Wukong?",
+    "Was Flash ready when Wukong reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 79,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 5, and all 5 of your champions died within 17 seconds.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F14"
+     ],
+     "text": "Your side got 2 kills against 5 in a team fight of 5 against 4, and you had 0 kills, 2 assists and 1 death."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "All 5 champions on your side died in this fight, within 17 seconds of each other."
+    },
+    {
+     "refs": [
+      "F6"
+     ],
+     "text": "You had about 11,182 gold at the time and Jinx had about 23,912."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "In this fight's kill events you dealt 838 damage to enemy champions against 841 for Thresh, your lane opponent."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "A fight with the numbers and the first kill is one most teams take, but a Jinx with far more gold than anyone else can undo it in seconds, so the side that does not reach her first may lose everything.",
+   "advice": [
+    "You could have kept your abilities for Jinx and stayed close to Zed and Wukong so that she could not reach your back line freely."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Jinx when your team started the fight?"
+   ],
+   "encouragement": "Your assists helped win the opening kills."
+  }
+ },
+ {
+  "n": 80,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, and you got a kill and an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 2 kills against 1 in a team fight of 5 against 4, and you had 1 kill, 1 assist and 0 deaths."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Before the first kill your side averaged level 13.8 and about 9,585 gold against level 11.8 and about 7,593, a clear edge for your side."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "In this fight's kill events you dealt 779 damage to enemy champions while Sejuani, your lane opponent, dealt 0."
+    },
+    {
+     "refs": [
+      "F22"
+     ],
+     "text": "Your team took the tower 14 and 33 seconds and the inhibitor 38 seconds after the first kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "A clear lead in levels and gold may let a team take fights even when outnumbered near the start, and the towers and inhibitor that followed show the lead was converted.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were you in position to hit Sejuani before Nautilus engaged?"
+   ],
+   "encouragement": "A kill and an assist with no deaths, great work."
+  }
+ },
+ {
+  "n": 81,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you got an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "Your side got 2 kills against 0 in a team fight of 4 against 2, and you had 0 kills, 1 assist and 0 deaths."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 0 damage to enemy champions while Kayn, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Kayn was last killed 90 seconds before the first kill, and Volibear, the enemy top laner, was about 1,300 map units from the fight."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Your team took the Riftherald 74 seconds before the first kill, and the enemy team took a tower 58 seconds before it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "A numbers advantage after taking the Riftherald lets a team pick off two enemies, and the enemy jungler being away from the fight may have opened the window.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Kayn when the fight started?"
+   ],
+   "encouragement": "An assist and no deaths, a clean fight."
+  }
+ },
+ {
+  "n": 82,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, and you died alone on the enemy side of the bottom lane.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Senna killed Briar, Briar killed Jhin, and Senna killed you, in a small fight of 3 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F13"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the bottom lane, on the enemy's side of the map."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 873 damage to enemy champions against 570 for Jhin, your lane opponent."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "The enemy team took the Horde 22, 27 and 33 seconds after the first kill."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Following a skirmish onto the enemy side of the bottom lane after your jungler traded may have left you chasing alone, and the Horde the enemy took right after suggests they used the time well.",
+   "advice": [
+    "You may have been out of position, and you could have backed away after Briar traded with Jhin instead of following into the enemy side of the lane."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Senna reached you?"
+   ],
+   "encouragement": "You out-damaged your lane opponent."
+  }
+ },
+ {
+  "n": 83,
+  "note": {
+   "headline": "You lost this duel to Ahri at minute 12.1 in the mid lane, and no teammate was close.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Ahri killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F3",
+      "F13"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 303 damage to enemy champions against 1,505 for Ahri, your lane opponent."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Your team took the Fire Dragon 62 seconds before the only kill and a tower 11 seconds after it."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "A duel against a mage with burst ready may favour her on the mid lane, and the dragon your team took earlier suggests the lane was left alone after the objective.",
+   "advice": [
+    "You may have been out of position, and you could have walked back toward Lee Sin after the dragon instead of staying in the mid lane alone."
+   ],
+   "check": [
+    "Who engaged first, you or Ahri?",
+    "Was Flash ready when Ahri reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 84,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you died in the enemy base area 1 second after Tristana.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 0 kills against 2 in a team fight of 2 against 4."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 38.3 came 1 second after Tristana was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "Olaf, Gwen and Garen, your top laner, jungler and mid laner, were last killed 32, 65 and 58 seconds before the first kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "In this fight's kill events you dealt 118 damage to enemy champions against 150 for Rakan, your lane opponent."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Pushing into the enemy base with three teammates possibly dead and a level 20 Urgot waiting may have been too deep, even with the tower your team had just taken.",
+   "advice": [
+    "You may have been out of position, and you could have pulled back with Tristana after the tower fell instead of staying in the enemy base area."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Urgot reached you?"
+   ],
+   "encouragement": ""
+  }
+ }
+]
