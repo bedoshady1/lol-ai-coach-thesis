@@ -121,11 +121,12 @@ def check_note4(note, sheet, vocab):
                 viol("verdict", "verdict", "the player took no part and was far away: the verdict must be not_your_fight")
             if verdict == "not_your_fight" and not far:
                 viol("verdict", "verdict", "not_your_fight needs a player who took no part and was far from the fight")
-            if verdict == "good_fight" and side == "them" and strength == "clear" and n_us <= n_them:
-                viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge and your side was not the larger one)")
+            won = sheet.get("outcome") == "won"           # beating a clearly stronger side is not a contradiction: the fight WAS won
+            if verdict == "good_fight" and side == "them" and strength == "clear" and n_us <= n_them and not won:
+                viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge and your side was not the larger one, and your side did not win the fight)")
             if verdict == "should_have_skipped" and side == "us":
                 viol("verdict", "verdict", "should_have_skipped contradicts the EDGE fact (your side had the edge)")
-            if verdict == "even_trade" and strength == "clear" and n_us == n_them:
+            if verdict == "even_trade" and strength == "clear" and n_us == n_them and sheet.get("outcome") != "won":
                 viol("verdict", "verdict", "even_trade contradicts the EDGE fact (one side had a clear edge with equal numbers)")
             if verdict == "caught_out_of_position" and not (died and "died_alone" in themes):
                 viol("verdict", "verdict", "caught_out_of_position needs a death with no teammate near (the died-alone fact)")

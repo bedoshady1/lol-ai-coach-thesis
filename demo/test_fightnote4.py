@@ -73,6 +73,18 @@ def test_verdict_must_agree_with_the_edge():
     assert n4.check_note4(base("even_trade"), sheet(("them", "clear"), n=(4, 1)), VOCAB)["ok"]
 
 
+def test_a_won_fight_against_a_clear_edge_may_be_a_good_fight():
+    s = sheet(("them", "clear"), n=(2, 2))
+    s["outcome"] = "lost"
+    assert "verdict" in types(n4.check_note4(base("good_fight"), s, VOCAB))
+    s["outcome"] = "won"
+    for v in ("good_fight", "even_trade"):
+        n = base(v)
+        n["headline"] = n["headline"].replace("Your side lost this fight", "Your side won this fight")
+        g = n4.check_note4(n, s, VOCAB)
+        assert "verdict" not in types(g), g["violations"]                              # the underdog won: not a contradiction
+
+
 def test_far_player_must_get_not_your_fight_and_only_then():
     assert "verdict" in types(n4.check_note4(base("should_have_skipped"), sheet(far=True, died=False), VOCAB))
     assert "verdict" in types(n4.check_note4(base("not_your_fight"), sheet(far=False), VOCAB))

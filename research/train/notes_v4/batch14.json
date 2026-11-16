@@ -1,0 +1,206 @@
+[
+ {
+  "n": 157,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Nasus without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 1 kill in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "You killed Nasus with help from Mordekaiser, and Nasus killed Mordekaiser."},
+    {"refs": ["F5", "F6"], "text": "You had about 2,737 gold against about 2,134 for Nasus, with items worth about 1,850 gold for you and about 450 for Nasus."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 478 damage to enemy champions, while Quinn, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "even_trade",
+   "read": "Ending even in a fight with an extra champion may mean Mordekaiser took the full damage from Nasus before you arrived, and with your item lead you might have started the fight at the same moment.",
+   "advice": ["You could have moved in with Mordekaiser so you and Mordekaiser started on Nasus together."],
+   "check": ["Who engaged first, and on whom?", "Where was Quinn when the fight began?"],
+   "encouragement": "You killed Nasus and did not die."
+  }
+ },
+ {
+  "n": 158,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Olaf in your own top lane at level 7.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on your own side of the map."},
+    {"refs": ["F4", "F15"], "text": "Lissandra was level 7 and Olaf was level 8, with about 2,818 gold against about 3,722, a slight edge for the enemy side."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 966 damage to enemy champions against 904 for Olaf, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Dueling an Olaf who was ahead in level and gold may have been a fight to skip, and since you dealt slightly more damage but still lost, farming safely or waiting for Wukong might have kept the lane.",
+   "advice": ["You could have farmed safely and waited for Wukong before taking the duel with Olaf."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Olaf reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 159,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Illaoi alone even though Illaoi was ahead.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F16"], "text": "Before the only kill the enemy side averaged level 13.0 and about 9,250 gold against level 12.0 and about 5,621 for you, a clear edge."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 2,320 damage to enemy champions, while Illaoi, your lane opponent, dealt 0."},
+    {"refs": ["F18", "F19"], "text": "Heimerdinger, Shyvana and Malzahar may still have been dead, and your team took the Riftherald 0 seconds after the only kill and a tower 14 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Beating an Illaoi with a clear lead in a duel may be a strong result for a mid laner, and the rest of the enemy side possibly being dead might be why the kill was safe and the Riftherald followed.",
+   "advice": ["You could repeat this by taking the duel when the rest of the enemy side is dead and your team can take the Riftherald."],
+   "check": ["Who engaged first, and on whom?", "Where was Vel'Koz when you killed Illaoi?"],
+   "encouragement": "You beat a stronger Illaoi alone and did not die, great work."
+  }
+ },
+ {
+  "n": 160,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 3 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F11"], "text": "Tahm Kench killed Seraphine with assists from Evelynn and you, and the ultimate of Tahm Kench dealt 291 damage to Seraphine before the kill."},
+    {"refs": ["F15"], "text": "Your side had a clear edge, level 10.7 and about 6,477 gold against level 9.0 and about 4,596."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 408 damage to enemy champions, while Jinx, your lane opponent, dealt 0 and took no part, about 2,600 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Seraphine with Evelynn and Tahm Kench may be a clean pick, and Jinx so close but not joining might mean the kill needed to be taken quickly before the enemy could answer.",
+   "advice": ["You could repeat this by joining the pick on the enemy support when the jungler arrives."],
+   "check": ["Who engaged first, and on whom?", "Where was Jinx when Seraphine was caught?"],
+   "encouragement": "You helped catch Seraphine and did not die."
+  }
+ },
+ {
+  "n": 161,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, and you killed Master Yi without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 1 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F15"], "text": "Mel killed Nautilus, Master Yi killed Mel, and you killed Master Yi with an assist from Kayn."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 637 damage to enemy champions against 408 for Jinx, your lane opponent."},
+    {"refs": ["F20"], "text": "Your team took the Chemtech Dragon 13 seconds after the first kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Finishing Master Yi after Mel fell may be a good example of staying alive while the enemy committed, and the Chemtech Dragon taken right after might show the win turned into an objective.",
+   "advice": ["You could repeat this by waiting for the enemy to commit and then finishing the target with Kayn."],
+   "check": ["Who engaged first, and on whom?", "Where was Azir when Master Yi was killed?"],
+   "encouragement": "You killed Master Yi to win the fight without dying, great work."
+  }
+ },
+ {
+  "n": 162,
+  "note": {
+   "headline": "Your side won this defence, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 1 kill against 0 in a team fight of 5 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F13", "F17"], "text": "The enemy side had a clear edge, averaging level 15.0 and about 13,193 gold against level 13.6 and about 9,544 on your side, and your team lost an inhibitor 35 seconds before the only kill and a tower 42 seconds before it."},
+    {"refs": ["F14"], "text": "In this fight's kill events you dealt 347 damage to enemy champions, while Galio, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F15"], "text": "Yone and Seraphine were about 800 map units from the fight and Syndra about 1,300, with no death in the 90 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Kayn with the whole team while Yone, Syndra and Seraphine stood close by may be a good pick in a defence, though the inhibitor and tower had already fallen, so the kill might have come late for the base.",
+   "advice": ["You could repeat this by joining the team on the enemy jungler before the enemy side reaches the base."],
+   "check": ["Who engaged first, and on whom?", "Where were Yone and Syndra when Kayn was caught?"],
+   "encouragement": "You helped catch Kayn and did not die."
+  }
+ },
+ {
+  "n": 163,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 3, and you died first in the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 3 in a small fight of 3 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F16"], "text": "Before the first kill the enemy side averaged level 18.5 and about 15,566 gold against level 17.0 and about 13,060 on your side, a clear edge."},
+    {"refs": ["F8", "F11"], "text": "Miss Fortune dealt 2,383 damage to you and you dealt 1,252 to Miss Fortune, and your ultimate dealt 972 damage to Miss Fortune and 763 to Sett before you died."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 2,387 damage to enemy champions, while Master Yi, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking the fight against Miss Fortune and Sett while behind in levels and gold may have been a fight to skip, and Teemo and Rell following a river engage that lost its jungler first might have been outmatched from the start.",
+   "advice": ["You could have waited until Malzahar and Lucian could join before engaging."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Miss Fortune reached you?"],
+   "encouragement": "You dealt heavy damage before going down."
+  }
+ },
+ {
+  "n": 164,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, and you killed Yone before dying to Jarvan IV in the river.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 1 in a team fight of 4 against 4, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F10", "F19"], "text": "When the first kill happened your side had 5 and the enemy side 2 champions within 2,500 map units, though the enemy side had a clear edge in levels and gold."},
+    {"refs": ["F8", "F17"], "text": "You died in the river, where Jarvan IV dealt 940 damage to you and you dealt 0 to Jarvan IV."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 705 damage to enemy champions against 850 for Varus, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Opening with a kill on Yone while your side had more champions near may be why your team won despite trailing in levels and gold, and dying to Jarvan IV may mean the carry was the first target once the fight spread.",
+   "advice": ["You could repeat this by starting the fight when more of your team is near, as Darius and Rakan were here."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Jarvan IV reached you?"],
+   "encouragement": "You killed Yone to open the fight, great work."
+  }
+ },
+ {
+  "n": 165,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, and you killed Draven before dying in the enemy jungle.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 1 kill against 4 in a team fight of 4 against 5, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3", "F18"], "text": "You died 3 seconds after Riven was killed, in the enemy jungle."},
+    {"refs": ["F9", "F21"], "text": "Draven dealt 941 damage to you and you dealt 1,529 to Draven before you died, and across this fight's kill events you dealt 4,794 damage to enemy champions against 1,320 for Draven, your lane opponent."},
+    {"refs": ["F6", "F8"], "text": "You had about 19,033 gold against about 10,885 for Draven, with items worth about 15,850 gold for you and about 9,175 for Draven."}
+   ],
+   "verdict": "even_trade",
+   "read": "Losing a fight your side began with more champions near may mean the first exchanges on Hwei and Riven decided it, and a carry with this item lead who dealt heavy damage but died in the enemy jungle might have stayed behind the front line.",
+   "advice": ["You could have stayed behind Riven and Seraphine and let Briar and Miss Fortune come to you instead of fighting in the enemy jungle."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Draven reached you?"],
+   "encouragement": "You killed Draven and dealt heavy damage, great effort."
+  }
+ },
+ {
+  "n": 166,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone in the river to Kha'Zix.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the river."},
+    {"refs": ["F4", "F8"], "text": "Kha'Zix dealt 2,476 damage to you and you dealt 0 to Kha'Zix, although Syndra was level 16 and Kha'Zix was level 14."},
+    {"refs": ["F17"], "text": "Ahri, on the enemy side, was about 500 map units from the fight, while Akali, Talon, Jhin and Rell on your side were between 7,600 and 9,300 map units away."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught in the river by Kha'Zix, with Ahri close to the fight and your own team far away, may mean you walked there without support, and your level lead did not help when you could not deal damage first.",
+   "advice": ["You may have been out of position, and you could have stayed in the mid lane near your tower and let Kha'Zix come to the wave."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Kha'Zix reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 167,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 1, wiping the enemy side, and you had 2 kills and an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 5 kills against 1 in a team fight of 5 against 5, and you had 2 kills, 1 assist and 0 deaths."},
+    {"refs": ["F10"], "text": "All 5 enemy champions died in this fight, within 48 seconds of each other."},
+    {"refs": ["F21"], "text": "The fight was in your own base area, and your team lost a tower 18 seconds after the first kill and an inhibitor 23 seconds after it."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 3,176 damage to enemy champions against 245 for Graves, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a defence in your own base area with the whole enemy side dying may be how a late fight should end, and kills on Miss Fortune and Urgot after Veigar and Lux broke the front line might be what finished the push.",
+   "advice": ["You could repeat this by finishing the enemy carries after your mid laner and support open the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Miss Fortune reached the base?"],
+   "encouragement": "Kills on Miss Fortune and Urgot and an assist without dying, great work."
+  }
+ },
+ {
+  "n": 168,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Locke alone before dying on the enemy side of the top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a small fight of 1 against 2, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on the enemy's side of the map."},
+    {"refs": ["F8", "F9"], "text": "You dealt 1,233 damage to Locke in the last seconds before Locke died, then Ambessa dealt 896 damage to you and you dealt 0 to Ambessa."},
+    {"refs": ["F17"], "text": "Before the first kill your side averaged level 11.0 and about 5,057 gold against level 8.5 and about 3,720 on the enemy side, a clear edge."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Killing Locke was a good result, but staying on the enemy side of the top lane afterwards may mean you were out of position when Ambessa arrived, and taking the lead back toward your own side might have kept the advantage.",
+   "advice": ["You may have been out of position, and you could have retreated after killing Locke instead of staying on the enemy side of the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ambessa reached you?"],
+   "encouragement": "You killed Locke alone, great work."
+  }
+ }
+]
