@@ -1,0 +1,206 @@
+[
+ {
+  "n": 265,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, while you were 3,133 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 2 kills against 1 in a team fight of 2 against 4, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Jinx killed Tristana and Galio with assists from Lulu, then Fizz killed Lulu with an assist from Hecarim."},
+    {"refs": ["F10"], "text": "You were 3,133 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F11", "F16"], "text": "Your team took the Fire Dragon at minute 13.7, and in this fight's kill events you dealt 0 damage to enemy champions while Fizz, your lane opponent, dealt 366."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Jinx and Lulu won the first exchanges while you stayed away from the fight, and your team took the Fire Dragon after, so you may have been positioned for the objective, though joining earlier might have saved Lulu.",
+   "advice": ["You could have moved toward Jinx and Lulu as Hecarim and Fizz arrived, since Fizz is your lane opponent."],
+   "check": ["Where were you when Jinx started the fight?", "Were you pushing the wave, recalling, or moving toward the dragon?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 266,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Malphite alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F3", "F6"], "text": "Yasuo was level 7 and Malphite was level 6, with items worth about 1,550 gold against about 1,900."},
+    {"refs": ["F7", "F16"], "text": "You dealt 862 damage to Malphite before the kill, and in this fight's kill events you dealt 862 damage to enemy champions against 482 for Malphite, your lane opponent."},
+    {"refs": ["F10", "F17"], "text": "Your team placed 6 wards in the 180 seconds before the kill against 1 by the enemy team, and Nidalee, the enemy jungler, was about 8,400 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning an early duel with a level lead may be a clean result for a top laner, and your team placing more wards than the enemy might have given the information to take it.",
+   "advice": ["You could repeat this by taking duels once your wards show the enemy jungler is far away."],
+   "check": ["Who engaged first, and on whom?", "Where was Nidalee when you killed Malphite?"],
+   "encouragement": "You won the duel alone and did not die, great work."
+  }
+ },
+ {
+  "n": 267,
+  "note": {
+   "headline": "Your side traded 2 kills each in this team fight, and you had 2 kills without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Each side got 2 kills in a team fight of 4 against 4, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F16"], "text": "Rengar killed Kayn, you killed Rengar with help from Kayn and Nami, Yasuo killed Sylas, and you killed Thresh with help from Nami."},
+    {"refs": ["F9"], "text": "You killed 2 champions within 5.1 seconds of each other, a double kill."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 3,313 damage to enemy champions against 359 for Jinx, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Answering the pick on Kayn at once and then killing Thresh may show a carry punishing committed enemies, and Yasuo killing Sylas right after might be what evened the exchange.",
+   "advice": ["You could have stayed closer to Kayn and Sylas so Rengar and Yasuo did not catch them alone."],
+   "check": ["Who engaged first, and on whom?", "Where was Ekko when the fight began?"],
+   "encouragement": "Kills on Rengar and Thresh without dying, great work."
+  }
+ },
+ {
+  "n": 268,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Irelia in your own bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane on your own side of the map."},
+    {"refs": ["F4", "F16"], "text": "Tristana was level 9 and Irelia was level 11, with about 5,544 gold against about 5,961, a slight edge for the enemy side."},
+    {"refs": ["F8", "F18"], "text": "Irelia dealt 1,417 damage to you and you dealt 0 to Irelia, while Swain, Zed, Anivia and Milio on your side may still have been dead."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being reached by Irelia in the bottom lane with no teammate near may mean you were caught moving through the lane, and with so many teammates possibly dead, staying behind the wave might have kept you safe.",
+   "advice": ["You may have been out of position, and you could have stayed behind the wave while your jungler and mid laner were dead."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Irelia reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 269,
+  "note": {
+   "headline": "Your side traded 1 kill each in this defence, and you had an assist before dying in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 3 against 1, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2"], "text": "Diana killed you, then Fizz killed Diana with assists from Ashe and you."},
+    {"refs": ["F7", "F11"], "text": "Diana dealt 2,168 damage to you and you dealt 935 to Diana, including 337 damage from the ultimate of Diana."},
+    {"refs": ["F16", "F20"], "text": "Before the first kill the enemy side had a slight edge, level 14.0 and about 9,647 gold against level 12.7 and about 8,836, and your team lost a tower 40 seconds before the first kill and a tower 39 seconds after it."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending could not be skipped, so execution is what remains: Diana killing you first may mean you stood closest to the enemy jungler, and your damage on Diana might be what let Fizz and Ashe finish the exchange.",
+   "advice": ["You could have stayed behind Fizz and Ashe until Diana committed."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Diana reached you?"],
+   "encouragement": "You helped kill Diana and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 270,
+  "note": {
+   "headline": "Your side traded 1 kill each in this defence, and you killed Sylas without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a team fight of 3 against 4, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "You killed Sylas with help from Aatrox and Diana, then Caitlyn killed Diana with help from Ahri and Neeko."},
+    {"refs": ["F20"], "text": "Your team lost an inhibitor 5 seconds before the first kill, a tower 20 seconds after it and an inhibitor 21 seconds after it."},
+    {"refs": ["F8", "F17"], "text": "You dealt 676 damage to Sylas before the kill, and in this fight's kill events you dealt 676 damage to enemy champions against 1,771 for Ahri, your lane opponent."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending an inhibitor could not be skipped, so execution is what remains: killing Sylas first was a good start, but losing Diana right after to Caitlyn, Ahri and Neeko might mean the team could not follow the kill, and the inhibitor fell soon after.",
+   "advice": ["You could have stayed closer to Diana and Aatrox after the kill on Sylas so the team defended together."],
+   "check": ["Who engaged first, and on whom?", "Where was Volibear when the defence began?"],
+   "encouragement": "You killed Sylas and did not die in a tough defence, great work."
+  }
+ },
+ {
+  "n": 271,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you died to Tristana on the enemy side of the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Each side got 1 kill in a small fight of 3 against 3, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2"], "text": "Miss Fortune killed Lillia with assists from Pantheon and you, then Tristana killed you with an assist from Blitzcrank."},
+    {"refs": ["F8", "F16"], "text": "You died in the bottom lane on the enemy's side of the map, where Tristana dealt 2,231 damage to you and you dealt 835 to Tristana."},
+    {"refs": ["F12", "F19", "F21"], "text": "In this fight's kill events you dealt 1,319 damage to enemy champions against 60 for Lillia, your lane opponent, and the enemy team took the Hextech Dragon 2 seconds before the first kill."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Volibear for Lillia while the enemy took the Hextech Dragon at the same time may be a fair exchange, but dying on the enemy side of the bottom lane after the pick might mean you stayed to fight Tristana and Blitzcrank when leaving was possible.",
+   "advice": ["You could have backed away with Pantheon and Miss Fortune after the kill on Lillia instead of staying on the enemy side of the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Tristana reached you?"],
+   "encouragement": "You helped kill Lillia and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 272,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, after you killed Syndra and then died in the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 2 in a small fight of 2 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F14"], "text": "Volibear killed Teemo, you killed Syndra with an assist from Teemo, then Dr. Mundo killed you with an assist from Volibear."},
+    {"refs": ["F8", "F15"], "text": "You died in the river, where Dr. Mundo dealt 1,048 damage to you and you dealt 766 to Dr. Mundo."},
+    {"refs": ["F18", "F19"], "text": "In this fight's kill events you dealt 1,478 damage to enemy champions against 1,865 for Volibear, your lane opponent, and Ekko was about 2,100 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading evenly after losing Teemo first may be fair, but fighting on in the river against Dr. Mundo and Volibear without Ekko, who was close, might have given the enemy the extra kill and the Riftherald.",
+   "advice": ["You could have waited for Ekko to arrive before taking the fight against Dr. Mundo and Volibear."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Dr. Mundo reached you?"],
+   "encouragement": "You killed Syndra and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 273,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Ryze alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F6"], "text": "You had about 7,892 gold against about 6,639 for Ryze, with items worth about 6,500 gold against about 4,050."},
+    {"refs": ["F7", "F15"], "text": "You dealt 791 damage to Ryze before the kill, and in this fight's kill events you dealt 791 damage to enemy champions while Seraphine, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F17"], "text": "Your team took the Fire Dragon 1 second after the only kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing Ryze alone with an item lead may be a strong play for an Akshan support who roams, and the Fire Dragon taken right after might show the team converted it.",
+   "advice": ["You could repeat this by roaming for a solo kill when your items give you the damage lead."],
+   "check": ["Who engaged first, and on whom?", "Where was Seraphine when you killed Ryze?"],
+   "encouragement": "You killed Ryze alone and did not die, great work."
+  }
+ },
+ {
+  "n": 274,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, while outnumbered near the fight, and you killed Mordekaiser without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 2 kills against 1 in a team fight of 4 against 5, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Ashe killed Rammus, Pantheon killed Lux, and you killed Mordekaiser with an assist from Ashe, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F8", "F14"], "text": "You dealt 1,175 damage to Mordekaiser before the kill, with 288 damage from your ultimate."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 1,175 damage to enemy champions against 1,318 for Akali, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Finishing Mordekaiser while the team was outnumbered may show a mid laner cleaning up the end of a fight, and your ultimate on Mordekaiser might be what made the kill possible.",
+   "advice": ["You could repeat this by waiting for the first exchanges and finishing the damaged target, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Akali when Mordekaiser was killed?"],
+   "encouragement": "You killed Mordekaiser and did not die in a won team fight, great work."
+  }
+ },
+ {
+  "n": 275,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, while you were 2,669 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 2 in a team fight of 2 against 4, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 2,669 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F12", "F20"], "text": "The enemy team took the Air Dragon at minute 12.1, 34 seconds after the first kill."},
+    {"refs": ["F18", "F19"], "text": "In this fight's kill events you dealt 0 damage to enemy champions while Ashe, your lane opponent, dealt 378, and Senna may still have been dead."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Lissandra, Ashe, Dr. Mundo and Nami fought Volibear and Yasuo while you stayed away, and Senna possibly being dead left the bottom lane thin, so arriving earlier might have saved a champion, though you were close enough to join.",
+   "advice": ["You could have moved toward Volibear and Yasuo earlier, since Ashe, your lane opponent, was in the fight."],
+   "check": ["Where were you when Lissandra started the fight?", "Were you farming, recalling, or moving toward the dragon?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 276,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, and you died alone in the top lane 13 seconds after Bel'Veth.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 2 in a team fight of 2 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "You died 13 seconds after Bel'Veth was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F10", "F18"], "text": "Cho'Gath dealt 3,207 damage to you and you dealt 3,698 to Cho'Gath, and your side had a clear edge, level 18.5 and about 16,674 gold against level 16.8 and about 14,104."},
+    {"refs": ["F19", "F21"], "text": "In this fight's kill events you dealt 4,476 damage to enemy champions against 3,207 for Cho'Gath, your lane opponent, and the enemy team took the Baron Nashor 37 seconds after the first kill."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Standing in the top lane alone against Cho'Gath, Wukong, Yunara, Karma and Viktor after Bel'Veth fell may mean you were caught out, and your item lead and damage suggest you could win a duel but not a full team, so backing away toward Ryze or Vel'Koz might have kept you alive.",
+   "advice": ["You may have been out of position, and you could have backed away toward Vel'Koz and Ryze after Bel'Veth fell instead of staying in the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Cho'Gath reached you?"],
+   "encouragement": "You dealt heavy damage before going down."
+  }
+ }
+]
