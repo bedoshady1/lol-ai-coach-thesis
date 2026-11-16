@@ -1,0 +1,511 @@
+[
+ {
+  "n": 49,
+  "note": {
+   "headline": "You lost this early duel to Mel at minute 4.7 in the river, and no teammate was close.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F10"
+     ],
+     "text": "Mel killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F3",
+      "F12"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the river."
+    },
+    {
+     "refs": [
+      "F6",
+      "F7"
+     ],
+     "text": "You had about 1,237 gold and Mel about 2,037, with items worth about 450 gold for you and about 1,250 for Mel."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "In this fight's kill events you dealt 440 damage to enemy champions against 604 for Mel, your lane opponent."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Taking a duel in the river against a lane opponent who is already ahead in gold and items, with no teammate close, may have handed over first blood and a lead that lasted through the lane.",
+   "advice": [
+    "You may have been out of position, and you could have stayed in your lane and farmed near your turret until you had caught up in gold."
+   ],
+   "check": [
+    "Who engaged first, you or Mel?",
+    "Was Flash available when Mel reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 50,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, when Veigar killed Gwen while you stayed out of the fight.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Veigar killed Gwen in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F7"
+     ],
+     "text": "When the only kill happened, your side had 2 champions within 2,500 map units and the enemy side had 1."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "Before the only kill the champions that took part averaged level 15.0 and about 10,945 gold on your side and level 16.0 and about 12,805 on the enemy side, a slight edge for the enemy side."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 0 damage to enemy champions, and Udyr, your lane opponent, dealt 0 and took no part."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Your jungler losing a duel to a stronger mid laner just before the enemy took the Hextech Dragon may mean the objective fight was already lost, and being close without joining left Gwen to face Veigar alone.",
+   "advice": [
+    "You could have joined Gwen or pulled back together before Veigar and the dragon timer, instead of staying close without taking part."
+   ],
+   "check": [
+    "Who engaged first, Gwen or Veigar?",
+    "Where was your wave when Gwen was killed?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 51,
+  "note": {
+   "headline": "Your side lost this early small fight, 1 kill to 2, and you got an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F10"
+     ],
+     "text": "Your side got 1 kill against 2 in a small fight of 3 against 3, and you had 1 assist."
+    },
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Ambessa killed Kog'Maw, Kog'Maw killed Ambessa with help from Wukong and you, and Xayah killed Wukong."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "In this fight's kill events you dealt 176 damage to enemy champions against 686 for Brand, your lane opponent."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "Pantheon, your top laner, was last killed 55 seconds before the first kill and may still have been dead."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "An early fight where your jungler and marksman fall for their jungler may be a bad trade, since the enemy marksman and support stay in lane with the gold and the pressure.",
+   "advice": [
+    "You might have backed off with Kog'Maw once Wukong was caught, so that the lane stayed even."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Xayah reached Wukong?"
+   ],
+   "encouragement": "Your assist helped win the kill on Ambessa."
+  }
+ },
+ {
+  "n": 52,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you helped on a kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 3 kills against 2 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 0 deaths."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "When the first kill happened, your side had 2 champions within 2,500 map units and the enemy side had 3, and your side still got more kills."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "Before the first kill your side averaged level 13.8 and about 11,027 gold against level 13.2 and about 9,202, a slight edge for your side."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 0 damage to enemy champions against 506 for Senna, your lane opponent."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning while outnumbered near the start may fit a team with a lead in levels and gold, and your zero damage suggests your contribution was setup and positioning, which the data cannot show.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were you close enough to protect Yone when Zed went in?"
+   ],
+   "encouragement": "An assist and no deaths in a team fight win, nicely done."
+  }
+ },
+ {
+  "n": 53,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, and you got the kill on Nasus without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "Your side got 2 kills against 1 in a team fight of 5 against 4, and you had 1 kill, 1 assist and 0 deaths."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "You killed Nasus with help from Teemo, Sejuani and Malphite."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 1,092 damage to enemy champions against 203 for Sona, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "The enemy team took the Baron Nashor 5 seconds before the first kill and a tower 36 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Killing the enemy's most advanced champion right after they took the Baron Nashor is a good result, though the Baron buff and the tower that fell soon after suggest the fight may have come too late to stop the objective.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Nasus separated from Nocturne when your team engaged?"
+   ],
+   "encouragement": "A kill and an assist with no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 54,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped catch Fizz without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Lee Sin killed Fizz with help from you and Ezreal, in a small fight of 3 against 1."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "When the only kill happened, your side had 4 champions within 2,500 map units and the enemy side had 2."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 286 damage to enemy champions against 64 for Fizz, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "The enemy team took the Riftherald 21 seconds after the only kill and your team took the Water Dragon 43 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Catching the enemy mid laner with the jungler and marksman is a good pick, though the enemy taking the Riftherald right after may mean they used the time to take an objective.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Sylas when the pick happened?"
+   ],
+   "encouragement": "Your assist helped take down Fizz, your lane opponent."
+  }
+ },
+ {
+  "n": 55,
+  "note": {
+   "headline": "You won this duel, 1 kill to 0, by killing Qiyana on your own.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "You killed Qiyana in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "No teammate assisted, so it was a solo kill."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 1,334 damage to enemy champions while Jayce, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Jayce, Twitch and Vayne were last killed 32, 28 and 18 seconds before the only kill and may still have been dead."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Killing the enemy jungler in a duel right after the enemy took the Air Dragon may be a good answer, and with several enemy champions possibly still dead the kill may have been safe to take.",
+   "advice": [],
+   "check": [
+    "Who engaged first, you or Qiyana?",
+    "Was Qiyana alone after the Air Dragon?"
+   ],
+   "encouragement": "A clean solo kill with no deaths, nicely done."
+  }
+ },
+ {
+  "n": 56,
+  "note": {
+   "headline": "The kill count was even in this small fight, 1 kill each, but you died alone to Zoe in your own mid lane.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Kha'Zix killed Kai'Sa, then Zoe killed you, in a small fight of 2 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F14"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane, on your own side of the map."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 0 damage to enemy champions against 608 for Zoe, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the Horde 16, 26 and 31 seconds after the first kill."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "While your jungler took the Horde after killing Kai'Sa, you were left alone in mid lane against Zoe, which may mean the lane needed more caution once the jungler left.",
+   "advice": [
+    "You may have been out of position, and you could have backed toward your turret when Kha'Zix left for the Horde instead of staying in range of Zoe."
+   ],
+   "check": [
+    "Who engaged first, you or Zoe?",
+    "Was Flash ready when Zoe reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 57,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, and you died in your own base area as the inhibitor fell.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 0 kills against 4 in a team fight of 4 against 4."
+    },
+    {
+     "refs": [
+      "F10"
+     ],
+     "text": "When the first kill happened, your side had 5 champions within 2,500 map units and the enemy side had 2."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 1,837 damage to enemy champions against 1,386 for Miss Fortune, your lane opponent."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "The enemy team took the inhibitor 5 seconds after the first kill and the towers 18 and 36 seconds before it."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Defending a base under siege may leave no choice, and with close groups the loss may say more about the first exchanges: Singed and Aurelion Sol picked off Brand and Yorick before you were in range.",
+   "advice": [
+    "You could have stayed behind Nunu & Willump and Zyra until the enemy committed, since your gold lead made you the carry worth protecting."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Guardian Angel available when Miss Fortune reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 58,
+  "note": {
+   "headline": "You lost this duel to Vel'Koz at minute 14.0 in the mid lane, and no teammate was close.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Vel'Koz killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F3",
+      "F13"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Irelia, Gwen and Nami, your top laner, jungler and support, were last killed 42, 10 and 4 seconds before the only kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 220 damage to enemy champions against 998 for Vel'Koz, your lane opponent."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "With three teammates recently dead, taking a mid lane duel against a level 11 mage alone may have cost the lane once the tower fell, and staying near your turret could have saved it.",
+   "advice": [
+    "You may have been out of position, and you could have fallen back toward your turret or toward Ashe while three teammates were dead."
+   ],
+   "check": [
+    "Who engaged first, you or Vel'Koz?",
+    "Was Flash ready when Vel'Koz reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 59,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, and you helped on 2 kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "Your side got 2 kills against 1 in a team fight of 4 against 3, and you had 0 kills, 2 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "When the first kill happened, your side had 3 champions within 2,500 map units and the enemy side had 2."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 1,941 damage to enemy champions while Syndra, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Your team took the tower 0 seconds after the first kill, and the enemy team took a tower 31 seconds and the Hextech Dragon 65 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a fight with the numbers after losing Miss Fortune to Malphite suggests the follow-up held, and Syndra staying out of it may have let your side finish the fight.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Syndra when Malphite killed Miss Fortune?"
+   ],
+   "encouragement": "Assists in a team fight win with no deaths, nicely done."
+  }
+ },
+ {
+  "n": 60,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you helped on every kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Sylas killed Twitch and then Lulu, each with help from Jhin and you, in a small fight of 3 against 2."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 786 damage to enemy champions against 628 for Lulu, your lane opponent."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "Before the first kill your side averaged level 6.7 and about 3,486 gold against level 6.0 and about 2,514, a slight edge for your side."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "The enemy team took the Horde 29, 35 and 69 seconds after the first kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a bottom lane fight at this stage may give lane control, and the enemy taking the Horde right after suggests the lead was not used on the objective.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Diana when the fight started?"
+   ],
+   "encouragement": "Assists on every kill and no deaths, a clean fight."
+  }
+ }
+]
