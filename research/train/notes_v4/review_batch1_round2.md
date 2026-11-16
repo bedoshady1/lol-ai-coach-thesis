@@ -47,7 +47,7 @@ FACTS:
 
 *Your round-1 comment:* A ok the could have done is useless since the fight was good and he won
 
-**Mark (round 2):**
+**Mark (round 2):**ok
 
 ---
 
@@ -95,7 +95,7 @@ FACTS:
 
 *Your round-1 comment:* ok good the check in clip should also ask who engaged
 
-**Mark (round 2):**
+**Mark (round 2):**ok
 
 ---
 
@@ -139,7 +139,7 @@ FACTS:
 
 *Your round-1 comment:* trading a support for a support here was bad for the enemy and good for you as it was a 3v2 so it was good still an even trade but a good outcome as the adc lived and the kill went to him while the enemy support was the one who got the kill not adc this should be noted in the coaches opinion
 
-**Mark (round 2):**
+**Mark (round 2):**ok
 
 ---
 
@@ -188,7 +188,7 @@ FACTS:
 
 *Your round-1 comment:* coachs read here is a again wrong as mid and jg made a pick on the adc without vision so theyw ere turned on by the enemy tea and died in a 4v2 afetr killing mf
 
-**Mark (round 2):**
+**Mark (round 2):**ok
 
 ---
 
@@ -238,7 +238,7 @@ FACTS:
 
 *Your round-1 comment:* no need for what you couldve done diffrentky
 
-**Mark (round 2):**
+**Mark (round 2):**ok
 
 ---
 

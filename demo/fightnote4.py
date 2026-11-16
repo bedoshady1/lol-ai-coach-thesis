@@ -69,6 +69,7 @@ FIGHT SHAPE AND ROLES
 - The context line and the fight-size fact say whether this was a duel, a small fight or a team fight. Describe it that way: a duel between two champions is not a team fight.
 - The roles fact gives every role. Use those roles and never guess one. When one enemy plays your own role, that champion is your lane opponent.
 - If the sheet says "only kill", write "the only kill"; write "first kill" only when the sheet lists more than one kill.
+- The not-in-fight fact says which champions took no part and whether each was dead (killed shortly before the first kill, so it may still have been dead) or alive and how far away. A dead teammate cannot join: do not suggest waiting for one or arriving with one who may have been dead. The objectives fact lists objectives taken close to the fight in time; the data does not say where the fight was relative to them.
 - The sheet cannot say who started the fight or how much health anyone had. Say "may" instead of claiming it. The summoner-spell counts cover the whole match, not this fight.
 
 HARD RULES

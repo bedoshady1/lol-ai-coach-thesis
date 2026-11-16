@@ -92,7 +92,7 @@ def test_headline_and_read_may_use_numbers_of_the_sheet_but_not_others():
 
 
 def test_number_words_are_checked_too():
-    assert "number_word" in types(run(lambda n: n.__setitem__("read", "He could have won with ninety more gold.")))
+    assert "number_word" in types(run(lambda n: n.__setitem__("read", "He could have won with seventy more gold.")))
     assert "number_word" in types(run(lambda n: n["factors"][0].__setitem__("text", "Vex was level twelve.")))
 
 

@@ -7,7 +7,7 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge", "fight_damage"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge", "fight_damage", "not_in_fight", "objectives_window"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
@@ -187,6 +187,25 @@ def build_sheet(facts, vocab):
             txt += (f" From the minute snapshots, between minute {a} and minute {b} (whole minutes, so this can include damage dealt outside this fight): "
                     + ", ".join(f"{'you' if d['is_me'] else d['champion']} {d['window'][2]:,}" for d in win) + ".")
         add("fight_damage", "ctx", 4, txt)
+    nif = F.get("not_in_fight") or []
+    if nif:   # owner, 2026-11-16: was the missing teammate dead or alive? (a dead teammate is not "late")
+        def one(x):
+            who = f"{x['champion']} ({ROLE_LABEL.get(x['role'], 'unknown role')})"
+            if x["killed_s_before"] is not None:
+                return f"{who}, last killed {x['killed_s_before']} second{'' if x['killed_s_before'] == 1 else 's'} before the {'only' if len(K) == 1 else 'first'} kill (a champion stays dead for a while after dying, so this one may still have been dead)"
+            return f"{who}, no death in the {facts['params'].get('dead_look_s', 90)} seconds before" + (f", about {x['dist']:,} map units from the fight" if x["dist"] is not None else "")
+        parts_n = []
+        for sd, label in (("us", "your side"), ("them", "the enemy side")):
+            xs = [one(x) for x in nif if x["side"] == sd]
+            if xs:
+                parts_n.append(f"{label}: " + "; ".join(xs))
+        add("not_in_fight", "ctx", 4, "Champions that did not take part in this fight (positions are interpolated between minute snapshots), " + "; ".join(parts_n) + ".")
+    ow = F.get("objectives_window") or []
+    if ow:
+        def o1(o):
+            when = f"{abs(o['dt_s'])} second{'' if abs(o['dt_s']) == 1 else 's'} {'after' if o['dt_s'] >= 0 else 'before'} the {'only' if len(K) == 1 else 'first'} kill"
+            return f"{'your team' if o['mine'] else 'the enemy team'} took the {o['name']} {when}"
+        add("objectives_window", "ctx", 4, "Objectives taken close to this fight in time (the data does not say where the fight was relative to them): " + "; ".join(o1(o) for o in ow) + ".")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):

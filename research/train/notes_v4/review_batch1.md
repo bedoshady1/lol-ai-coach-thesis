@@ -499,7 +499,7 @@ FACTS:
 
 *Encouragement:* You got a kill and an assist in a hard fight.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok but check fi that teammate was dead or not and if the fight was on an objective as those could change the judgment 
 
 ---
 
@@ -542,6 +542,6 @@ FACTS:
 
 *Check in the clip:* Were you trying to gank or to invade when Nilah, Kindred and Yuumi reached you? / Was Flash ready when the fight started?
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok
 
 ---

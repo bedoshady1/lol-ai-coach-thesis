@@ -87,7 +87,8 @@ def test_spells_fact_has_counts_and_says_timing_is_not_in_the_data():
 def test_without_spell_names_there_is_no_spells_fact_and_the_new_facts_come_last():
     sh = fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())
     themes = [i["theme"] for i in sh["items"]]
-    assert "spells" not in themes and themes[-2:] == ["death_zone", "edge"]
+    assert "spells" not in themes and themes.index("death_zone") < themes.index("edge")
+    assert set(themes[themes.index("edge") + 1:]) <= {"fight_damage", "not_in_fight", "objectives_window"}   # only the later appended facts may follow
     assert themes.index("kill_help" if "kill_help" in themes else "roles") < themes.index("death_zone")
     assert (sh["edge"]["side"], sh["edge"]["strength"]) == ("even", "even") and sh["died"] is True and sh["far"] is False
 
@@ -133,8 +134,8 @@ def test_recorded_damage_takes_the_larger_record_per_target():
 
 def test_fight_damage_fact_comes_last_and_names_the_lane_opponent():
     sh = fightsheet.build_sheet(facts_for({"events": DMG_EVENTS, "champ_damage_per_min": {1: 1000, 6: 700}}), V())
-    last = sh["items"][-1]
-    assert last["theme"] == "fight_damage" and last["kind"] == "ctx"
+    last = next(i for i in sh["items"] if i["theme"] == "fight_damage")
+    assert sh["items"].index(last) > [i["theme"] for i in sh["items"]].index("edge") and last["kind"] == "ctx"
     assert "you (Lux) 420, Vex (your lane opponent) 500" in last["text"]
     assert "between minute 9 and minute 10" in last["text"] and "you 1,000, Vex 700" in last["text"]
     assert {420, 500, 1000, 700} <= set(last["numbers"])
@@ -143,6 +144,32 @@ def test_fight_damage_fact_comes_last_and_names_the_lane_opponent():
 def test_no_damage_data_means_no_damage_fact():
     sh = fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())
     assert "fight_damage" not in [i["theme"] for i in sh["items"]]
+
+
+def test_not_in_fight_says_whether_the_missing_teammate_was_dead():
+    f = facts_for({"events": [fx.kill(580, 6, 4, pos=fx.FAR_US)] + fx.LOST_FIGHT})["fight"]
+    ally = next(x for x in f["not_in_fight"] if x["champion"] == "Morgana")
+    assert ally["side"] == "us" and ally["killed_s_before"] == 20
+    other = next(x for x in f["not_in_fight"] if x["champion"] == "Gangplank")
+    assert other["killed_s_before"] is None and other["dist"] and other["dist"] > 2500
+    sh = fightsheet.build_sheet(facts_for({"events": [fx.kill(580, 6, 4, pos=fx.FAR_US)] + fx.LOST_FIGHT}), V())
+    t = next(i["text"] for i in sh["items"] if i["theme"] == "not_in_fight")
+    assert "Morgana (ADC, bottom lane), last killed 20 seconds before the first kill" in t and "may still have been dead" in t
+    assert "map units from the fight" in t
+
+
+def test_objectives_near_in_time_are_listed_with_who_took_them():
+    ev = fx.LOST_FIGHT + [fx.elite(650, 6, 200, pos=(2000, 2000)), fx.elite(900, 1, 100)]
+    f = facts_for({"events": ev})["fight"]
+    assert [(o["mine"], o["dt_s"]) for o in f["objectives_window"]] == [(False, 50)]   # the one 300 s later is outside the 90 s window
+    sh = fightsheet.build_sheet(facts_for({"events": ev}), V())
+    t = next(i["text"] for i in sh["items"] if i["theme"] == "objectives_window")
+    assert "the enemy team took the" in t and "50 seconds after the first kill" in t
+
+
+def test_no_objective_nearby_means_no_objective_fact():
+    sh = fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())
+    assert "objectives_window" not in [i["theme"] for i in sh["items"]]
 
 
 testkit.run(globals())

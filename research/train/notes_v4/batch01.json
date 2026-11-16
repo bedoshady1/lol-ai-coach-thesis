@@ -439,7 +439,7 @@
  {
   "n": 11,
   "note": {
-   "headline": "Your side lost this team fight, 2 kills to 3, and you died in the river after getting a kill.",
+   "headline": "Your side lost this team fight, 2 kills to 3, with a teammate still dead, and you died in the river after getting a kill.",
    "factors": [
     {
      "refs": [
@@ -450,16 +450,15 @@
     },
     {
      "refs": [
-      "F3",
-      "F17"
+      "F21"
      ],
-     "text": "Your death at minute 31.6 came 2 seconds after Zed was killed, in the river."
+     "text": "Jax, your top laner, was last killed 20 seconds before the first kill and may still have been dead."
     },
     {
      "refs": [
-      "F9"
+      "F20"
      ],
-     "text": "In the last seconds before your death, Zaahen dealt 942 damage to you while you dealt 0."
+     "text": "In this fight's kill events you dealt 2,422 damage to enemy champions against 176 for Sylas, your lane opponent."
     },
     {
      "refs": [
@@ -470,12 +469,12 @@
     }
    ],
    "verdict": "even_trade",
-   "read": "With a gold lead, taking a fight while down a champion in the river may have thrown away the advantage, and waiting for the missing teammate could have kept it.",
+   "read": "Starting a river fight a champion down, with a gold lead to protect, may have thrown the advantage away; pulling back until the top laner returned could have kept it, even though the first kill went to your side.",
    "advice": [
-    "You could have waited until all your teammates had arrived before engaging, so that the lead in gold and items counted for more."
+    "You could have held back on your own side of the river until Jax returned, so that the gold lead counted for more."
    ],
    "check": [
-    "Which of Zed or Zaahen started the fight?",
+    "Who engaged first, and on whom?",
     "Was Flash ready when Zaahen reached you?"
    ],
    "encouragement": "You got a kill and an assist in a hard fight."

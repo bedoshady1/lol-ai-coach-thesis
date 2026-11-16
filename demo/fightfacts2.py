@@ -134,7 +134,7 @@ def longest_chain(times, gap):
 
 
 MAP = (14870, 14980)   # Summoner's Rift, map units (x, y); team 100 starts bottom-left, team 200 top-right
-P3 = {"edge_gold": 1000, "edge_cap": 2, "edge_clear": 3.0, "edge_slight": 1.5}   # PROPOSED: edge score = gold gap per champion / 1000 + level gap, each capped at +-2; on 2,178 real fights this gives clear 14%, slight 27%, even 59%
+P3 = {"dead_look_s": 90, "objective_window_s": 90, "objective_max": 3, "edge_gold": 1000, "edge_cap": 2, "edge_clear": 3.0, "edge_slight": 1.5}   # PROPOSED: edge score = gold gap per champion / 1000 + level gap, each capped at +-2; on 2,178 real fights this gives clear 14%, slight 27%, even 59%
 
 
 def zone_of(x, y, team_id):
@@ -386,5 +386,31 @@ def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
     wards = [e for e in events if e["type"] == "WARD_PLACED" and e.get("wardType") in v1.REAL_WARDS and w0 <= e["timestamp"] <= t_ref and e.get("creatorId")]
     out["wards_team_before"] = sum(1 for e in wards if team_of[e["creatorId"]] == me_team)
     out["wards_enemy_before"] = len(wards) - out["wards_team_before"]
+    # owner, 2026-11-16 (item 11): who was NOT in the fight and whether each was dead or alive, and objectives close in time to the fight
+    last_death = {}
+    for e in events:
+        if e["type"] == "CHAMPION_KILL" and e["timestamp"] < t_ref:
+            last_death[e["victimId"]] = e["timestamp"]
+    out["not_in_fight"] = []
+    for q in sorted(team_of, key=lambda q: (team_of[q] != me_team, q)):
+        if q in took or q == pid:
+            continue
+        gap_s = round((t_ref - last_death[q]) / 1000) if q in last_death and t_ref - last_death[q] <= P3["dead_look_s"] * 1000 else None
+        d = v1._dist(at(q, t_ref), centre)
+        out["not_in_fight"].append({"champion": champ[q], "role": role[q], "side": side(q), "killed_s_before": gap_s,
+                                    "dist": None if d == float("inf") else round(d, -2)})
+    obj = []
+    for e in events:
+        if abs(e["timestamp"] - t_ref) > P3["objective_window_s"] * 1000:
+            continue
+        if e["type"] == "ELITE_MONSTER_KILL":
+            name, mine = v1._title(e.get("monsterSubType") or e.get("monsterType") or ""), e.get("killerTeamId") == me_team
+        elif e["type"] == "BUILDING_KILL" and e.get("buildingType") in ("TOWER_BUILDING", "INHIBITOR_BUILDING"):
+            name = "inhibitor" if e["buildingType"] == "INHIBITOR_BUILDING" else "tower"
+            mine = e.get("teamId") is not None and e.get("teamId") != me_team   # teamId is the team that LOST the building
+        else:
+            continue
+        obj.append({"name": name, "mine": bool(mine), "dt_s": round((e["timestamp"] - t_ref) / 1000), "t_s": round(e["timestamp"] / 1000, 1)})
+    out["objectives_window"] = sorted(obj, key=lambda o: abs(o["dt_s"]))[:P3["objective_max"]]
     facts["kills"], facts["participants"] = krec, parts
     return facts
