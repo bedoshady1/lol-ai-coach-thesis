@@ -1,0 +1,206 @@
+[
+ {
+  "n": 301,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone to Cho'Gath in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F8", "F12"], "text": "Cho'Gath dealt 1,433 damage to you and you dealt 606 to Cho'Gath, including 403 damage from the ultimate of Cho'Gath."},
+    {"refs": ["F18", "F19"], "text": "In this fight's kill events you dealt 606 damage to enemy champions against 1,433 for Cho'Gath, your lane opponent, while Diana, your jungler, was about 11,900 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Cho'Gath and Viego in the top lane with no teammate near may mean the gank arrived faster than you could react, and playing nearer your own side of the lane might have given you room to leave.",
+   "advice": ["You may have been out of position, and you could have stayed nearer your side of the top lane while Diana was far away."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Cho'Gath reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 302,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died in the mid lane to Lux.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8", "F17"], "text": "When the only kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units, and Twitch, your jungler, was about 1,800 map units from the fight."},
+    {"refs": ["F7", "F16"], "text": "Lux dealt 686 damage to you and you dealt 0 to Lux, and in this fight's kill events you dealt 503 damage to enemy champions against 686 for Lux, your lane opponent."},
+    {"refs": ["F10"], "text": "Your team placed 9 wards in the 180 seconds before the kill against 4 by the enemy team."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking the duel against Lux while Nidalee could join may have been a fight to skip, and with Twitch close by, waiting for the jungler to come first might have made it a fair fight.",
+   "advice": ["You could have waited for Twitch before trading with Lux, since Twitch was close to the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Lux reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 303,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone to Twitch in your own top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 2 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on your own side of the map."},
+    {"refs": ["F8", "F11"], "text": "Twitch dealt 1,520 damage to you and you dealt 579 to Twitch, and your ultimate dealt 170 damage to Jarvan IV."},
+    {"refs": ["F16", "F18"], "text": "Before the only kill the enemy side averaged level 16.3 and about 13,384 gold against level 14.0 and about 10,683 on your side, a clear edge, and Aphelios was about 3,300 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught in the top lane by Twitch, Ornn and Jarvan IV with Vi and your lane partners far away may mean you walked there with no protection, and against a side with a clear lead, staying near Aphelios might have kept you alive.",
+   "advice": ["You may have been out of position, and you could have stayed near Aphelios instead of moving through the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Twitch reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 304,
+  "note": {
+   "headline": "Your side won this defence, 3 kills to 0, and you had 3 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 3 kills against 0 in a team fight of 4 against 3, and you had 0 kills, 3 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Azir killed Nunu & Willump with assists from Shyvana and you, Aphelios killed Tristana with assists from Shyvana and you, then Aphelios killed Galio with assists from Shyvana, Azir and you."},
+    {"refs": ["F19"], "text": "Your team lost a tower 11 seconds after the first kill and an inhibitor 24 seconds after it."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 1,755 damage to enemy champions against 1,002 for Nunu & Willump, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a defence without losing a champion may show the team fought as one group, and you assisting on every kill might mean you stayed beside the carries, though the tower and inhibitor still fell, so the defence started late.",
+   "advice": ["You could repeat this by staying with Azir and Aphelios through the whole fight, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Graves when the fight began?"],
+   "encouragement": "Assists on every kill without dying in a base defence, great work."
+  }
+ },
+ {
+  "n": 305,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Neeko alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 2 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "Zed killed Yone with assists from Caitlyn and Neeko, then you killed Neeko alone."},
+    {"refs": ["F16"], "text": "Before the first kill your side had a slight edge, level 15.5 and about 12,113 gold against level 14.7 and about 10,586."},
+    {"refs": ["F8", "F17", "F18"], "text": "You dealt 1,467 damage to Neeko before the kill, and in this fight's kill events you dealt 1,467 damage to enemy champions against 2,162 for Zed, your lane opponent, while Yorick was about 1,200 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Neeko with an item lead may be a good answer from a jungler after Yone fell to Zed, Caitlyn and Neeko, and Yorick close by without joining might mean the team arrived in pieces.",
+   "advice": ["You could have arrived with Yone and Yorick so the first exchange with Zed went your way."],
+   "check": ["Who engaged first, and on whom?", "Where was Orianna when Neeko was killed?"],
+   "encouragement": "You killed Neeko alone and did not die, great work."
+  }
+ },
+ {
+  "n": 306,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 3 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F11"], "text": "Azir killed Tahm Kench with assists from Sejuani and you, and the ultimate of Azir dealt 398 damage to Tahm Kench."},
+    {"refs": ["F8", "F17"], "text": "When the only kill happened, your side had 3 and the enemy side had 2 champions within 2,500 map units, and Jarvan IV was about 2,200 map units from the fight."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 329 damage to enemy champions while Bard, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "good_fight",
+   "read": "Joining Azir and Sejuani to catch Tahm Kench may be a clean pick, and Jarvan IV close by without joining might mean the enemy was slow to respond.",
+   "advice": ["You could repeat this by joining your jungler and mid laner on a lone enemy top laner."],
+   "check": ["Who engaged first, and on whom?", "Where was Jarvan IV when Tahm Kench was caught?"],
+   "encouragement": "You helped catch Tahm Kench and did not die."
+  }
+ },
+ {
+  "n": 307,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Fiora alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F3", "F5"], "text": "LeBlanc was level 6 and Fiora was level 5, with about 2,410 gold against about 1,931."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,197 damage to Fiora before the kill, and in this fight's kill events you dealt 1,197 damage to enemy champions against 689 for Fiora, your lane opponent."},
+    {"refs": ["F13"], "text": "You killed Fiora alone, with no teammate assisting."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the first fight against Fiora with a small level lead may be a strong start for a top laner, and Wukong joining might have made the duel safer.",
+   "advice": ["You could repeat this by taking the early fight when your jungler is close."],
+   "check": ["Who engaged first, and on whom?", "Where was Qiyana when you killed Fiora?"],
+   "encouragement": "You won the early fight alone and did not die, great work."
+  }
+ },
+ {
+  "n": 308,
+  "note": {
+   "headline": "Your side lost Neeko in this small fight, 0 kills to 1, while you took no part, as an inhibitor came under attack.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F19", "F20"], "text": "Your team lost an inhibitor 30 seconds after the only kill and another 45 seconds after it, and took the Baron Nashor 6 seconds before it."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 0 damage to enemy champions while Viego, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F18"], "text": "Kai'Sa was about 1,100 map units from the fight, while Jax, Fizz, Teemo, Viego and Qiyana may still have been dead."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending could not be skipped, so execution is what remains: Neeko was caught by Gwen and Lux right after your team took the Baron, and with Kai'Sa close, arriving earlier might have kept the support alive.",
+   "advice": ["You could have moved with Neeko and Kai'Sa when Gwen and Lux approached, since you took no part in the exchange."],
+   "check": ["Where were you when Gwen started the fight?", "Were you clearing camps, recalling, or moving toward the inhibitor?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 309,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 2 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2"], "text": "Yunara killed Shaco, Shen killed Twitch, then Olaf killed Shen with assists from Yone, Twitch and you."},
+    {"refs": ["F14"], "text": "Before the first kill the enemy side had a slight edge, level 15.2 and about 13,280 gold against level 14.6 and about 11,400."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 213 damage to enemy champions against 130 for Lulu, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Losing the first exchanges to Yunara and Shen and only killing Shen at the end may mean the team engaged into the side with the stronger front line, and a support who engages first might have changed the opening.",
+   "advice": ["You could have started the fight on Shen with Olaf close instead of waiting for Shaco to be caught."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Shen reached Twitch?"],
+   "encouragement": "You helped kill Shen and did not die, nice work."
+  }
+ },
+ {
+  "n": 310,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Zaahen alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F15"], "text": "Your side had a slight edge, level 10.0 and about 4,680 gold against level 9.0 and about 3,945."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,459 damage to Zaahen before the kill, and in this fight's kill events you dealt 1,459 damage to enemy champions against 1,193 for Zaahen, your lane opponent."},
+    {"refs": ["F10", "F17"], "text": "Your ultimate dealt 466 damage to Zaahen before the kill, and Qiyana, the enemy jungler, was about 10,000 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning an early duel with a level and gold lead may be a clean result for a top laner, and the long distance to the enemy jungler might be why it was safe.",
+   "advice": ["You could repeat this by taking duels when you have the level and the enemy jungler is far."],
+   "check": ["Who engaged first, and on whom?", "Where was Qiyana when you killed Zaahen?"],
+   "encouragement": "You won the duel alone and did not die, great work."
+  }
+ },
+ {
+  "n": 311,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 5, after taking the first kill, and every champion on your side died within 9 seconds.",
+   "factors": [
+    {"refs": ["F1", "F16"], "text": "Your side got 1 kill against 5 in a team fight of 5 against 5, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F11", "F12"], "text": "All 5 champions on your side died within 9 seconds of each other, after your side had 4 and the enemy side 1 within 2,500 map units at the first kill."},
+    {"refs": ["F3", "F9", "F19"], "text": "You died at the same moment as Tahm Kench, in the river, where Jax dealt 431 damage to you and you dealt 0 to Jax."},
+    {"refs": ["F21", "F22"], "text": "Before the first kill the enemy side averaged level 10.6 and about 7,236 gold against level 9.8 and about 5,203 on your side, a slight edge, and in this fight's kill events you dealt 717 damage to enemy champions against 2,761 for Jax, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Starting with four champions near and a first kill on Taliyah still ended in a wipe, which may mean the team kept fighting as Jax, Viktor, Jhin and Morgana arrived, and backing off after the first kill might have saved the rest.",
+   "advice": ["You could have backed away after the first kill on Taliyah instead of staying in the river as Jax and Viktor arrived."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Jax reached you?"],
+   "encouragement": "You killed Taliyah to open the fight, nice work."
+  }
+ },
+ {
+  "n": 312,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Teemo alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F15"], "text": "Your side had a clear edge, level 15.0 and about 9,363 gold against level 13.0 and about 6,111."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,342 damage to Teemo before the kill, and in this fight's kill events you dealt 1,342 damage to enemy champions against 919 for Teemo, your lane opponent."},
+    {"refs": ["F17"], "text": "Sylas, the enemy jungler, was about 7,800 map units from the fight, while Jinx may still have been dead."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing a Teemo far behind in levels and gold may be a safe result for a top laner who found the enemy jungler far away, and your lead might let you force more duels.",
+   "advice": ["You could repeat this by looking for duels when your lead is clear."],
+   "check": ["Who engaged first, and on whom?", "Where was Sylas when you killed Teemo?"],
+   "encouragement": "You won the duel alone and did not die, great work."
+  }
+ }
+]
