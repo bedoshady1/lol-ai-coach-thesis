@@ -32,7 +32,8 @@ def base(verdict="should_have_skipped"):
     n = copy.deepcopy(faithful_lost())
     n["verdict"] = verdict
     n["read"] = "Fighting a lane opponent who may already be stronger could hand them a bigger lead, so farming and keeping the wave safe might have been the calmer plan."
-    n["advice"] = ["You could have farmed under your turret and waited for your jungler before trading."]
+    n["advice"] = (["You could repeat this by waiting for your jungler before you trade with Vex."] if verdict == "good_fight"   # no hindsight in a good fight
+                   else ["You could have farmed under your turret and waited for your jungler before trading."])
     return n
 
 
@@ -110,6 +111,26 @@ def test_malformed_output_does_not_crash():
     for bad in (None, [], {"verdict": 3, "read": 4}, {"verdict": "good_fight"}):
         g = n4.check_note4(bad, sheet(), VOCAB)
         assert g["ok"] is False
+
+
+def test_good_fight_needs_no_hindsight_advice():
+    s = sheet(("even", "even"))
+    n = base("good_fight")
+    n["advice"] = []
+    assert n4.check_note4(n, s, VOCAB)["ok"]                                           # empty advice is fine for a good fight
+    n["advice"] = ["You could repeat this by waiting for your jungler before you trade with Vex."]
+    assert n4.check_note4(n, s, VOCAB)["ok"]                                           # one 'worth repeating' line is fine
+    n["advice"] = ["You could have farmed under your turret and waited for your jungler before trading."]
+    assert "advice" in types(n4.check_note4(n, s, VOCAB))                              # hindsight in a good fight
+    n["advice"] = ["You could repeat this by waiting for your jungler.", "You could repeat this by trading with Vex early."]
+    assert "advice" in types(n4.check_note4(n, s, VOCAB))                              # at most one line
+
+
+def test_other_verdicts_still_need_advice():
+    n = base("should_have_skipped")
+    n["advice"] = []
+    assert "structure" in types(n4.check_note4(n, sheet(), VOCAB))
+    assert n4.SCHEMA["properties"]["advice"]["minItems"] == 0 and "who engaged first" in n4.SYSTEM
 
 
 def test_schema_and_prompt_list_every_verdict():

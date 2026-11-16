@@ -23,12 +23,13 @@ def test_death_after_a_teammate_kill_and_the_dead_teammate_is_not_near():
     f = facts_for(events=[fx.kill(580, 6, 2)] + fx.LOST_FIGHT)
     d = f["death"]
     assert (d["t_s"], d["killer"], d["prev_gap_s"], d["prev_victim"], d["prev_victim_side"]) == (600.0, "Vex", 20, "Kayn", "us")
-    assert d["allies_near"] == 0
+    # Kayn died 20 s earlier, so Kayn is not near; Ezreal is far in every snapshot but killed Vex at the fight 4 s after your death (exact spot), so Ezreal is
+    assert (d["allies_near"], d["allies_near_champions"]) == (1, ["Ezreal"])
 
 
 def test_a_teammate_killed_long_before_counts_again():
     f = facts_for(events=[fx.kill(560, 6, 2)] + fx.LOST_FIGHT)
-    assert f["death"]["prev_gap_s"] == 40 and f["death"]["allies_near"] == 1
+    assert f["death"]["prev_gap_s"] == 40 and f["death"]["allies_near_champions"] == ["Ezreal", "Kayn"]   # Kayn back in the fight; Ezreal by the kill spot
 
 
 def test_death_without_a_killer_champion():

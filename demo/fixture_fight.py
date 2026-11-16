@@ -18,7 +18,9 @@ ITEMS = {
 }
 
 
-def make_world(positions=None, levels=None, total_gold=None, current_gold=None, events=(), minutes=30, duration=1800):
+def make_world(positions=None, levels=None, total_gold=None, current_gold=None, events=(), minutes=30, duration=1800, champ_damage_per_min=None):
+    """champ_damage_per_min: {participant: damage to champions per minute}; those players' snapshots get damageStats.totalDamageDoneToChampions
+    (cumulative, minute k = k times the rate). Without it the snapshots carry no damage stats, as before."""
     pos = {**DEFAULT_POS, **(positions or {})}
     lvl = {q: 9 for q in range(1, 11)}
     lvl.update(levels or {})
@@ -32,6 +34,8 @@ def make_world(positions=None, levels=None, total_gold=None, current_gold=None, 
     frames = []
     for k in range(minutes + 1):
         pf = {str(q): {"position": {"x": pos[q][0], "y": pos[q][1]}, "level": lvl[q], "totalGold": gold[q], "currentGold": cur[q]} for q in range(1, 11)}
+        for q, rate in (champ_damage_per_min or {}).items():
+            pf[str(q)]["damageStats"] = {"totalDamageDoneToChampions": rate * k}
         frames.append({"timestamp": k * 60000, "participantFrames": pf, "events": []})
     for e in events:
         frames[min(int(e["timestamp"] // 60000), minutes)]["events"].append(e)

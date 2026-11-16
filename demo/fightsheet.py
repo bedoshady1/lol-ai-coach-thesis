@@ -7,7 +7,7 @@ Kinds: "cause" (may have worked against the player's side), "help" (may have hel
 import re
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge", "fight_damage"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
@@ -57,7 +57,8 @@ def build_sheet(facts, vocab):
         add("death_gap", "cause", 6, f"Your death at minute {_m(D['t_s'])} came {D['prev_gap_s']} second{'' if D['prev_gap_s'] == 1 else 's'} after {D['prev_victim']} (your teammate) was killed.")
     if D and D["allies_near"] == 0:
         add("died_alone", "cause", 8, f"When you died at minute {_m(D['t_s'])}, no teammate was within {R:,} map units of you (your death position is exact; "
-            "your teammates' positions are interpolated between minute snapshots, and a teammate killed in the last half minute is not counted).")
+            f"a teammate is placed by interpolating between minute snapshots, or at the exact spot of a kill that teammate died in or made within "
+            f"{facts['params'].get('exact_s', 10)} seconds of your death; a teammate killed in the last half minute is not counted).")
     if opp:
         gap = opp["level"] - me_p["level"]
         add("levels", "cause" if gap >= 1 else "help" if gap <= -1 else "ctx", 5 + 2 * abs(gap),
@@ -175,6 +176,17 @@ def build_sheet(facts, vocab):
             f"Before the {'only' if len(K) == 1 else 'first'} kill, the champions that took part were, on average, level {E['level_us']} and about {E['gold_us']:,} gold on your side "
             f"({E['n_us']} champion{'' if E['n_us'] == 1 else 's'}) and level {E['level_them']} and about {E['gold_them']:,} gold on the enemy side ({E['n_them']}) "
             f"(interpolated). Judged on levels and gold alone, {phrase}.")
+    dmg = F.get("damage") or []
+    if dmg and (any(d["recorded"] for d in dmg) or any(d["window"] for d in dmg)):   # owner, 2026-11-15: your damage in each fight and your lane opponent's
+        who = lambda d: f"you ({d['champion']})" if d["is_me"] else f"{d['champion']} (your lane opponent{'' if d['took_part'] else ', who took no part in this fight'})"
+        txt = ("Damage to enemy champions. Recorded in this fight's kill events (the data keeps only the last seconds before each death, so damage to "
+               "champions that survived is mostly missing): " + ", ".join(f"{who(d)} {d['recorded']:,}" for d in dmg) + ".")
+        win = [d for d in dmg if d["window"]]
+        if win:
+            a, b = win[0]["window"][:2]
+            txt += (f" From the minute snapshots, between minute {a} and minute {b} (whole minutes, so this can include damage dealt outside this fight): "
+                    + ", ".join(f"{'you' if d['is_me'] else d['champion']} {d['window'][2]:,}" for d in win) + ".")
+        add("fight_damage", "ctx", 4, txt)
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):

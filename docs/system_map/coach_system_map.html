@@ -1,0 +1,326 @@
+<title>LoL AI Coach System Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; the two figures are wider and scroll sideways inside their own frame on phones. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #15202d; --muted: #586577; --line: #8390a1; --rule: #d9dfe7;
+  --accent: #1c5da3; --ok: #2c7a52; --ok-bg: #e8f4ee; --prog: #a8650f; --prog-bg: #fbf0e1;
+  --todo: #8a95a4; --todo-bg: #f4f6f9; --gate-bg: #e3ecf7; --code-bg: #eef2f7;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1218; --surface: #141b24; --ink: #e3e9f0; --muted: #9ba8b7; --line: #74839a; --rule: #263140;
+    --accent: #6ea9e8; --ok: #5bbd88; --ok-bg: #11251b; --prog: #e1a24c; --prog-bg: #2a1f0f;
+    --todo: #6d7888; --todo-bg: #10161e; --gate-bg: #1a283a; --code-bg: #10171f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1218; --surface: #141b24; --ink: #e3e9f0; --muted: #9ba8b7; --line: #74839a; --rule: #263140;
+  --accent: #6ea9e8; --ok: #5bbd88; --ok-bg: #11251b; --prog: #e1a24c; --prog-bg: #2a1f0f;
+  --todo: #6d7888; --todo-bg: #10161e; --gate-bg: #1a283a; --code-bg: #10171f; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+header { display: grid; gap: 8px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 30px; line-height: 1.2; }
+h2 { font-size: 21px; line-height: 1.3; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); }
+section { display: grid; gap: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 14px; border-radius: 4px; border: 1.5px solid; display: inline-block; }
+.sw.ok { border-color: var(--ok); background: var(--ok-bg); }
+.sw.prog { border-color: var(--prog); background: var(--prog-bg); border-style: dashed; }
+.sw.todo { border-color: var(--todo); background: var(--todo-bg); border-style: dotted; }
+figure { margin: 0; display: grid; gap: 12px; }
+.frame { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow-x: auto; padding: 12px; }
+.frame svg { display: block; width: 100%; height: auto; min-width: 860px; color: var(--line); }
+.frame.small svg { min-width: 720px; }
+figcaption { font-size: 13.5px; color: var(--muted); max-width: 90ch; }
+svg .box { stroke-width: 1.5; }
+svg .ok .box { fill: var(--ok-bg); stroke: var(--ok); }
+svg .prog .box { fill: var(--prog-bg); stroke: var(--prog); stroke-dasharray: 6 4; }
+svg .todo .box { fill: var(--todo-bg); stroke: var(--todo); stroke-dasharray: 2 4; }
+svg .plain .box { fill: var(--surface); stroke: var(--line); }
+svg .t { font: 600 12.5px var(--body); fill: var(--ink); text-anchor: middle; }
+svg .s { font: 400 11px var(--body); fill: var(--muted); text-anchor: middle; }
+svg .todo .t { fill: var(--muted); }
+svg .hdr { font: 600 11px var(--body); fill: var(--muted); text-anchor: middle; letter-spacing: 0.03em; }
+svg .band { font: 600 12px var(--display); fill: var(--ink); }
+svg .lbl { font: 400 10.5px var(--body); fill: var(--muted); text-anchor: middle; }
+svg .lbl.st { text-anchor: start; } svg .lbl.en { text-anchor: end; }
+svg .ar { stroke: var(--line); stroke-width: 1.4; fill: none; }
+svg .halo { stroke: var(--surface); stroke-width: 9; fill: none; }
+svg .div { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 4 4; }
+svg .pill { fill: var(--gate-bg); stroke: none; }
+svg .pt { font: 500 10px var(--body); fill: var(--accent); text-anchor: middle; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+thead th { font: 600 13px var(--display); background: var(--code-bg); }
+tbody th { font-weight: 600; width: 130px; color: var(--muted); font-size: 12.5px; }
+tr:last-child th, tr:last-child td { border-bottom: none; }
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.ex { display: grid; gap: 8px; min-width: 0; }
+.ex h3 { font: 600 14px var(--display); margin: 0; }
+.ex p { font-size: 13px; color: var(--muted); }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; overflow-x: auto; font: 12px/1.55 var(--mono); white-space: pre-wrap; word-break: break-word; }
+ul.left { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; }
+ul.left li::marker { color: var(--muted); }
+code { font: 0.92em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 520px) { h1 { font-size: 25px; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>LoL AI Coach System Map</h1>
+    <p class="lede">Thesis: Enhancing Gaming Experience Through AI Coaching. How the finished system is meant to work, what each model is given, and which parts run today. State on 16 November 2026, branch <code>fight-notes-week</code>.</p>
+  </header>
+
+  <section aria-labelledby="h-system">
+    <h2 id="h-system">The whole system</h2>
+    <div class="legend" aria-label="Legend">
+      <span><i class="sw ok"></i>Works today</span>
+      <span><i class="sw prog"></i>Being built or tried, not working yet</span>
+      <span><i class="sw todo"></i>Not built</span>
+    </div>
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 1120 628" role="img" aria-label="Riot match data is turned into facts and findings by code; language models write a post-match report and fight notes from them; a gate checks every answer; fight clips from replays go to a vision model; the player sees a report page and fight cards; a user study with questionnaires measures player experience. The report path works today; fight notes, vision and the user study are not finished.">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="hdr" x="99" y="24">Data</text>
+          <text class="hdr" x="329" y="24">Facts and rules (code)</text>
+          <text class="hdr" x="559" y="24">Writer (language model)</text>
+          <text class="hdr" x="789" y="24">Vision model</text>
+          <text class="hdr" x="1019" y="24">What the player sees</text>
+
+          <!-- arrows first, boxes on top -->
+          <line class="ar" x1="182" y1="80" x2="244" y2="80" marker-end="url(#ah)"/><text class="lbl" x="213" y="73">match</text>
+          <line class="ar" x1="182" y1="176" x2="244" y2="176" marker-end="url(#ah)"/><text class="lbl" x="213" y="169">20k games</text>
+          <line class="ar" x1="182" y1="272" x2="244" y2="272" marker-end="url(#ah)"/><text class="lbl" x="213" y="265">timeline</text>
+          <line class="ar" x1="182" y1="368" x2="244" y2="368" marker-end="url(#ah)"/><text class="lbl" x="213" y="361">replay</text>
+
+          <line class="ar" x1="329" y1="148" x2="329" y2="118" marker-end="url(#ah)"/><text class="lbl st" x="337" y="137">medians by rank</text>
+          <line class="ar" x1="412" y1="80" x2="474" y2="80" marker-end="url(#ah)"/><text class="lbl" x="443" y="73">brief</text>
+          <line class="ar" x1="412" y1="272" x2="474" y2="272" marker-end="url(#ah)"/><text class="lbl" x="443" y="265">sheet</text>
+          <line class="ar" x1="642" y1="80" x2="934" y2="80" marker-end="url(#ah)"/><text class="lbl" x="789" y="73">checked report</text>
+          <line class="ar" x1="642" y1="272" x2="704" y2="272" marker-end="url(#ah)"/><text class="lbl" x="673" y="265">note</text>
+          <line class="ar" x1="872" y1="316" x2="934" y2="316" marker-end="url(#ah)"/><text class="lbl" x="903" y="309">highlights</text>
+          <line class="ar" x1="412" y1="368" x2="704" y2="368" marker-end="url(#ah)"/><text class="lbl" x="476" y="361">fight clips</text>
+
+          <line class="div" x1="16" y1="424" x2="1104" y2="424"/>
+          <text class="band" x="16" y="450">Building the fight-note writer</text>
+          <text class="band" x="706" y="450">Measuring player experience</text>
+
+          <line class="ar" x1="182" y1="496" x2="244" y2="496" marker-end="url(#ah)"/><text class="lbl" x="213" y="489">400 notes</text>
+          <line class="ar" x1="412" y1="496" x2="474" y2="496" marker-end="url(#ah)"/><text class="lbl" x="443" y="489">model</text>
+          <line class="halo" x1="559" y1="466" x2="559" y2="314"/>
+          <line class="ar" x1="559" y1="468" x2="559" y2="310" marker-end="url(#ah)"/><text class="lbl st" x="567" y="442">replaces it if it wins</text>
+          <line class="ar" x1="1080" y1="396" x2="1080" y2="466" marker-end="url(#ah)"/><text class="lbl en" x="1072" y="442">players use all of this</text>
+          <line class="ar" x1="1019" y1="524" x2="1019" y2="554" marker-end="url(#ah)"/><text class="lbl en" x="1011" y="543">after each match</text>
+          <line class="ar" x1="936" y1="584" x2="874" y2="584" marker-end="url(#ah)"/><text class="lbl" x="905" y="577">scores</text>
+
+          <!-- data -->
+          <g class="ok"><rect class="box" x="16" y="44" width="166" height="264" rx="8"/>
+            <text class="t" x="99" y="150">Riot API</text>
+            <text class="s" x="99" y="168">after each game:</text>
+            <text class="s" x="99" y="184">match + timeline</text>
+            <text class="s" x="99" y="208">Data Dragon:</text>
+            <text class="s" x="99" y="224">item and champion names</text></g>
+          <g class="ok"><rect class="box" x="16" y="340" width="166" height="56" rx="8"/>
+            <text class="t" x="99" y="363">Replay file (.rofl)</text><text class="s" x="99" y="380">downloaded by the player</text></g>
+
+          <!-- facts and rules -->
+          <g class="ok"><rect class="box" x="246" y="44" width="166" height="72" rx="8"/>
+            <text class="t" x="329" y="74">Match facts + rules</text><text class="s" x="329" y="92">brief of numbered findings</text></g>
+          <g class="ok"><rect class="box" x="246" y="148" width="166" height="56" rx="8"/>
+            <text class="t" x="329" y="171">Rank baselines</text><text class="s" x="329" y="188">+ lessons from higher ranks</text></g>
+          <g class="ok"><rect class="box" x="246" y="236" width="166" height="72" rx="8"/>
+            <text class="t" x="329" y="266">Fight finder + sheet</text><text class="s" x="329" y="284">numbered facts + hints</text></g>
+          <g class="ok"><rect class="box" x="246" y="340" width="166" height="56" rx="8"/>
+            <text class="t" x="329" y="363">Clip recorder</text><text class="s" x="329" y="380">Replay API → fight clips</text></g>
+
+          <!-- writers with their gates -->
+          <g class="ok"><rect class="box" x="476" y="44" width="166" height="72" rx="8"/>
+            <text class="t" x="559" y="64">Report writer</text><text class="s" x="559" y="80">Qwen3-8B, stock, local</text>
+            <rect class="pill" x="486" y="90" width="146" height="18" rx="9"/><text class="pt" x="559" y="103">gate: numbers, names, tone</text></g>
+          <g class="prog"><rect class="box" x="476" y="236" width="166" height="72" rx="8"/>
+            <text class="t" x="559" y="256">Fight-note writer</text><text class="s" x="559" y="272">Qwen3-4B, being tuned</text>
+            <rect class="pill" x="486" y="282" width="146" height="18" rx="9"/><text class="pt" x="559" y="295">gate: + verdict vs facts</text></g>
+
+          <!-- vision -->
+          <g class="prog"><rect class="box" x="706" y="236" width="166" height="160" rx="8"/>
+            <text class="t" x="789" y="286">Vision model</text>
+            <text class="s" x="789" y="304">Gemma 4 E4B, untuned</text>
+            <text class="s" x="789" y="320">answers the note's</text>
+            <text class="s" x="789" y="336">clip questions</text>
+            <text class="s" x="789" y="362">pilot: 0 of 19 deaths found</text></g>
+
+          <!-- player -->
+          <g class="ok"><rect class="box" x="936" y="44" width="166" height="72" rx="8"/>
+            <text class="t" x="1019" y="74">Report page</text><text class="s" x="1019" y="92">charts + AI report</text></g>
+          <g class="todo"><rect class="box" x="936" y="236" width="166" height="160" rx="8"/>
+            <text class="t" x="1019" y="296">Fight cards</text>
+            <text class="s" x="1019" y="314">clip + note</text>
+            <text class="s" x="1019" y="330">+ highlights</text></g>
+
+          <!-- building the fight-note writer -->
+          <g class="prog"><rect class="box" x="16" y="468" width="166" height="56" rx="8"/>
+            <text class="t" x="99" y="491">Training notes</text><text class="s" x="99" y="508">Claude writes, you mark</text></g>
+          <g class="ok"><rect class="box" x="246" y="468" width="166" height="56" rx="8"/>
+            <text class="t" x="329" y="491">QLoRA tuning</text><text class="s" x="329" y="508">Qwen3-4B on your GPU</text></g>
+          <g class="ok"><rect class="box" x="476" y="468" width="166" height="56" rx="8"/>
+            <text class="t" x="559" y="491">Keep-or-drop test</text><text class="s" x="559" y="508">test set + your blind read</text></g>
+
+          <!-- measuring player experience -->
+          <g class="todo"><rect class="box" x="936" y="468" width="166" height="56" rx="8"/>
+            <text class="t" x="1019" y="491">User study</text><text class="s" x="1019" y="508">with vs without the coach</text></g>
+          <g class="todo"><rect class="box" x="936" y="556" width="166" height="56" rx="8"/>
+            <text class="t" x="1019" y="579">Questionnaires</text><text class="s" x="1019" y="596">GEQ, IMI, SUS (to choose)</text></g>
+          <g class="todo"><rect class="box" x="706" y="556" width="166" height="56" rx="8"/>
+            <text class="t" x="789" y="579">Main thesis result</text><text class="s" x="789" y="596">did experience change?</text></g>
+        </svg>
+      </div>
+      <figcaption>Every number the player sees is computed by code from Riot data. The language models only word it and, for fight notes, give a judgement; a gate checks each answer against the facts before it is shown. The report path works end to end in the local app. The fight-note writer has 12 of its 400 training notes; the tuned model that passed its test on reports is not in the app yet. In-game encouragement was taken out of scope on 16 November 2026, so everything here happens after the match.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-call">
+    <h2 id="h-call">What a language model is given</h2>
+    <p>The models never see the raw Riot data. Each report and each fight note is one request with three parts, and the answer goes through the gate before anyone sees it.</p>
+    <figure>
+      <div class="frame small">
+        <svg viewBox="0 0 1080 262" role="img" aria-label="A request holds a fixed system prompt, a brief or fight sheet of numbered facts, and a JSON schema. The local model writes a JSON answer that cites fact ids. The gate checks it: if it passes it is shown; if it fails, the exact problems are sent back for up to two retries; after that the page shows rule text or facts only.">
+          <defs>
+            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <line class="ar" x1="216" y1="42" x2="244" y2="42"/>
+          <line class="ar" x1="216" y1="110" x2="244" y2="110"/>
+          <line class="ar" x1="216" y1="178" x2="244" y2="178"/>
+          <line class="ar" x1="244" y1="42" x2="244" y2="178"/>
+          <line class="ar" x1="244" y1="110" x2="270" y2="110" marker-end="url(#ah2)"/>
+          <line class="ar" x1="432" y1="110" x2="486" y2="110" marker-end="url(#ah2)"/><text class="lbl" x="459" y="103">writes</text>
+          <line class="ar" x1="648" y1="110" x2="702" y2="110" marker-end="url(#ah2)"/><text class="lbl" x="675" y="103">checked</text>
+          <polyline class="ar" points="844,100 872,100 872,42 898,42" marker-end="url(#ah2)"/><text class="lbl en" x="866" y="72">passes</text>
+          <polyline class="ar" points="844,122 872,122 872,178 898,178" marker-end="url(#ah2)"/>
+          <polyline class="ar" points="774,136 774,236 352,236 352,140" marker-end="url(#ah2)"/>
+          <text class="lbl" x="563" y="228">fails: the exact problems go back, retry up to 2 times</text>
+          <text class="lbl" x="982" y="222">after 2 failed retries</text>
+
+          <g class="plain"><rect class="box" x="16" y="16" width="200" height="52" rx="8"/><text class="t" x="116" y="38">System prompt</text><text class="s" x="116" y="56">role, job, hard rules</text></g>
+          <g class="plain"><rect class="box" x="16" y="84" width="200" height="52" rx="8"/><text class="t" x="116" y="106">Brief or fight sheet</text><text class="s" x="116" y="124">numbered facts, exact numbers</text></g>
+          <g class="plain"><rect class="box" x="16" y="152" width="200" height="52" rx="8"/><text class="t" x="116" y="174">JSON schema</text><text class="s" x="116" y="192">fields the answer must fill</text></g>
+          <g class="plain"><rect class="box" x="272" y="84" width="160" height="52" rx="8"/><text class="t" x="352" y="106">Language model</text><text class="s" x="352" y="124">local, through Ollama</text></g>
+          <g class="plain"><rect class="box" x="488" y="84" width="160" height="52" rx="8"/><text class="t" x="568" y="106">JSON answer</text><text class="s" x="568" y="124">cites the fact ids</text></g>
+          <g class="plain"><rect class="box" x="704" y="84" width="140" height="52" rx="8"/><text class="t" x="774" y="106">Gate</text><text class="s" x="774" y="124">checks every part</text></g>
+          <g class="ok"><rect class="box" x="900" y="16" width="164" height="52" rx="8"/><text class="t" x="982" y="38">Shown to the player</text><text class="s" x="982" y="56">report or fight note</text></g>
+          <g class="plain"><rect class="box" x="900" y="152" width="164" height="52" rx="8"/><text class="t" x="982" y="174">Fallback</text><text class="s" x="982" y="192">rule text or facts only</text></g>
+        </svg>
+      </div>
+      <figcaption>The gate checks that every number and name appears in the facts an answer cites, that the wording is hedged and blames nobody, that a won fight is not called lost, and for fight notes that the verdict does not contradict the facts. It cannot check whether an opinion is right; your marks and the user study do that.</figcaption>
+    </figure>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Report writer</th><th scope="col">Fight-note writer</th><th scope="col">Vision model</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model</th>
+            <td>Stock Qwen3-8B (4-bit) in the app. A tuned Qwen3-4B passed its test on reports but is not in the app yet.</td>
+            <td>Qwen3-4B to be tuned on your 400 notes. The v2 and v3 tuned models were dropped after your blind reads.</td>
+            <td>Gemma 4 E4B, untuned. Qwen3-VL-8B was too slow on the 8 GB GPU.</td></tr>
+          <tr><th scope="row">Data it gets</th>
+            <td>A brief: one match line (champion, lane opponent, result, length, KDA) and up to 18 findings: went well (G), team context (C), things to work on (T), build checks (B), lessons from games at or above your rank (H).</td>
+            <td>A fight sheet: one context line and about 15 to 20 numbered facts (kills in order, levels, gold, items, damage, who took part, roles, death zone, spells, edge before the fight), each labelled as context, helped your side or worked against it, plus hints.</td>
+            <td>Frames from the fight clip with player names blurred, the list of champions, and closed questions.</td></tr>
+          <tr><th scope="row">Prompt asks for</th>
+            <td>Opening, one entry per finding citing its id, closing. Use only the brief's numbers and names, never blame teammates, suggest rather than order.</td>
+            <td>Headline, two to four factors citing facts, a verdict from five options, the coach's read as an opinion, advice, check questions for the clip, and encouragement only when earned.</td>
+            <td>Yes, no or can't tell for each question, answering only from what is visible and not from game knowledge.</td></tr>
+          <tr><th scope="row">Size</th>
+            <td>About 900 to 950 tokens in and 650 out (medians over 200 matches).</td>
+            <td>Not yet measured for v4 sheets.</td>
+            <td>About 5 minutes per fight in the pilot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-examples">
+    <h2 id="h-examples">Real inputs</h2>
+    <div class="examples">
+      <div class="ex">
+        <h3>Report brief</h3>
+        <p>A Dataset v1 game from the 200-match test (no player identifiers).</p>
+<pre>MATCH: Shyvana (jungle), against Nasus. Defeat, 30.7 minutes. KDA 1/10/6.
+
+WENT WELL:
+  G1: You were involved in 7 of your team's 8 team fights, and you survived 2 of them.
+  G2: You took part in 5 of the 5 objectives your team secured.
+  G3: At minute 10 you had 92 CS, more than 95% of Shyvana players in jungle at Gold to Emerald rank in our ranked sample (middle player: 72); Nasus had 57.
+
+TEAM CONTEXT:
+  C1: The biggest swing against your team came between minutes 21 and 24: it lost 4,452 gold of lead, with 7 enemy kills to 2 for your team.
+  C2: Your team won 4 and lost 4 of its 8 team fights (a fight is a group of 3 or more kills close in time and place).
+  C3: Your team took 1 dragons and 3 towers; the enemy team took 3 dragons, 0 barons and 10 towers. Kills: 20 to 46.
+
+THINGS TO WORK ON:
+  T1 (Every death hands the enemy gold): Your 10 deaths gave the enemy team 2,622 gold in kill bounties. Each death you avoid keeps that gold out of their hands.
+  T2 (Stay within reach of your team): 3 of your 10 deaths happened with no teammate within 2,500 map units (positions are interpolated between minute snapshots, so this is approximate). Before moving up, check where your nearest ally is.
+  T3 (Look at the deaths outside team fights first): 7 of your 10 deaths were not part of a team fight (no group of 3 or more kills), so they were pick-offs or skirmishes. Start your replay review with those deaths.
+  T4 (Decide early about enemy objectives): When 2 of the 3 enemy objectives fell, you were more than 2,500 map units away (approximate; objectives within 50 seconds after one of your deaths are not counted). Decide before an objective timer whether you will contest it, trade for another objective, or accept the loss.
+
+BUILD CHECKS:
+  B1 (Consider anti-heal) [to improve]: Nasus healed for 28,744 over the game, more than 85% of games in our ranked sample (middle game: 14,757), and none of your final items reduces healing (Grievous Wounds). Consider one when an enemy out-sustains your damage.
+
+LESSONS FROM GAMES AT OR ABOVE THE STATED RANK:
+  H1: Among Shyvana players in jungle against Fighter champions in games at Platinum rank and above (95 wins, 112 losses), the winners' middle value for gold at minute 10 was 4,072 and the losers' was 3,869; you had 3,620.</pre>
+      </div>
+      <div class="ex">
+        <h3>Fight sheet</h3>
+        <p>Batch 1, item 4, as on your review sheet. The model also gets a hints line and a few short caveats in brackets that the review sheet leaves out.</p>
+<pre>FIGHT: A fight whose first kill came at minute 9.7; you played Smolder (ADC, bottom lane). By kills, the kill count was even. It looks like a small fight.
+
+FACTS:
+  F1 [context]: Kills in this fight: 1 for your side and 1 for the enemy. Your kills, assists and deaths in it: 0, 1 and 0.
+  F2 [context]: Kills in order: minute 9.7: Thresh killed Blitzcrank (assisted by you); minute 9.8: Veigar killed Thresh (your teammate) (assisted by Warwick, Blitzcrank).
+  F3 [may have worked against your side]: At minute 9.7, Smolder was level 6 and Warwick was level 7.
+  F4 [context]: Levels of the champions in this fight, your side: Smolder 6, Thresh 6; the enemy side: Warwick 7, Veigar 7, Blitzcrank 5.
+  F5 [may have worked against your side]: Estimated total gold at minute 9.7: you about 2,870, Warwick about 3,955.
+  F6 [context]: Estimated gold of the champions in this fight: your side's 2 champions averaged about 2,900, the enemy side's 3 about 2,942.
+  F7 [may have worked against your side]: Completed items and boots owned at that moment (consumables left out): you (Smolder): none; Warwick: Blade of The Ruined King. Items worth about 2,250 gold for you and about 3,650 for Warwick.
+  F8 [context]: When the first kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units of where the fight took place.
+  F9 [may have helped your side]: Your team got the first kill of this fight, at minute 9.7.
+  F10 [context]: Ultimate damage recorded in the last seconds before kills (only ultimates that dealt damage appear; revives, shields, and ultimates that dealt no damage are not in the data): the ultimate of Veigar dealt 381 damage to Thresh (your teammate) before the kill at minute 9.8; the ultimate of Warwick dealt 184 damage to Thresh (your teammate) before the kill at minute 9.8.
+  F11 [context]: Champions that took part in this fight (a kill, an assist, or damage in a victim's last seconds): your side 2 (Smolder, Thresh); the enemy side 3 (Warwick, Veigar, Blitzcrank). So this looks like a small fight, 2 against 3.
+  F12 [context]: Roles of all players in the match (the position the match data gives each player): your side: Darius (top laner), Diana (jungler), Lux (mid laner), Smolder (ADC, bottom lane), Thresh (support); the enemy side: Gwen (top laner), Warwick (jungler), Annie (mid laner), Veigar (ADC, bottom lane), Blitzcrank (support). Veigar plays your own role, so Veigar is your direct lane opponent.
+  F13 [context]: Summoner spells (the counts cover the whole match, not this fight; when each spell was cast, and whether it was ready in this fight, is not in the data): you (Smolder): Flash (cast 6 times in the whole match) and Barrier (cast 10 times in the whole match); Warwick: Smite (cast 24 times in the whole match) and Flash (cast 5 times in the whole match).
+  F14 [context]: Before the first kill, the champions that took part were, on average, level 6.0 and about 2,900 gold on your side (2 champions) and level 6.3 and about 2,942 gold on the enemy side (3). Judged on levels and gold alone, the two sides were about even.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-left">
+    <h2 id="h-left">What is left before the thesis result</h2>
+    <ul class="left">
+      <li>Fight notes: 388 of 400 training notes, then tuning, the test and your blind read.</li>
+      <li>Fight cards with clips on the report page, and the decision whether the vision step stays (its pilot found 0 of 19 deaths).</li>
+      <li>User study: ethics approval, recruiting players, choosing the questionnaires, running sessions, analysis. Not started, and this is the thesis's main result.</li>
+      <li>Thesis chapters: the October draft in Overleaf predates the dataset and the coach, and the AI-use statement on the title page is unresolved.</li>
+    </ul>
+  </section>
+</div>

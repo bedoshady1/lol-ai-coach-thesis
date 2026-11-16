@@ -9,6 +9,12 @@ Differences from fightfacts.py (which stays as it was, for the v1 results):
   and destroy events).
 - Flags: the player's longest multikill chain, a wipe of either side, a win while outnumbered, a win without dying.
 - An ally killed less than P2["dead_s"] seconds earlier is not counted as near (a dead player's position is not in the timeline).
+- Teammates near the player's death (owner, 2026-11-15, v4 item 5: "how were there no teammates near me even though Nasus died after me"):
+  the interpolated position is often wrong for a champion who dies a few seconds later (the next minute snapshot no longer shows where
+  that champion fought), so a teammate who died, or got a kill, within P2["exact_s"] seconds of the player's death at the exact spot of
+  that kill, within r_near of the player's death, also counts as near.
+- Damage per fight for the player and the direct lane opponent (owner, same comment): what the kill events record, and the change of
+  damageStats.totalDamageDoneToChampions between the minute snapshots around the fight.
 Nothing here contains a player identifier: champion names and numbers only.
 """
 import fightfacts as v1
@@ -17,7 +23,7 @@ import items as itemlib
 
 MIN_MS = 60000
 P2 = {"lead_s": 45, "tail_s": 15, "chain_gap_s": 10, "dead_s": 30, "r_near": v1.PARAMS["r_near"], "link": v1.PARAMS["fight_link"],
-      "ward_window_s": v1.PARAMS["ward_window_s"]}
+      "ward_window_s": v1.PARAMS["ward_window_s"], "exact_s": 10}   # exact_s: PROPOSED, seconds around the player's death in which a teammate's kill or death counts at its exact spot
 ROLES = {"TOP": "top", "JUNGLE": "jungle", "MIDDLE": "middle", "BOTTOM": "bottom", "UTILITY": "support"}
 
 
@@ -89,6 +95,32 @@ def _ult(lst, champ):
         if q in champ and x.get("spellSlot") == 3 and x.get("spellName") and x.get("type") != "MINION":
             out[champ[q]] = out.get(champ[q], 0) + x.get("physicalDamage", 0) + x.get("magicDamage", 0) + x.get("trueDamage", 0)
     return out
+
+
+def recorded_damage(krec, name):
+    """Damage `name` dealt to champions in this fight's kill events. Two records can hold the same hit: the target's last seconds before it died
+    (damage_in) and name's own last seconds if name died (damage_out); per target the larger one is taken, so a hit is not counted twice.
+    Damage to champions that survived is only in the second record, so the total is a lower bound."""
+    got, own = {}, {}
+    for k in krec:
+        if k["victim"] == name:
+            for tgt, d in k["damage_out"].items():
+                own[tgt] = own.get(tgt, 0) + d
+        elif k["damage_in"].get(name):
+            got[k["victim"]] = got.get(k["victim"], 0) + k["damage_in"][name]
+    return sum(max(got.get(v, 0), own.get(v, 0)) for v in set(got) | set(own))
+
+
+def window_damage(frames, pid, t0_ms, t1_ms):
+    """(first minute, last minute, change of damageStats.totalDamageDoneToChampions between the snapshots around [t0, t1]); None when the
+    snapshots carry no damage stats. The window is whole minutes, so it can include damage dealt outside the fight."""
+    i0 = min(int(t0_ms // MIN_MS), len(frames) - 1)
+    i1 = min(max(int(-(-t1_ms // MIN_MS)), i0 + 1), len(frames) - 1)
+    get = lambda i: frames[i]["participantFrames"].get(str(pid), {}).get("damageStats", {}).get("totalDamageDoneToChampions")
+    a, b = get(i0), get(i1)
+    if i1 <= i0 or a is None or b is None:
+        return None
+    return i0, i1, b - a
 
 
 def longest_chain(times, gap):
@@ -277,11 +309,29 @@ def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
     out["enemy_wiped"], out["wipe_span_s"] = wipe("them")
     out["us_wiped"], out["us_wipe_span_s"] = wipe("us")
 
+    def allies_near_death(dk):
+        """Teammates alive and within R of the player's death: by interpolated position, or by the exact spot of a kill they died in
+        (after the player) or made within P2["exact_s"] seconds of it. Uses every kill of the match, not only this fight's."""
+        t, p, w = dk["t_ms"], dk["pos"], P2["exact_s"] * 1000
+        dead = dead_at(t)
+        near = {q for q in allies if q not in dead and v1._dist(at(q, t), p) <= R}
+        for e in events:
+            if e["type"] != "CHAMPION_KILL" or not e.get("position") or abs(e["timestamp"] - t) > w:
+                continue
+            if v1._dist((e["position"]["x"], e["position"]["y"]), p) > R:
+                continue
+            if e["victimId"] in allies and e["victimId"] not in dead and e["timestamp"] > t:
+                near.add(e["victimId"])
+            if e.get("killerId") in allies and e["killerId"] not in dead:
+                near.add(e["killerId"])
+        return near
+
     if death_k:
         before = [k for k in krec if k["t_ms"] < death_k["t_ms"]]
         prev = before[-1] if before else None
+        near_d = allies_near_death(death_k)
         facts["death"] = {"t_s": death_k["t_s"], "killer": death_k["killer"],
-                          "allies_near": sum(1 for q in allies if q not in dead_at(death_k["t_ms"]) and v1._dist(at(q, death_k["t_ms"]), death_k["pos"]) <= R),
+                          "allies_near": len(near_d), "allies_near_champions": sorted(champ[q] for q in near_d),
                           "prev_gap_s": round((death_k["t_ms"] - prev["t_ms"]) / 1000) if prev else None,
                           "prev_victim": prev["victim"] if prev else None, "prev_victim_side": prev["victim_side"] if prev else None,
                           "pos": death_k["pos"], "zone": zone_of(death_k["pos"][0], death_k["pos"][1], me_team)}
@@ -319,6 +369,9 @@ def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
     lane_opp = [q for q in team_of if team_of[q] != me_team and role[q] and role[q] == role[pid]]
     out["lane_opp"] = champ[lane_opp[0]] if len(lane_opp) == 1 else None
     out["lane_opp_took_part"] = bool(len(lane_opp) == 1 and lane_opp[0] in took)
+    t0, t1 = krec[0]["t_ms"], krec[-1]["t_ms"]
+    out["damage"] = [{"champion": champ[q], "is_me": q == pid, "took_part": q in took, "recorded": recorded_damage(krec, champ[q]),
+                      "window": window_damage(frames, q, t0, t1)} for q in [pid] + (lane_opp if len(lane_opp) == 1 else [])]
     if spell_names:
         by_pid = {p["participantId"]: p for p in ps}
 

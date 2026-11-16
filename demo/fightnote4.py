@@ -4,6 +4,9 @@ Adds to fightnote2 (which keeps its schema and gate for the finished v2/v3 exper
 - "verdict": one of a closed list, checked against the sheet (edge before the fight, whether the player died alone, whether the player was far away);
 - "read": at most 55 words, at most one number, and at least three content words that are not in the sheet (a proxy for "goes beyond the facts"; thresholds PROPOSED);
 - everything else is the fightnote2 gate: numbers/names/events/tone/hedge/direction, advice, check questions, encouragement.
+- "advice" for a good_fight (owner, 2026-11-15, batch 1 items 1 and 9: "the could have done is useless since the fight was good and he won"):
+  may be empty, and must not say what could have been done differently (no "could have" / "might have" / "should have"); a line on what is
+  worth repeating ("You could repeat this by ...") is still allowed (items 7, 8 and 10, marked ok).
 The gate cannot say whether the opinion is RIGHT; it only rejects verdicts that contradict the computed facts and reads that merely repeat them.
 """
 import re
@@ -19,6 +22,7 @@ VERDICTS = {
     "not_your_fight": "you took no part and were far away",
 }
 READ_MAX_WORDS, READ_MAX_NUMBERS, READ_MIN_NEW_WORDS = 55, 1, 3
+HINDSIGHT = re.compile(r"\b(?:could|might|should|would) have\b", re.I)   # "what you could have done differently": not for a fight that went well
 STOP = set("this that with from your have been were they them their there what when which while would could might more than into also very some just only then about over after before again being does yours here other each same".split())
 
 SCHEMA = {
@@ -28,7 +32,7 @@ SCHEMA = {
         "factors": v2.SCHEMA["properties"]["factors"],
         "verdict": {"type": "string", "enum": sorted(VERDICTS)},
         "read": v2.SCHEMA["properties"]["read"],
-        "advice": v2.SCHEMA["properties"]["advice"],
+        "advice": {**v2.SCHEMA["properties"]["advice"], "minItems": 0},   # empty is allowed for a good_fight only (check_note4)
         "check": v2.SCHEMA["properties"]["check"],
         "encouragement": v2.SCHEMA["properties"]["encouragement"],
     },
@@ -50,10 +54,15 @@ YOUR JOB
    - "not_your_fight": you took no part and were far away.
    Base it on the EDGE fact (levels and gold of the champions that took part, before the first kill), the fight shape and where you stood, NOT on who won: a lost fight can still have been worth taking, and a won fight can have been a bad idea.
 4. "read": your opinion as a coach, one or two sentences (at most 55 words): was this fight worth taking or wasted, what did it risk or gain for the rest of the game (for example handing a champion that was already ahead a bigger lead, or giving the enemy a free pick). It must go beyond what the facts already say: do not repeat the kill list, use at most one number, and use your general League knowledge. Do not add numbers or names that are not in the sheet. Hedge it with "may", "might" or "could".
-5. "advice": one or two entries, each one sentence of at most 40 words, naming a concrete thing the player could have done differently (or could repeat, if the fight went well): where to stand or who to stay near, when to engage or wait, whether to join or skip a fight, what to spend gold on, how to use the ultimate, which target to focus. Hedge each with "could have", "might have" or "could". Use only numbers and names from the sheet. Offer options, not orders.
+   - Judge a trade by more than the kill count: who survived (a marksman or carry walking away alive is worth more than a support), which side was outnumbered, and how little the side with more champions gained.
+   - Look at what happened after your side's first kill: if your side then lost more champions as the rest of the enemy team arrived, the pick may have been taken too far from your team or without sight of the other enemies.
+   - Call a death lonely or out of position only when the died-alone fact says no teammate was near; a death in a team fight where teammates died around you is a lost team fight, not a positioning mistake.
+5. "advice": what the player could do differently or repeat, as an array of sentences (each at most 40 words): where to stand or who to stay near, when to engage or wait, whether to join or skip a fight, what to spend gold on, how to use the ultimate, which target to focus. Hedge each with "could have", "might have" or "could". Use only numbers and names from the sheet. Offer options, not orders.
+   - If the verdict is "good_fight", do not say what could have been done differently: give an empty array, or at most one line on what is worth repeating ("You could repeat this by ...").
+   - Otherwise give one or two entries.
    - If the verdict is "should_have_skipped", say what to do instead (for example farm, keep the wave and vision, wait for a better moment).
    - If the verdict is "caught_out_of_position", say that you may have been out of position and give general positioning advice for the zone in the death-zone fact (for example stay near an ally or a ward in the river, do not walk into the enemy jungle alone), without claiming to know what you could see.
-6. "check": one to three short questions (each ends with "?") about things only the video clip can show: the health bars at the start (an enemy who was poked down can make a fight worth taking), whether Flash or another summoner spell was ready, who chased whom, where you stood and what you could see.
+6. "check": one to three short questions (each ends with "?") about things only the video clip can show. If you took part in the fight, one question asks who engaged first and on whom. Others can ask about the health bars at the start (an enemy who was poked down can make a fight worth taking), whether Flash or another summoner spell was ready, who chased whom, where you stood and what you could see.
 7. "encouragement": one short sentence with no digits, ONLY if the player did something good (a kill, assists, a multikill, a win while outnumbered, a win or an even result without dying, surviving a fight that went badly while helping); otherwise an empty string.
 
 FIGHT SHAPE AND ROLES
@@ -75,12 +84,21 @@ def _words(text):
 
 
 def check_note4(note, sheet, vocab):
-    """fightnote2.check_note2 plus the verdict checks and the restatement check. Never raises on malformed output."""
-    res = v2.check_note2(note, sheet, vocab, require_advice=True)
+    """fightnote2.check_note2 plus the verdict checks, the restatement check and the good-fight advice rule. Never raises on malformed output."""
+    good = isinstance(note, dict) and note.get("verdict") == "good_fight"
+    res = v2.check_note2(note, sheet, vocab, require_advice=not (good and note.get("advice") == []))
     V = [v for v in res["violations"] if not (v["type"] == "too_long" and v["where"] == "read" and int(v["detail"].split()[0]) <= READ_MAX_WORDS)]
 
     def viol(t, where, detail):
         V.append({"type": t, "where": where, "detail": detail})
+
+    if good and isinstance(note.get("advice"), list):
+        if len(note["advice"]) > 1:
+            viol("advice", "advice", "a good fight gets no advice or at most one line on what is worth repeating")
+        for n, a in enumerate(note["advice"], start=1):
+            m = HINDSIGHT.search(a) if isinstance(a, str) else None
+            if m:
+                viol("advice", f"advice:{n}", f"'{m.group(0)}': a good fight needs no 'what you could have done differently'; leave advice empty or say what is worth repeating")
 
     if isinstance(note, dict):
         verdict = note.get("verdict")

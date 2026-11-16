@@ -44,14 +44,15 @@ Closest prior work (use these as the related-work slide):
 
 Our differentiation (PROPOSED framing): post-match + data-grounded team context + encouragement layer, full real matches, validated PX instruments, report nulls.
 
-## 4. Scope (current, owner decisions D-008/D-009, 2026-10-13)
+## 4. Scope (current, owner decisions D-008/D-009, 2026-10-13; D-021, 2026-11-16)
 
-- **Committed:** (a) post-match coaching (advice + encouragement + *data-grounded team context*), (b) in-game encouragement (sparse text, Live Client Data API; needs Riot third-party approval).
+- **Committed:** post-match coaching (advice + encouragement + *data-grounded team context*).
+- **Out of scope (D-021, owner, 2026-11-16):** in-game encouragement (was committed by D-009: sparse text on the Live Client Data API, needing Riot third-party approval).
 - **Stretch:** pre-match champion-select recommender (LCU, highest policy risk), in-game itemization (R37 already covers it).
 - **Primary outcome:** player experience (enjoyment, frustration, tension, competence). Win rate/KDA are secondary/exploratory only (D-005).
 - **"Bad team" comments** become *data-grounded team context*: each statement cites a Match-V5 field and is paired with a self-focused actionable point (D-008).
 - **Also committed (D-010, owner, 2026-10-22):** a **consent-based gameplay keyframe capture + computer-vision (VLM) layer**: after a match the coach shows the player the key moments with frames from their own gameplay and explains what happened and what to try. Design is PROPOSED; see §7b.
-- **Note for the slide builder:** the actually *built* prototype covers **post-match, data-only coaching**. **In-game encouragement and the vision layer are committed but NOT built.**
+- **Note for the slide builder:** the actually *built* prototype covers **post-match, data-only coaching**. **The vision layer is committed but NOT built (and since S-043 it is the last, optional step); in-game encouragement is out of scope (D-021).**
 
 ## 5. System / pipeline (what exists vs planned)
 
@@ -63,7 +64,7 @@ Our differentiation (PROPOSED framing): post-match + data-grounded team context 
 | 4 LLM writer (`demo/coach.py`, `llm.py`) | Local Qwen3-8B via Ollama writes JSON report; every entry cites a finding id | **Built** |
 | 5 Grounding gate | Every number must appear in the cited finding; names checked against match vocabulary; banned blame phrases; length/coverage limits; ≤2 retries then fallback to templated text | **Built**, 14 unit tests |
 | 6 Live demo app (`demo/app.py`, localhost:8800) | Riot ID → fetch games → analysis → AI report with hoverable numbers | **Built, tested on owner's account** |
-| 7 In-game encouragement | Live Client API | **Not built** |
+| 7 In-game encouragement | Live Client API | **Out of scope (D-021, 2026-11-16)**; never built |
 | 7b Vision layer (D-010): consent-based capture, moment selection, VLM as a sensor | Replay/recording + local VLM; rules reason over the VLM's answers | **Not built; design + first experiments planned (§7b)** |
 | 8 User study | Counterbalanced within-subjects, GEQ/IMI etc. | **Not run** (ethics, recruitment, instrument choice open) |
 

@@ -8,8 +8,8 @@
   {"refs": ["F12"], "text": "Your team took the Earth Dragon at minute 9.3."}],
  "verdict": "good_fight",
  "read": "Catching a marksman while your side has numbers around her may be exactly the moment for a jungler to step in, and the pick could have cleared the way for the dragon.",
- "advice": ["You could have followed the pick by moving straight to the dragon, since the enemy side had fewer champions in the area."],
- "check": ["Was Miss Fortune already low on health when Sylas and Aurora started the fight?", "Was Flash still available to her when you arrived?"],
+ "advice": [],
+ "check": ["Who engaged on Miss Fortune first: you, Sylas or Aurora?", "Was Miss Fortune already low on health when the fight started?", "Was Flash still available to her when you arrived?"],
  "encouragement": "A clean pick and no deaths, nicely done."}},
 {"n": 2, "note": {
  "headline": "Your side lost this team fight, and all 5 of your champions died within 20 seconds.",
@@ -21,7 +21,7 @@
  "verdict": "should_have_skipped",
  "read": "In a long game a fight that wipes the whole team can decide the match, and with fewer wards than the enemy it may have been wiser to hold back and make them come to you.",
  "advice": ["You could have kept your distance from the front line and waited for the enemy to commit before using your damage.", "You might have asked the team to hold back until the vision was more even."],
- "check": ["Who started the fight, and did your team have a ward covering that area?", "Was Flash available to you when Tristana reached you?"],
+ "check": ["Who engaged first, and on whom?", "Did your team have a ward covering that area?", "Was Flash available to you when Tristana reached you?"],
  "encouragement": ""}},
 {"n": 3, "note": {
  "headline": "Your side won this small fight while you were 6,382 map units away.",
@@ -36,17 +36,16 @@
  "check": ["Where was your wave while Hwei was in this fight?", "Were you recalling, farming, or walking toward the area?"],
  "encouragement": ""}},
 {"n": 4, "note": {
- "headline": "The kill count was even in this small fight, but your side lost its support.",
+ "headline": "The kill count was even in this small fight: your side traded supports while outnumbered, and you came out alive.",
  "factors": [
   {"refs": ["F1", "F2"], "text": "Your side got 1 kill and the enemy got 1: Thresh killed Blitzcrank with your assist, then Veigar killed Thresh with help from Warwick and Blitzcrank."},
-  {"refs": ["F11"], "text": "The fight was 2 against 3: Smolder and Thresh against Warwick, Veigar and Blitzcrank."},
-  {"refs": ["F3", "F7"], "text": "Smolder was level 6 and Warwick was level 7, and Warwick had Blade of The Ruined King while you had no completed items."},
-  {"refs": ["F10"], "text": "The ultimate of Veigar dealt 381 damage to Thresh and the ultimate of Warwick dealt 184 before the kill at minute 9.8."}],
+  {"refs": ["F1", "F11"], "text": "You had 0 kills, 1 assist and 0 deaths in a fight of 2 against 3: Smolder and Thresh against Warwick, Veigar and Blitzcrank."},
+  {"refs": ["F3", "F7"], "text": "Smolder was level 6 and Warwick was level 7, and Warwick had Blade of The Ruined King while you had no completed items."}],
  "verdict": "even_trade",
- "read": "Trading a support for a support early may look even on paper, but when the enemy jungler joins, the marksman left behind could be the one who pays for it in the minutes that follow.",
- "advice": ["You could have backed off with Thresh once the enemy jungler joined the fight, instead of staying for the exchange."],
- "check": ["Did Warwick arrive from a bush or from the river?", "Was Flash available to Thresh when Veigar and Warwick reached the champion?"],
- "encouragement": "Your assist helped win the first kill."}},
+ "read": "Trading supports while outnumbered may be a good result rather than a loss: the enemy jungler joined and still could only take Thresh, while you, the marksman who carries the later game, walked away alive and kept your lane opponent's support off the map for a while.",
+ "advice": ["You could aim for the same result the next time the enemy jungler arrives: help Thresh get the kill, then step back out of reach of Warwick and Veigar."],
+ "check": ["Who engaged first: Thresh, Blitzcrank, or Warwick from the side?", "Did Warwick arrive from a bush or from the river?", "Was Flash available to you when Warwick and Veigar joined?"],
+ "encouragement": "Your assist helped get the first kill, and you stayed alive while outnumbered."}},
 {"n": 5, "note": {
  "headline": "Your side lost this team fight, and you died with no teammate close by.",
  "factors": [
@@ -60,17 +59,17 @@
  "check": ["Were you walking from the jungle to join the fight when Kog'Maw reached you?", "Was Flash or Barrier ready when you were targeted?"],
  "encouragement": "Your assist helped the fight start well."}},
 {"n": 6, "note": {
- "headline": "Your side lost this fight, and you died alone against a team of 5.",
+ "headline": "Your side lost this fight: FiddleSticks killed Miss Fortune with your assist, then Lux, Hecarim, Heimerdinger and Lulu took down FiddleSticks and you.",
  "factors": [
-  {"refs": ["F2", "F14"], "text": "FiddleSticks killed Miss Fortune with your assist, then Lux killed FiddleSticks and Hecarim killed you, in a fight of 2 against 5."},
+  {"refs": ["F2", "F14"], "text": "FiddleSticks killed Miss Fortune with your assist at minute 21.1, then Lux killed FiddleSticks and Hecarim killed you: in the end it was 2 against 5."},
   {"refs": ["F3", "F4"], "text": "Your death at minute 21.8 came 14 seconds after FiddleSticks was killed, and no teammate was within 2,500 map units of you."},
-  {"refs": ["F5", "F9"], "text": "Yasuo was level 12 and Hecarim was level 13, and Hecarim had Plated Steelcaps, Spear of Shojin and Death's Dance."},
-  {"refs": ["F16"], "text": "You died at minute 21.8 in the bottom lane."}],
- "verdict": "caught_out_of_position",
- "read": "Joining a fight in a side lane without a teammate close may turn a good exchange into a lost chase, since a jungler with more items could follow you down.",
- "advice": ["You may have been out of position, and you could have stepped back toward FiddleSticks after the first kill instead of staying in the bottom lane."],
- "check": ["Were you chasing Miss Fortune after the assist when Hecarim arrived?", "Was Flash ready when you died?"],
- "encouragement": "You helped start the fight with your assist."}},
+  {"refs": ["F5", "F9"], "text": "Hecarim was level 13 to your 12 and had Plated Steelcaps, Spear of Shojin and Death's Dance against your Kraken Slayer."},
+  {"refs": ["F10"], "text": "In the last seconds before your death, Hecarim dealt 1,128 damage to you and you dealt 10 to Hecarim."}],
+ "verdict": "should_have_skipped",
+ "read": "Diving the enemy marksman with only your jungler may have looked like a free kill, but if nobody could see where the rest of their team was, a pick in the bottom lane could quickly turn into a collapse that costs your side more than it gains.",
+ "advice": ["You could have checked where Lux, Hecarim and Lulu were, or placed a ward near the bottom lane, before going in on Miss Fortune with FiddleSticks.", "You might have backed off right after Miss Fortune went down, before the rest of the enemy team could reach you."],
+ "check": ["Who engaged on Miss Fortune first, you or FiddleSticks?", "Could you see Lux, Hecarim or Lulu on the map before the dive?", "Was Flash ready when Hecarim reached you?"],
+ "encouragement": "Your assist helped secure the pick on Miss Fortune."}},
 {"n": 7, "note": {
  "headline": "You won this duel: you killed Yasuo on your own.",
  "factors": [
@@ -104,8 +103,8 @@
   {"refs": ["F13"], "text": "The enemy team took the Riftherald at minute 19.8."}],
  "verdict": "good_fight",
  "read": "A team that catches the enemy split between the jungler and the mid laner can win a fight like this, but the herald going to the other side may mean the kills were traded for an objective you could have contested.",
- "advice": ["You could have asked Viego to start on the herald while the enemy side was down in numbers."],
- "check": ["Did the enemy start the Riftherald before the fight or during it?", "Was Cho'Gath already low on health from the Riftherald?"],
+ "advice": [],
+ "check": ["Who engaged first, your side or the enemy?", "Did the enemy start the Riftherald before the fight or during it?", "Was Cho'Gath already low on health from the Riftherald?"],
  "encouragement": "A clean fight with great ultimate use and no deaths."}},
 {"n": 10, "note": {
  "headline": "Your side won this fight: 4 of you caught Jarvan IV alone.",

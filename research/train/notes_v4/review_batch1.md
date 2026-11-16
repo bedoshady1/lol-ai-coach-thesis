@@ -42,7 +42,8 @@ FACTS:
 
 *Encouragement:* A clean pick and no deaths, nicely done.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**A
+ok the could have done is useless since the fight was good and he won
 
 ---
 
@@ -88,7 +89,7 @@ FACTS:
 
 *Check in the clip:* Who started the fight, and did your team have a ward covering that area? / Was Flash available to you when Tristana reached you?
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok good the check in clip should also ask who engaged
 
 ---
 
@@ -130,7 +131,7 @@ FACTS:
 
 *Check in the clip:* Where was your wave while Hwei was in this fight? / Were you recalling, farming, or walking toward the area?
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok
 
 ---
 
@@ -173,7 +174,7 @@ FACTS:
 
 *Encouragement:* Your assist helped win the first kill.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**trading a support for a support here was bad for the enemy and good for you as it was a 3v2 so it was good still an even trade but a good outcome as the adc lived and the kill went to him while the enemy support was the one who got the kill not adc this should be noted in the coaches opinion
 
 ---
 
@@ -220,7 +221,7 @@ FACTS:
 
 *Encouragement:* Your assist helped the fight start well.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**here something is wrong how were there no teammates near me even though nasus died after me by the same champions and i did not die alone in my own jungle i died almost last in my own jungoe so a coaches read here is very wrong i died in a team fight with my own team start tracking the damage done by my champion in each fight and the damage done by my counter lane oponent
 
 ---
 
@@ -267,7 +268,8 @@ FACTS:
 
 *Encouragement:* You helped start the fight with your assist.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**coachs read here is a again wrong as mid and jg made a pick on the adc without vision so theyw ere turned on by the enemy tea and died in a 4v2 afetr killing mf
+
 
 ---
 
@@ -311,7 +313,7 @@ FACTS:
 
 *Encouragement:* A clean solo kill with no deaths, nicely done.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok
 
 ---
 
@@ -356,7 +358,7 @@ FACTS:
 
 *Encouragement:* Great teamwork, your assists helped on every kill and you stayed alive.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok
 
 ---
 
@@ -404,7 +406,8 @@ FACTS:
 
 *Encouragement:* A clean fight with great ultimate use and no deaths.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**no need for what you couldve done diffrentky
+
 
 ---
 
@@ -448,7 +451,7 @@ FACTS:
 
 *Encouragement:* You joined the pick and stayed alive, nicely done.
 
-**Mark (verdict ok? read useful or obvious? advice ok?):**
+**Mark (verdict ok? read useful or obvious? advice ok?):**ok
 
 ---
 

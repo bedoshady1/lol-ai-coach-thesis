@@ -3,6 +3,19 @@
 **Read this first in the next session, then `CLAUDE.md` (S-043, newest paragraph "v4 verdict notes"). Branch: `fight-notes-week`.**
 Job of the next session: **read the owner's marks on `research/train/notes_v4/review_batch1.md`, fix the style, then write the remaining 388 notes (items 13–400) in batches, gate each batch, export.** After that, the test set / rule / retrain steps below.
 
+## 0. UPDATE 2026-11-16 (Mac, S-044): the owner marked items 1-10; do these on the PC FIRST
+1. Pull `fight-notes-week` (the Mac changes are local until they are committed and pushed).
+2. `NOTE_VER=v4 python demo/notepool.py resheet` (backs up the pool first). Facts changed: (a) teammates near your death now also count when they died, or got a kill, within 10 s of your death close to where you died (owner, item 5: "how were there no teammates near me"); (b) a new LAST fact `fight_damage` compares your damage with your lane opponent's (owner, item 5). The command prints the sheets where a fact id now points at a different fact (a died-alone fact that disappeared): re-check those notes.
+3. `NOTE_VER=v4 python demo/notepool.py checkall`. Items 1, 2, 4, 6, 9 were rewritten on the Mac and passed a pre-check against sheets rebuilt from the review file (12/12); this is the real check.
+4. Look at item 5's new sheet (did the died-alone fact disappear? what does the damage fact say?) and rewrite its note (a `fix01.json` or edit `batch01.json`); the owner's view: "I died in a team fight with my own team, almost last".
+5. Owner reads `research/train/notes_v4/review_batch1_round2.md` (items 1, 2, 4, 6, 9) and still has to mark items 11 and 12 in `review_batch1.md`.
+6. New rules for every later batch (gate `demo/fightnote4.py` and its SYSTEM prompt): a `good_fight` gets NO "what you could have done differently" (advice `[]`, or at most one "You could repeat this by ..." line; "could/might/should/would have" is rejected); in a fight the player took part in, one check question asks who engaged first and on whom; judge a trade by who survived and who was outnumbered, not only the kill count; a pick followed by a collapse may mean the pick was taken without sight of the other enemies.
+7. Item 4 kill-gold question: RESOLVED (owner, 2026-11-16: "I must have read it wrong"). The facts stand (Thresh killed Blitzcrank, Veigar killed Thresh); the read makes no kill-gold claim.
+8. **Scope:** in-game encouragement is OUT OF SCOPE (D-021, owner 2026-11-16); the project is post-match only (report + fight notes with clips).
+9. **Links and files from the Mac session:** whole-system diagram https://claude.ai/artifact/67NZKSEFxsV2XqrhFAdCy1 (source `docs/system_map/coach_system_map.html`); pre-check without the pool: `python demo/precheck_review.py <review.md> <batch.json>`; thesis LaTeX copy folder `thesis_latex/` (empty until the Overleaf Source zip is downloaded, see its README).
+
+10. **Order of work (owner, 2026-11-16):** first finish all 400 fight notes and their training, test and blind read (target 2026-11-17; section 5 below lists the steps after the notes); then the post-match reports; then check whether both tasks can go into ONE model (background in `CLAUDE.md` S-044, "Order of work").
+
 ## 1. Where things stand (all committed and pushed to the private GitHub repo)
 
 | Piece | State |

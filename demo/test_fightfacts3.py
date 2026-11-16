@@ -89,7 +89,60 @@ def test_without_spell_names_there_is_no_spells_fact_and_the_new_facts_come_last
     themes = [i["theme"] for i in sh["items"]]
     assert "spells" not in themes and themes[-2:] == ["death_zone", "edge"]
     assert themes.index("kill_help" if "kill_help" in themes else "roles") < themes.index("death_zone")
-    assert sh["edge"] == {"side": "even", "strength": "even"} and sh["died"] is True and sh["far"] is False
+    assert (sh["edge"]["side"], sh["edge"]["strength"]) == ("even", "even") and sh["died"] is True and sh["far"] is False
+
+
+# teammates near the player's death (owner, 2026-11-15): ally 2 stands far away in every minute snapshot, the player dies at the fight at t=600
+ALONE = {"positions": {2: fx.FAR_US}}
+
+
+def allies_near(*extra):
+    return facts_for({**ALONE, "events": [fx.kill(600, 6, 1, assists=[7]), *extra]})["death"]["allies_near"]
+
+
+def test_snapshots_alone_still_mean_alone():
+    assert allies_near() == 0
+    sh = fightsheet.build_sheet(facts_for({**ALONE, "events": [fx.kill(600, 6, 1, assists=[7])]}), V())
+    t = next(i["text"] for i in sh["items"] if i["theme"] == "died_alone")
+    assert "within 10 seconds of your death" in t
+
+
+def test_teammate_who_dies_soon_after_you_where_you_died_was_near():
+    assert allies_near(fx.kill(606, 7, 2, pos=fx.FIGHT)) == 1                 # the minute snapshots are wrong here; the kill spot is exact
+    assert allies_near(fx.kill(606, 7, 2, pos=fx.FAR_US)) == 0                # died soon after, but far from your death
+    assert allies_near(fx.kill(612, 7, 2, pos=fx.FIGHT)) == 0                 # more than 10 seconds later
+    assert allies_near(fx.kill(590, 7, 2, pos=fx.FIGHT)) == 0                 # died before you: not alive at your death
+
+
+def test_teammate_who_gets_a_kill_where_you_died_was_near():
+    assert allies_near(fx.kill(605, 3, 8, pos=fx.FIGHT)) == 1                 # ally 3 is far in the snapshots but killed Rammus at the fight
+    assert allies_near(fx.kill(605, 3, 8, pos=fx.FAR_THEM)) == 0
+
+
+DMG_EVENTS = [fx.kill(598, 1, 7, received=[(1, 300), (2, 50)]),
+              fx.kill(600, 6, 1, assists=[8], received=[(6, 500), (8, 40)], dealt=[(6, 120), (7, 100)])]
+
+
+def test_recorded_damage_takes_the_larger_record_per_target():
+    f = facts_for({"events": DMG_EVENTS, "champ_damage_per_min": {1: 1000, 6: 700}})["fight"]
+    me, opp = f["damage"]
+    assert (me["champion"], me["recorded"]) == ("Lux", 420)    # Caitlyn: max(300 in her death, 100 in yours) + Vex 120 (Vex survived)
+    assert (opp["champion"], opp["recorded"], opp["took_part"]) == ("Vex", 500, True)
+    assert me["window"] == (9, 10, 1000) and opp["window"] == (9, 10, 700)
+
+
+def test_fight_damage_fact_comes_last_and_names_the_lane_opponent():
+    sh = fightsheet.build_sheet(facts_for({"events": DMG_EVENTS, "champ_damage_per_min": {1: 1000, 6: 700}}), V())
+    last = sh["items"][-1]
+    assert last["theme"] == "fight_damage" and last["kind"] == "ctx"
+    assert "you (Lux) 420, Vex (your lane opponent) 500" in last["text"]
+    assert "between minute 9 and minute 10" in last["text"] and "you 1,000, Vex 700" in last["text"]
+    assert {420, 500, 1000, 700} <= set(last["numbers"])
+
+
+def test_no_damage_data_means_no_damage_fact():
+    sh = fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())
+    assert "fight_damage" not in [i["theme"] for i in sh["items"]]
 
 
 testkit.run(globals())
