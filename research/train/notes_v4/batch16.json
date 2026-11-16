@@ -1,0 +1,206 @@
+[
+ {
+  "n": 181,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the mid lane to Graves.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the mid lane."},
+    {"refs": ["F8", "F17"], "text": "In the last seconds before your death Graves dealt 350 damage to you and you dealt 0 to Graves, and in this fight's kill events you dealt 143 damage to enemy champions against 956 for Viktor, your lane opponent."},
+    {"refs": ["F18"], "text": "Nunu & Willump, your jungler, may still have been dead, while Seraphine was about 6,600 map units from the fight and Fiora about 7,600."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being found in the mid lane by Graves while Viktor joined may mean the wave was pushed with no jungler support, and with Nunu & Willump possibly dead, backing off earlier might have kept you alive.",
+   "advice": ["You may have been out of position, and you could have kept the wave near your side while your jungler may have been dead."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Graves reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 182,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died to Akshan in your own mid lane at level 5.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "Kha'Zix was level 5 and Akshan was level 6, with about 1,891 gold against about 2,277."},
+    {"refs": ["F7"], "text": "In the last seconds before your death Akshan dealt 1,045 damage to you and you dealt 0 to Akshan."},
+    {"refs": ["F8", "F17"], "text": "When the only kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units, and Ziggs was about 1,800 map units from the fight."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking a duel against an Akshan with a level lead while Ziggs was close may mean you walked into a fight you could not win alone, and waiting for Ziggs to start it might have turned the numbers.",
+   "advice": ["You could have let Ziggs start the fight on Akshan before committing, since Ziggs was close to the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Akshan reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 183,
+  "note": {
+   "headline": "Your side won this team fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 0 in a team fight of 5 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F16"], "text": "Before the only kill the enemy side averaged level 14.0 and about 11,654 gold against level 12.0 and about 8,231 on your side, a clear edge."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 249 damage to enemy champions, while Milio, your lane opponent, dealt 0 and took no part, about 700 map units from the fight."},
+    {"refs": ["F12", "F19"], "text": "Your team took the Air Dragon at minute 21.6, 21 seconds after the only kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Zed with the whole team while Ekko, Zeri and Milio stayed close may be a good pick on the biggest threat, and the Air Dragon taken right after might show the fight opened the objective.",
+   "advice": ["You could repeat this by catching the enemy assassin when your whole team can follow."],
+   "check": ["Who engaged first, and on whom?", "Where were Ekko and Zeri when Zed was caught?"],
+   "encouragement": "You helped catch Zed and did not die."
+  }
+ },
+ {
+  "n": 184,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 3 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F11"], "text": "Neeko killed Hecarim with assists from Graves and you, and the ultimate of Neeko dealt 148 damage to Hecarim."},
+    {"refs": ["F5", "F6"], "text": "You had about 2,786 gold against about 2,417 for Hecarim, with items worth about 2,175 gold against about 1,625."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 351 damage to enemy champions, while Jhin, your lane opponent, dealt 0 and took no part, about 4,000 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Hecarim with Graves and Neeko may be a clean early pick, and Jhin and Lux staying away might mean the bottom lane was safe to leave.",
+   "advice": ["You could repeat this by joining a jungle fight when the enemy jungler is caught early."],
+   "check": ["Who engaged first, and on whom?", "Where was Jhin when Hecarim was caught?"],
+   "encouragement": "You helped catch Hecarim and did not die."
+  }
+ },
+ {
+  "n": 185,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you took the 2 kills without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 0 in a team fight of 4 against 2, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9"], "text": "You killed 2 champions within 1.5 seconds of each other, a double kill."},
+    {"refs": ["F18"], "text": "Before the first kill the enemy side averaged level 15.0 and about 11,553 gold against level 14.0 and about 10,154 on your side, a slight edge."},
+    {"refs": ["F19", "F20"], "text": "In this fight's kill events you dealt 2,536 damage to enemy champions, while Jhin, your lane opponent, dealt 0 and took no part, about 5,200 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing Zed and Irelia with LeBlanc, Elise and Milio around may be how a carry should punish champions that committed, and winning while slightly behind in levels and gold might show the team picked the moment well.",
+   "advice": ["You could repeat this by staying behind LeBlanc and Milio until Zed and Irelia commit."],
+   "check": ["Who engaged first, and on whom?", "Where was Jhin when Zed and Irelia were killed?"],
+   "encouragement": "Kills on Zed and Irelia without dying, great work."
+  }
+ },
+ {
+  "n": 186,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, while outnumbered near the fight, and you killed Caitlyn alone.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 0 in a small fight of 2 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F10"], "text": "When the first kill happened, your side had 1 and the enemy side had 3 champions within 2,500 map units, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F5", "F7"], "text": "You had about 13,813 gold against about 12,586 for Caitlyn, with items worth about 12,850 gold against about 10,850."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 2,036 damage to enemy champions while Caitlyn, your lane opponent, dealt 0."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing Caitlyn alone while more enemies stood near may show your item lead let you win a skirmish, and Aurora finishing Lux right after might have been what kept the enemy from answering.",
+   "advice": ["You could repeat this by looking for the enemy carry when your damage is ahead of theirs."],
+   "check": ["Who engaged first, and on whom?", "Where was Sylas when Caitlyn was killed?"],
+   "encouragement": "You killed Caitlyn alone and did not die, great work."
+  }
+ },
+ {
+  "n": 187,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone to Teemo on the enemy side of the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the mid lane on the enemy's side of the map."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Teemo dealt 4,859 damage to you and you dealt 0 to Teemo."},
+    {"refs": ["F19"], "text": "Briar and Tahm Kench on your side may still have been dead, while Garen and Caitlyn were about 5,700 and 4,300 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Walking into the enemy mid lane alone, where Teemo and Janna could reach you, may mean you were out of position, and with no damage dealt, staying with Garen or Caitlyn might have kept you alive.",
+   "advice": ["You may have been out of position, and you could have stayed near Caitlyn on your own side of the map instead of walking into the enemy mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Ghost ready when Teemo reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 188,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, while outnumbered near the fight, and you had 2 assists before dying in the enemy base area.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 3 kills against 1 in a team fight of 5 against 5, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F2", "F10"], "text": "Yunara killed Camille, Vi and LeBlanc with assists from you on Vi and LeBlanc, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F8", "F15"], "text": "You died in the enemy base area, where LeBlanc dealt 1,526 damage to you and you dealt 156 to LeBlanc."},
+    {"refs": ["F17"], "text": "Before the first kill your side averaged level 15.0 and about 11,430 gold against level 13.4 and about 9,232 for the enemy side, a clear edge."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning while outnumbered, with Yunara taking the kills on Camille, Vi and LeBlanc, may show the team's damage was concentrated well, and dying in the enemy base area after the kills might have been avoidable.",
+   "advice": ["You could repeat this by staying close to Yunara while the carry takes kills, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Was Heal ready when LeBlanc reached you?"],
+   "encouragement": "You helped Yunara win the fight with assists, great work."
+  }
+ },
+ {
+  "n": 189,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, after you died first in the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F2"], "text": "Pantheon killed you first, then Caitlyn killed Zoe, Lux killed Zilean and Caitlyn killed Smolder."},
+    {"refs": ["F8", "F17"], "text": "In the last seconds before your death Pantheon dealt 332 damage to you and you dealt 0 to Pantheon, and in this fight's kill events you dealt 0 damage to enemy champions against 511 for Pantheon, your lane opponent."},
+    {"refs": ["F10", "F19"], "text": "The enemy team took the Fire Dragon at minute 13.1, 27 seconds after the first kill, and the tower 20 seconds before it."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Dying first in the river before dealing damage may have left your team fighting a man down against Pantheon, Sylas, Caitlyn and Lux, and waiting for the full team before stepping forward might have kept the fight even.",
+   "advice": ["You could have waited for Zoe and Smolder to be in range before stepping into the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Pantheon reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 190,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, after the first kill, and you died to Gangplank on the enemy side of the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 4 in a team fight of 4 against 3, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F4", "F17"], "text": "Shen was level 16 and Gangplank was level 20, and before the first kill the enemy side averaged level 18.0 and about 17,606 gold against level 16.5 and about 13,590 on your side, a clear edge."},
+    {"refs": ["F9", "F15"], "text": "You died in the mid lane on the enemy's side of the map, where Gangplank dealt 3,843 damage to you and you dealt 261 to Gangplank."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 635 damage to enemy champions against 2,495 for Zyra, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking a fight against a Gangplank far ahead in levels and gold may have been a fight to skip, and the quick kills on Viktor, Miss Fortune and you might show the first pick on Wukong was not worth fighting on after.",
+   "advice": ["You could have backed away after the first kill on Wukong and avoided Gangplank, who was far ahead."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Gangplank reached you?"],
+   "encouragement": "You helped kill Wukong to open the fight."
+  }
+ },
+ {
+  "n": 191,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 2, while outnumbered near the fight, and you had a kill and 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 4 kills against 2 in a team fight of 4 against 5, and you had 1 kill, 2 assists and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Jinx killed Brand, Hecarim killed Jinx, Leona killed Hecarim, you killed Nami, Gwen killed Twitch and Twitch killed Leona, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F18", "F19"], "text": "Your side had a slight edge, level 14.8 and about 10,905 gold against level 13.8 and about 9,746, and in this fight's kill events you dealt 3,371 damage to enemy champions against 1,533 for Twitch, your lane opponent."},
+    {"refs": ["F21"], "text": "Your team took the tower 2 seconds before the first kill, the inhibitor 12 seconds after it and a tower 15 seconds after it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning while outnumbered after trading kills early may show the team traded well through Leona and Gwen, and a mid laner who kills Nami and stays alive might be what kept the follow-up fights even.",
+   "advice": ["You could repeat this by staying behind Gwen and Leona and finishing the damaged targets, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Kayn when the fight began?"],
+   "encouragement": "A kill and assists without dying in a won team fight, great work."
+  }
+ },
+ {
+  "n": 192,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 2, while outnumbered near the fight, and you had a kill and a death.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 5 kills against 2 in a team fight of 5 against 4, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F10", "F11", "F19"], "text": "Your side had 4 and the enemy side had 5 champions within 2,500 map units at the first kill, and your side got more kills while outnumbered near the fight, with a clear edge in levels and gold."},
+    {"refs": ["F8", "F17"], "text": "You died in the bottom lane on the enemy's side of the map, where Kai'Sa dealt 526 damage to you and you dealt 0 to Kai'Sa."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 726 damage to enemy champions against 1,114 for Teemo, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Trading kills early and then finishing Kai'Sa after Kai'Sa killed you and Xayah may show a won fight where the levels mattered, and dying on the enemy side of the bottom lane might mean the follow-up chase was riskier than needed.",
+   "advice": ["You could repeat this by joining fights when your team has the level and gold lead, as in this one."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Kai'Sa reached you?"],
+   "encouragement": "You killed Kai'Sa to help finish the fight, great work."
+  }
+ }
+]
