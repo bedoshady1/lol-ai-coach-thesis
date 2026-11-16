@@ -1,0 +1,206 @@
+[
+ {
+  "n": 325,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you got a double kill alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a small fight of 1 against 2, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F9", "F10"], "text": "You killed 2 champions within 6.2 seconds of each other, and your side got more kills while having 1 champion near the fight against 2 for the enemy side."},
+    {"refs": ["F7", "F15"], "text": "You dealt 1,292 damage to Lux and 1,484 to Caitlyn in their last seconds, and each was a solo kill."},
+    {"refs": ["F17"], "text": "Before the first kill the champions that took part averaged level 11.0 and about 7,385 gold on your side against level 9.5 and about 5,952 on the enemy side, a slight edge."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking on Lux and Caitlyn alone may have worked as Vayne was ahead in level and items, and a quick second kill may have kept Caitlyn from fighting back.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Ghost ready when you caught Lux?"],
+   "encouragement": "Strong solo play, you won the fight while outnumbered and stayed alive."
+  }
+ },
+ {
+  "n": 326,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you died alone to Illaoi in the top lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 2 in a team fight of 2 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on the enemy side of the map."},
+    {"refs": ["F9", "F18"], "text": "Illaoi dealt 3,091 damage to you and you dealt 3,038 to Illaoi."},
+    {"refs": ["F10"], "text": "When the first kill happened, your side had 1 and the enemy side had 3 champions within 2,500 map units."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying in a long duel with Illaoi on the enemy side of the top lane may suggest the fight drew in more enemy champions than your side had near, and Kayn being far from the fight may have left you without help.",
+   "advice": ["You may have been out of position, and you could have stayed nearer Kayn instead of fighting Illaoi on the enemy side of the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when the other enemy champions reached you?"],
+   "encouragement": "You traded almost even damage with Illaoi before falling."
+  }
+ },
+ {
+  "n": 327,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 4, and you died second, 6 seconds after Jinx was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 4 in a team fight of 5 against 4, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F11"], "text": "Your death at minute 23.0 came 6 seconds after Jinx was killed, and the enemy team got the first kill at minute 22.9."},
+    {"refs": ["F9", "F12"], "text": "Vel'Koz dealt 2,678 damage to you and you dealt 0 to Vel'Koz, and the ultimate of Vel'Koz dealt 716 damage to you before the kill."},
+    {"refs": ["F10", "F17"], "text": "When the first kill happened, your side had 5 and the enemy side had 4 champions within 2,500 map units, and the sides were about even on levels and gold."}
+   ],
+   "verdict": "even_trade",
+   "read": "Dying second, after Jinx fell, with Vel'Koz dealing the damage, may mean the opening exchange went to the enemy side, and the extra champion on your side may not have been enough to make up for it.",
+   "advice": ["You could have stayed further back from Vel'Koz after Jinx fell, as the damage came before you could answer."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Vel'Koz began damaging you?"],
+   "encouragement": "You assisted the kill on Nocturne in the middle of a hard fight."
+  }
+ },
+ {
+  "n": 328,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 0, and you got a double kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 4 kills against 0 in a team fight of 5 against 4, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F16"], "text": "You killed 2 champions within 5.3 seconds of each other, with help from Kha'Zix and Cassiopeia on Sivir and from Kha'Zix, Cassiopeia and Thresh on Malphite."},
+    {"refs": ["F8", "F13"], "text": "You dealt 234 damage to Sivir and 548 to Malphite in their last seconds, and your ultimate dealt 438 damage to Malphite."},
+    {"refs": ["F18", "F20"], "text": "Before the first kill the sides were about even on levels and gold, and Jax, your lane opponent, took no part and was about 11,100 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the exchange after Kha'Zix opened on Vex may have come from the extra champion and early kills, and Jax being far away may have left Malphite and Sivir without help.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Why did Jax stay away from the fight?"],
+   "encouragement": "Nice kills with strong help from Kha'Zix and Cassiopeia, and you stayed alive."
+  }
+ },
+ {
+  "n": 329,
+  "note": {
+   "headline": "Your side won this small fight, 3 kills to 1, and you got 2 assists but died in the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 3 kills against 1 in a small fight of 3 against 3, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F3", "F8"], "text": "Nasus was level 14 and Evelynn was level 11, and Evelynn dealt 2,370 damage to you while you dealt 1,166 to Evelynn."},
+    {"refs": ["F16"], "text": "Before the first kill the champions that took part averaged level 12.3 and about 7,575 gold on your side against level 10.3 and about 7,168 on the enemy side, a slight edge."},
+    {"refs": ["F17", "F18"], "text": "Mordekaiser, your lane opponent, took no part in this fight and had been killed 12 seconds before the first kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking an even-sized fight with a slight edge in level may have been fair, and Fizz finishing Evelynn and Draven right after your death may mean the trade still worked for your side.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Mordekaiser still dead when the fight started?"],
+   "encouragement": "You helped kill Leona and Evelynn, and your side won the fight."
+  }
+ },
+ {
+  "n": 330,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Miss Fortune alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F7"], "text": "You had about 4,666 gold against about 4,110 for Miss Fortune, and your items were worth about 3,900 gold against about 3,400."},
+    {"refs": ["F8", "F13"], "text": "You dealt 1,257 damage to Miss Fortune in her last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F17"], "text": "Tahm Kench, your support, was about 1,700 map units from the fight and took no part."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the duel with a small lead in gold and items may have come from Hubris and a clear damage advantage, and Tahm Kench close by may have kept the risk low.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Miss Fortune took the damage?"],
+   "encouragement": "A clean solo kill with no deaths, well played."
+  }
+ },
+ {
+  "n": 331,
+  "note": {
+   "headline": "Your side won this small fight, 3 kills to 0, and you assisted on the last kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 0 in a small fight of 3 against 3, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F8", "F9"], "text": "When the first kill happened, your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side got more kills while outnumbered."},
+    {"refs": ["F17"], "text": "Before the first kill the champions that took part averaged level 12.3 and about 10,259 gold on your side against level 11.0 and about 7,321 on the enemy side, a clear edge."},
+    {"refs": ["F13", "F18"], "text": "Your ultimate dealt 140 damage to Braum before the kill, and in this fight's kill events you dealt 994 damage to enemy champions against 214 for Braum, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Fighting with Sylas and Yunara may have worked as your side held a clear lead in level and gold, and the ultimate of Pantheon on Braum may have helped finish the last kill.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Irelia when the fight started?"],
+   "encouragement": "Good job staying alive and adding the assist that finished Braum."
+  }
+ },
+ {
+  "n": 332,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 1, and you were the only one from your side to take part, dying in the enemy base area.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a team fight of 1 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F14", "F19"], "text": "You died in the enemy base area, 3 seconds after your team took the inhibitor."},
+    {"refs": ["F8", "F17"], "text": "Annie dealt 1,608 damage to you and you dealt 1,972 to Annie, and in this fight's kill events you dealt 3,980 damage to enemy champions against 1,607 for Kindred, your lane opponent."},
+    {"refs": ["F9", "F18"], "text": "Azir was about 1,300 map units, Kai'Sa about 1,500 and Lulu about 2,000 from the fight, and none of them took part."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Staying in the enemy base after the inhibitor fell may have left you fighting Annie and the others without help while Azir and Kai'Sa stood close but out of the fight, and leaving earlier might have saved Lillia.",
+   "advice": ["You could have stepped back toward Azir, Kai'Sa and Lulu after the inhibitor fell rather than staying in the enemy base area."],
+   "check": ["Who engaged first, and on whom?", "Were Azir and Kai'Sa able to join when Annie engaged?"],
+   "encouragement": "You dealt strong damage to Annie and Kindred in the last seconds."
+  }
+ },
+ {
+  "n": 333,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight during a defence, and you took no part, about 4,819 map units from it.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 1 in a small fight of 3 against 3, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 4,819 map units from the centre of this fight when it began and took no part in it."},
+    {"refs": ["F20"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost an inhibitor 23 seconds before the first kill and a tower 35 seconds before it."},
+    {"refs": ["F17"], "text": "Ziggs, your lane opponent, dealt 870 damage in this fight's kill events while you dealt 0."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "With an inhibitor already lost, this fight may have been a defence your side could not skip, and your absence may mean Jhin was elsewhere on the map while Ziggs took part.",
+   "advice": ["You could have joined the defence sooner, since Ziggs, your lane opponent, was already in the fight."],
+   "check": ["Who engaged first, and on whom?", "What kept you away from the defence?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 334,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 1, and you got 4 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 4 kills against 1 in a team fight of 5 against 4, and you had 0 kills, 4 assists and 0 deaths."},
+    {"refs": ["F8", "F10"], "text": "When the first kill happened, your side had 4 and the enemy side had 2 champions within 2,500 map units, and your team got the first kill at minute 20.4."},
+    {"refs": ["F3", "F15"], "text": "Senna was level 10 and Malphite was level 14, and the enemy side had a slight edge on levels and gold, at level 12.5 and about 8,266 gold against level 11.6 and about 7,089."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 1,083 damage to enemy champions, while Mel, your lane opponent, took no part and was about 5,100 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning against a slight edge in level and gold may have come from the extra champions and quick follow ups after the first kill on Jhin, with Senna adding damage and an assist on most kills.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Mel when the fight began?"],
+   "encouragement": "Great teamwork, you helped on most kills and stayed alive."
+  }
+ },
+ {
+  "n": 335,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone to Yasuo in the mid lane 7 seconds after Qiyana was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "Your death at minute 14.6 came 7 seconds after Qiyana was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F5", "F7"], "text": "Kayn was level 9 against level 11 for Yasuo, and you had about 5,078 gold against about 6,729."},
+    {"refs": ["F10", "F12"], "text": "Yasuo dealt 1,028 damage to you and you dealt 713 to Yasuo, including 306 damage from your own ultimate."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Walking into the mid lane after Qiyana fell may have left you facing Yasuo and Wukong without help, and the level and gold gap may have made the trade hard to win.",
+   "advice": ["You may have been out of position, and you could have waited for Sett or Brand before stepping toward Yasuo after Qiyana fell."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Yasuo and Wukong reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 336,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, and you died 10 seconds after Volibear was killed, in your own jungle.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "Your death at minute 16.5 came 10 seconds after Volibear was killed, in your own jungle."},
+    {"refs": ["F6", "F16"], "text": "Before the first kill the enemy side had a slight edge, at level 10.3 and about 7,143 gold against level 9.5 and about 5,350 on your side."},
+    {"refs": ["F9", "F11"], "text": "Fizz dealt 1,797 damage to you and you dealt 100 to Fizz, and the ultimate of Fizz dealt 562 damage to you before the kill."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting in your own jungle after Volibear fell, with Fizz ahead in gold and using the ultimate on several of your side, may have been a fight to skip, and backing off sooner might have saved Zoe.",
+   "advice": ["You could have stayed back from Fizz after Volibear fell, since Fizz was ahead in gold."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Fizz reached you?"],
+   "encouragement": ""
+  }
+ }
+]
