@@ -1,0 +1,522 @@
+[
+ {
+  "n": 13,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, and you got a kill and an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Pantheon killed Caitlyn with your assist, you killed Lux, and Lux killed Pantheon, in a small fight of 2 against 2."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 2,240 damage to enemy champions against 121 for Caitlyn, your lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Varus was level 10 and Lux was level 7, with about 6,208 gold against about 3,488."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "Your team took the tower 27 seconds after the first kill and the tower 33 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the bottom lane skirmish with a level lead may be how a small advantage turns into pressure, and the towers that fell soon after suggest the kills were turned into map gain.",
+   "advice": [
+    "You could repeat this by turning the kill into tower pressure right away, as your team did."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Lux already low on health from the earlier exchange before you killed her?"
+   ],
+   "encouragement": "A kill, an assist and no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 14,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 4, and you died at the end with no teammate close by.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 2 kills against 4 in a team fight of 4 against 5."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Camille, your top laner, was last killed 39 seconds before the first kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 1,210 damage to enemy champions against 1,035 for Nami, your lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 19.3 came 4 seconds after Veigar was killed, and no teammate was within 2,500 map units of you."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking a fight a champion short against a level 14 bruiser who joins after the first exchanges may turn an even-looking trade into a wipe, and the last champion left near the front is the easiest to catch.",
+   "advice": [
+    "You could have stayed near Sivir and Veigar and pulled back with them once Jax joined, instead of being the last champion left near the front."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Jax reached you?"
+   ],
+   "encouragement": "Your assists helped win trades in a hard fight."
+  }
+ },
+ {
+  "n": 15,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, although you were the one champion your side lost.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Kai'Sa killed Veigar with your assist, Jhin killed you, and Skarner killed Jhin with your assist, in a small fight of 3 against 2."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 756 damage to enemy champions against 1,033 for Veigar, your lane opponent."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds before your death at minute 8.2, Jhin dealt 912 damage to you and you dealt 0 to Jhin."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "The enemy team took the Horde 38, 49 and 53 seconds after the first kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Trading your support for their marksman and support may be a good result in the lane, though the enemy taking the Horde soon after suggests the lead was not turned into an objective.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Jhin reached you?"
+   ],
+   "encouragement": "Your assists helped take down their marksman and support."
+  }
+ },
+ {
+  "n": 16,
+  "note": {
+   "headline": "The kill count was even in this team fight, 2 kills each, and your side took the dragon soon after.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F2"
+     ],
+     "text": "Each side got 2 kills: Lucian killed Brand, Jax killed Gwen with your assist, Lucian killed Kalista, and Kalista killed Lucian."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 547 damage to enemy champions against 335 for Nami, your lane opponent."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Kayle, the enemy top laner, was last killed 5 seconds before the first kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Your team took the Air Dragon 44 seconds after the first kill."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Even trades of carries may favour the side that gets the objective right after, and your dragon and tower suggest this one tilted your way even though the kill count stayed level.",
+   "advice": [
+    "You might have set up near the dragon right after the fight, since the enemy top laner may still have been dead."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were you in range to help Kalista when Lucian killed her?"
+   ],
+   "encouragement": "Your assist helped take down Gwen."
+  }
+ },
+ {
+  "n": 17,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 2, and you took part without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 4 kills against 2 in a team fight of 5 against 5, and you had 1 kill, 2 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 4,084 damage to enemy champions against 1,541 for Yone, your lane opponent."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Before the first kill your side averaged level 16.0 and about 12,614 gold against level 15.0 and about 10,540, a clear edge for your side."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the inhibitor 9 seconds before the first kill and the towers 14 and 25 seconds before it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "With a clear lead in gold and levels, fighting at the structure you are pushing is the right use of the advantage, and winning it may have kept the push going.",
+   "advice": [
+    "You could repeat this by fighting at the structure you are pushing while your side holds the lead."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were Shyvana and Renekton already on the way when the fight started?"
+   ],
+   "encouragement": "A kill, assists and no deaths in a team fight win, great work."
+  }
+ },
+ {
+  "n": 18,
+  "note": {
+   "headline": "The kill count was even in this early small fight, 1 kill each, and you got an assist without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F9"
+     ],
+     "text": "Caitlyn killed Lux with your assist, then Lux killed Caitlyn, in a small fight of 2 against 2."
+    },
+    {
+     "refs": [
+      "F13"
+     ],
+     "text": "In this fight's kill events you dealt 66 damage to enemy champions against 279 for Lux, your lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Senna was level 3 and Ziggs was level 3, with about 1,074 gold against about 1,083."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "Cho'Gath, your jungler, was about 5,000 map units from the fight, and the enemy jungler Evelynn was about 10,100 map units away."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "An early swap of a marksman for a support may favour the side whose marksman survives, which here was the enemy's, so the trade could have been worth less than the kill count shows.",
+   "advice": [
+    "You might have kept the wave near your turret after the swap, since the enemy marksman was the one left in lane."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready for either support during the swap?"
+   ],
+   "encouragement": "Your assist helped win the first kill."
+  }
+ },
+ {
+  "n": 19,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you helped on every kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "Ekko killed Qiyana with help from Udyr and you, then Ekko killed Viktor with your help, in a team fight of 4 against 2."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "When the first kill happened, your side had 3 champions within 2,500 map units and the enemy side had 4."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 283 damage to enemy champions while Leona, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the Hextech Dragon 24 seconds after the first kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a fight with fewer champions close may work when the enemy support and mid laner hold back, and the dragon that followed shows the kills were turned into an objective.",
+   "advice": [
+    "You could repeat this by moving to the dragon with your team after a won fight."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were Vex and Leona already on the way when the fight started?"
+   ],
+   "encouragement": "Assists on every kill and no deaths, a clean fight."
+  }
+ },
+ {
+  "n": 20,
+  "note": {
+   "headline": "You lost this duel to Akshan at minute 18.0, and no teammate was close by.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Akshan killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F3",
+      "F13"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the top lane, on your own side of the map."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "In the last seconds before your death, Akshan dealt 1,860 damage to you and you dealt 401 to Akshan."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 401 damage to enemy champions while Garen, your lane opponent, dealt 0 and took no part."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by a roaming mid laner in the top lane may mean the roam went unseen, and the lane opponent being far away shows this was not a normal lane duel but a gank by another role.",
+   "advice": [
+    "You may have been out of position, and you could have kept a ward in the river or stayed closer to your turret when an enemy mid laner was missing from the map."
+   ],
+   "check": [
+    "Who engaged first, you or Akshan?",
+    "Was Flash ready when Akshan reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 21,
+  "note": {
+   "headline": "The kill count was even in this small fight, 1 kill each, and you killed the enemy's most advanced champion.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "Lissandra killed Akali, then you killed Lissandra with help from Akali and Nautilus, in a small fight of 3 against 1."
+    },
+    {
+     "refs": [
+      "F2",
+      "F15"
+     ],
+     "text": "Lissandra was level 12.0 with about 7,542 gold on the enemy side, against level 8.7 and about 4,927 gold on average for your 3 champions, a clear edge for her."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 1,198 damage to enemy champions while Graves, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Graves, the enemy jungler, was about 3,900 map units from the fight."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Killing the most advanced enemy champion in exchange for a top laner is a good trade, and with the enemy jungler away it may have been the best moment to collapse on her.",
+   "advice": [
+    "You could repeat this by joining a teammate's fight on the strongest enemy when the enemy jungler is away."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Lissandra low on health from the earlier kill when you reached her?"
+   ],
+   "encouragement": "You killed the most advanced enemy champion in the fight."
+  }
+ },
+ {
+  "n": 22,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you were the first to die in the river.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 0 kills against 2 in a team fight of 2 against 4."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "When the first kill happened, your side had 2 champions within 2,500 map units and the enemy side had 4."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 0 damage to enemy champions while Rumble, your lane opponent, dealt 849."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Azir, your mid laner, was last killed 33 seconds before the first kill and may still have been dead."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Standing in the river with the mid laner dead and more enemies close may have handed the enemy a free pick, and the Baron Nashor they took soon after shows what the pick was worth.",
+   "advice": [
+    "You might have stayed on your own side near Jhin and Shen while Azir was dead, since the enemy team took the Baron Nashor soon after."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were you ahead of your team when Kai'Sa reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 23,
+  "note": {
+   "headline": "Your side won this team fight, 1 kill to 0, and you got the kill without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "You killed Nami with help from Nocturne and Leona in a team fight of 4 against 1."
+    },
+    {
+     "refs": [
+      "F2",
+      "F16"
+     ],
+     "text": "Before the only kill your side averaged level 12.2 and about 8,051 gold against level 9.0 and about 4,705 for Nami, a clear edge for your side."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 456 damage to enemy champions while Lucian, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Mel, your mid laner, was last killed 29 seconds before the only kill and may still have been dead."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Catching the enemy support away from her marksman with the jungler's help may be a clean pick, and the towers traded right after suggest each team answered with map pressure.",
+   "advice": [
+    "You could repeat this by playing the lane with your jungler close when the enemy marksman is missing."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Lucian when the fight started?"
+   ],
+   "encouragement": "A clean kill with no deaths, nicely done."
+  }
+ },
+ {
+  "n": 24,
+  "note": {
+   "headline": "The kill count was even in this team fight, 3 kills each, but your side lost all 3 of its fighters, including you.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Each side got 3 kills in a team fight of 3 against 4, and you had 1 assist and 1 death."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Ashe, your ADC, was last killed 38 seconds before the first kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 445 damage to enemy champions against 483 for Shyvana, your lane opponent."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "In the 180 seconds before the first kill, your team placed 4 wards and the enemy team placed 7."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Starting a fight outnumbered with the ADC dead and fewer wards than the enemy may have cost the whole team, and the Hextech Dragon the enemy took soon after shows what the wipe cost.",
+   "advice": [
+    "You could have stayed back with Orianna and Tahm Kench until Ashe returned, and kept vision around the area."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Did you see Locke, Twitch and Mel before the fight started?"
+   ],
+   "encouragement": "Your assist helped win the trade on Locke."
+  }
+ }
+]

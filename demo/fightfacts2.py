@@ -398,7 +398,7 @@ def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
         gap_s = round((t_ref - last_death[q]) / 1000) if q in last_death and t_ref - last_death[q] <= P3["dead_look_s"] * 1000 else None
         d = v1._dist(at(q, t_ref), centre)
         out["not_in_fight"].append({"champion": champ[q], "role": role[q], "side": side(q), "killed_s_before": gap_s,
-                                    "dist": None if d == float("inf") else round(d, -2)})
+                                    "dist": None if d == float("inf") else int(round(d, -2))})
     obj = []
     for e in events:
         if abs(e["timestamp"] - t_ref) > P3["objective_window_s"] * 1000:
