@@ -1,0 +1,513 @@
+[
+ {
+  "n": 61,
+  "note": {
+   "headline": "You won this early duel, 1 kill to 0, by killing Vayne on your own.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "You killed Vayne in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F13"
+     ],
+     "text": "No teammate assisted, so it was a solo kill."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 784 damage to enemy champions against 381 for Vayne, your lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Malphite was level 6 and Vayne was level 6, with about 1,936 gold against about 1,701."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "A solo kill at this stage may let you push the lane and recall with a gold lead, or help your jungler contest the Earth Dragon that your team took soon after.",
+   "advice": [],
+   "check": [
+    "Who engaged first, you or Vayne?",
+    "Were you pushing the wave or trading from your turret?"
+   ],
+   "encouragement": "A clean solo kill with no deaths, nicely done."
+  }
+ },
+ {
+  "n": 62,
+  "note": {
+   "headline": "The kill count was even in this early duel, 1 kill each: you killed Hwei and died to Hwei in the mid lane.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F11"
+     ],
+     "text": "You killed Hwei and Hwei killed you, in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F3",
+      "F14"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 553 damage to enemy champions against 256 for Hwei, your lane opponent."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Ziggs, your marksman, was last killed 10 seconds before the first kill and may still have been dead."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Mid laners trading deaths leaves the lane open to the jungler who arrives first, and neither jungler was close, so the trade may have changed little for either side.",
+   "advice": [
+    "You might have waited for Rengar before committing, since neither jungler was close."
+   ],
+   "check": [
+    "Who engaged first, you or Hwei?",
+    "Was Flash used by either of you before the kills?"
+   ],
+   "encouragement": "You killed Hwei in a close duel."
+  }
+ },
+ {
+  "n": 63,
+  "note": {
+   "headline": "The kill count was even in this team fight, 2 kills each, but your mid laner and marksman fell for their support and jungler.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F10"
+     ],
+     "text": "The kills were 2 each in a team fight of 3 against 4, and you had 0 kills, 2 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F2"
+     ],
+     "text": "Diana killed Nautilus, Viego killed Diana, Caitlyn killed Viego, and Brand killed Caitlyn."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "In this fight's kill events you dealt 646 damage to enemy champions against 200 for Nautilus, your lane opponent."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "Your team took the tower 30 seconds before the first kill and the enemy team took the Fire Dragon 89 seconds before it."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Trading your mid laner and marksman for their support and jungler may look even on kills, but it leaves their mid laner and marksman alive, and fighting outnumbered may have been what cost your side the better follow-up.",
+   "advice": [
+    "You could have waited for Xin Zhao to join before committing, since your side was outnumbered."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Brand reached Caitlyn?"
+   ],
+   "encouragement": "Your assists helped win the first trades of the fight."
+  }
+ },
+ {
+  "n": 64,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you got the kill on Lucian without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "You killed Lucian with help from Lux, in a small fight of 2 against 1."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Aatrox, Nocturne and Brand were last killed 11, 21 and 18 seconds before the only kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 346 damage to enemy champions while Lucian, your lane opponent, dealt 0."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the tower 31 seconds after the only kill and the Water Dragon 70 seconds before it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "With three enemy champions recently dead, catching the lane opponent while Swain was the only enemy close may have been safe, and the tower soon after turned the kill into progress.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Swain when the fight started?"
+   ],
+   "encouragement": "A kill and no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 65,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Master Yi without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "You killed Master Yi with help from Kayle and Pantheon, in a small fight of 3 against 1."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 500 damage to enemy champions while Master Yi, your lane opponent, dealt 0."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Kalista and Braum, the enemy marksman and support, were about 1,200 and 1,900 map units from the fight."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took a tower 9 seconds, a tower 33 seconds and the inhibitor 40 seconds after the only kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Catching the enemy jungler with the top laner and support may be a good pick, and the towers and inhibitor your team took soon after show the pick was turned into structures.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were Kalista and Braum moving to help Master Yi when your team engaged?"
+   ],
+   "encouragement": "A kill and no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 66,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you died in the mid lane 38 seconds after Volibear.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "Your side got 0 kills against 2 in a team fight of 2 against 5."
+    },
+    {
+     "refs": [
+      "F3",
+      "F14"
+     ],
+     "text": "Your death at minute 28.3 came 38 seconds after Volibear was killed, in the mid lane."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 2,688 damage to enemy champions against 1,931 for Zeri, your lane opponent."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Yasuo and Lux, your mid laner and support, were last killed 7 and 34 seconds before the first kill and may still have been dead."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "A marksman staying near a siege with two teammates possibly dead may have little choice, but standing in the mid lane against a larger group may have cost the carry, and retreating could have saved the fight for later.",
+   "advice": [
+    "You could have retreated toward Pantheon after Volibear fell instead of staying in the mid lane against 5 enemies."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Veigar reached you?"
+   ],
+   "encouragement": "You out-damaged your lane opponent."
+  }
+ },
+ {
+  "n": 67,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, although you died first and alone in the bottom lane.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F14"
+     ],
+     "text": "Ashe killed you with help from Taric, Aphelios killed Ashe with help from Taliyah and you, and Taliyah killed Taric, in a small fight of 3 against 2."
+    },
+    {
+     "refs": [
+      "F3",
+      "F16"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "In this fight's kill events you dealt 93 damage to enemy champions against 1,442 for Taric, your lane opponent."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "Your team took the Horde 40, 48 and 59 seconds before the first kill."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Trading a support for their marksman and then their support is a good result, though dying first and alone in the bottom lane after the Horde may mean the lane was left too open.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Aphelios when Ashe killed you?"
+   ],
+   "encouragement": "Your assist helped take down Ashe."
+  }
+ },
+ {
+  "n": 68,
+  "note": {
+   "headline": "You lost this duel to Teemo at minute 11.7 in the river, with your jungler about 2,000 map units away.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F12"
+     ],
+     "text": "Teemo killed you in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "When the only kill happened, your side had 2 champions within 2,500 map units and the enemy side had 1."
+    },
+    {
+     "refs": [
+      "F6",
+      "F17"
+     ],
+     "text": "Your items were worth about 1,900 gold against about 3,000 for Teemo, and in this fight's kill events you dealt 764 damage to enemy champions against 1,707 for Teemo, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the Horde 60 and 66 seconds before the only kill, and the enemy team took a tower 1 second after it."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Dueling a laner who has built more in the river, with your jungler close but not joining, may have been a duel you could not win without help, and the Horde your team took may have drawn you there.",
+   "advice": [
+    "You could have asked Naafiri to join before taking the duel, or stayed on your own side of the river after the Horde."
+   ],
+   "check": [
+    "Who engaged first, you or Teemo?",
+    "Was Flash available when Teemo reached you?"
+   ],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 69,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you helped on kills and dealt big damage before dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 3 kills against 2 in a team fight of 5 against 5, and you had 0 kills, 2 assists and 1 death."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 3,231 damage to enemy champions against 340 for Galio, your lane opponent."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "In the 180 seconds before the first kill, your team placed 9 wards and the enemy team placed 2."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the tower 2 seconds before the first kill and the inhibitor 12 seconds and a tower 13 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning an evenly sized fight with the ward lead and taking the inhibitor right after may come from fighting at the structure you were pushing, and dying deep on the enemy side may be the price of staying for damage.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were you chasing a kill when Kai'Sa reached you?"
+   ],
+   "encouragement": "Assists and heavy damage in a team fight win, great work."
+  }
+ },
+ {
+  "n": 70,
+  "note": {
+   "headline": "The kill count was even in this team fight, 1 kill each, but the enemy took the Baron Nashor after trading marksmen.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "The kills were 1 each in a team fight of 3 against 5, and you had 1 kill, 0 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 1,361 damage to enemy champions while Evelynn, your lane opponent, dealt 0."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Tryndamere and Tahm Kench were about 1,200 and 800 map units from the fight but took no part."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "The enemy team took the Baron Nashor 41 seconds after the first kill, and your team took the inhibitor 49 seconds before it."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Trading marksmen while outnumbered near a Baron Nashor may be even on kills but still cost your side the objective, and Tryndamere and Tahm Kench being close but not in the fight may be what made the difference.",
+   "advice": [
+    "You could have waited for Tryndamere and Tahm Kench to join before the fight, since they were close."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was the Baron Nashor already being attacked when the fight started?"
+   ],
+   "encouragement": "You killed Vayne, a good trade."
+  }
+ },
+ {
+  "n": 71,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 0, and you helped on a kill without dying before the Baron.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F14"
+     ],
+     "text": "Your side got 2 kills against 0 in a team fight of 4 against 2."
+    },
+    {
+     "refs": [
+      "F8",
+      "F9"
+     ],
+     "text": "When the first kill happened, your side had 3 champions within 2,500 map units and the enemy side had 4, and your side still got more kills."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 2,121 damage to enemy champions while Ambessa, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F12",
+      "F20"
+     ],
+     "text": "Your team placed 16 wards and the enemy team 5 in the 180 seconds before the first kill, and your team took the Baron Nashor 38 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Winning while outnumbered near the start with a big ward lead and then taking the Baron Nashor is a clean conversion, and Ambessa staying close without joining may have been a missed chance for the enemy.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Ambessa when the fight started?"
+   ],
+   "encouragement": "An assist and no deaths in a fight before the Baron, great work."
+  }
+ },
+ {
+  "n": 72,
+  "note": {
+   "headline": "The kill count was even in this team fight, 4 kills each, and you died first on the enemy side of the top lane.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "The kills were 4 each in a team fight of 5 against 5, and you had 0 kills, 3 assists and 1 death."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "When the first kill happened, your side had 2 champions within 2,500 map units and the enemy side had 4."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 357 damage to enemy champions against 1,141 for Dr. Mundo, your lane opponent."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "Your team took the Hextech Dragon 47 seconds before the first kill and a tower 22 seconds after it."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Even kills with each team losing most of its fighters may hide that the enemy kept its marksman while your side kept only its support, which may have mattered more than the count.",
+   "advice": [
+    "You could have stayed with Diana and Yasuo until the whole team was together instead of arriving first on the enemy side of the top lane."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Locke reached you?"
+   ],
+   "encouragement": "Your assists helped win trades in a wild fight."
+  }
+ }
+]
