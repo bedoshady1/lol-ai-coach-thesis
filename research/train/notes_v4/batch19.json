@@ -1,0 +1,206 @@
+[
+ {
+  "n": 217,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, and you died in the mid lane 43 seconds after Lux fell.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 4 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F16"], "text": "You died 43 seconds after Lux was killed, in the mid lane on your own side of the map."},
+    {"refs": ["F18"], "text": "Before the first kill the enemy side averaged level 12.0 and about 8,093 gold against level 10.8 and about 6,256 on your side, a clear edge."},
+    {"refs": ["F9", "F19"], "text": "Ornn dealt 688 damage to you and you dealt 54 to Ornn, and in this fight's kill events you dealt 747 damage to enemy champions against 4,486 for Xerath, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting a side with a clear edge in levels and gold may have been a fight to skip, and the team trading in pieces after losing Lux first might show the fight was joined without enough damage to win.",
+   "advice": ["You could have stayed back with Nautilus and waited for the enemy to commit instead of joining the fight late."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ornn reached you?"],
+   "encouragement": "You helped kill Ziggs, nice work."
+  }
+ },
+ {
+  "n": 218,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the river to Tahm Kench.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the river."},
+    {"refs": ["F8", "F15"], "text": "Tahm Kench dealt 2,118 damage to you and you dealt 2,367 to Tahm Kench, and your side had a clear edge, level 14.0 and about 9,300 gold against level 11.0 and about 7,598."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 3,609 damage to enemy champions, while Yasuo, your lane opponent, dealt 0 and may still have been dead, and Leona was about 3,400 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught in the river by Tahm Kench and Samira may mean you walked there alone, and your lead and the damage you dealt suggest you could have won with one more teammate, so waiting for Leona might have turned it.",
+   "advice": ["You may have been out of position, and you could have waited near Leona before moving through the river."],
+   "check": ["Who engaged first, and on whom?", "Was Teleport ready to leave the river?"],
+   "encouragement": "You dealt heavy damage even while outnumbered."
+  }
+ },
+ {
+  "n": 219,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, with the numbers on your side, and you died in the top lane 2 seconds after Volibear.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 2 in a team fight of 4 against 1, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F14"], "text": "You died 2 seconds after Volibear was killed, in the top lane on your own side of the map."},
+    {"refs": ["F8", "F16"], "text": "Yone dealt 2,035 damage to you and you dealt 561 to Yone, and Yone had a clear edge, level 17.0 and about 13,107 gold against level 14.2 and about 9,010 for your side."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 561 damage to enemy champions, while Miss Fortune, your lane opponent, dealt 0 and took no part, about 4,000 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Losing champions to a single Yone with the numbers on your side may mean the team engaged into the strongest champion without protecting its carry, and Brand finishing Yone might have come a moment too late.",
+   "advice": ["You could have stayed behind Malphite and Volibear until Yone committed instead of standing within reach of Yone."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Yone reached you?"],
+   "encouragement": "You helped kill Yone."
+  }
+ },
+ {
+  "n": 220,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone in the mid lane 29 seconds after Viktor.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "You died 29 seconds after Viktor was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F10", "F12"], "text": "Yasuo dealt 1,916 damage to you and you dealt 1,041 to Yasuo, including 258 damage from your ultimate."},
+    {"refs": ["F18", "F19"], "text": "In this fight's kill events you dealt 1,041 damage to enemy champions, while Gragas, your lane opponent, dealt 0 and took no part, about 2,800 map units from the fight, and K'Sante and Jinx were about 5,400 and 4,900 away."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Coming to the mid lane after Viktor had already fallen to Yasuo and Nami may mean you arrived late and alone, and the damage you dealt shows the fight was close, so waiting for K'Sante or Jinx might have turned it.",
+   "advice": ["You may have been out of position, and you could have waited for K'Sante or Jinx before taking the fight with Yasuo."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Yasuo reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 221,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you killed Ezreal without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 3 kills against 2 in a team fight of 4 against 4, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F17"], "text": "Smolder killed Sett, Shaco killed Smolder, Zoe killed Swain, you killed Ezreal with help from Warwick, Smolder and Swain, and Warwick killed Zoe."},
+    {"refs": ["F5", "F7"], "text": "You had about 12,408 gold against about 9,545 for Ezreal, with items worth about 11,150 gold against about 5,858."},
+    {"refs": ["F20", "F21", "F22"], "text": "In this fight's kill events you dealt 603 damage to enemy champions, while Akali, your lane opponent, dealt 0 and took no part and may still have been dead, and your team took the Hextech Dragon 41 seconds after the first kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Finishing Ezreal after Zoe killed Swain may show a mid laner picking the right target in a messy fight, and Akali being dead at the start might be why the exchange stayed even.",
+   "advice": ["You could repeat this by finishing the damaged carry after the first exchanges, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Yone when the fight began?"],
+   "encouragement": "You killed Ezreal and did not die, great work."
+  }
+ },
+ {
+  "n": 222,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, and you traded kills with Briar while dying alone in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 2 in a small fight of 2 against 2, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F16"], "text": "Dr. Mundo killed Darius, Briar killed you, and you killed Briar with help from Darius."},
+    {"refs": ["F3", "F4"], "text": "You died 7 seconds after Darius was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 2,314 damage to enemy champions against 1,804 for Dr. Mundo, your lane opponent."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Trading Pantheon for Briar after Darius fell is a fair exchange, but staying in the top lane near Dr. Mundo with no teammate close may mean you were out of position, and backing away when Darius fell might have saved the death.",
+   "advice": ["You may have been out of position, and you could have backed away toward Locke after Darius fell instead of staying in the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Briar reached you?"],
+   "encouragement": "You killed Briar and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 223,
+  "note": {
+   "headline": "Your side lost this defence, 0 kills to 3, in your own base area, and you died first to Ezreal.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 3 in a team fight of 3 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8", "F15", "F18"], "text": "You died in your own base area, where Ezreal dealt 1,043 damage to you and you dealt 0 to Ezreal, and in this fight's kill events you dealt 1,818 damage to enemy champions against 2,240 for Zaahen, your lane opponent."},
+    {"refs": ["F17", "F19"], "text": "Before the first kill the enemy side averaged level 14.8 and about 12,264 gold against level 14.0 and about 10,829 on your side, a slight edge, and Mel and Braum may still have been dead."},
+    {"refs": ["F21"], "text": "Your team lost an inhibitor 20 seconds before the first kill and a tower 37 seconds after it."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending could not be skipped, so execution is what remains: dying first in the base against Zaahen, Hecarim, Ezreal and Zilean with Mel and Braum possibly dead may mean the team lacked the numbers, and standing closer to Ekko might have kept the front line.",
+   "advice": ["You could have stayed beside Ekko and Tristana and fought together in the base instead of being the first one caught."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ezreal reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 224,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Ahri alone at level 3 without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F9"], "text": "When the only kill happened, your side had 1 and the enemy side had 2 champions within 2,500 map units, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 452 damage to enemy champions against 481 for Ahri, your lane opponent."},
+    {"refs": ["F18"], "text": "Ekko, the enemy jungler, was about 1,600 map units from the fight, while Poppy, your jungler, was about 3,700."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the first duel against Ahri while Ekko was close enough to join may be a strong start, and a kill with no help might let you push the wave before Ekko arrives.",
+   "advice": ["You could repeat this by taking the early duel and leaving before the enemy jungler arrives."],
+   "check": ["Who engaged first, and on whom?", "Where was Ekko when you killed Ahri?"],
+   "encouragement": "You won the early duel alone and did not die, great work."
+  }
+ },
+ {
+  "n": 225,
+  "note": {
+   "headline": "Your side traded 2 kills each in this defence, and you had 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 2 kills in a team fight of 5 against 5, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Varus killed Karthus with assists from Ziggs and you, Ziggs killed Tryndamere with help from Fiora, Ivern, Varus and you, then Kennen killed Ziggs and Fiora."},
+    {"refs": ["F14", "F17"], "text": "Your side had a slight edge, level 18.0 and about 16,930 gold against level 17.4 and about 15,827, and your team lost a tower 4 seconds and a tower 20 seconds after the first kill in your own base area."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 0 damage to enemy champions against 700 for Leona, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Ending even in a defence after winning the first exchanges may mean the team lost its grouping when Kennen moved in, and a support who stays close to the carries might have kept Ziggs alive longer.",
+   "advice": ["You could have stayed closer to Ziggs and Fiora when Kennen and Karthus moved in."],
+   "check": ["Who engaged first, and on whom?", "Was Heal ready when Kennen reached Ziggs?"],
+   "encouragement": "You helped kill Karthus and Tryndamere without dying, great work."
+  }
+ },
+ {
+  "n": 226,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Gnar in the top lane at level 4.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F12"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F4", "F14"], "text": "Singed was level 4 and Gnar was level 6, with about 1,540 gold against about 2,061, a slight edge for the enemy side."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Gnar dealt 864 damage to you and you dealt 375 to Gnar."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Taking a duel against a Gnar who was ahead in levels this early may have been a fight to skip, and farming the wave on your own side while Nidalee came might have kept the lane.",
+   "advice": ["You could have avoided the duel until Nidalee was close, and farmed safely in the meantime."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Gnar reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 227,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Sion alone before dying on the enemy side of the top lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 1 in a small fight of 1 against 2, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3", "F16"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on the enemy's side of the map."},
+    {"refs": ["F12", "F19"], "text": "In this fight's kill events you dealt 1,055 damage to enemy champions against 128 for Sion, your lane opponent, and the ultimate of Nocturne dealt 109 damage to you before you died."},
+    {"refs": ["F20"], "text": "Quinn, your jungler, was about 10,500 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Killing Sion was a good start, but staying on the enemy side of the top lane afterwards with Nocturne near may mean you were out of position, and backing away after the kill might have kept the lead.",
+   "advice": ["You may have been out of position, and you could have retreated after killing Sion instead of staying on the enemy side of the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Sion reached you?"],
+   "encouragement": "You killed Sion alone, nice work."
+  }
+ },
+ {
+  "n": 228,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone in the mid lane to Pantheon.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F10"], "text": "No teammate was within 2,500 map units of you when you died, and your side had 1 and the enemy side had 2 champions within 2,500 map units of the fight."},
+    {"refs": ["F9", "F19"], "text": "Pantheon dealt 1,486 damage to you and you dealt 966 to Pantheon, and in this fight's kill events you dealt 1,363 damage to enemy champions against 2,233 for Pantheon, your lane opponent."},
+    {"refs": ["F13"], "text": "Your ultimate dealt 265 damage to Pantheon and 221 damage to Amumu before you died."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Meeting Pantheon and Amumu in the mid lane with no teammate near may mean you were caught alone, and the damage you dealt to Pantheon suggests the fight was close enough that waiting for FiddleSticks might have turned it.",
+   "advice": ["You may have been out of position, and you could have waited for FiddleSticks before facing Pantheon and Amumu in the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Pantheon reached you?"],
+   "encouragement": ""
+  }
+ }
+]
