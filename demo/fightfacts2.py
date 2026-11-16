@@ -134,7 +134,7 @@ def longest_chain(times, gap):
 
 
 MAP = (14870, 14980)   # Summoner's Rift, map units (x, y); team 100 starts bottom-left, team 200 top-right
-P3 = {"dead_look_s": 90, "objective_window_s": 90, "objective_max": 3, "edge_gold": 1000, "edge_cap": 2, "edge_clear": 3.0, "edge_slight": 1.5}   # PROPOSED: edge score = gold gap per champion / 1000 + level gap, each capped at +-2; on 2,178 real fights this gives clear 14%, slight 27%, even 59%
+P3 = {"structure_window_s": 60, "forced_inhibitor_s": 45, "forced_tower_s": 40, "dead_look_s": 90, "objective_window_s": 90, "objective_max": 3, "edge_gold": 1000, "edge_cap": 2, "edge_clear": 3.0, "edge_slight": 1.5}   # PROPOSED: edge score = gold gap per champion / 1000 + level gap, each capped at +-2; on 2,178 real fights this gives clear 14%, slight 27%, even 59%
 
 
 def zone_of(x, y, team_id):
@@ -193,6 +193,20 @@ def default_spell_names():
         import ddnames
         _NAMES["spell"] = ddnames.Names.load().spell
     return _NAMES["spell"]
+
+
+def forced_reason(F):
+    """Why this fight could not reasonably have been skipped, or None (PROPOSED rule, owner 2026-11-17): the fight was in the player's own base area,
+    or the player's team lost an inhibitor within 45 s of the first kill, or lost at least 2 towers within 40 s while the fight was on the player's own side of the map (one tower falling is routine)."""
+    z = F.get("fight_zone") or {}
+    lost = F.get("structures_lost") or []
+    if z.get("kind") == "base" and z.get("side") == "own":
+        return "base"
+    if any(x["kind"] == "inhibitor" and abs(x["dt_s"]) <= P3["forced_inhibitor_s"] for x in lost):
+        return "inhibitor"
+    if z.get("side") == "own" and sum(1 for x in lost if x["kind"] == "tower" and abs(x["dt_s"]) <= P3["forced_tower_s"]) >= 2:
+        return "towers"   # one tower falling is routine; several around the fight on the player's side means a siege
+    return None
 
 
 def keep_fight(facts):
@@ -412,5 +426,10 @@ def fight_facts2(match, timeline, pid, fight, items_db, spell_names=None):
             continue
         obj.append({"name": name, "mine": bool(mine), "dt_s": round((e["timestamp"] - t_ref) / 1000), "t_s": round(e["timestamp"] / 1000, 1)})
     out["objectives_window"] = sorted(obj, key=lambda o: abs(o["dt_s"]))[:P3["objective_max"]]
+    # owner, 2026-11-17: fights that could not have been skipped (a defence): where the fight was, and which structures of the player's team fell around it
+    out["fight_zone"] = zone_of(centre[0], centre[1], me_team)
+    out["structures_lost"] = [{"kind": "inhibitor" if e["buildingType"] == "INHIBITOR_BUILDING" else "tower", "dt_s": round((e["timestamp"] - t_ref) / 1000)}
+                              for e in events if e["type"] == "BUILDING_KILL" and e.get("buildingType") in ("TOWER_BUILDING", "INHIBITOR_BUILDING")
+                              and e.get("teamId") == me_team and abs(e["timestamp"] - t_ref) <= P3["structure_window_s"] * 1000]
     facts["kills"], facts["participants"] = krec, parts
     return facts

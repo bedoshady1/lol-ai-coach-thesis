@@ -5,9 +5,10 @@ built with f-strings, so its numbers are exactly the digits in the text; build_s
 Kinds: "cause" (may have worked against the player's side), "help" (may have helped it), "ctx" (context). Thresholds are PROPOSED, not findings.
 """
 import re
+from fightfacts2 import forced_reason
 
 THEMES = ["result", "sequence", "death_gap", "died_alone", "levels", "side_levels", "gold", "side_gold", "items", "damage", "kill_damage",
-          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge", "fight_damage", "not_in_fight", "objectives_window"]   # new themes go LAST so the fact ids of existing sheets do not move
+          "multikill", "wipe", "numbers_near", "outnumbered_win", "no_death_win", "first_kill", "absent", "vision", "objective", "ultimate", "fight_size", "roles", "kill_help", "death_zone", "spells", "edge", "fight_damage", "not_in_fight", "objectives_window", "defence"]   # new themes go LAST so the fact ids of existing sheets do not move
 OUTCOME_WORDS = {"won": "your side got more kills", "lost": "the enemy got more kills", "even": "the kill count was even"}
 LABELS = {"ctx": "context", "cause": "may have worked against your side", "help": "may have helped your side"}
 T = {"ult_min": 100, "ult_max_entries": 5, "matchup_gold": 300, "side_gold_avg": 500, "item_gold": 500, "trade_ratio": 2.0, "ward_gap": 3, "max_sequence": 10}   # PROPOSED
@@ -206,6 +207,15 @@ def build_sheet(facts, vocab):
             when = f"{abs(o['dt_s'])} second{'' if abs(o['dt_s']) == 1 else 's'} {'after' if o['dt_s'] >= 0 else 'before'} the {'only' if len(K) == 1 else 'first'} kill"
             return f"{'your team' if o['mine'] else 'the enemy team'} took the {o['name']} {when}"
         add("objectives_window", "ctx", 4, "Objectives taken close to this fight in time (the data does not say where the fight was relative to them): " + "; ".join(o1(o) for o in ow) + ".")
+    why = forced_reason(F)
+    if why:   # owner, 2026-11-17: a fight that could not reasonably be skipped
+        lost = [x for x in (F.get("structures_lost") or [])]
+        bits = []
+        if (F.get("fight_zone") or {}).get("kind") == "base" and F["fight_zone"].get("side") == "own":
+            bits.append("the fight was in your own base area")
+        for x in sorted(lost, key=lambda x: abs(x["dt_s"])):
+            bits.append(f"your team lost a{'n' if x['kind'] == 'inhibitor' else ''} {x['kind']} {abs(x['dt_s'])} second{'' if abs(x['dt_s']) == 1 else 's'} {'after' if x['dt_s'] >= 0 else 'before'} the {'only' if len(K) == 1 else 'first'} kill")
+        add("defence", "ctx", 5, "This looks like a defence that could not reasonably be skipped: " + "; ".join(bits[:3]) + ".")
     out.sort(key=lambda r: THEMES.index(r["theme"]))
     items = []
     for n, r in enumerate(out, start=1):
@@ -221,7 +231,7 @@ def build_sheet(facts, vocab):
     n_us, n_them = len(tp["us"]), len(tp["them"])
     shape = "" if not (n_us or n_them) else " It looks like a duel." if n_us == 1 and n_them == 1 else " It looks like a small fight." if max(n_us, n_them) <= 3 else " It looks like a team fight."
     return {"context": f"A fight whose {kill_word} came at minute {_m(K[0]['t_s'])}; you played {vocab.display(me)}{role_txt}. By kills, {OUTCOME_WORDS[F['outcome']]}.{shape}",
-            "outcome": F["outcome"], "edge": ({"side": F["edge"]["side"], "strength": F["edge"]["strength"], "n_us": F["edge"]["n_us"], "n_them": F["edge"]["n_them"]} if F.get("edge") else None),
+            "outcome": F["outcome"], "forced": bool(why), "edge": ({"side": F["edge"]["side"], "strength": F["edge"]["strength"], "n_us": F["edge"]["n_us"], "n_them": F["edge"]["n_them"]} if F.get("edge") else None),
             "died": F["died"], "involved": F["involved"], "far": bool(not F["involved"] and F["me_dist"] is not None and F["me_dist"] > R),
             "lane_opp_took_part": F.get("lane_opp_took_part"), "ctx_numbers": sorted({first, float(round(first))}), "ctx_names": [vocab.display(me)], "items": items, "hints": hints}
 

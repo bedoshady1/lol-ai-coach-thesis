@@ -226,9 +226,9 @@
     },
     {
      "refs": [
-      "F9"
+      "F21"
      ],
-     "text": "When the only kill happened, your side had 3 champions within 2,500 map units and the enemy side had 5."
+     "text": "The fight was in your own base area, and your team lost a tower 2 seconds after the only kill and a tower 4 seconds before it."
     },
     {
      "refs": [
@@ -243,8 +243,8 @@
      "text": "In this fight's kill events you dealt 556 damage to enemy champions while Viktor, your lane opponent, dealt 0 and took no part."
     }
    ],
-   "verdict": "should_have_skipped",
-   "read": "Defending your base with two teammates still dead may have been hard to avoid, but being the first champion in reach of a level 18 jungler left the rest to fight a champion down, and retreating together could have bought time.",
+   "verdict": "forced_fight",
+   "read": "Defending the base could not be skipped, but being the first champion in reach of a level 18 jungler with two teammates possibly dead left the rest fighting a champion down, and retreating together could have bought time.",
    "advice": [
     "You could have stayed with Gnar and Cho'Gath near your base instead of being the first champion in reach of Rengar, Twitch and Lux."
    ],

@@ -139,4 +139,14 @@ def test_schema_and_prompt_list_every_verdict():
     assert "verdict" in n4.SCHEMA["required"]
 
 
+def test_forced_fight_needs_the_defence_fact_and_a_defence_cannot_be_skipped():
+    s = sheet(edge=("them", "slight"))
+    s["forced"] = False
+    assert "verdict" in types(n4.check_note4(base("forced_fight"), s, VOCAB))
+    s["forced"] = True
+    assert n4.check_note4(base("forced_fight"), s, VOCAB)["ok"]
+    assert "verdict" in types(n4.check_note4(base("should_have_skipped"), s, VOCAB))
+    assert n4.check_note4(base("even_trade"), s, VOCAB)["ok"]       # other verdicts stay possible
+
+
 testkit.run(globals())

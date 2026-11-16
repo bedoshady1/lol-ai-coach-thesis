@@ -353,9 +353,9 @@
     },
     {
      "refs": [
-      "F10"
+      "F21"
      ],
-     "text": "When the first kill happened, your side had 5 champions within 2,500 map units and the enemy side had 2."
+     "text": "Your team lost an inhibitor 5 seconds after the first kill, and towers 18 and 36 seconds before it."
     },
     {
      "refs": [
@@ -370,8 +370,8 @@
      "text": "The enemy team took the inhibitor 5 seconds after the first kill and the towers 18 and 36 seconds before it."
     }
    ],
-   "verdict": "even_trade",
-   "read": "Defending a base under siege may leave no choice, and with close groups the loss may say more about the first exchanges: Singed and Aurelion Sol picked off Brand and Yorick before you were in range.",
+   "verdict": "forced_fight",
+   "read": "Defending a base under siege could not be skipped, so the question is execution: Singed and Aurelion Sol picked off Brand and Yorick before you were in range, which may say more about the first exchanges than about the decision to fight.",
    "advice": [
     "You could have stayed behind Nunu & Willump and Zyra until the enemy committed, since your gold lead made you the carry worth protecting."
    ],

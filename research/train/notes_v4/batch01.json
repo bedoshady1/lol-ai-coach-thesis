@@ -68,13 +68,13 @@
     },
     {
      "refs": [
-      "F3"
+      "F22"
      ],
-     "text": "Your death came 6 seconds after Nautilus was killed, so the fight was already going against your side."
+     "text": "Your team lost a tower 4 seconds after the first kill, an inhibitor 10 seconds after it and a tower 36 seconds after it."
     }
    ],
-   "verdict": "should_have_skipped",
-   "read": "In a long game a fight that wipes the whole team can decide the match, and with fewer wards than the enemy it may have been wiser to hold back and make them come to you.",
+   "verdict": "forced_fight",
+   "read": "With a tower and an inhibitor falling around it, this late fight may have been hard to avoid, so the question is how it was fought: losing the whole team within seconds, with fewer wards than the enemy, suggests the enemy found the engage.",
    "advice": [
     "You could have kept your distance from the front line and waited for the enemy to commit before using your damage.",
     "You might have asked the team to hold back until the vision was more even."

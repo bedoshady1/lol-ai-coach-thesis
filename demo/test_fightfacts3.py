@@ -4,6 +4,7 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "vision"))
 import fights, fightfacts2 as ff, fightsheet, fixture_fight as fx, testkit
+ff_reason = ff.forced_reason
 
 SPELLS = {4: "Flash", 14: "Ignite", 12: "Teleport"}
 
@@ -170,6 +171,29 @@ def test_objectives_near_in_time_are_listed_with_who_took_them():
 def test_no_objective_nearby_means_no_objective_fact():
     sh = fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())
     assert "objectives_window" not in [i["theme"] for i in sh["items"]]
+
+
+def test_forced_reason_base_inhibitor_and_two_towers_but_not_one_tower():
+    base = {"fight_zone": {"kind": "base", "side": "own"}, "structures_lost": []}
+    assert ff_reason(base) == "base"
+    assert ff_reason({"fight_zone": {"kind": "lane", "side": "middle"}, "structures_lost": [{"kind": "inhibitor", "dt_s": -40}]}) == "inhibitor"
+    assert ff_reason({"fight_zone": {"kind": "lane", "side": "middle"}, "structures_lost": [{"kind": "inhibitor", "dt_s": 50}]}) is None
+    one = {"fight_zone": {"kind": "lane", "side": "own"}, "structures_lost": [{"kind": "tower", "dt_s": 9}]}
+    assert ff_reason(one) is None                       # one tower falling is routine
+    two = {"fight_zone": {"kind": "lane", "side": "own"}, "structures_lost": [{"kind": "tower", "dt_s": 9}, {"kind": "tower", "dt_s": -30}]}
+    assert ff_reason(two) == "towers"
+    two["fight_zone"]["side"] = "enemy"
+    assert ff_reason(two) is None                       # towers falling on the enemy side of the map are not a defence
+
+
+def test_defence_fact_is_added_last_only_for_a_forced_fight():
+    f = facts_for({"events": fx.LOST_FIGHT})
+    f["fight"]["fight_zone"], f["fight"]["structures_lost"] = {"kind": "base", "side": "own"}, [{"kind": "inhibitor", "dt_s": -5}]
+    sh = fightsheet.build_sheet(f, V())
+    last = sh["items"][-1]
+    assert last["theme"] == "defence" and sh["forced"] is True
+    assert "your own base area" in last["text"] and "an inhibitor 5 seconds before the first kill" in last["text"]
+    assert fightsheet.build_sheet(facts_for({"events": fx.LOST_FIGHT}), V())["forced"] is False
 
 
 testkit.run(globals())

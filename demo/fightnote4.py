@@ -20,6 +20,7 @@ VERDICTS = {
     "even_trade": "the sides were close; it could have gone either way",
     "caught_out_of_position": "you may have been caught out of position, which is a positioning problem more than a fight choice",
     "not_your_fight": "you took no part and were far away",
+    "forced_fight": "this was a defence that could not reasonably be skipped, so judge the execution, not the decision to fight",
 }
 READ_MAX_WORDS, READ_MAX_NUMBERS, READ_MIN_NEW_WORDS = 55, 1, 3
 HINDSIGHT = re.compile(r"\b(?:could|might|should|would) have\b", re.I)   # "what you could have done differently": not for a fight that went well
@@ -52,6 +53,7 @@ YOUR JOB
    - "even_trade": the sides were close.
    - "caught_out_of_position": you died alone or weak and may have been out of position.
    - "not_your_fight": you took no part and were far away.
+   - "forced_fight": a defence that could not reasonably be skipped (the DEFENCE fact says so: your own base area, or your team's inhibitor or tower falling right around the fight). Judge the execution, not the decision to fight: positioning, who engaged, what could have been traded.
    Base it on the EDGE fact (levels and gold of the champions that took part, before the first kill), the fight shape and where you stood, NOT on who won: a lost fight can still have been worth taking, and a won fight can have been a bad idea.
 4. "read": your opinion as a coach, one or two sentences (at most 55 words): was this fight worth taking or wasted, what did it risk or gain for the rest of the game (for example handing a champion that was already ahead a bigger lead, or giving the enemy a free pick). It must go beyond what the facts already say: do not repeat the kill list, use at most one number, and use your general League knowledge. Do not add numbers or names that are not in the sheet. Hedge it with "may", "might" or "could".
    - Judge a trade by more than the kill count: who survived (a marksman or carry walking away alive is worth more than a support), which side was outnumbered, and how little the side with more champions gained.
@@ -110,6 +112,11 @@ def check_note4(note, sheet, vocab):
             far, died = bool(sheet.get("far")), bool(sheet.get("died"))
             side, strength = (edge["side"], edge["strength"]) if edge else (None, None)
             n_us, n_them = (edge.get("n_us", 0), edge.get("n_them", 0)) if edge else (0, 0)   # the edge compares AVERAGES: a 4 against 1 fight can be worth taking against one far stronger champion
+            forced = bool(sheet.get("forced"))
+            if verdict == "forced_fight" and not forced:
+                viol("verdict", "verdict", "forced_fight needs the DEFENCE fact (your own base area, or your inhibitor or tower lost right around the fight)")
+            if forced and verdict == "should_have_skipped":
+                viol("verdict", "verdict", "a defence could not be skipped: use forced_fight (or good_fight when it went well), not should_have_skipped")
             if far and verdict != "not_your_fight":
                 viol("verdict", "verdict", "the player took no part and was far away: the verdict must be not_your_fight")
             if verdict == "not_your_fight" and not far:
