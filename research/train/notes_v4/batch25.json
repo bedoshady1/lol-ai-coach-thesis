@@ -1,0 +1,206 @@
+[
+ {
+  "n": 289,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Ambessa without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 1 kill in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F13"], "text": "You killed Ambessa with an assist from Vladimir, and Ambessa killed Vladimir."},
+    {"refs": ["F15"], "text": "Before the first kill the enemy side averaged level 12.0 and about 6,743 gold against level 10.0 and about 5,400 on your side, a clear edge."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,026 damage to Ambessa before the kill, and in this fight's kill events you dealt 1,026 damage to enemy champions while Volibear, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Vladimir for an Ambessa ahead in levels and gold may be a good exchange for a jungler gank, and your ultimate on Ambessa might be what made it possible, though arriving earlier might have saved Vladimir.",
+   "advice": ["You could have arrived with Vladimir so the damage on Ambessa started earlier."],
+   "check": ["Who engaged first, and on whom?", "Where was Volibear when Ambessa was killed?"],
+   "encouragement": "You killed Ambessa and did not die, nice work."
+  }
+ },
+ {
+  "n": 290,
+  "note": {
+   "headline": "Your side traded 3 kills each in this team fight, and you had 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Each side got 3 kills in a team fight of 5 against 4, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Fizz killed Pyke with assists from Poppy, you and Nautilus, Xerath killed Poppy, Fizz killed Riven with your assist, Xerath killed Fizz, Lucian killed Pyke and Ambessa killed Lucian."},
+    {"refs": ["F13"], "text": "Before the first kill your side had a slight edge, level 15.0 and about 11,565 gold against level 13.8 and about 10,787."},
+    {"refs": ["F14", "F15"], "text": "In this fight's kill events you dealt 1,491 damage to enemy champions while Zyra, your lane opponent, dealt 0 and may still have been dead."}
+   ],
+   "verdict": "even_trade",
+   "read": "Ending even with an extra champion may mean the team lost its edge in the follow-up after the first pick on Pyke, and a jungler with a gold lead might have stayed back to protect Lucian.",
+   "advice": ["You could have stayed closer to Lucian and Nautilus after the first kill on Pyke."],
+   "check": ["Who engaged first, and on whom?", "Where was Zyra when Fizz killed Pyke?"],
+   "encouragement": "You helped kill Pyke and Riven without dying, great work."
+  }
+ },
+ {
+  "n": 291,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 3 kills against 2 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2"], "text": "Zed killed Samira, Warwick killed Zed, Lux killed Pyke with assists from Pantheon and you, Warwick killed Viego and Yone killed Warwick."},
+    {"refs": ["F15"], "text": "Before the first kill your side had a slight edge, level 11.6 and about 7,483 gold against level 10.6 and about 6,770."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 46 damage to enemy champions against 1,596 for Zed, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Answering the first loss at once through Warwick and Lux may show the team traded well, though your damage in the fight was small, and using it earlier might have made the follow-up cleaner.",
+   "advice": ["You could repeat this by staying alive in the middle of the fight while Warwick and Lux take the exchanges."],
+   "check": ["Who engaged first, and on whom?", "Where was Zed before the fight began?"],
+   "encouragement": "You helped kill Pyke and did not die in a won team fight, nice work."
+  }
+ },
+ {
+  "n": 292,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Urgot in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F8", "F11"], "text": "Urgot dealt 1,008 damage to you and you dealt 439 to Urgot, including 484 damage from the ultimate of Urgot."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 439 damage to enemy champions against 1,008 for Urgot, your lane opponent, while Master Yi and Malzahar were about 4,000 and 3,100 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dueling Urgot alone in the top lane with Master Yi and Malzahar a short walk away may mean you started the fight before they could reach you, and waiting for one of them might have turned an even duel.",
+   "advice": ["You may have been out of position, and you could have waited for Master Yi or Malzahar before taking the duel with Urgot."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Urgot reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 293,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you had an assist before dying alone in your own jungle.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 3 kills against 2 in a team fight of 4 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F17"], "text": "No teammate was within 2,500 map units of you when you died in your own jungle."},
+    {"refs": ["F9", "F20"], "text": "Yunara dealt 1,039 damage to you and you dealt 237 to Yunara, and in this fight's kill events you dealt 921 damage to enemy champions against 371 for Syndra, your lane opponent."},
+    {"refs": ["F13", "F22"], "text": "Your team took the Baron Nashor at minute 28.6, 7 seconds before the first kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning right after taking the Baron may show the team was ready to fight with the buff, and dying alone in your own jungle to Yunara might mean you were reaching the fight from behind.",
+   "advice": ["You could repeat this by fighting right after the Baron with the team grouped, as your team did here."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Yunara reached you?"],
+   "encouragement": "You helped kill Kayn in a won team fight, nice work."
+  }
+ },
+ {
+  "n": 294,
+  "note": {
+   "headline": "Your side traded 2 kills each in this small fight, and you died to Shyvana in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 2 kills in a small fight of 3 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F2"], "text": "Katarina killed Seraphine and Malzahar, Shyvana killed Katarina and then killed you."},
+    {"refs": ["F3", "F15"], "text": "You died 4 seconds after Katarina was killed, in the mid lane."},
+    {"refs": ["F9", "F18"], "text": "Shyvana dealt 2,156 damage to you and you dealt 1,646 to Shyvana, and in this fight's kill events you dealt 1,646 damage to enemy champions against 2,817 for Shyvana, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Ending even after Katarina took the first kills may mean your team won the early exchanges, and dying to Shyvana in the mid lane after Katarina fell might mean you arrived into a fight that was already decided.",
+   "advice": ["You could have waited for Rakan to arrive before engaging Shyvana in the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Shyvana reached you?"],
+   "encouragement": "You dealt strong damage to Shyvana, nice effort."
+  }
+ },
+ {
+  "n": 295,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Gnar alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "Gnar killed Udyr, then you killed Gnar alone."},
+    {"refs": ["F16"], "text": "Before the first kill the enemy side averaged level 7.0 and about 2,528 gold against level 5.5 and about 2,170 on your side, a slight edge."},
+    {"refs": ["F7", "F17"], "text": "You dealt 482 damage to Gnar before the kill, and in this fight's kill events you dealt 482 damage to enemy champions while Quinn, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Gnar right after losing Udyr may be a good answer from a jungler, and arriving with Udyr instead of after the first kill might have saved Udyr and kept the numbers.",
+   "advice": ["You could have arrived with Udyr so the damage on Gnar started together."],
+   "check": ["Who engaged first, and on whom?", "Where was Quinn when Gnar was killed?"],
+   "encouragement": "You killed Gnar alone and did not die, great work."
+  }
+ },
+ {
+  "n": 296,
+  "note": {
+   "headline": "Your side traded 2 kills each in this small fight, and you killed Master Yi without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 2 kills in a small fight of 3 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F13"], "text": "Irelia killed Seraphine, Tristana killed Irelia, Master Yi killed Tristana, and you killed Master Yi with assists from Tristana and Seraphine."},
+    {"refs": ["F8", "F16"], "text": "You dealt 2,059 damage to Master Yi before the kill, and in this fight's kill events you dealt 2,059 damage to enemy champions against 2,544 for Irelia, your lane opponent."},
+    {"refs": ["F17"], "text": "Yasuo and Xin Zhao on your side were about 4,300 and 4,100 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Finishing Master Yi after Seraphine and Tristana traded for Irelia may be a good end to a messy exchange, and arriving a moment earlier with your damage might have saved Seraphine or Tristana.",
+   "advice": ["You could have arrived with Tristana and Seraphine so your damage reached Irelia and Master Yi earlier."],
+   "check": ["Who engaged first, and on whom?", "Where was Irelia when Seraphine was killed?"],
+   "encouragement": "You killed Master Yi and did not die, great work."
+  }
+ },
+ {
+  "n": 297,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you helped with 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 2, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Ziggs killed Caitlyn with your assist, then Bel'Veth killed Leona with assists from Ziggs and you."},
+    {"refs": ["F15"], "text": "Before the first kill your side had a slight edge, level 8.7 and about 5,312 gold against level 7.5 and about 4,228."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 850 damage to enemy champions against 815 for Leona, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Helping Ziggs kill Caitlyn and then helping Bel'Veth kill Leona may show a support staying with the carries through the fight, and the enemy taking the tower right after might show the exchange cost something elsewhere.",
+   "advice": ["You could repeat this by staying with Ziggs and Bel'Veth through the whole exchange, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Graves when Caitlyn was killed?"],
+   "encouragement": "Assists on Caitlyn and Leona without dying, great work."
+  }
+ },
+ {
+  "n": 298,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F11"], "text": "Zaahen killed Ekko with your assist, and your ultimate dealt 532 damage to Ekko before the kill."},
+    {"refs": ["F2", "F15"], "text": "Before the only kill the champions that took part averaged level 10.0 and about 6,808 gold on your side, against level 10.0 and about 5,379 for Ekko."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 1,069 damage to enemy champions against 419 for Ekko, your lane opponent, and Smolder and Shen may still have been dead."}
+   ],
+   "verdict": "good_fight",
+   "read": "Joining Zaahen to kill Ekko while Smolder and Shen may still have been dead may be a clean pick, and your ultimate on Ekko might be what made it safe.",
+   "advice": ["You could repeat this by joining your jungler when the enemy bottom lane is dead."],
+   "check": ["Who engaged first, and on whom?", "Where was Karthus when Ekko was caught?"],
+   "encouragement": "You helped kill Ekko and did not die, nice work."
+  }
+ },
+ {
+  "n": 299,
+  "note": {
+   "headline": "Your side won this defence, 4 kills to 2, and you took all 4 kills without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 4 kills against 2 in a team fight of 4 against 5, and you had 4 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F17"], "text": "You killed 3 champions within 5.8 seconds of each other, a triple kill, with a solo kill on Ashe and help from Jax on Blitzcrank and Shaco."},
+    {"refs": ["F23"], "text": "The fight was in your own base area, and your team lost a tower 26 seconds and a tower 27 seconds after the first kill."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 6,865 damage to enemy champions against 2,488 for Ashe, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Turning a defence after losing Locke and Pyke into a run of kills may show a carry with a huge item lead taking over once Tryndamere was killed, and staying alive through the whole fight might be exactly what the team needed.",
+   "advice": ["You could repeat this by staying behind Jax and killing Tryndamere before the rest, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Tryndamere reached you?"],
+   "encouragement": "Kills on Tryndamere, Ashe, Blitzcrank and Shaco without dying in a base defence, outstanding work."
+  }
+ },
+ {
+  "n": 300,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Jax alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F3", "F6"], "text": "Nasus was level 9 and Jax was level 8, with items worth about 3,450 gold against about 3,000."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,646 damage to Jax before the kill, and in this fight's kill events you dealt 1,646 damage to enemy champions against 1,311 for Jax, your lane opponent."},
+    {"refs": ["F10"], "text": "Your ultimate dealt 221 damage to Jax before the kill at minute 11.4."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a duel with a level lead may be a clean result for a top laner, and the Teleport you carry might let you get back to the wave quickly.",
+   "advice": ["You could repeat this by taking duels when you reach a level before your lane opponent."],
+   "check": ["Who engaged first, and on whom?", "Where was Amumu when you killed Jax?"],
+   "encouragement": "You won the duel alone and did not die, great work."
+  }
+ }
+]
