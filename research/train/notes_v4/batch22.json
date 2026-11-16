@@ -1,0 +1,206 @@
+[
+ {
+  "n": 253,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, while outnumbered near the fight, and you killed Shen without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 3 kills against 1 in a team fight of 5 against 5, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Blitzcrank killed Nami, Lucian killed Sylas, you killed Shen with an assist from Xerath and Kayn killed Caitlyn, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F14", "F20"], "text": "Your ultimate dealt 963 damage to Shen before the kill, and in this fight's kill events you dealt 2,197 damage to enemy champions against 1,577 for Shen, your lane opponent."},
+    {"refs": ["F19"], "text": "Your side had a clear edge, level 12.4 and about 9,417 gold against level 11.0 and about 6,731."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning after losing Nami first while outnumbered may show a better-itemed team can trade up, and your ultimate on Shen might be what swung the fight.",
+   "advice": ["You could repeat this by using your ultimate on the enemy top laner once your team has traded."],
+   "check": ["Who engaged first, and on whom?", "Where was Hwei when Shen was killed?"],
+   "encouragement": "You killed Shen and did not die in a won team fight, great work."
+  }
+ },
+ {
+  "n": 254,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Kai'Sa without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 2 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "Kai'Sa killed Nami with an assist from Lulu, then you killed Kai'Sa with an assist from Nami."},
+    {"refs": ["F16"], "text": "Before the first kill the enemy side averaged level 11.0 and about 9,168 gold against level 10.0 and about 7,613 on your side, a slight edge."},
+    {"refs": ["F8", "F17", "F18"], "text": "You dealt 1,771 damage to Kai'Sa before the kill, in this fight's kill events you dealt 1,771 damage to enemy champions against 1,948 for Kai'Sa, your lane opponent, and Garen was about 1,500 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Finishing Kai'Sa after losing Nami may be a good answer from a carry, though Nami falling first might mean the support was caught while Garen was close but not yet in the fight.",
+   "advice": ["You could have stayed closer to Nami and Garen so the engage from Kai'Sa and Lulu met the whole lane."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Kai'Sa reached Nami?"],
+   "encouragement": "You killed Kai'Sa and did not die, great work."
+  }
+ },
+ {
+  "n": 255,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, after taking the first kill, and you died on the enemy side of the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 3 in a team fight of 4 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "You died 1 second after Master Yi was killed, in the mid lane on the enemy's side of the map."},
+    {"refs": ["F9", "F12"], "text": "Twitch dealt 513 damage to you and you dealt 0 to Twitch, including 418 damage from the ultimate of Twitch."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 379 damage to enemy champions against 412 for Brand, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Taking the first kill on FiddleSticks was a good start, but following into the enemy side of the mid lane against Urgot, Fizz, Twitch and Brand may mean the team chased into a bigger group, and backing off after the kill might have kept the lead.",
+   "advice": ["You could have backed away with Katarina and Ziggs after the first kill instead of following into the enemy side of the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Twitch reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 256,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, while outnumbered near the fight, and you killed Diana alone.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 1 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F9", "F16"], "text": "Your side got more kills while outnumbered near the fight, and your side had a slight edge, level 9.0 and about 5,473 gold against level 8.5 and about 4,363."},
+    {"refs": ["F7", "F17"], "text": "You dealt 1,059 damage to Diana before the kill, and in this fight's kill events you dealt 1,059 damage to enemy champions against 18 for Ambessa, your lane opponent."},
+    {"refs": ["F18"], "text": "Zed and Blitzcrank on your side may still have been dead, while Gangplank and Ziggs were about 7,400 and 6,500 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing Diana alone while outnumbered with a small item lead may be a strong play for a jungler, and Ambessa dealing almost no damage might mean the engage came while the enemy was still positioning.",
+   "advice": ["You could repeat this by taking the fight on the enemy mid laner when Ambessa is not yet in range."],
+   "check": ["Who engaged first, and on whom?", "Where was Ambessa when you killed Diana?"],
+   "encouragement": "You killed Diana alone while outnumbered, great work."
+  }
+ },
+ {
+  "n": 257,
+  "note": {
+   "headline": "Your side traded 1 kill each in this duel, and you killed Darius alone after dying to Darius in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a 1 versus 1 duel, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F14"], "text": "Darius killed you, then you killed Darius alone."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F8", "F11", "F18"], "text": "Darius dealt 776 damage to you and you dealt 558 to Darius, in this fight's kill events you dealt 663 damage to enemy champions against 776 for Darius, your lane opponent, and your team placed 0 wards in the 180 seconds before the first kill against 4 by the enemy team."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading evenly with Darius in a lone duel is a fair result, but with no wards placed by your team in the minutes before, the enemy may have chosen the moment, and warding the lane might have given more warning.",
+   "advice": ["You could have placed a ward in the top lane before taking the duel with Darius, since the enemy team had placed several."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Darius reached you?"],
+   "encouragement": "You killed Darius alone, nice work."
+  }
+ },
+ {
+  "n": 258,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the bottom lane to Rakan.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."},
+    {"refs": ["F8", "F11"], "text": "Rakan dealt 354 damage to you and you dealt 271 to Rakan, and the ultimate of Hwei dealt 216 damage to you."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 572 damage to enemy champions against 707 for Hwei, your lane opponent, and Lulu was about 8,000 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Rakan and Hwei with no teammate near may mean the lane was pushed ahead of the team, and with Lulu far away, playing behind the wave might have kept you out of range.",
+   "advice": ["You may have been out of position, and you could have stayed behind the wave until Lulu was close."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Rakan reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 259,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, and you helped with an assist before dying in the jungle near the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 3 kills against 1 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2", "F10"], "text": "Aurelion Sol killed Soraka with your assist, Orianna killed you, Pantheon killed Zeri and Aurelion Sol killed Orianna."},
+    {"refs": ["F8", "F14"], "text": "You died in the jungle near the river, where Orianna dealt 1,510 damage to you and you dealt 0 to Orianna."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 3,013 damage to enemy champions against 213 for Kled, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Opening with the kill on Soraka may show the team engaged well, and dying right afterwards in the jungle near the river might mean you dove into Orianna, Wukong and Zeri before your team followed, though the team still won.",
+   "advice": ["You could repeat this by opening on the enemy support, as your team did here."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Orianna reached you?"],
+   "encouragement": "You helped open the fight with the kill on Soraka, nice work."
+  }
+ },
+ {
+  "n": 260,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, after taking the first kill, and you died alone in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 2 in a small fight of 2 against 3, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2"], "text": "Zeri killed Taric with your assist, then Tristana killed Zeri and you, with Lee Sin assisting."},
+    {"refs": ["F3", "F4"], "text": "You died 3 seconds after Zeri was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F10", "F17"], "text": "Tristana dealt 318 damage to you and you dealt 343 to Tristana, and in this fight's kill events you dealt 867 damage to enemy champions while Taric, your lane opponent, dealt 0."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Winning the first exchange on Taric was a good start, but staying in the lane after Zeri fell with Lee Sin and Tristana close may mean you were out of position, and backing off with the kill might have kept the lane.",
+   "advice": ["You may have been out of position, and you could have backed away after the kill on Taric instead of staying in the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Tristana reached you?"],
+   "encouragement": "You helped kill Taric and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 261,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Urgot without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F6"], "text": "You had about 7,153 gold against about 4,904 for Urgot, with items worth about 6,250 gold against about 3,825."},
+    {"refs": ["F7", "F17"], "text": "You dealt 627 damage to Urgot before the kill, and in this fight's kill events you dealt 627 damage to enemy champions while Graves, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F18"], "text": "Ekko, Jinx and Yuumi on the enemy side may still have been dead, while Graves was about 6,500 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Urgot with Rumble in the top lane may be a good use of an item lead for a jungler, and much of the enemy side possibly being dead might be why the pick cost nothing.",
+   "advice": ["You could repeat this by joining a top lane fight when most of the enemy side is dead."],
+   "check": ["Who engaged first, and on whom?", "Where was Graves when Urgot was caught?"],
+   "encouragement": "You killed Urgot and did not die, great work."
+  }
+ },
+ {
+  "n": 262,
+  "note": {
+   "headline": "Your side traded 1 kill each in this duel, and you killed Brand alone before dying in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 1 kill in a 1 versus 1 duel, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F15"], "text": "You killed Brand alone, then Brand killed you."},
+    {"refs": ["F3", "F16"], "text": "No teammate was within 2,500 map units of you when you died in the mid lane."},
+    {"refs": ["F8", "F19"], "text": "Brand dealt 346 damage to you and you dealt 785 to Brand, and in this fight's kill events you dealt 785 damage to enemy champions against 346 for Brand, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading evenly with Brand in a lone duel may be fair, but dying alone with no one near might mean the kill was taken without a plan to leave, and backing away after the first hit might have kept the lane.",
+   "advice": ["You could have retreated the moment the damage from Brand started instead of finishing the trade."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Brand reached you?"],
+   "encouragement": "You killed Brand alone and out-damaged Brand, nice work."
+  }
+ },
+ {
+  "n": 263,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Rammus without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 1 kill in a small fight of 2 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F13"], "text": "You killed Rammus with an assist from Briar, then Mordekaiser killed Briar with an assist from Rammus."},
+    {"refs": ["F7", "F15"], "text": "You had items worth about 450 gold against about 1,250 for Rammus, with the sides about even in levels and gold."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 621 damage to enemy champions against 232 for Mordekaiser, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Rammus early is a good result for the top lane, and Briar dying to Mordekaiser right after might mean the follow-up stayed in range, so leaving together after the kill could have kept the lead.",
+   "advice": ["You could have helped Briar leave right after the kill on Rammus instead of staying near Mordekaiser."],
+   "check": ["Who engaged first, and on whom?", "Where was Mordekaiser when Rammus was killed?"],
+   "encouragement": "You killed Rammus and did not die, nice work."
+  }
+ },
+ {
+  "n": 264,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 3, and you had a kill and 3 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 4 kills against 3 in a team fight of 5 against 4, and you had 1 kill, 3 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Katarina killed Ahri, Aatrox killed Ambessa, Yunara killed Aatrox, Katarina killed Janna, Tristana killed Yunara and Lulu, and you killed Katarina."},
+    {"refs": ["F8", "F11", "F14"], "text": "You killed Katarina alone after dealing 2,391 damage in the last seconds, with 699 damage from your ultimate."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 3,926 damage to enemy champions, while Sett, your lane opponent, dealt 0, took no part and may still have been dead."}
+   ],
+   "verdict": "good_fight",
+   "read": "Staying alive through a chaotic exchange while contributing to most kills may show good positioning in the middle of the fight, and your solo kill on Katarina, the strongest champion on the enemy side, might be what ended it.",
+   "advice": ["You could repeat this by staying in the middle of the fight and finishing the strongest enemy carry, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Sett when the fight began?"],
+   "encouragement": "A kill and assists without dying in a won team fight, great work."
+  }
+ }
+]
