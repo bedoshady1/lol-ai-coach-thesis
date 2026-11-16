@@ -1,0 +1,509 @@
+[
+ {
+  "n": 85,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 2, and you killed 2 champions without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 4 kills against 2 in a team fight of 5 against 5, and you had 2 kills, 0 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "You killed 2 champions within 5.6 seconds of each other, a double kill."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "In this fight's kill events you dealt 2,422 damage to enemy champions against 1,942 for Nocturne, your lane opponent."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "Your team took the tower 32 and 59 seconds before the first kill and the Hextech Dragon 80 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "A kill streak from the jungler after the first exchanges may be what turns an even fight, and your item and gold lead fits a result where you finished off the champions that overextended.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Were Singed and Nocturne separated from their team when you reached them?"
+   ],
+   "encouragement": "Back-to-back kills and no deaths, great work."
+  }
+ },
+ {
+  "n": 86,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 3, and you got a solo kill and an assist before dying in the bottom lane.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 4 kills against 3 in a team fight of 4 against 4, and you had 1 kill, 1 assist and 1 death."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "In this fight's kill events you dealt 713 damage to enemy champions against 1,417 for Katarina, your lane opponent."
+    },
+    {
+     "refs": [
+      "F22"
+     ],
+     "text": "Teemo, your top laner, was last killed 52 seconds before the first kill and may still have been dead."
+    },
+    {
+     "refs": [
+      "F23"
+     ],
+     "text": "The enemy team took the tower 15 seconds before the first kill, and your team took the Air Dragon 68 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Recovering from the first kill to win a close fight may show the team trades well when the enemy overextends, and the dragon your team took soon after cashed it in, though dying in the bottom lane may mean you went further than needed.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where were Smolder and Nami when you killed Briar?"
+   ],
+   "encouragement": "A solo kill and an assist in a won fight, nicely done."
+  }
+ },
+ {
+  "n": 87,
+  "note": {
+   "headline": "The kill count was even in this team fight, 2 kills each, and your side took two towers soon after.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "The kills were 2 each in a team fight of 4 against 5, and you had 0 kills, 1 assist and 1 death."
+    },
+    {
+     "refs": [
+      "F9"
+     ],
+     "text": "When the first kill happened, your side had 3 champions within 2,500 map units and the enemy side had 5."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "In this fight's kill events you dealt 600 damage to enemy champions against 1,855 for Jinx, your lane opponent."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Your team took the tower 21 seconds and the tower 24 seconds after the first kill."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Winning an outnumbered fight even on kills, then taking towers right after, may be a good enough result, though dying on the enemy side of the mid lane suggests you chased after the fight was decided.",
+   "advice": [
+    "You could have stayed behind Lillia and Nautilus after Jax fell instead of following into the enemy side of the mid lane."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when LeBlanc reached you?"
+   ],
+   "encouragement": "Your assist helped take down Jax."
+  }
+ },
+ {
+  "n": 88,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, and you died alone in your own top lane after killing Yone.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F17"
+     ],
+     "text": "Your side got 1 kill against 3 in a team fight of 3 against 4, and you had 1 kill, 0 assists and 1 death."
+    },
+    {
+     "refs": [
+      "F3",
+      "F4"
+     ],
+     "text": "Your death at minute 19.7 came 17 seconds after Sylas was killed, and no teammate was within 2,500 map units of you."
+    },
+    {
+     "refs": [
+      "F23"
+     ],
+     "text": "In this fight's kill events you dealt 940 damage to enemy champions against 462 for Shen, your lane opponent."
+    },
+    {
+     "refs": [
+      "F25"
+     ],
+     "text": "The enemy team took the tower 21 seconds before the first kill and the Riftherald 31 seconds after it."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Trading your support for their top laner is fair on its own, but dying alone in your own top lane with the enemy about to take the Riftherald may mean the fight was already lost around you.",
+   "advice": [
+    "You may have been out of position, and you could have fallen back toward Illaoi after Sylas died instead of trading alone in the top lane."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Yone reached you?"
+   ],
+   "encouragement": "You killed Yone before falling."
+  }
+ },
+ {
+  "n": 89,
+  "note": {
+   "headline": "You won this early duel, 1 kill to 0, by killing Jax on your own at minute 1.8.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F10"
+     ],
+     "text": "You killed Jax in a 1 versus 1 duel."
+    },
+    {
+     "refs": [
+      "F12"
+     ],
+     "text": "No teammate assisted, so it was a solo kill."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "In this fight's kill events you dealt 1,048 damage to enemy champions against 717 for Jax, your lane opponent."
+    },
+    {
+     "refs": [
+      "F3",
+      "F5"
+     ],
+     "text": "Darius was level 2 and Jax was level 2, with about 1,010 gold against about 666."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "An early solo kill at this stage may give a level lead and put the enemy laner behind in waves for the next minutes, which is a strong start for the lane.",
+   "advice": [],
+   "check": [
+    "Who engaged first, you or Jax?",
+    "Was Jax already low on health from the minion wave?"
+   ],
+   "encouragement": "A clean solo kill with no deaths, nicely done."
+  }
+ },
+ {
+  "n": 90,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, after you killed Viego and then died alone in the mid lane.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 1 kill against 3 in a team fight of 3 against 4, and you had 1 kill, 0 assists and 1 death."
+    },
+    {
+     "refs": [
+      "F3",
+      "F18"
+     ],
+     "text": "No teammate was within 2,500 map units of you when you died in the mid lane."
+    },
+    {
+     "refs": [
+      "F21"
+     ],
+     "text": "In this fight's kill events you dealt 1,634 damage to enemy champions against 2,561 for Viego, your lane opponent."
+    },
+    {
+     "refs": [
+      "F22"
+     ],
+     "text": "Ahri, your mid laner, was last killed 28 seconds before the first kill and may still have been dead; Ryze on the enemy side was last killed 34 seconds before it."
+    }
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Killing the enemy jungler is a good result, but staying in the mid lane within reach of Vex with your mid laner possibly dead may have left you alone, and the Riftherald the enemy took earlier may have given them the pressure.",
+   "advice": [
+    "You may have been out of position, and you could have retreated after killing Viego instead of staying in the mid lane within reach of Vex."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Flash ready when Vex reached you?"
+   ],
+   "encouragement": "You killed Viego, your lane opponent, in the fight."
+  }
+ },
+ {
+  "n": 91,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 0, and you helped on most kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 5 kills against 0 in a team fight of 5 against 5, and you had 0 kills, 4 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F8"
+     ],
+     "text": "All 5 enemy champions died in this fight, within 28 seconds of each other."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "In this fight's kill events you dealt 2,551 damage to enemy champions against 2,139 for Vladimir, your lane opponent."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "Your team took the inhibitor 16 seconds before the first kill, a tower 7 seconds before it and an inhibitor 6 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "A clean wipe of the enemy team while outnumbered at the start, with inhibitors falling around it, is the kind of result that a team with the lead may turn into the end of the game.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Brand when Renekton started the fight?"
+   ],
+   "encouragement": "Assists on most kills and no deaths, a flawless fight."
+  }
+ },
+ {
+  "n": 92,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 5, and all 5 of your champions died within 32 seconds.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F15"
+     ],
+     "text": "Your side got 0 kills against 5 in a team fight of 5 against 5."
+    },
+    {
+     "refs": [
+      "F11"
+     ],
+     "text": "All 5 champions on your side died in this fight, within 32 seconds of each other."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "In this fight's kill events you dealt 2,454 damage to enemy champions against 594 for Jhin, your lane opponent."
+    },
+    {
+     "refs": [
+      "F13",
+      "F21"
+     ],
+     "text": "The enemy team took the Baron Nashor 35 seconds after the first kill and the Earth Dragon 54 seconds before it."
+    }
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting near a Baron Nashor after losing the first exchange may have been a gamble that ended in a wipe, and the Baron the enemy took right after shows the price.",
+   "advice": [
+    "You could have stayed with Rumble and Aurelion Sol until the enemy committed, instead of being the last champion alone near the river."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was your team already near the Baron Nashor when the fight started?"
+   ],
+   "encouragement": "You out-damaged your lane opponent."
+  }
+ },
+ {
+  "n": 93,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 0, and you helped on 2 kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F12"
+     ],
+     "text": "Your side got 3 kills against 0 in a team fight of 4 against 3, and you had 0 kills, 2 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F16"
+     ],
+     "text": "In this fight's kill events you dealt 184 damage to enemy champions while Lux, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Lux, the enemy support, was about 500 map units from the fight but took no part."
+    },
+    {
+     "refs": [
+      "F10",
+      "F18"
+     ],
+     "text": "Your team placed 4 wards and the enemy team 8 in the 180 seconds before the first kill, and your team took the tower 37 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Picking off the enemy marksman, jungler and mid laner while Lux stayed close but out of the fight may mean the enemy support was caught behind, and the tower that followed shows the pick was used.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Was Lux holding back or caught out of position?"
+   ],
+   "encouragement": "Assists and no deaths in a clean team fight win."
+  }
+ },
+ {
+  "n": 94,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you got the kills without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F13"
+     ],
+     "text": "Your side got 2 kills against 0 in a small fight of 3 against 2, and you had 2 kills, 0 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "You killed Orianna with help from Twitch and Seraphine, and Lux on your own."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 2,613 damage to enemy champions against 611 for Orianna, your lane opponent."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "Before the first kill your side averaged level 12.3 and about 8,064 gold against level 13.0 and about 9,342, a slight edge for the enemy side."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Killing the enemy mid laner and support while your side had the numbers near the fight may be a strong pick, and your damage far above Orianna's suggests the carry role worked.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Caitlyn when Lux died?"
+   ],
+   "encouragement": "Back-to-back kills and no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 95,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Darius without dying.",
+   "factors": [
+    {
+     "refs": [
+      "F2",
+      "F13"
+     ],
+     "text": "You killed Darius with help from Yorick, in a small fight of 2 against 1."
+    },
+    {
+     "refs": [
+      "F18"
+     ],
+     "text": "In this fight's kill events you dealt 1,292 damage to enemy champions while Jarvan IV, your lane opponent, dealt 0 and took no part."
+    },
+    {
+     "refs": [
+      "F19"
+     ],
+     "text": "Jinx and Seraphine on the enemy side were last killed 17 and 9 seconds before the only kill, and Sivir and Lux on your side 9 and 16 seconds before it, and all may still have been dead."
+    },
+    {
+     "refs": [
+      "F20"
+     ],
+     "text": "The enemy team took the tower 11 seconds before the only kill, and your team took the tower 31 seconds after it."
+    }
+   ],
+   "verdict": "good_fight",
+   "read": "Killing the enemy top laner with your own top laner while their bottom lane was recently dead may be a clean pick, and the tower that followed shows it was turned into progress.",
+   "advice": [],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Jarvan IV when the fight started?"
+   ],
+   "encouragement": "A kill and no deaths, a strong fight."
+  }
+ },
+ {
+  "n": 96,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, but you killed Darius after he took down Aatrox and Braum.",
+   "factors": [
+    {
+     "refs": [
+      "F1",
+      "F10"
+     ],
+     "text": "Your side got 1 kill against 2 in a small fight of 3 against 2, and you had 1 kill, 0 assists and 0 deaths."
+    },
+    {
+     "refs": [
+      "F14"
+     ],
+     "text": "Before the first kill your side averaged level 9.3 and about 4,681 gold against level 12.0 and about 6,140, a clear edge for the enemy side."
+    },
+    {
+     "refs": [
+      "F15"
+     ],
+     "text": "In this fight's kill events you dealt 153 damage to enemy champions against 81 for Lillia, your lane opponent."
+    },
+    {
+     "refs": [
+      "F17"
+     ],
+     "text": "The enemy team took the Riftherald 24 seconds after the first kill and a tower 41 seconds after it."
+    }
+   ],
+   "verdict": "even_trade",
+   "read": "Darius dealing with your top laner and support before dying to the jungler may be an even trade on paper, but the Riftherald and tower the enemy took right after suggest the exchange cost your side more.",
+   "advice": [
+    "You could have engaged earlier, when Darius was fighting Aatrox, so that the top laner did not die first."
+   ],
+   "check": [
+    "Who engaged first, and on whom?",
+    "Where was Lillia when Darius was killed?"
+   ],
+   "encouragement": "You killed Darius, the enemy carry, nicely done."
+  }
+ }
+]
