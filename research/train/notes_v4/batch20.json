@@ -1,0 +1,206 @@
+[
+ {
+  "n": 229,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 5, despite a clear edge, and you died on the enemy side of the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 5 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F17"], "text": "Before the first kill your side averaged level 12.0 and about 8,901 gold against level 11.0 and about 6,699 for the enemy side, a clear edge."},
+    {"refs": ["F3", "F15"], "text": "You died 9 seconds after Katarina was killed, in the bottom lane on the enemy's side of the map."},
+    {"refs": ["F9", "F18"], "text": "Garen dealt 1,943 damage to you and you dealt 0 to Garen, and in this fight's kill events you dealt 265 damage to enemy champions against 748 for Lulu, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "A fight worth taking with a clear lead, but losing Yone first and then fighting on the enemy side of the bottom lane may mean the team was drawn into a chase, and staying with Viktor and Talon might have kept the advantage.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Heal ready when Garen reached you?"],
+   "encouragement": "You helped kill Vayne, nice work."
+  }
+ },
+ {
+  "n": 230,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, and you killed Darius without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 2 in a small fight of 3 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "FiddleSticks killed Pantheon, Darius killed Yasuo, and you killed Darius with an assist from Yasuo."},
+    {"refs": ["F5", "F7"], "text": "You had about 16,083 gold against about 12,435 for Darius, with items worth about 11,950 gold against about 12,083."},
+    {"refs": ["F8", "F16", "F17"], "text": "You dealt 1,430 damage to Darius before the kill, and in this fight's kill events you dealt 1,430 damage to enemy champions while Caitlyn, your lane opponent, dealt 0 and may still have been dead."}
+   ],
+   "verdict": "even_trade",
+   "read": "Losing Pantheon and Yasuo to FiddleSticks and Darius before you finished Darius may mean the team engaged one by one, and your item lead might have been used to arrive earlier.",
+   "advice": ["You could have stayed closer to Pantheon and Yasuo so your damage arrived with theirs."],
+   "check": ["Who engaged first, and on whom?", "Where was Caitlyn when Darius was killed?"],
+   "encouragement": "You killed Darius and did not die, nice work."
+  }
+ },
+ {
+  "n": 231,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, and you died first to Vel'Koz in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 2 in a small fight of 3 against 3, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2"], "text": "Vel'Koz killed you, Ezreal killed Galio with assists from you and Kayle, then Vel'Koz killed Kayle."},
+    {"refs": ["F8", "F16"], "text": "Vel'Koz dealt 1,267 damage to you and you dealt 922 to Vel'Koz, and in this fight's kill events you dealt 1,255 damage to enemy champions against 611 for Darius, your lane opponent."},
+    {"refs": ["F17"], "text": "Katarina, your mid laner, was about 2,900 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Dying first to Vel'Koz in the bottom lane may mean you stepped into range before Ezreal and Kayle could follow, and Katarina close by might have turned the fight if the engage had waited.",
+   "advice": ["You could have waited for Ezreal and Kayle to engage first before moving into the range of Vel'Koz."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Vel'Koz reached you?"],
+   "encouragement": "You helped kill Galio and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 232,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Nasus killed Teemo with your assist, and the ultimate of Nasus dealt 101 damage to Teemo before the kill."},
+    {"refs": ["F15", "F16"], "text": "In this fight's kill events you dealt 638 damage to enemy champions, while Elise, your lane opponent, dealt 0 and may still have been dead, and Kled may also have been dead."},
+    {"refs": ["F17"], "text": "Your team took the Horde 20, 29 and 43 seconds before the only kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Helping Nasus kill Teemo while Elise and Kled may still have been dead may be a clean pick, and the Horde taken just before might have drawn the enemy away.",
+   "advice": ["You could repeat this by joining a top lane fight when the enemy jungler is dead."],
+   "check": ["Who engaged first, and on whom?", "Where was Teemo before the fight began?"],
+   "encouragement": "You helped catch Teemo and did not die."
+  }
+ },
+ {
+  "n": 233,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, and you died in the mid lane 6 seconds after Twitch.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F4", "F6"], "text": "Rek'Sai was level 12 and Katarina was level 16, with about 12,582 gold for Katarina against about 7,723 for you."},
+    {"refs": ["F3", "F16"], "text": "You died 6 seconds after Twitch was killed, in the mid lane on your own side of the map."},
+    {"refs": ["F9", "F19"], "text": "Katarina dealt 2,700 damage to you and you dealt 529 to Katarina, and in this fight's kill events you dealt 529 damage to enemy champions against 631 for Maokai, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Joining a fight with fewer champions near against a Katarina far ahead in levels and gold may have been a fight to skip, and waiting for a cleaner engage might have kept your team alive.",
+   "advice": ["You could have waited for Milio to be close before joining and let Katarina come to you instead of chasing into the range of Katarina."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Katarina reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 234,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, and you died in the river 5 seconds after Yasuo.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 4 in a team fight of 5 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "You died 5 seconds after Yasuo was killed, in the river."},
+    {"refs": ["F17"], "text": "Before the first kill the enemy side averaged level 13.2 and about 9,859 gold against level 12.0 and about 8,376 on your side, a slight edge."},
+    {"refs": ["F9", "F18"], "text": "Jarvan IV dealt 1,416 damage to you and you dealt 693 to Jarvan IV, and in this fight's kill events you dealt 2,432 damage to enemy champions against 2,362 for Teemo, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting a side that had just taken the Baron, with a slight deficit in levels and gold, may have been a fight to skip, and your team taking the Earth Dragon in the middle of it might mean the attention was split.",
+   "advice": ["You could have stayed with Skarner and Yuumi and let Jarvan IV come to the dragon instead of meeting Jarvan IV in the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Jarvan IV reached you?"],
+   "encouragement": "You dealt heavy damage before going down."
+  }
+ },
+ {
+  "n": 235,
+  "note": {
+   "headline": "Your side traded 1 kill each in this team fight, and you died alone in the top lane after helping kill Jax.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Each side got 1 kill in a team fight of 3 against 4, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F2"], "text": "Amumu killed Jax with your assist, then Vi killed you with help from Ashe and Morgana."},
+    {"refs": ["F3", "F16"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F9", "F19"], "text": "Vi dealt 401 damage to you and you dealt 0 to Vi, and in this fight's kill events you dealt 1,843 damage to enemy champions against 179 for Morgana, your lane opponent."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Helping kill Jax was a good start, but staying in the top lane after the kill with Vi, Ashe and Morgana around may mean you were out of position, and backing away with Amumu might have kept the fight even.",
+   "advice": ["You may have been out of position, and you could have backed away with Amumu after the kill on Jax instead of staying alone in the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Vi reached you?"],
+   "encouragement": "You helped kill Jax and dealt strong damage, nice work."
+  }
+ },
+ {
+  "n": 236,
+  "note": {
+   "headline": "Your side traded 1 kill each in this defence, and you killed Ryze without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 3 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "You killed Ryze with help from Viego and Soraka, and Master Yi killed Viego with help from Ryze and Shen."},
+    {"refs": ["F16", "F20"], "text": "Before the first kill the enemy side averaged level 16.7 and about 13,751 gold against level 15.0 and about 11,606 on your side, a clear edge, and your team lost a tower 31 seconds and a tower 32 seconds after the first kill."},
+    {"refs": ["F8", "F17"], "text": "You dealt 2,294 damage to Ryze before the kill, and in this fight's kill events you dealt 2,294 damage to enemy champions while Tristana, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending could not be skipped, so execution is what remains: killing Ryze while Master Yi took Viego traded evenly against a side with a clear edge, and the towers falling right after might mean the team could not follow up.",
+   "advice": ["You could have stayed beside Soraka and Viego after the first kill so Master Yi could not catch Viego alone."],
+   "check": ["Who engaged first, and on whom?", "Where was Tristana when Ryze was killed?"],
+   "encouragement": "You killed Ryze and did not die in a tough defence, great work."
+  }
+ },
+ {
+  "n": 237,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 3, and you had 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 2 kills against 3 in a team fight of 4 against 5, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Sylas killed Ashe, Galio killed Hecarim with assists from Ashe and you, Shaco killed Quinn with assists from Galio and you, then Tristana killed Galio and Ashe."},
+    {"refs": ["F14"], "text": "Before the first kill the enemy side averaged level 9.8 and about 6,354 gold against level 9.0 and about 5,100 on your side, a slight edge."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 939 damage to enemy champions against 555 for Sylas, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading kills while outnumbered may be a fair result, and a support who survives with assists might have stayed behind the front line, though the last kills came when Tristana, Sylas and Aatrox caught Galio and Ashe together.",
+   "advice": ["You could have stayed close to Galio and Ashe in the last exchange so your support tools reached them."],
+   "check": ["Who engaged first, and on whom?", "Where was Locke when the fight began?"],
+   "encouragement": "Assists on Hecarim and Quinn without dying, great work."
+  }
+ },
+ {
+  "n": 238,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Nasus without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 1 kill in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Nasus killed Warwick, then you killed Nasus with an assist from Warwick."},
+    {"refs": ["F15"], "text": "Before the first kill the enemy side averaged level 14.0 and about 7,298 gold against level 10.0 and about 4,790 on your side, a clear edge."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,830 damage to Nasus before the kill, and in this fight's kill events you dealt 1,830 damage to enemy champions against 2,571 for Nasus, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Warwick for a Nasus far ahead in levels and gold may be a fair result for a top laner, and your ultimate and damage on Nasus might be what made the exchange worth taking.",
+   "advice": ["You could have stayed near Warwick so you and Warwick started on Nasus together."],
+   "check": ["Who engaged first, and on whom?", "Where was Viego when Nasus was killed?"],
+   "encouragement": "You killed a far stronger Nasus and did not die, great work."
+  }
+ },
+ {
+  "n": 239,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 3, after you killed Yasuo to open it and then died on the enemy side of the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 3 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F14"], "text": "You killed Yasuo with help from Qiyana and Soraka, then Alistar killed you, and Viego killed Qiyana and Soraka."},
+    {"refs": ["F8", "F15"], "text": "You died in the bottom lane on the enemy's side of the map, where Alistar dealt 68 damage to you and you dealt 81 to Alistar."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 433 damage to enemy champions against 490 for Yasuo, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Taking the first kill on Yasuo was a good start, but staying on the enemy side of the lane while Alistar and Viego could still respond may mean the follow-up was too deep, and backing off after the kill might have kept the lead.",
+   "advice": ["You could have backed away after killing Yasuo instead of staying on the enemy side of the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Alistar reached you?"],
+   "encouragement": "You killed Yasuo to open the fight, nice work."
+  }
+ },
+ {
+  "n": 240,
+  "note": {
+   "headline": "Your side lost this team fight, 3 kills to 4, and you had 2 kills and an assist before dying in the river.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 4 in a team fight of 5 against 5, and you had 2 kills, 1 assist and 1 death."},
+    {"refs": ["F10", "F11"], "text": "You killed Dr. Mundo after dealing 4,247 damage in the last seconds and Master Yi after dealing 975, within 6.9 seconds of each other, a double kill."},
+    {"refs": ["F3", "F9", "F17"], "text": "You died 2 seconds after Lucian was killed, in the river, where Pantheon dealt 1,270 damage to you and you dealt 675 to Pantheon."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 6,000 damage to enemy champions against 1,779 for Pantheon, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Opening with kills on Dr. Mundo and Master Yi may show your damage was the strongest in the fight, but Ashe and Swain finishing Kayn and Kayle afterwards might mean the carries were left without frontline protection.",
+   "advice": ["You could have stayed behind Kayle and Milio and let Pantheon come to you instead of being caught in the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Pantheon reached you?"],
+   "encouragement": "Kills on Dr. Mundo and Master Yi and strong damage, great work."
+  }
+ }
+]
