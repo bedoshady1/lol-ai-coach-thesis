@@ -1,0 +1,274 @@
+[
+ {
+  "n": 385,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone to Ahri in the bottom lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane on the enemy side of the map."},
+    {"refs": ["F4", "F17"], "text": "Mel was level 18 and Ahri was level 16, and before the only kill your side had a clear edge, at level 18.0 and about 16,090 gold against level 15.0 and about 12,094."},
+    {"refs": ["F8", "F12"], "text": "Ahri dealt 1,235 damage to you and you dealt 0 to Ahri, and the ultimate of Ahri dealt 278 damage to you while the ultimate of Nautilus dealt 193."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying alone in the bottom lane on the enemy side may suggest Ahri and Nautilus caught you while you pushed after your team took the inhibitor, even with a lead in level and gold.",
+   "advice": ["You may have been out of position, and you could have stayed with Seraphine after the inhibitor fell instead of moving on alone."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ahri reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 386,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight, and you killed Ambessa first but later died alone to her in the enemy jungle.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a small fight of 3 against 1, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F14"], "text": "You killed Ambessa at minute 2.6 with help from Orianna and Shaco, and Ambessa killed you at minute 3.2."},
+    {"refs": ["F3", "F15"], "text": "No teammate was within 2,500 map units of you when you died in the enemy jungle."},
+    {"refs": ["F9", "F10"], "text": "Ambessa dealt 432 damage to you and you dealt 140 to Ambessa, and you dealt 368 damage to Ambessa in her last seconds."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Ambessa with Orianna and Shaco may have been a strong start, but returning to the enemy jungle alone when she came back may mean you chased too far and met her without help.",
+   "advice": ["You could have left the enemy jungle with Orianna and Shaco after the kill, since Leona was about 1,600 map units from the fight."],
+   "check": ["Who engaged first, and on whom?", "How long was Ambessa dead before she returned?"],
+   "encouragement": "You won the first exchange with Orianna and Shaco."
+  }
+ },
+ {
+  "n": 387,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, and you got a double kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 1 in a team fight of 5 against 2, and you had 2 kills, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F9", "F16"], "text": "You dealt 1,828 damage to Tahm Kench and 1,410 to Briar in their last seconds, killing both within 5.5 seconds with help from Karma and Nasus."},
+    {"refs": ["F5", "F7"], "text": "You had about 11,885 gold against about 7,832 for Tahm Kench, and your items were worth about 11,000 gold against about 5,900."},
+    {"refs": ["F11", "F18"], "text": "The enemy team got the first kill at minute 27.8, and before it the sides were about even on levels and gold."}
+   ],
+   "verdict": "good_fight",
+   "read": "Turning the fight after Briar killed Jhin may have come from your lead in items over Tahm Kench and help from Karma, Nasus and Hwei, whose ultimate hit both targets.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Varus when the fight started?"],
+   "encouragement": "Great damage on Tahm Kench and Briar, you turned the fight and stayed alive."
+  }
+ },
+ {
+  "n": 388,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you got 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 2 in a team fight of 5 against 4, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F8", "F9", "F11"], "text": "The enemy team got the first kill at minute 19.2, when your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side then got more kills while outnumbered."},
+    {"refs": ["F2", "F18"], "text": "You assisted Viego on Xin Zhao and Malphite on Kassadin, and in this fight's kill events you dealt 2,144 damage to enemy champions against 3,439 for Kassadin, your lane opponent."},
+    {"refs": ["F17"], "text": "Before the first kill your side had a slight edge, at level 12.0 and about 8,547 gold against level 11.2 and about 7,231."}
+   ],
+   "verdict": "good_fight",
+   "read": "Turning the fight after Kassadin killed Miss Fortune may have come from Viego and Malphite finishing key targets with your damage helping, and the slight edge in level and gold may have mattered.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Yone while the fight happened?"],
+   "encouragement": "Good help on Xin Zhao and Kassadin, and no deaths."
+  }
+ },
+ {
+  "n": 389,
+  "note": {
+   "headline": "Your side and the enemy side each got 2 kills in this team fight, and you got 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 2 kills against 2 in a team fight of 3 against 4, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2", "F9"], "text": "You assisted on Azir and Swain, and your team got the first kill at minute 14.4."},
+    {"refs": ["F8", "F14"], "text": "When the first kill happened, your side had 3 and the enemy side had 2 champions within 2,500 map units, and the sides were about even on levels and gold."},
+    {"refs": ["F7", "F15"], "text": "Your items were worth about 4,033 gold against about 5,450 for Garen, and Sejuani, your lane opponent, took no part in the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Starting well with kills on Azir and Swain may have been good, but losing Camille and Anivia right after may mean your side ran out of numbers once Garen and Zeri joined.",
+   "advice": ["You could have stayed with Anivia and Camille after the kill on Swain, since the enemy side had the larger group."],
+   "check": ["Who engaged first, and on whom?", "Was Sejuani still dead when the fight began?"],
+   "encouragement": "You helped on the kills on Azir and Swain and stayed alive."
+  }
+ },
+ {
+  "n": 390,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 0, and you killed Tristana without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 4 kills against 0 in a team fight of 5 against 4, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F17"], "text": "You dealt 266 damage to Tristana in her last seconds, with help from Ekko, Katarina and Lulu."},
+    {"refs": ["F9", "F10", "F12"], "text": "Your team got the first kill at minute 25.0, when your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side got more kills while outnumbered."},
+    {"refs": ["F14"], "text": "The ultimate of Katarina dealt 1,539 damage to Aurora and 1,170 to Zoe before the kills."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning while outnumbered may have come from the ultimate of Katarina on Aurora and Zoe, and Lulu and Ekko adding help may have let you finish Tristana even though she had more gold and items.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Quinn when the fight began?"],
+   "encouragement": "Great teamwork, you finished Tristana and stayed alive."
+  }
+ },
+ {
+  "n": 391,
+  "note": {
+   "headline": "Each side got 3 kills in this team fight, and you died alone to Kai'Sa in the top lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 3 kills against 3 in a team fight of 3 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F4", "F17"], "text": "Your death at minute 27.4 came 3 seconds after Senna was killed, and no teammate was within 2,500 map units of you in the top lane on the enemy side of the map."},
+    {"refs": ["F10", "F20"], "text": "Kai'Sa dealt 1,730 damage to you and you dealt 0 to Kai'Sa, and in this fight's kill events you dealt 2,332 damage to enemy champions against 683 for Locke, your lane opponent."},
+    {"refs": ["F11", "F19"], "text": "When the first kill happened, your side had 2 and the enemy side had 4 champions within 2,500 map units, and your side had a slight edge on levels and gold."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Your side matching kills while outnumbered may be a good result, but moving into the top lane on the enemy side after Senna fell may mean you were caught by Kai'Sa with no one near.",
+   "advice": ["You may have been out of position, and you could have stayed nearer your own side after Senna fell."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Kai'Sa reached you?"],
+   "encouragement": "You helped kill Janna and dealt strong damage in a fight where your side was outnumbered."
+  }
+ },
+ {
+  "n": 392,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Varus in the top lane at minute 5.9.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on your own side of the map."},
+    {"refs": ["F4", "F6"], "text": "Ornn was level 6 and Varus was level 6, and you had about 1,821 gold against about 2,293."},
+    {"refs": ["F8", "F10"], "text": "Varus dealt 1,493 damage to you and you dealt 79 to Varus, and the ultimate of Varus dealt 265 damage to you."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Losing the duel with only 79 damage dealt may mean Varus had the early trade, and with Ekko far away, staying to fight alone may have been costly.",
+   "advice": ["You may have been out of position, and you could have stepped back from Varus until Ekko or Sylas could help."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Varus began trading?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 393,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, during a defence, and you killed Master Yi without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F20"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost an inhibitor 31 seconds before the only kill and a tower 36 seconds before it."},
+    {"refs": ["F16"], "text": "Before the only kill the enemy side had a clear edge, at level 18.0 and about 18,493 gold against level 16.0 and about 10,727 on your side."},
+    {"refs": ["F8", "F14"], "text": "You dealt 518 damage to Master Yi in his last seconds, with an assist from Lux."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With the enemy side ahead and an inhibitor already lost, this may have been a defence your side could not skip, and catching Master Yi with Lux may have bought time.",
+   "advice": ["You could have stayed near Lux and Yasuo after the kill, since the enemy side held a clear edge."],
+   "check": ["Who engaged first, and on whom?", "Was Sona close enough to reach you after the kill?"],
+   "encouragement": "You killed Master Yi with Lux and stayed alive in a hard defence."
+  }
+ },
+ {
+  "n": 394,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, during a defence, and you died alone 2 seconds after Teemo was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F21"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost a tower 17 seconds after the first kill, another 21 seconds after it and another 25 seconds after it."},
+    {"refs": ["F17"], "text": "Before the first kill the enemy side had a clear edge, at level 13.2 and about 9,810 gold against level 11.5 and about 6,523 on your side."},
+    {"refs": ["F3", "F4", "F10"], "text": "Your death at minute 21.0 came 2 seconds after Teemo was killed, no teammate was within 2,500 map units of you, and Caitlyn dealt 861 damage to you while you dealt 0."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With the enemy side holding a clear edge and taking towers right away, this may have been a defence your side could not skip, and dying alone after Teemo fell may mean the fight was already lost.",
+   "advice": ["You could have waited for Tristana before stepping in after Teemo fell, since the enemy side held a clear edge."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Caitlyn reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 395,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Fizz alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F7", "F13"], "text": "You dealt 1,510 damage to Fizz in his last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F3", "F5"], "text": "Ahri was level 10 and Fizz was level 9, and you had about 4,823 gold against about 4,377."},
+    {"refs": ["F6", "F18"], "text": "Your items were worth about 3,450 gold against about 4,050 for Fizz, and the enemy team took the Hextech Dragon 24 seconds after the kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning the duel with a small lead in level may have come from your damage, even though Fizz had more item value, and the enemy side taking the Hextech Dragon right after may mean the kill did not decide the objective.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Ignite ready for Fizz when you engaged?"],
+   "encouragement": "A clean solo kill on Fizz with no deaths."
+  }
+ },
+ {
+  "n": 396,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, during a defence, and you died to Lux, Ornn and Tristana in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F20"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost a tower 8 seconds after the only kill, another tower 36 seconds after it and an inhibitor 42 seconds after it."},
+    {"refs": ["F16"], "text": "Before the only kill the enemy side had a clear edge, at level 14.7 and about 10,682 gold against level 13.0 and about 7,636 on your side."},
+    {"refs": ["F8", "F11"], "text": "Lux dealt 2,683 damage to you and you dealt 71 to Lux, and the ultimate of Lux dealt 1,084 damage to you."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With the enemy side ahead and towers falling, this may have been a defence your side could not skip, and meeting Lux, Ornn and Tristana alone in the mid lane may have left you outmatched.",
+   "advice": ["You could have stayed with Jax, who was about 1,600 map units from the fight, before taking on Lux."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Lux reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 397,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Aurora in the top lane at minute 2.2.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F12"], "text": "No teammate was within 2,500 map units of you when you died in the top lane on your own side of the map."},
+    {"refs": ["F4", "F6"], "text": "Renekton was level 2 and Aurora was level 3, and you had about 801 gold against about 881."},
+    {"refs": ["F8", "F15"], "text": "Aurora dealt 1,279 damage to you and you dealt 263 to Aurora."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Trading with Aurora while a level behind may have been a duel to skip, and the damage gap may show the trade went her way early.",
+   "advice": ["You could have held back from the trade until you reached the same level as Aurora."],
+   "check": ["Who engaged first, and on whom?", "Was Flash or Exhaust ready when Aurora engaged?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 398,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, and you died alone to Darius 1 second after Viego was killed.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 1 kill against 2 in a small fight of 2 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "Your death at minute 13.0 came 1 second after Viego was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F5", "F7"], "text": "Zaahen was level 9 and Darius was level 11, and you had about 3,513 gold against about 5,416."},
+    {"refs": ["F10", "F11"], "text": "Darius dealt 2,499 damage to you and you dealt 475 to Darius, and you dealt 725 damage to Darius in his last seconds."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying right after Viego fell, against Darius and Shyvana ahead in level, may mean you were caught in the same wave of damage, though killing Darius with help from Viego may have kept the trade close.",
+   "advice": ["You may have been out of position, and you could have kept your distance from Darius, who was ahead in level and gold."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Darius and Shyvana reached you?"],
+   "encouragement": "You also got the kill on Darius with help from Viego."
+  }
+ },
+ {
+  "n": 399,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, and you killed LeBlanc alone before dying alone to Volibear in the river.",
+   "factors": [
+    {"refs": ["F1", "F16"], "text": "Your side got 1 kill against 2 in a team fight of 2 against 5, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F10", "F15", "F18"], "text": "You dealt 2,232 damage to LeBlanc in her last seconds, including 1,108 from your ultimate, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F3", "F19"], "text": "No teammate was within 2,500 map units of you when you died in the river."},
+    {"refs": ["F9", "F22"], "text": "Volibear dealt 437 damage to you and you dealt 1,242 to Volibear, and in this fight's kill events you dealt 4,658 damage to enemy champions against 1,332 for Morgana, your lane opponent."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Killing LeBlanc alone may have been strong, but staying in the river against Volibear, Garen and Morgana with no teammate near may mean you were caught, and the enemy side took the Fire Dragon soon after.",
+   "advice": ["You may have been out of position, and you could have stepped back toward your own side after the kill on LeBlanc."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Volibear reached you?"],
+   "encouragement": "You dealt heavy damage and killed LeBlanc alone, a strong start."
+  }
+ },
+ {
+  "n": 400,
+  "note": {
+   "headline": "Your side and the enemy side each got 2 kills in this team fight, and you got a kill and an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 2 kills against 2 in a team fight of 5 against 5, and you had 1 kill, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "Malzahar killed Kayle with help from Graves, you and Nautilus, and you killed Wukong with help from Quinn, Graves and Malzahar."},
+    {"refs": ["F8", "F17"], "text": "You dealt 685 damage to Wukong in his last seconds, and in this fight's kill events you dealt 810 damage to enemy champions against 3,412 for Miss Fortune, your lane opponent."},
+    {"refs": ["F11", "F16"], "text": "The ultimate of Miss Fortune dealt 1,408 damage to Nautilus, and before the first kill the sides were about even, at level 11.2 and about 6,413 gold against level 11.0 and about 6,359."}
+   ],
+   "verdict": "even_trade",
+   "read": "Winning the first exchange and trading the next may leave the fight even, and the ultimate of Miss Fortune on Nautilus and Malzahar may have been the difference that your side could not answer.",
+   "advice": ["You could have focused Miss Fortune earlier, since the ultimate of Miss Fortune hit Nautilus and Malzahar."],
+   "check": ["Who engaged first, and on whom?", "Where was Miss Fortune standing when she used the ultimate?"],
+   "encouragement": "You got the kill on Wukong and an assist on Kayle, and stayed alive."
+  }
+ }
+]
