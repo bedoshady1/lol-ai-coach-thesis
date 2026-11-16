@@ -1,0 +1,206 @@
+[
+ {
+  "n": 121,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, as towers came under attack, and you died to Yunara in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Yunara dealt 2,361 damage to you and you dealt 0 to Yunara."},
+    {"refs": ["F15"], "text": "Before the only kill the enemy side averaged level 16.0 and about 13,770 gold against level 14.0 and about 8,910 for you, a clear edge."},
+    {"refs": ["F17", "F19"], "text": "Poppy, your jungler, was about 1,800 map units from the fight and Naafiri and Kai'Sa may still have been dead, while your team lost a tower 19 seconds after the only kill and a tower 29 seconds after it."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending the towers could not be skipped, so the question is execution: standing in the mid lane against Yunara, Syndra and Sett while Naafiri and Kai'Sa may have been dead may say the team was short of players rather than that the choice was wrong.",
+   "advice": ["You could have stayed next to Poppy and Diana and let the enemy come to you, instead of taking the front in the mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Yunara reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 122,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, after taking the Baron, while you were 4,387 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9"], "text": "You were 4,387 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F10", "F18"], "text": "Your team took the Baron Nashor at minute 30.4, 7 seconds before the only kill."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 0 damage to enemy champions, while Viego, your lane opponent, dealt 632."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Your team had just taken Baron and Katarina won the duel alone, so your absence may have cost nothing, though a jungler with a large item lead might have used the time to move with the team toward the next objective.",
+   "advice": ["You could have moved with Nautilus after the Baron to press the advantage while Yorick and Vex may still have been dead."],
+   "check": ["Where were you when Katarina met Viego?", "Were you clearing camps, recalling, or moving with the team?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 123,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you took the kill with Seraphine without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F7"], "text": "You had about 3,749 gold against about 1,911 for Braum, with items worth about 3,100 gold for you and about 1,100 for Braum."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 519 damage to enemy champions, while Sivir, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F17"], "text": "Sivir was last killed 65 seconds before the only kill and may still have been dead."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the fight while Sivir may still have been dead gave your lane a clear numbers advantage, and an ADC with this item lead might be right to keep punishing a lone support.",
+   "advice": ["You could repeat this by looking for a trade when the enemy ADC is dead or away from the lane."],
+   "check": ["Who engaged first, and on whom?", "Where was Sivir when Braum was caught?"],
+   "encouragement": "You took the kill and did not die, nice work."
+  }
+ },
+ {
+  "n": 124,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you helped with 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 2, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Sivir killed Kai'Sa and then Leona, with assists from you and Thresh on each."},
+    {"refs": ["F3", "F7"], "text": "Viego was level 6 against level 5 for Naafiri, with items worth about 2,175 gold against about 1,325."},
+    {"refs": ["F14", "F15"], "text": "In this fight's kill events you dealt 852 damage to enemy champions, while Naafiri, your lane opponent, dealt 0 and took no part, about 1,400 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Arriving in the bottom lane to help Sivir and Thresh take Kai'Sa and Leona may be a strong gank, and Naafiri staying close without joining might be what kept the fight clean for your side.",
+   "advice": ["You could repeat this by joining a bottom lane fight while you have the level lead."],
+   "check": ["Who engaged first, and on whom?", "Where was Naafiri when you arrived in the bottom lane?"],
+   "encouragement": "You helped kill Kai'Sa and Leona without dying."
+  }
+ },
+ {
+  "n": 125,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 1, although you were the first to die, in the mid lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 4 kills against 1 in a team fight of 4 against 4, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F2"], "text": "Mordekaiser killed you first, then your side killed Mordekaiser, Viego, Zyra and Kog'Maw, with Yorick getting the kills on Mordekaiser, Zyra and Kog'Maw."},
+    {"refs": ["F8", "F14"], "text": "You died in the mid lane, where Mordekaiser dealt 1,656 damage to you and you dealt 12 to Mordekaiser."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 861 damage to enemy champions against 2,357 for Kog'Maw, your lane opponent, and Karma, your support, was about 1,000 map units from the fight and took no part."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning after losing the carry first suggests Yorick and Swain did the work, and Mordekaiser reaching Twitch may mean the carry was the closest target, which might say more about positioning than about the decision to fight.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Heal ready when Mordekaiser reached you?"],
+   "encouragement": "You assisted on Mordekaiser and Zyra in a won team fight."
+  }
+ },
+ {
+  "n": 126,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Volibear without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 3 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F7"], "text": "You had about 12,642 gold against about 6,572 for Volibear, with items worth about 11,783 gold for you and about 6,150 for Volibear."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 1,068 damage to enemy champions against 202 for Volibear, your lane opponent."},
+    {"refs": ["F18"], "text": "Kha'Zix, the enemy jungler, was about 1,800 map units from the fight and had not died in the 90 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Volibear with Shaco and Vel'Koz while Kha'Zix stood close but did not join may be exactly how a lead top laner should use a numbers advantage, and a clean kill might leave the lane free to push.",
+   "advice": ["You could repeat this by moving with Shaco and Vel'Koz when Volibear is isolated."],
+   "check": ["Who engaged first, and on whom?", "Where was Kha'Zix when Volibear was caught?"],
+   "encouragement": "You took the kill with help from Shaco and Vel'Koz, great work."
+  }
+ },
+ {
+  "n": 127,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Locke alone at level 3 without dying.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F3"], "text": "Katarina was level 3 and Locke was level 2."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 660 damage to enemy champions against 303 for Locke, your lane opponent."},
+    {"refs": ["F12"], "text": "You killed Locke alone, with no teammate assisting."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a first duel with a level lead may be a strong start for a mid laner, and the kill might let you push the wave or roam while Locke is dead.",
+   "advice": ["You could repeat this by looking for duels when you reach a level before your lane opponent."],
+   "check": ["Who engaged first, and on whom?", "Where was Talon when you killed Locke?"],
+   "encouragement": "You won the duel alone at the start of the game, great work."
+  }
+ },
+ {
+  "n": 128,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 2, wiping the enemy side, and you had a kill and 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 5 kills against 2 in a team fight of 5 against 5, and you had 1 kill, 2 assists and 0 deaths."},
+    {"refs": ["F9"], "text": "All 5 enemy champions died in this fight, within 45 seconds of each other."},
+    {"refs": ["F18"], "text": "Before the first kill the enemy side averaged level 15.2 and about 11,720 gold against level 14.6 and about 10,576 on your side, a slight edge."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 3,662 damage to enemy champions against 2,811 for Ziggs, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a team fight while slightly behind in levels and gold may be a sign that the first pick on FiddleSticks set the fight, and a mid laner who stays alive while dealing this much damage might be what let Viktor and Talon finish it.",
+   "advice": ["You could repeat this by joining after the first pick, as you did here, and staying alive to finish the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Zeri reached you?"],
+   "encouragement": "A kill and assists without dying in a won team fight, great work."
+  }
+ },
+ {
+  "n": 129,
+  "note": {
+   "headline": "Your side won this defence, 1 kill to 0, and you helped with an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a team fight of 4 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F5", "F6"], "text": "Warwick had about 19,011 gold against about 10,122 for you, with items worth about 16,150 gold against about 8,933."},
+    {"refs": ["F18"], "text": "Your team lost a tower 2 seconds before the only kill, an inhibitor 5 seconds after it and a tower 52 seconds after it."},
+    {"refs": ["F15"], "text": "In this fight's kill events you dealt 674 damage to enemy champions, while Malphite, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Warwick alone while the enemy was taking a tower may be a good use of the numbers, though the inhibitor fell soon after, so the pick may have come too late to protect the base.",
+   "advice": ["You could repeat this by joining the pick on Warwick early with Master Yi and Yasuo."],
+   "check": ["Who engaged first, and on whom?", "Where were Malphite and Jinx when Warwick was caught?"],
+   "encouragement": "You helped catch Warwick and did not die."
+  }
+ },
+ {
+  "n": 130,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you died in the river early to Xin Zhao and Galio.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Each side got 1 kill in a small fight of 2 against 2, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F9", "F13"], "text": "When the first kill happened, your side had 1 and the enemy side had 2 champions within 2,500 map units, and you died in the river."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Xin Zhao dealt 492 damage to you and you dealt 111 to Xin Zhao."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 462 damage to enemy champions against 28 for Galio, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Lux for Galio is an even result, but being in the river this early where Xin Zhao could arrive may have given the enemy jungler a free first strike, and farming the wave first might have kept the lane.",
+   "advice": ["You could have stayed in the mid lane and let Galio come to the wave, instead of stepping into the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Xin Zhao reached you?"],
+   "encouragement": "You out-damaged Galio and helped kill him."
+  }
+ },
+ {
+  "n": 131,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died to LeBlanc in your own mid lane at level 4.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8"], "text": "In the last seconds before your death LeBlanc dealt 309 damage to you and you dealt 0 to LeBlanc."},
+    {"refs": ["F14"], "text": "Before the only kill your side averaged level 4.0 and about 1,088 gold and the enemy side level 4.0 and about 1,381 gold."},
+    {"refs": ["F16"], "text": "Jarvan IV, your jungler, was about 1,500 map units from the fight and Rengar, the enemy jungler, about 2,500."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Losing a duel to LeBlanc without landing damage may mean the trade started on the enemy's terms, and with Jarvan IV close by, waiting for a gank might have made the fight fair.",
+   "advice": ["You could have stayed back and waited for Jarvan IV before trading with LeBlanc."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when LeBlanc reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 132,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, while you were 8,003 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 4 in a team fight of 4 against 5, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 8,003 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F11", "F18", "F19"], "text": "Your team took the Air Dragon at minute 31.6, 6 seconds after the first kill, and then lost an inhibitor 39 seconds after the first kill and towers 51 and 54 seconds after it."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 0 damage to enemy champions, while Smolder, your lane opponent, dealt 1,154."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Your team taking the Air Dragon while the others were caught may mean the split was planned, but the enemy then took the inhibitor, and a carry that far away may have left the team without its main damage.",
+   "advice": ["You could have grouped with Singed and Seraphine before the enemy turned on the inhibitor."],
+   "check": ["Where were you when Jax started the fight?", "Were you taking the Air Dragon, recalling, or moving toward the fight?"],
+   "encouragement": ""
+  }
+ }
+]
