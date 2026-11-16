@@ -1,0 +1,206 @@
+[
+ {
+  "n": 241,
+  "note": {
+   "headline": "Your side traded 1 kill each in this team fight while you were 5,150 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 1 kill in a team fight of 3 against 4, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 5,150 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F11", "F19"], "text": "Your team took the Fire Dragon 10 seconds before the first kill and the Baron Nashor 53 seconds after it."},
+    {"refs": ["F5", "F17"], "text": "You had about 7,599 gold against about 5,423 for Fiora, and in this fight's kill events you dealt 0 damage to enemy champions while Ekko, your lane opponent, dealt 1,154."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Kai'Sa and Ekko traded while you stayed away, and your team took the Fire Dragon just before and the Baron after, so you may have been on the objectives, though your lead might have been used to join the fight.",
+   "advice": ["You could have moved toward Wukong and Zyra when the enemy engaged, since you were ahead in items and gold."],
+   "check": ["Where were you when Fiora started the fight?", "Were you taking the objective, recalling, or moving toward the fight?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 242,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, even with an extra champion near, and you died in the mid lane to Vex.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 1, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F16"], "text": "Wukong was level 8 and Vex was level 10, with about 3,436 gold on your side against about 4,116, a slight edge for the enemy side."},
+    {"refs": ["F7"], "text": "In the last seconds before your death Vex dealt 557 damage to you and you dealt 190 to Vex."},
+    {"refs": ["F10", "F19"], "text": "The enemy team took the Earth Dragon at minute 11.8, 43 seconds after the first kill."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting a Vex ahead in levels, even with an extra champion, may have been a fight to skip, and the Earth Dragon the enemy took right after might show the cost of losing it.",
+   "advice": ["You could have waited for Darius or Smolder before taking the fight with Vex."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Vex reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 243,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 3, and you died in the river 28 seconds after LeBlanc.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 3 in a small fight of 3 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F16"], "text": "You died 28 seconds after LeBlanc was killed, in the river."},
+    {"refs": ["F9", "F13"], "text": "Jhin dealt 1,221 damage to you and you dealt 63 to Jhin, and the ultimate of Jhin dealt 1,221 damage to you."},
+    {"refs": ["F18", "F19"], "text": "Before the first kill your side averaged level 17.0 and about 14,328 gold against level 16.7 and about 13,070, a slight edge, and in this fight's kill events you dealt 454 damage to enemy champions against 1,057 for Thresh, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Losing without a kill despite the slight edge may mean the team fought in pieces, and Jhin landing the ultimate long after LeBlanc fell might show you came into range late.",
+   "advice": ["You could have stayed with Tristana after LeBlanc fell instead of moving into the river alone."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Jhin reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 244,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died in the bottom lane to Alistar at level 4.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F9", "F17"], "text": "When the only kill happened, your side had 2 and the enemy side had 3 champions within 2,500 map units, and Morgana, your support, was about 700 map units from the fight."},
+    {"refs": ["F5", "F7"], "text": "You had about 1,958 gold against about 1,134 for Alistar, with items worth about 1,275 gold against about 0."},
+    {"refs": ["F8", "F16"], "text": "In the last seconds before your death Alistar dealt 66 damage to you and you dealt 0 to Alistar, and in this fight's kill events you dealt 847 damage to enemy champions against 338 for Tristana, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Staying in the lane when Sylas joined Tristana and Alistar at the start of the game may have been a fight to skip, and backing away toward Morgana earlier might have kept the lane alive.",
+   "advice": ["You could have backed away toward Morgana when Sylas appeared instead of trading in the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Alistar reached you?"],
+   "encouragement": "You out-damaged Tristana before going down."
+  }
+ },
+ {
+  "n": 245,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 3, and you died in your own jungle 11 seconds after Morgana.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 3 in a team fight of 3 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F15"], "text": "You died 11 seconds after Morgana was killed, in your own jungle."},
+    {"refs": ["F9", "F12", "F18"], "text": "Vel'Koz dealt 888 damage to you and you dealt 0 to Vel'Koz, including 587 damage from the ultimate of Vel'Koz, and in this fight's kill events you dealt 0 damage to enemy champions against 843 for Smolder, your lane opponent."},
+    {"refs": ["F17", "F19"], "text": "Before the first kill the enemy side averaged level 15.2 and about 12,210 gold against level 14.3 and about 9,826 on your side, a slight edge, and Vi may still have been dead while Malzahar was about 3,100 map units from the fight."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Joining a fight with fewer champions near than the enemy side may have been a fight to skip, and with your jungler possibly dead, waiting for Malzahar to arrive might have kept the numbers closer.",
+   "advice": ["You could have waited for Malzahar before moving to help Morgana and Nautilus."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Vel'Koz reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 246,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 3, wiping the enemy side, and you had 4 kills without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 5 kills against 3 in a team fight of 5 against 5, and you had 4 kills, 1 assist and 0 deaths."},
+    {"refs": ["F9", "F10"], "text": "You killed 4 champions within 19.1 seconds of each other, a quadra kill, and all 5 enemy champions died within 26 seconds of each other."},
+    {"refs": ["F19"], "text": "Before the first kill your side averaged level 14.4 and about 11,859 gold against level 13.0 and about 10,164 for the enemy side, a clear edge."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 4,797 damage to enemy champions against 702 for Camille, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Turning a fight that began with the first kill for the enemy into a wipe may show how a tank with an item lead can control the middle, and Blitzcrank assisting on the kills on Lulu, Zeri and Locke might be what made the follow-up clean.",
+   "advice": ["You could repeat this by staying in the middle of the fight with Blitzcrank helping, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Camille when the fight began?"],
+   "encouragement": "Kills on Lulu, Zeri, Locke and Vayne without dying, outstanding work."
+  }
+ },
+ {
+  "n": 247,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died to Wukong in your own bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8", "F11"], "text": "In the last seconds before your death Wukong dealt 676 damage to you and you dealt 200 to Wukong, and the ultimate of Lux dealt 290 damage to you."},
+    {"refs": ["F9", "F14"], "text": "When the first kill happened your side had 2 and the enemy side 3 champions within 2,500 map units, and you died in the bottom lane on your own side of the map."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 200 damage to enemy champions against 328 for Lux, your lane opponent, while Elise and Ziggs were about 5,500 and 6,400 map units away."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Staying in the bottom lane when Wukong joined Lux and Zoe may have been a fight to skip, and with your top laner possibly dead and Elise far away, backing off earlier might have kept the lane.",
+   "advice": ["You could have backed away toward your side when Wukong appeared, since Elise and Ziggs were far from the lane."],
+   "check": ["Who engaged first, and on whom?", "Was Exhaust ready when Wukong reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 248,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 3, and you died first in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 3 in a team fight of 3 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8", "F15"], "text": "You died in the bottom lane, where Mordekaiser dealt 613 damage to you and you dealt 0 to Mordekaiser."},
+    {"refs": ["F9", "F17"], "text": "When the first kill happened your side had 4 and the enemy side had 5 champions within 2,500 map units, and your side had a slight edge, level 12.3 and about 6,934 gold against level 10.6 and about 5,882."},
+    {"refs": ["F18", "F19"], "text": "In this fight's kill events you dealt 1,616 damage to enemy champions against 1,796 for Mordekaiser, your lane opponent, and Smolder and Morgana may still have been dead."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Joining a fight outnumbered, with Smolder and Morgana possibly dead, may have been a fight to skip despite your slight lead, and dying first before dealing damage to Mordekaiser might have left the team without its front line.",
+   "advice": ["You could have waited for Smolder and Morgana to be alive and close before engaging with Shyvana and Galio."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Mordekaiser reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 249,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you had 2 kills before dying in the enemy jungle.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 3 kills against 2 in a team fight of 5 against 5, and you had 2 kills, 0 assists and 1 death."},
+    {"refs": ["F9", "F10"], "text": "You killed Ekko and Miss Fortune within 7.9 seconds of each other, a double kill, after dealing 863 and 1,134 damage in their last seconds."},
+    {"refs": ["F8", "F16"], "text": "Shen dealt 154 damage to you and you dealt 300 to Shen before you died in the enemy jungle."},
+    {"refs": ["F18", "F19"], "text": "Your side had a slight edge, level 17.6 and about 15,889 gold against level 16.8 and about 14,995, and in this fight's kill events you dealt 2,897 damage to enemy champions against 2,538 for Lee Sin, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Opening with a kill on Ekko and finishing Miss Fortune may show a jungler converting the first exchange, though dying in the enemy jungle afterwards might mean the chase went a step too far.",
+   "advice": ["You could repeat this by opening on the enemy mid laner with your team close behind."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Shen reached you?"],
+   "encouragement": "Kills on Ekko and Miss Fortune, great work."
+  }
+ },
+ {
+  "n": 250,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed Naafiri alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F15"], "text": "Your side had a clear edge, level 11.0 and about 5,082 gold against level 9.0 and about 4,076."},
+    {"refs": ["F7", "F16"], "text": "You dealt 1,758 damage to Naafiri before the kill, and in this fight's kill events you dealt 1,758 damage to enemy champions against 191 for Naafiri, your lane opponent."},
+    {"refs": ["F17"], "text": "Nocturne, the enemy jungler, was about 12,100 map units from the fight, while Wukong, your jungler, was about 13,100."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning a duel with a level and gold lead may be the right use of a top lane lead, and a kill with no other champions near might let you push the wave or take the tower afterwards.",
+   "advice": ["You could repeat this by taking duels in the top lane when your level lead is clear."],
+   "check": ["Who engaged first, and on whom?", "Where was Nocturne when you killed Naafiri?"],
+   "encouragement": "You won the duel alone and did not die, great work."
+  }
+ },
+ {
+  "n": 251,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight while you were 3,993 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 1 kill in a small fight of 2 against 2, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 3,993 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F11", "F19"], "text": "The enemy team took the Air Dragon at minute 19.1, 8 seconds before the first kill."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 450 damage to enemy champions against 1,660 for Lissandra, your lane opponent."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Veigar trading with Talon while you stayed away may mean you were pushing or rotating, though Lissandra joining the fight and the enemy taking the Air Dragon might show you could have helped earlier.",
+   "advice": ["You could have moved toward Veigar and Pantheon earlier when Talon came, since Lissandra was in the fight."],
+   "check": ["Where were you when Talon started the fight?", "Were you recalling, pushing, or moving toward the dragon?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 252,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the bottom lane to Yunara.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."},
+    {"refs": ["F8", "F16"], "text": "Yunara dealt 1,015 damage to you and you dealt 345 to Yunara, and in this fight's kill events you dealt 345 damage to enemy champions against 1,015 for Yunara, your lane opponent."},
+    {"refs": ["F17"], "text": "Leona may still have been dead, while Lee Sin and Aatrox were about 10,600 and 13,800 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Yunara and Bard with Leona possibly dead and no teammate near may mean the lane was pushed ahead of your team, and standing behind the wave might have kept you out of reach.",
+   "advice": ["You may have been out of position, and you could have stayed behind the wave while Leona was dead and Lee Sin was far away."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Yunara reached you?"],
+   "encouragement": ""
+  }
+ }
+]

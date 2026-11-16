@@ -124,8 +124,8 @@ def check_note4(note, sheet, vocab):
             won = sheet.get("outcome") == "won"           # beating a clearly stronger side is not a contradiction: the fight WAS won
             if verdict == "good_fight" and side == "them" and strength == "clear" and n_us <= n_them and not won:
                 viol("verdict", "verdict", "good_fight contradicts the EDGE fact (the enemy side had a clear edge and your side was not the larger one, and your side did not win the fight)")
-            if verdict == "should_have_skipped" and side == "us":
-                viol("verdict", "verdict", "should_have_skipped contradicts the EDGE fact (your side had the edge)")
+            if verdict == "should_have_skipped" and side == "us" and n_us >= n_them:       # an average edge does not excuse fighting while clearly outnumbered
+                viol("verdict", "verdict", "should_have_skipped contradicts the EDGE fact (your side had the edge and was not outnumbered)")
             if verdict == "even_trade" and strength == "clear" and n_us == n_them and sheet.get("outcome") != "won":
                 viol("verdict", "verdict", "even_trade contradicts the EDGE fact (one side had a clear edge with equal numbers)")
             if verdict == "caught_out_of_position" and not (died and "died_alone" in themes):

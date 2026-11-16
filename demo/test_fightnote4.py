@@ -85,6 +85,11 @@ def test_a_won_fight_against_a_clear_edge_may_be_a_good_fight():
         assert "verdict" not in types(g), g["violations"]                              # the underdog won: not a contradiction
 
 
+def test_skipping_is_allowed_when_outnumbered_even_with_an_average_edge():
+    assert "verdict" in types(n4.check_note4(base("should_have_skipped"), sheet(("us", "slight"), n=(2, 2)), VOCAB))
+    assert n4.check_note4(base("should_have_skipped"), sheet(("us", "slight"), n=(2, 4)), VOCAB)["ok"]
+
+
 def test_far_player_must_get_not_your_fight_and_only_then():
     assert "verdict" in types(n4.check_note4(base("should_have_skipped"), sheet(far=True, died=False), VOCAB))
     assert "verdict" in types(n4.check_note4(base("not_your_fight"), sheet(far=False), VOCAB))
