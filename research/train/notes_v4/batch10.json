@@ -1,0 +1,206 @@
+[
+ {
+  "n": 109,
+  "note": {
+   "headline": "Your side traded 1 kill each in this duel, and you killed Shen alone before dying in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a 1 versus 1 duel, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3"], "text": "No teammate was within 2,500 map units of you when you died."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Shen dealt 358 damage to you and you dealt 364 to Shen."},
+    {"refs": ["F20"], "text": "Your team took the tower 1, 4 and 20 seconds before the first kill."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Yone for Shen after your team took the towers may be a fair result for a side lane push, though a lone duel against a top laner who was ahead in level might have been safer with Irelia close by.",
+   "advice": ["You could have waited for Irelia before taking the duel with Shen, so the trade did not cost your mid lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Shen reached you?"],
+   "encouragement": "You killed Shen alone in the duel."
+  }
+ },
+ {
+  "n": 110,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, while outnumbered near the fight, and you helped without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F8", "F9"], "text": "When the only kill happened, your side had 2 and the enemy side had 3 champions within 2,500 map units, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 310 damage to enemy champions, while Karma, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F19"], "text": "Zeri, the enemy ADC, was about 800 map units from the fight and had not died in the 90 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Viego with Caitlyn even though Zeri was within reach may be a pick worth taking, and a support who steps in and stays alive afterwards might be what let the carry keep fighting.",
+   "advice": ["You could repeat this by joining Caitlyn quickly when Viego is caught alone."],
+   "check": ["Who engaged first, and on whom?", "Where was Karma while Viego was caught?"],
+   "encouragement": "You helped catch Viego and stayed alive."
+  }
+ },
+ {
+  "n": 111,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Riven in the top lane at level 3.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F12"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Riven dealt 797 damage to you and you dealt 897 to Riven."},
+    {"refs": ["F14", "F11"], "text": "Before the only kill your side averaged level 3.0 and about 948 gold, and the enemy side averaged level 3.0 and about 978 gold, with Riven as your direct lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "An even duel at the start of the game against Riven, who often wins short trades, may have been a fight to skip, and since you dealt more damage but still died, waiting for your jungler to be close might have turned it.",
+   "advice": ["You could have avoided the duel until Xin Zhao was near, or farmed safely and waited for a better chance."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Riven reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 112,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 2, after you killed Janna and then died on the enemy side of the top lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 2 in a small fight of 2 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2"], "text": "You killed Janna with help from Pyke, then Lee Sin killed you and Jayce killed Pyke."},
+    {"refs": ["F8", "F16"], "text": "You died in the top lane on the enemy's side of the map, where Lee Sin dealt 590 damage to you and you dealt 263 to Lee Sin."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 2,893 damage to enemy champions, while Kassadin, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Janna first was a good start, but fighting on the enemy side of the top lane with only Pyke let Jayce and Lee Sin turn it around, and a mid laner with a lead may not want to trade that lead for a support.",
+   "advice": ["You could have backed away after killing Janna and kept your lead, since your top laner and jungler were far from the fight."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Lee Sin reached you?"],
+   "encouragement": "You killed Janna and dealt strong damage in the fight."
+  }
+ },
+ {
+  "n": 113,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Irelia in your own top lane at level 7.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F4", "F15"], "text": "Irelia was level 8 against your level 7, with about 3,682 gold against your 2,516, a slight edge for the enemy side."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Irelia dealt 986 damage to you and you dealt 164 to Irelia."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Trading with an Irelia ahead in level and gold may have been a fight to skip, and holding position near your jungler, Hecarim, until the lead was even might have saved the death.",
+   "advice": ["You could have stayed closer to Hecarim and avoided the duel until the level gap was gone."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Irelia reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 114,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, and you took all 3 kills without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 3 kills against 1 in a team fight of 5 against 3, and you had 3 kills, 0 assists and 0 deaths."},
+    {"refs": ["F9"], "text": "You killed 3 champions within 6.7 seconds of each other, a triple kill."},
+    {"refs": ["F5", "F7"], "text": "You had about 17,808 gold and items worth about 15,850, against about 8,211 gold and items worth about 7,100 for Nautilus."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 5,755 damage to enemy champions against 1,435 for Xerath, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Firing from behind Leona and Yone while Lux supplied burst may be why you survived to take every kill, and a carry this far ahead might be the right player to let fight last.",
+   "advice": ["You could repeat this by waiting for the engage before firing, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Xerath when Nautilus started the fight?"],
+   "encouragement": "A kill streak without dying in a team fight, outstanding work."
+  }
+ },
+ {
+  "n": 115,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you killed Ahri alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Zed killed Senna and you killed Ahri alone, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F5", "F7"], "text": "You had about 16,582 gold and Ahri about 12,395, with items worth about 13,450 gold for you and about 11,600 for Ahri."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 2,862 damage to enemy champions, while Jinx, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "good_fight",
+   "read": "Using a large item lead to finish Ahri, the highest level champion on the enemy side, after Zed removed Senna may be exactly the pick a carry should look for, and staying alive afterwards might keep the lead.",
+   "advice": ["You could repeat this by looking for the highest level enemy champion once your items give you a lead."],
+   "check": ["Who engaged first, and on whom?", "Where was Viego when Ahri was caught?"],
+   "encouragement": "You killed Ahri alone and did not die, great work."
+  }
+ },
+ {
+  "n": 116,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, while defending, and you died alone in the top lane 7 seconds after Garen.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 0 kills against 2 in a team fight of 2 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4", "F17"], "text": "You died 7 seconds after Garen was killed, and no teammate was within 2,500 map units of you in the top lane."},
+    {"refs": ["F19"], "text": "Before the first kill the enemy side averaged level 14.8 and about 11,983 gold against level 13.0 and about 8,361 on your side, a clear edge."},
+    {"refs": ["F23"], "text": "Your team lost a tower 7 seconds before the first kill, an inhibitor 31 seconds after it and a tower 38 seconds after it."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending could not be skipped, so execution is what remains: reaching the top lane after Garen had already fallen with no teammate near may say more about the team being spread out than about your choice to defend.",
+   "advice": ["You could have waited for Nunu & Willump and Xerath to arrive and engaged together instead of walking in alone."],
+   "check": ["Who engaged first, and on whom?", "Where were Nunu & Willump when Tristana started the fight?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 117,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, as the inhibitors came under attack, and you died to Kha'Zix in your own jungle.",
+   "factors": [
+    {"refs": ["F1", "F10"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F8"], "text": "In the last seconds before your death Kha'Zix dealt 2,554 damage to you and you dealt 0 to Kha'Zix."},
+    {"refs": ["F16"], "text": "Renekton, your top laner, was about 2,400 map units from the fight and Blitzcrank, your support, about 2,500, with no death in the 90 seconds before it."},
+    {"refs": ["F18"], "text": "Your team lost an inhibitor 22 seconds after the only kill, a tower 27 seconds after it and an inhibitor 30 seconds after it."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending the inhibitors could not be skipped, but dying to Kha'Zix without dealing damage may mean your position was exposed, and staying next to Renekton and Blitzcrank, who were close, might have kept the carry alive.",
+   "advice": ["You could have stayed behind Renekton and Blitzcrank while Kha'Zix was missing, instead of standing apart from them in your own jungle."],
+   "check": ["Who engaged first, and on whom?", "Was Flash or Barrier ready when Kha'Zix reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 118,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, and you helped with 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 2 kills against 1 in a small fight of 3 against 2, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Miss Fortune killed Seraphine with your assist, then Jhin killed Miss Fortune before Udyr killed Jhin with your assist."},
+    {"refs": ["F11"], "text": "Your ultimate dealt 312 damage to Seraphine before the kill at minute 9.8."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 535 damage to enemy champions against 0 for Seraphine, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Getting the first pick on Seraphine with Miss Fortune close may be why your side stayed ahead after Jhin traded for Miss Fortune, and a support who survives to help finish Jhin might be exactly what the fight needed.",
+   "advice": ["You could repeat this by opening on the enemy support when Miss Fortune and Udyr can follow."],
+   "check": ["Who engaged first, and on whom?", "Where was Jax when the fight began?"],
+   "encouragement": "You helped kill Seraphine and Jhin and stayed alive."
+  }
+ },
+ {
+  "n": 119,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight while you were 3,601 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 1 kill in a small fight of 3 against 3, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 3,601 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F12", "F19"], "text": "The enemy team took the Baron Nashor at minute 34.5, 13 seconds after the first kill."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 0 damage to enemy champions while Ekko, your lane opponent, dealt 2,179."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Ekko joined the fight while you stayed out, and the enemy then took the Baron, so arriving earlier with your item lead might have kept the objective, though you may have been positioning for it.",
+   "advice": ["You could have moved toward Neeko and Jinx earlier and kept your team together before the enemy went for the Baron."],
+   "check": ["Where were you when Ekko started the fight?", "Were you recalling, farming, or moving toward the Baron?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 120,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 4, after a good first kill, and you died alone in the river.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 1 kill against 4 in a team fight of 4 against 5, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4", "F17"], "text": "You died 4 seconds after Morgana was killed, and no teammate was within 2,500 map units of you in the river."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 890 damage to enemy champions against 1,667 for Malzahar, your lane opponent."},
+    {"refs": ["F22"], "text": "The enemy team took the Riftherald 33 seconds after the first kill and the tower 39 seconds after it."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "With Viego, Ziggs and Morgana already dead, no one was left near you, so staying in the river after the exchange may have been a late call, and backing out when Morgana fell might have saved the death.",
+   "advice": ["You may have been out of position, and you could have backed away from Kai'Sa, Malzahar and Briar as soon as Morgana fell instead of staying in the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Kai'Sa reached you?"],
+   "encouragement": ""
+  }
+ }
+]
