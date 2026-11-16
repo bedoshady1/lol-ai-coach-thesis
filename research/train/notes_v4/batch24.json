@@ -1,0 +1,206 @@
+[
+ {
+  "n": 277,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Zac in the top lane at level 6.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F4", "F8"], "text": "Ambessa was level 6 and Zac was level 5, and Zac dealt 339 damage to you while you dealt 268 to Zac."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 268 damage to enemy champions while Sett, your lane opponent, dealt 0 and took no part, about 400 map units from the fight."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Zac with Sett right next to the fight may mean the lane fight started on the enemy's terms, and even with a level lead, backing away from the jungler gank might have saved the early death.",
+   "advice": ["You may have been out of position, and you could have stayed near your side of the lane when Zac came, since Talon was far from the lane."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Zac reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 278,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the top lane to Jarvan IV.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F8", "F11"], "text": "Jarvan IV dealt 2,029 damage to you and you dealt 114 to Jarvan IV, including 462 damage from the ultimate of Jarvan IV."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 1,768 damage to enemy champions against 2,105 for Akali, your lane opponent, and Gragas, Qiyana and Tristana may still have been dead."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Jarvan IV and Akali with most of your team possibly dead may mean you were alone in the top lane, and backing away toward the nearest teammate earlier might have saved the death.",
+   "advice": ["You may have been out of position, and you could have backed away from the top lane toward Nautilus once your team was dead."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Jarvan IV reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 279,
+  "note": {
+   "headline": "Your side lost this team fight, 2 kills to 3, and you had 2 kills before dying in the river.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 2 kills against 3 in a team fight of 4 against 5, and you had 2 kills, 0 assists and 1 death."},
+    {"refs": ["F10", "F11"], "text": "You killed 2 champions within 6.9 seconds of each other, a double kill, when your side had 3 and the enemy side 5 champions within 2,500 map units at the first kill."},
+    {"refs": ["F8", "F17"], "text": "You died in the river, where Sylas dealt 1,091 damage to you and you dealt 362 to Sylas."},
+    {"refs": ["F20", "F21"], "text": "In this fight's kill events you dealt 3,640 damage to enemy champions against 798 for Tryndamere, your lane opponent, and Mel was about 3,100 map units from the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Tryndamere and Miss Fortune while outnumbered may show your damage was strong, but dying in the river to Sylas and the team losing Viego and Ezreal first might mean the engage began without enough champions near.",
+   "advice": ["You could have stayed with Mel, who was close, and waited for the enemy to commit before taking the first exchanges."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Sylas reached you?"],
+   "encouragement": "Kills on Tryndamere and Miss Fortune and strong damage, great work."
+  }
+ },
+ {
+  "n": 280,
+  "note": {
+   "headline": "Your side won this team fight, 5 kills to 2, wiping the enemy side, and you had 3 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 5 kills against 2 in a team fight of 5 against 5, and you had 0 kills, 3 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "Jax killed Singed, Jhin killed Jax and Swain, Talon killed Kha'Zix, Caitlyn killed Talon, Vel'Koz killed Caitlyn and Cassiopeia, with your assists on Swain, Kha'Zix and Cassiopeia."},
+    {"refs": ["F8"], "text": "All 5 enemy champions died in this fight, within 35 seconds of each other."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 1,666 damage to enemy champions against 1,390 for Kha'Zix, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning after losing Singed first may show a team that held together, and your assists across most of the kills might mean you stayed with the carries instead of chasing.",
+   "advice": ["You could repeat this by staying close to Jhin and Talon through the whole fight, as you did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Swain when Jax killed Singed?"],
+   "encouragement": "Assists in a wipe of the enemy side without dying, great work."
+  }
+ },
+ {
+  "n": 281,
+  "note": {
+   "headline": "Your side lost Milio in this team fight, 0 kills to 1, while you were 5,028 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a team fight of 1 against 4, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 5,028 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F11", "F18"], "text": "Your team took the Hextech Dragon at minute 14.7 and towers 23 and 26 seconds after the only kill."},
+    {"refs": ["F16", "F17"], "text": "In this fight's kill events you dealt 0 damage to enemy champions while Yunara, your lane opponent, dealt 0 too, and Locke was about 300 map units from the fight."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Milio was caught by Zed, Maokai, Yunara and Lulu while you were far away, and your team took the Hextech Dragon right after, so you may have been busy with the objective, though Locke close to the fight but not joining might mean the team was split.",
+   "advice": ["You could have stayed with Milio so you and Locke could answer Zed together."],
+   "check": ["Where were you when Zed started the fight?", "Were you taking the dragon, recalling, or farming?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 282,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you died in the bottom lane 29 seconds after Rakan.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 2 in a team fight of 3 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F16"], "text": "You died 29 seconds after Rakan was killed, in the bottom lane on your own side of the map."},
+    {"refs": ["F9", "F13"], "text": "Amumu dealt 460 damage to you and you dealt 0 to Amumu, and the ultimates of Lissandra and Amumu dealt 326 and 319 damage to you."},
+    {"refs": ["F19", "F20"], "text": "In this fight's kill events you dealt 809 damage to enemy champions against 1,434 for Jhin, your lane opponent, while Briar and Ahri may still have been dead."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Staying in the bottom lane after Rakan fell with Pantheon, Amumu, Jhin and Lissandra on you may have been a fight to skip, and backing away toward Master Yi earlier might have kept the lane.",
+   "advice": ["You could have backed away from the bottom lane after Rakan fell and regrouped with Master Yi."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Amumu reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 283,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 2, and you died in the river 2 seconds after Nami.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 2 in a team fight of 2 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "You died 2 seconds after Nami was killed, in the river."},
+    {"refs": ["F9", "F11"], "text": "Ahri dealt 568 damage to you and you dealt 0 to Ahri, including 396 damage from the ultimate of Vel'Koz."},
+    {"refs": ["F17", "F18"], "text": "In this fight's kill events you dealt 1,775 damage to enemy champions while Hecarim, your lane opponent, dealt 0 and may still have been dead, and Garen was about 3,000 map units from the fight."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Joining Nami against Sett, Ahri, Twitch and Vel'Koz after Nami had already fallen may have been a fight to skip, and waiting for Garen, who was close, might have kept the numbers even.",
+   "advice": ["You could have waited for Garen before moving into the river to help Nami."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ahri reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 284,
+  "note": {
+   "headline": "Your side traded 1 kill each in this team fight, and you killed FiddleSticks without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a team fight of 4 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F14"], "text": "FiddleSticks killed Yunara with an assist from Kai'Sa, then you killed FiddleSticks with assists from Jayce and Kha'Zix."},
+    {"refs": ["F16"], "text": "Before the first kill your side had a slight edge, level 11.5 and about 7,431 gold against level 10.5 and about 5,810."},
+    {"refs": ["F8", "F17"], "text": "You dealt 197 damage to FiddleSticks before the kill, and in this fight's kill events you dealt 197 damage to enemy champions against 1,054 for FiddleSticks, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing FiddleSticks right after Yunara fell may be a good answer from a support, but losing the ADC first to FiddleSticks and Kai'Sa might mean the carry was reached before the team was ready, and the numbers advantage was not used.",
+   "advice": ["You could have stayed closer to Yunara so FiddleSticks and Kai'Sa could not reach Yunara alone."],
+   "check": ["Who engaged first, and on whom?", "Where was Qiyana when the fight began?"],
+   "encouragement": "You killed FiddleSticks and did not die, nice work."
+  }
+ },
+ {
+  "n": 285,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you killed Master Yi before dying in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 1 kill in a small fight of 2 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F2", "F15"], "text": "You killed Master Yi with an assist from Rakan, then Mel killed you with an assist from Bard."},
+    {"refs": ["F8", "F16"], "text": "You died in the bottom lane on your own side of the map, where Mel dealt 536 damage to you and you dealt 0 to Mel."},
+    {"refs": ["F9", "F19"], "text": "You dealt 409 damage to Master Yi before the kill, and in this fight's kill events you dealt 551 damage to enemy champions against 536 for Mel, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Master Yi first was a good start, but staying in the bottom lane after the kill with Mel and Bard still alive may mean the follow-up was too long, and backing off right after the kill might have kept the lead.",
+   "advice": ["You could have backed away after the kill on Master Yi instead of staying to fight Mel and Bard."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Mel reached you?"],
+   "encouragement": "You killed Master Yi to open the fight, nice work."
+  }
+ },
+ {
+  "n": 286,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Locke in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."},
+    {"refs": ["F4", "F15"], "text": "Caitlyn was level 11 and Locke was level 14, with about 8,182 gold against about 12,208, a clear edge for the enemy side."},
+    {"refs": ["F8", "F16", "F17"], "text": "Locke dealt 1,522 damage to you and you dealt 551 to Locke, while Yasuo and Mel on your side may still have been dead."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Meeting a Locke far ahead in levels and gold with no teammate near may mean you were caught moving through the lane, and with Yasuo and Mel possibly dead, staying behind the wave might have kept you out of reach.",
+   "advice": ["You may have been out of position, and you could have stayed back while Yasuo and Mel were dead instead of standing alone in the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Locke reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 287,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Locke without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F5", "F6"], "text": "You had about 15,593 gold against about 10,180 for Locke, with items worth about 13,600 gold against about 9,200."},
+    {"refs": ["F7", "F17"], "text": "You dealt 1,753 damage to Locke before the kill, and in this fight's kill events you dealt 1,753 damage to enemy champions while Ashe, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F18", "F19"], "text": "Darius, Rengar, Ashe and Blitzcrank may still have been dead, and your team took the tower 23 seconds after the only kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Locke with Leona while most of the enemy side may still have been dead may be a clean use of a big item lead, and your team taking the tower right after might show the pick opened the map.",
+   "advice": ["You could repeat this by moving with Leona to catch enemies when their team is dead."],
+   "check": ["Who engaged first, and on whom?", "Where was Ashe when Locke was caught?"],
+   "encouragement": "You killed Locke and did not die, great work."
+  }
+ },
+ {
+  "n": 288,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 1, and you died alone in the bottom lane to Tristana.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 1 in a small fight of 1 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."},
+    {"refs": ["F8", "F17"], "text": "Tristana dealt 999 damage to you and you dealt 232 to Tristana, and in this fight's kill events you dealt 395 damage to enemy champions against 999 for Tristana, your lane opponent."},
+    {"refs": ["F16", "F18"], "text": "Your side had a slight edge, level 9.0 and about 7,613 gold against level 9.0 and about 6,030, while Fizz and Lux may still have been dead."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Being caught by Tristana and Poppy with Fizz and Lux possibly dead may mean the lane was left without a teammate, and your item lead did not help when you could not damage first, so staying behind the wave might have kept you alive.",
+   "advice": ["You may have been out of position, and you could have stayed behind the wave while Fizz and Lux were dead."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Tristana reached you?"],
+   "encouragement": ""
+  }
+ }
+]
