@@ -1,0 +1,206 @@
+[
+ {
+  "n": 97,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, while defending an inhibitor, and you survived with an assist.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 2 in a team fight of 5 against 4, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F15"], "text": "Before the first kill the enemy side averaged level 18.2 and about 16,761 gold against level 16.4 and about 13,844 gold on your side, a clear edge."},
+    {"refs": ["F18", "F19"], "text": "Your team lost an inhibitor 40 seconds after the first kill and towers 50 and 53 seconds after it, and the enemy team took the Baron Nashor 50 seconds before the first kill."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 232 damage to enemy champions while Zilean, your lane opponent, dealt 0 and took no part."}
+   ],
+   "verdict": "forced_fight",
+   "read": "Defending against a Baron push could not be skipped, so execution is what is left to judge: Nasus and Yasuo took Vex and Illaoi quickly, which may mean the first exchanges were decided before your support tools could matter.",
+   "advice": ["You could have stayed beside Sivir, your side's ADC, and aimed your support tools at whoever dived on her."],
+   "check": ["Who engaged first, and on whom?", "Was Flash available when Nasus reached Vex?"],
+   "encouragement": "You helped kill Qiyana and stayed alive."
+  }
+ },
+ {
+  "n": 98,
+  "note": {
+   "headline": "Your side traded evenly in this team fight, 2 kills each, and you took part with an assist and no deaths.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 2 kills in a team fight of 5 against 4, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2"], "text": "Ashe killed Senna and Vel'Koz killed Kai'Sa before Nidalee killed Ashe with your assist."},
+    {"refs": ["F16"], "text": "In this fight's kill events you dealt 639 damage to enemy champions against 1,925 for Vel'Koz, your lane opponent."},
+    {"refs": ["F18"], "text": "The enemy team took the tower 7 seconds after the first kill."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading evenly while having an extra champion may mean the first picks on Senna and Kai'Sa cost your side its edge, and a Malphite engage held until Vel'Koz had spent the ultimate might have turned the fight into a clear win.",
+   "advice": ["You could have held your engage until the ultimate of Vel'Koz was used, then walked onto Ashe and Ezreal."],
+   "check": ["Who engaged first, and on whom?", "Were Ashe and Ezreal separated from Wukong when you reached them?"],
+   "encouragement": "You helped finish Ashe and did not die."
+  }
+ },
+ {
+  "n": 99,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone in the top lane after Sylas fell.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "You died 13 seconds after Sylas was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F10"], "text": "In the last seconds before your death Gangplank dealt 1,152 damage to you and you dealt 442 to Gangplank."},
+    {"refs": ["F12"], "text": "The ultimate of Nunu & Willump dealt 614 damage to you and the ultimate of Gangplank dealt 313 before your death."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Joining a fight Sylas had already lost may have left you alone against Gangplank and Nunu & Willump with no follow-up, and backing off to farm might have kept the lane intact.",
+   "advice": ["You may have been out of position, and you could have backed away from Gangplank after Sylas fell and waited for a teammate before fighting in the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Ghost available when Gangplank reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 100,
+  "note": {
+   "headline": "Your side won this defence, 2 kills to 0, and you helped with assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a team fight of 4 against 2, and you had 0 kills, 2 assists and 0 deaths."},
+    {"refs": ["F20"], "text": "Your team lost an inhibitor 3 seconds before the first kill and towers 15 and 34 seconds before it."},
+    {"refs": ["F17"], "text": "In this fight's kill events you dealt 2,038 damage to enemy champions, while Katarina, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F18"], "text": "Karthus, your jungler, was about 1,600 map units from the fight and had not died in the 90 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the fight right at the inhibitor after the enemy pushed in, with Karthus close by, may be what turned a slight deficit into a clean win, and the damage of a mid laner like Zed might have kept their carry from fighting freely.",
+   "advice": ["You could repeat this by fighting at the inhibitor with Karthus close, as your team did here."],
+   "check": ["Who engaged first, and on whom?", "Where was Katarina while your side defended?"],
+   "encouragement": "Assists in a tight defence and no deaths, great work."
+  }
+ },
+ {
+  "n": 101,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 1, and you had a kill and assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 4 kills against 1 in a team fight of 5 against 4, and you had 1 kill, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "After Pantheon killed Renekton first, your side answered with kills on Pantheon, Aphelios, Malphite and Leona, including your kill on Malphite."},
+    {"refs": ["F19"], "text": "In this fight's kill events you dealt 2,301 damage to enemy champions, while Mel, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F21"], "text": "Your team took the Baron Nashor 29 seconds before the first kill and the tower 19 seconds after it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Fighting straight after Baron may be what let your side survive losing Renekton first, and a mid laner who stays alive while dealing this much damage might be what made the follow-up kills possible.",
+   "advice": ["You could repeat this by grouping with Jinx and Neeko straight after an objective."],
+   "check": ["Who engaged first, and on whom?", "Where was Mel while your side fought?"],
+   "encouragement": "A kill, assists and no deaths in a team fight, great work."
+  }
+ },
+ {
+  "n": 102,
+  "note": {
+   "headline": "Your side traded 2 kills each in this small fight, and you died to Udyr on the enemy side of the lane.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Each side got 2 kills in a small fight of 2 against 3, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F2"], "text": "Xayah killed Taric and Jhin with your assists before Udyr killed you and then Xayah."},
+    {"refs": ["F8", "F15"], "text": "You died in the bottom lane on the enemy's side of the map, where Udyr dealt 443 damage to you and you dealt 0 to Udyr."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 1,186 damage to enemy champions against 105 for Taric, your lane opponent."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading evenly against three while outnumbered may be acceptable, but dying on the enemy side of the lane left Udyr free to join, and fighting a little closer to your own side might have made the same trade safer.",
+   "advice": ["You could have fought nearer your own side of the lane, so help could arrive sooner."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Udyr reached you?"],
+   "encouragement": "You set up kills on Taric and Jhin and out-damaged your lane opponent."
+  }
+ },
+ {
+  "n": 103,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 3, and you died in the river 1 second after Amumu.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 3 in a small fight of 3 against 3, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F10"], "text": "When the first kill happened, your side had 1 and the enemy side had 3 champions within 2,500 map units of where the fight took place."},
+    {"refs": ["F3", "F15"], "text": "You died 1 second after Amumu, your teammate, was killed, in the river."},
+    {"refs": ["F9"], "text": "Briar dealt 872 damage to you in the last seconds before your death and you dealt 0 to Briar."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Walking into the river with only one teammate in range while Briar, Mel and Vel'Koz were grouped may have been a fight to skip, and waiting for the rest of the team might have kept the enemy from taking three kills for free.",
+   "advice": ["You could have stayed near Yone and waited for your team to gather before walking into the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Briar reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 104,
+  "note": {
+   "headline": "Your side traded 1 kill each in this small fight, and you died alone in the bottom lane.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Each side got 1 kill in a small fight of 2 against 2, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F14"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane."},
+    {"refs": ["F9", "F17"], "text": "Jinx dealt 398 damage to you in the last seconds before your death and you dealt 0 to Jinx; across this fight's kill events you dealt 217 damage to enemy champions against 261 for Lux, your lane opponent."},
+    {"refs": ["F18"], "text": "Jhin, your ADC, was about 2,700 map units from the fight and had not died in the 90 seconds before it."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "With Jhin just outside range, being found by Jinx and Lux may mean you were out of position, and staying level with your ADC might have kept the lane trade even.",
+   "advice": ["You may have been out of position, and you could have stayed level with Jhin in the bottom lane instead of stepping ahead of your ADC."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Jinx reached you?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 105,
+  "note": {
+   "headline": "Your side lost 2 champions in this team fight, 0 kills to 2, while you were 2,816 map units away and took no part.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 0 kills against 2 in a team fight of 2 against 5, and you had 0 kills, 0 assists and 0 deaths."},
+    {"refs": ["F10"], "text": "You were 2,816 map units from the centre of the fight when it began and took no part in it."},
+    {"refs": ["F12", "F20"], "text": "Your team took the Water Dragon at minute 18.5, 41 seconds after the first kill, and the tower 54 seconds before it."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 0 damage to enemy champions while Viego, your lane opponent, dealt 1,127."}
+   ],
+   "verdict": "not_your_fight",
+   "read": "Your team taking the Water Dragon while Malphite and Ezreal were caught may mean you were busy there, but Viego joined the fight and you were close enough that arriving earlier might have saved a champion.",
+   "advice": ["You could have moved toward Ezreal and Malphite earlier, since you were close enough to arrive before Malphite fell."],
+   "check": ["Where were you when Viego started the fight?", "Were you recalling, farming, or moving toward the dragon?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 106,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, after you killed Qiyana alone and then died in the river.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 2 in a team fight of 2 against 4, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F8", "F9", "F16"], "text": "You killed Qiyana alone after dealing 1,766 damage in her last seconds, then Hwei dealt 600 damage to you and you dealt 0 to Hwei before you died."},
+    {"refs": ["F21"], "text": "Mel, your mid laner, was about 2,400 map units from the fight and had not died in the 90 seconds before it, while Dr. Mundo may still have been dead."},
+    {"refs": ["F20"], "text": "In this fight's kill events you dealt 2,622 damage to enemy champions against 1,001 for Elise, your lane opponent."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Killing Qiyana alone is a strong start, but staying in the river against Hwei, Elise and Leona with only Nautilus near may have been a step too far, and leaving with the kill while Mel closed in might have kept the trade positive.",
+   "advice": ["You could have disengaged after killing Qiyana and regrouped with Mel instead of staying to fight Hwei, Elise and Leona."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Hwei reached you?"],
+   "encouragement": "You killed Qiyana alone and out-damaged Elise, your lane opponent."
+  }
+ },
+ {
+  "n": 107,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, while outnumbered near the fight, and you helped with 2 assists.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 1 in a small fight of 3 against 2, and you had 0 kills, 2 assists and 1 death."},
+    {"refs": ["F9", "F10"], "text": "Your side had 1 and the enemy side had 2 champions within 2,500 map units when the first kill happened, and your side got more kills while outnumbered near the fight."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 711 damage to enemy champions, while Shaco, your lane opponent, dealt 0 and took no part."},
+    {"refs": ["F12"], "text": "The ultimate of Twitch dealt 789 damage to Draven before Draven was killed, and the ultimate of Pyke dealt 189 damage to Jarvan IV."}
+   ],
+   "verdict": "good_fight",
+   "read": "Trading your jungler for Draven and Jarvan IV while Shaco was far away may be a strong exchange, and Twitch finishing Draven after a landed ultimate suggests your side's damage arrived together.",
+   "advice": ["You could repeat this by joining a bottom lane fight while Shaco is far from it."],
+   "check": ["Who engaged first, and on whom?", "Where was Shaco when the fight began?"],
+   "encouragement": "You helped kill Jarvan IV and Draven, nice work."
+  }
+ },
+ {
+  "n": 108,
+  "note": {
+   "headline": "Your side won this small fight, 3 kills to 1, and you had a kill and 2 assists without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 3 kills against 1 in a small fight of 3 against 3, and you had 1 kill, 2 assists and 0 deaths."},
+    {"refs": ["F2"], "text": "You killed Jinx with help from Ahri and assisted on the kills of Braum and Malzahar before Malzahar killed Ahri."},
+    {"refs": ["F18"], "text": "In this fight's kill events you dealt 907 damage to enemy champions against 312 for Braum, your lane opponent."},
+    {"refs": ["F19"], "text": "Rammus, your jungler, was about 2,000 map units from the fight and had not died in the 90 seconds before it."}
+   ],
+   "verdict": "good_fight",
+   "read": "Killing Jinx first with Ahri, with Rammus within reach, may be why the enemy side fell apart, and Malzahar only trading for Ahri at the end suggests this was a fight worth taking.",
+   "advice": ["You could repeat this by starting the fight on Jinx when Ahri and Miss Fortune can follow."],
+   "check": ["Who engaged first, and on whom?", "Where was Braum when the fight began?"],
+   "encouragement": "You got a kill and assists, stayed alive, and out-damaged Braum, great work."
+  }
+ }
+]
