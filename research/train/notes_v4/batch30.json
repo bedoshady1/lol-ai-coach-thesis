@@ -1,0 +1,206 @@
+[
+ {
+  "n": 349,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you got a kill and an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 2, and you had 1 kill, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F12"], "text": "Varus killed Jinx at minute 11.1 with an assist from you, and you killed Yone at minute 11.2 with help from Zed, whose ultimate dealt 157 damage to Yone."},
+    {"refs": ["F8", "F15"], "text": "You dealt 261 damage to Yone in his last seconds."},
+    {"refs": ["F9", "F17"], "text": "When the first kill happened, your side had 3 and the enemy side had 2 champions within 2,500 map units, and the sides were about even on levels and gold."}
+   ],
+   "verdict": "good_fight",
+   "read": "Following up on Varus after the kill on Jinx may have worked as Zed arrived to finish Yone, and having the extra champion near may have made it a low risk trade.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Sejuani still dead when the fight started?"],
+   "encouragement": "Nice work helping Varus and then getting the kill on Yone."
+  }
+ },
+ {
+  "n": 350,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this duel at minute 2.1, and you killed Aurelion Sol before falling.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F8", "F9"], "text": "Aurelion Sol dealt 509 damage to you and you dealt 605 to Aurelion Sol, and it was a solo kill."},
+    {"refs": ["F3", "F10"], "text": "No teammate was within 2,500 map units of you when you died, and your side had 1 and the enemy side had 2 champions within 2,500 map units."},
+    {"refs": ["F17", "F19"], "text": "The sides were about even on levels and gold, and Jayce, the enemy jungler, was about 1,300 map units from the fight while Qiyana was about 3,400."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading kill for kill this early may be even on paper, yet with Jayce about 1,300 map units away, the trade may have been riskier than it looked.",
+   "advice": ["You could have checked where Jayce was before committing to the fight with Aurelion Sol."],
+   "check": ["Who engaged first, and on whom?", "Was Ignite or Flash ready when the fight began?"],
+   "encouragement": "You dealt more damage than Aurelion Sol and got the kill, a good duel."
+  }
+ },
+ {
+  "n": 351,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this team fight, and you died to Kayn but also got an assist on the kill of Kayn.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a team fight of 4 against 1, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F8", "F11"], "text": "Kayn dealt 2,646 damage to you and you dealt 384 to Kayn, and the ultimate of Kayn dealt 663 damage to you before the kill."},
+    {"refs": ["F9", "F16"], "text": "When the first kill happened, your side had 4 and the enemy side had 2 champions within 2,500 map units, and the enemy side had a slight edge, at level 18.0 and about 16,340 gold against level 18.0 and about 14,741."},
+    {"refs": ["F2"], "text": "Yone killed Kayn at minute 38.0 with help from Vex, you and Brand."}
+   ],
+   "verdict": "even_trade",
+   "read": "Being caught by Kayn with teammates near may mean your side reacted late, and the kill on Kayn right after may suggest the trade stayed even.",
+   "advice": ["You could have stayed closer behind Yone and Vex, since Kayn reached you with a lot of damage."],
+   "check": ["Who engaged first, and on whom?", "Was Barrier ready when Kayn reached you?"],
+   "encouragement": "You still added an assist on the kill of Kayn."
+  }
+ },
+ {
+  "n": 352,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, and you died in the river 13 seconds after Heimerdinger was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 1 kill against 3 in a team fight of 4 against 3, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F3", "F15"], "text": "Your death at minute 12.7 came 13 seconds after Heimerdinger was killed, in the river."},
+    {"refs": ["F9", "F18"], "text": "Nidalee dealt 615 damage to you and you dealt 830 to Nidalee, and in this fight's kill events you dealt 884 damage to enemy champions against 1,310 for Nidalee, your lane opponent."},
+    {"refs": ["F10", "F17"], "text": "When the first kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units, and the enemy side had a slight edge, at level 9.7 and about 5,561 gold against level 8.2 and about 4,289."}
+   ],
+   "verdict": "even_trade",
+   "read": "Joining after Heimerdinger fell may have been a fair try, as you dealt more damage to Nidalee than she dealt to you, and Gwen killing Nidalee after may mean the trade stayed close.",
+   "advice": ["You could have waited for Gwen and Shen to arrive before engaging Nidalee in the river."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Nidalee reached you?"],
+   "encouragement": "You dealt strong damage to Nidalee and assisted the kill on her."
+  }
+ },
+ {
+  "n": 353,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 2, and you died alone to Thresh in the bottom lane on the enemy side of the map.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 2 in a team fight of 3 against 4, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F3", "F17"], "text": "No teammate was within 2,500 map units of you when you died in the bottom lane on the enemy side of the map."},
+    {"refs": ["F4", "F8"], "text": "Malphite was level 11 and Thresh was level 7, and your items were worth about 5,850 gold against about 3,600."},
+    {"refs": ["F9", "F13"], "text": "Thresh dealt 696 damage to you and you dealt 1,430 to Thresh, and the ultimate of Thresh dealt 163 damage to you before the kill."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Chasing into the bottom lane on the enemy side after the kill on Tristana may mean you were caught far from your team, even with a lead in level and items over Thresh.",
+   "advice": ["You may have been out of position, and you could have stayed with Viktor and Nami after the kill on Tristana."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Thresh and Yasuo reached you?"],
+   "encouragement": "You got the first kill on Tristana and dealt more damage to Thresh than he dealt to you."
+  }
+ },
+ {
+  "n": 354,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 1, and you killed Leona without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 1 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F2", "F15"], "text": "Caitlyn killed Thresh at minute 9.9, you killed Leona with help from Thresh at minute 9.9, and Sion killed Malzahar at minute 10.1."},
+    {"refs": ["F8", "F12"], "text": "You dealt 1,068 damage to Leona in her last seconds, including 167 from your ultimate."},
+    {"refs": ["F7", "F17"], "text": "Your items were worth about 2,950 gold against about 850 for Leona, and before the first kill the sides were about even on levels and gold."}
+   ],
+   "verdict": "good_fight",
+   "read": "Answering the kill on Thresh right away may have worked as you were ahead in items and gold over Leona, and Sion finishing Malzahar may mean your side won the follow up.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Lee Sin still dead when the fight began?"],
+   "encouragement": "Good answer after Thresh fell, with a kill on Leona and no death."
+  }
+ },
+ {
+  "n": 355,
+  "note": {
+   "headline": "Your side lost this duel, 0 kills to 1, and you died alone to Rumble in the top lane.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 0 kills against 1 in a 1 versus 1 duel, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F13"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F4", "F6"], "text": "Yorick was level 10 and Rumble was level 10, and you had about 4,677 gold against about 4,085."},
+    {"refs": ["F8", "F16"], "text": "Rumble dealt 1,453 damage to you and you dealt 450 to Rumble."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Dying alone in the top lane to Rumble after an even start may mean the duel went against you on damage, and having Xin Zhao far away may have left no room for help.",
+   "advice": ["You may have been out of position, and you could have backed off sooner, since Xin Zhao was far from the top lane."],
+   "check": ["Who engaged first, and on whom?", "Was Ignite or Flash ready when Rumble began trading?"],
+   "encouragement": ""
+  }
+ },
+ {
+  "n": 356,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight, and you assisted on the kill of Volibear without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 1 in a small fight of 3 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F9"], "text": "Volibear killed Vi at minute 16.0, and Brand killed Volibear at minute 16.1 with help from Vi and you."},
+    {"refs": ["F5", "F7"], "text": "You had about 5,433 gold against about 6,831 for Volibear, and your items were worth about 3,250 gold against about 5,800."},
+    {"refs": ["F10", "F15"], "text": "Your ultimate dealt 250 damage to Volibear before the kill, and Jhin, your lane opponent, took no part in the fight."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Vi for Volibear may be even on the scoreboard, but with a larger group near, your side may have been able to avoid losing Vi first.",
+   "advice": ["You could have moved closer to Vi before Volibear reached Vi, since your side had the larger group near."],
+   "check": ["Who engaged first, and on whom?", "Where was Jhin when Vi was caught?"],
+   "encouragement": "You added damage and an assist on the kill of Volibear."
+  }
+ },
+ {
+  "n": 357,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you killed Taric without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 2, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F15"], "text": "You dealt 446 damage to Taric in his last seconds, with help from Naafiri and Xerath."},
+    {"refs": ["F5", "F7"], "text": "You had about 5,794 gold against about 3,796 for Taric, and your items were worth about 4,675 gold against about 2,600."},
+    {"refs": ["F12", "F17"], "text": "The ultimate of Xerath dealt 362 damage to Jinx before the first kill, and your side had a slight edge on levels and gold."}
+   ],
+   "verdict": "good_fight",
+   "read": "Following up on Naafiri and Xerath after the kill on Jinx may have been a good choice, as Taric had less gold and items, and the extra champion near may have made the second kill easy.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Rengar when Jinx was killed?"],
+   "encouragement": "Nice work finishing Taric after the first kill, with no deaths."
+  }
+ },
+ {
+  "n": 358,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight, and you killed Leona before dying to Master Yi.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 1 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F10", "F13", "F16"], "text": "You dealt 1,000 damage to Leona in her last seconds, including 401 from your ultimate, with help from Cho'Gath and Caitlyn."},
+    {"refs": ["F3", "F17"], "text": "No teammate was within 2,500 map units of you when you died in the jungle near the river."},
+    {"refs": ["F4", "F9"], "text": "Lux was level 12 and Master Yi was level 13, and Master Yi dealt 2,284 damage to you while you dealt 278."}
+   ],
+   "verdict": "even_trade",
+   "read": "Killing Leona may have been worth it, though Master Yi reaching you with no teammate near may mean you were caught moving on, and a step back toward Ahri might have kept you alive.",
+   "advice": ["You could have stepped back toward Ahri after the kill on Leona."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Master Yi reached you?"],
+   "encouragement": "You dealt heavy damage to Leona and got the kill with Cho'Gath and Caitlyn."
+  }
+ },
+ {
+  "n": 359,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 1, and you assisted on the first kill without dying.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 3 kills against 1 in a team fight of 5 against 4, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F8", "F9"], "text": "When the first kill happened, your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side got more kills while outnumbered."},
+    {"refs": ["F5", "F7"], "text": "You had about 12,361 gold against about 8,606 for Darius, and your items were worth about 11,550 gold against about 8,300."},
+    {"refs": ["F16", "F17"], "text": "Before the first kill the sides were about even, and in this fight's kill events you dealt 522 damage to enemy champions against 3,768 for Caitlyn, your lane opponent."}
+   ],
+   "verdict": "good_fight",
+   "read": "Your side coming out ahead while outnumbered may have come from Viktor and Diana trading well after Mordekaiser opened by killing Darius, and your lead in gold and items over Darius may have helped.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Blitzcrank when the fight began?"],
+   "encouragement": "Good job helping on the first kill and staying alive."
+  }
+ },
+ {
+  "n": 360,
+  "note": {
+   "headline": "Your side lost this small fight, 1 kill to 3, during a defence, and you died 2 seconds after Wukong was killed.",
+   "factors": [
+    {"refs": ["F1", "F14"], "text": "Your side got 1 kill against 3 in a small fight of 3 against 2, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F23"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost an inhibitor 38 seconds after the first kill and a tower 46 seconds after it."},
+    {"refs": ["F19"], "text": "Before the first kill the enemy side held a clear edge, at level 17.5 and about 16,432 gold against level 16.0 and about 12,448 on your side."},
+    {"refs": ["F9", "F10"], "text": "Talon dealt 3,763 damage to you and you dealt 1,560 to Talon, and you dealt 3,128 damage to Viktor in his last seconds."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With a clear deficit in level and gold, this may have been a defence your side could not skip, and the kill on Viktor first may show you made the most of it before Talon arrived.",
+   "advice": ["You could have stayed with Yasuo and Garen after the kill on Viktor, since Talon reached you quickly."],
+   "check": ["Who engaged first, and on whom?", "Was Teleport or Flash ready when Talon reached you?"],
+   "encouragement": "You dealt strong damage and killed Viktor in a hard defence."
+  }
+ }
+]
