@@ -1,0 +1,206 @@
+[
+ {
+  "n": 373,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you killed Heimerdinger alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F7", "F13"], "text": "You dealt 855 damage to Heimerdinger in his last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F3", "F15"], "text": "Rek'Sai was level 11 and Heimerdinger was level 12, and the enemy side had a slight edge, at level 12.0 and about 6,805 gold against level 11.0 and about 6,258."},
+    {"refs": ["F10", "F17"], "text": "Your team placed 10 wards in the 180 seconds before the kill against 7 by the enemy team, and Nocturne, your lane opponent, took no part and had been killed 63 seconds before the kill."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching Heimerdinger with Fiora near may have worked even against a slight lead in level, as Nocturne and Yone were not in the fight.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Nocturne still dead when you caught Heimerdinger?"],
+   "encouragement": "A clean solo kill with no deaths, well played."
+  }
+ },
+ {
+  "n": 374,
+  "note": {
+   "headline": "Your side lost this team fight, 0 kills to 4, and you died in your own jungle 34 seconds after FiddleSticks was killed.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 0 kills against 4 in a team fight of 3 against 4, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F14"], "text": "Your death at minute 6.6 came 34 seconds after FiddleSticks was killed, in your own jungle."},
+    {"refs": ["F9", "F17"], "text": "Poppy dealt 426 damage to you and you dealt 414 to Poppy."},
+    {"refs": ["F16", "F18"], "text": "Before the first kill the sides were about even, at level 4.7 and about 2,440 gold on your side against level 5.0 and about 1,957, and Ziggs was about 1,900 map units from the fight."}
+   ],
+   "verdict": "should_have_skipped",
+   "read": "Fighting in your own jungle after FiddleSticks fell, with fewer champions than Rengar, Vladimir, Caitlyn and Poppy, may have been a fight to skip, and the trade with Poppy may have been even until the others joined.",
+   "advice": ["You could have stayed near Ziggs after FiddleSticks fell, since the enemy side had the extra champion."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Poppy reached you?"],
+   "encouragement": "You traded damage evenly with Poppy before falling."
+  }
+ },
+ {
+  "n": 375,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this team fight at minute 48.0, and you assisted on the kill of Zac without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a team fight of 4 against 3, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F11"], "text": "Naafiri killed Zac with help from you and Lux, Kog'Maw killed Kai'Sa, and the ultimate of Zac dealt 495 damage to Lux and 300 to you."},
+    {"refs": ["F8", "F15"], "text": "When the first kill happened, your side had 5 and the enemy side had 3 champions within 2,500 map units, and the sides were about even on levels and gold."},
+    {"refs": ["F10", "F18"], "text": "Your team took the Elder Dragon at minute 48.6, 35 seconds after the first kill."}
+   ],
+   "verdict": "even_trade",
+   "read": "Trading Kai'Sa for Zac at minute 48 may be even on the scoreboard, but with more champions near and the Elder Dragon taken soon after, the trade may have favoured your side.",
+   "advice": ["You could have stayed closer to Kai'Sa, since Kog'Maw picked off Kai'Sa as Zac was being killed."],
+   "check": ["Who engaged first, and on whom?", "Was Malphite still dead when the fight began?"],
+   "encouragement": "You helped kill Zac and your team took the Elder Dragon right after."
+  }
+ },
+ {
+  "n": 376,
+  "note": {
+   "headline": "Your side and the enemy side each got 1 kill in this small fight, and you killed Lulu before dying to Rumble in the mid lane on the enemy side.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 1 in a small fight of 2 against 2, and you had 1 kill, 0 assists and 1 death."},
+    {"refs": ["F9", "F14"], "text": "You dealt 736 damage to Lulu in her last seconds, with an assist from Anivia."},
+    {"refs": ["F3", "F8"], "text": "Sylas was level 15 and Rumble was level 17, and Rumble dealt 865 damage to you while you dealt 0."},
+    {"refs": ["F17", "F19"], "text": "Before the first kill your side had a clear edge, at level 16.5 and about 10,747 gold against level 14.0 and about 9,339, and Hecarim, your lane opponent, took no part and was about 1,300 map units from the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the fight with a clear lead in level and gold may have been right, and killing Lulu first may have been worth the trade even with Hecarim nearby and Rumble ahead in level.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Rumble reached you?"],
+   "encouragement": "You dealt strong damage to Lulu and got the kill with Anivia."
+  }
+ },
+ {
+  "n": 377,
+  "note": {
+   "headline": "Your side won this team fight, 4 kills to 3, and you got a kill and an assist without dying.",
+   "factors": [
+    {"refs": ["F1", "F15"], "text": "Your side got 4 kills against 3 in a team fight of 5 against 5, and you had 1 kill, 1 assist and 0 deaths."},
+    {"refs": ["F9", "F10", "F12"], "text": "The enemy team got the first kill at minute 20.8, when your side had 3 and the enemy side had 4 champions within 2,500 map units, and your side then got more kills while outnumbered."},
+    {"refs": ["F8", "F17", "F20"], "text": "You dealt 1,350 damage to Azir in his last seconds, with an assist from Nami, and in this fight's kill events 2,843 damage to enemy champions against 910 for Azir, your lane opponent."},
+    {"refs": ["F5", "F7"], "text": "You had about 10,364 gold against about 7,329 for Azir, and your items were worth about 8,700 gold against about 6,450."}
+   ],
+   "verdict": "good_fight",
+   "read": "Winning an even-sized fight while outnumbered at the start may have come from your lead in items over Azir and Syndra trading well after Sivir killed Jhin.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Azir when Jhin was caught?"],
+   "encouragement": "Strong damage on Azir and an assist on Sivir, and you stayed alive."
+  }
+ },
+ {
+  "n": 378,
+  "note": {
+   "headline": "Your side won this small fight, 2 kills to 0, and you killed Nasus alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 2 kills against 0 in a small fight of 3 against 3, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F8", "F14"], "text": "You dealt 1,172 damage to Nasus in his last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F9", "F16"], "text": "When the first kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units, and the sides were about even on levels and gold."},
+    {"refs": ["F2"], "text": "Fiora killed Gwen at minute 3.3 with help from Lee Sin."}
+   ],
+   "verdict": "good_fight",
+   "read": "Taking the solo kill on Nasus early may have been a good choice with Fiora and Lee Sin nearby, and the quick kill on Gwen right after may have kept the lanes in your favour.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Was Teleport or Ghost ready for Nasus when the fight began?"],
+   "encouragement": "A strong early solo kill on Nasus and no deaths."
+  }
+ },
+ {
+  "n": 379,
+  "note": {
+   "headline": "Your side won this duel, 1 kill to 0, and you killed LeBlanc alone without dying.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 0 in a 1 versus 1 duel, and you had 1 kill, 0 assists and 0 deaths."},
+    {"refs": ["F7", "F14"], "text": "You dealt 2,815 damage to LeBlanc in her last seconds, and no teammate assisted, so it was a solo kill."},
+    {"refs": ["F11"], "text": "Your ultimate dealt 1,011 damage to LeBlanc before the kill."},
+    {"refs": ["F3", "F16"], "text": "Garen was level 17 and LeBlanc was level 14, and your side had a slight edge, at about 11,475 gold against about 10,859."}
+   ],
+   "verdict": "good_fight",
+   "read": "Catching LeBlanc alone with a lead in level and a strong ultimate may have been low risk, and the kill may have helped your team take the Baron Nashor soon after.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Vi when you caught LeBlanc?"],
+   "encouragement": "Strong solo kill on LeBlanc, and your team took the Baron Nashor soon after."
+  }
+ },
+ {
+  "n": 380,
+  "note": {
+   "headline": "Your side won this small fight, 1 kill to 0, and you assisted on the kill of FiddleSticks without dying.",
+   "factors": [
+    {"refs": ["F1", "F11"], "text": "Your side got 1 kill against 0 in a small fight of 2 against 1, and you had 0 kills, 1 assist and 0 deaths."},
+    {"refs": ["F2", "F10"], "text": "Camille killed FiddleSticks at minute 6.4 with help from you, and the ultimate of Camille dealt 125 damage to FiddleSticks."},
+    {"refs": ["F7", "F14"], "text": "When the only kill happened, your side had 2 and the enemy side had 1 champions within 2,500 map units, and the sides were about even on levels and gold."},
+    {"refs": ["F6", "F15"], "text": "Your items were worth about 1,325 gold against about 1,950 for FiddleSticks, and Hecarim, your lane opponent, took no part in the fight."}
+   ],
+   "verdict": "good_fight",
+   "read": "Joining Camille against FiddleSticks may have been a good early trade, as the enemy was outnumbered, even though your items were worth less.",
+   "advice": [],
+   "check": ["Who engaged first, and on whom?", "Where was Hecarim when FiddleSticks was caught?"],
+   "encouragement": "Good early help for Camille with no deaths."
+  }
+ },
+ {
+  "n": 381,
+  "note": {
+   "headline": "Your side lost this team fight, 1 kill to 3, during a defence, and you died first in the jungle near the river.",
+   "factors": [
+    {"refs": ["F1", "F12"], "text": "Your side got 1 kill against 3 in a team fight of 5 against 5, and you had 0 kills, 1 assist and 1 death."},
+    {"refs": ["F19"], "text": "This looks like a defence that could not reasonably be skipped, as your team lost an inhibitor 42 seconds before the first kill and a tower 43 seconds after it."},
+    {"refs": ["F9", "F16"], "text": "The enemy team got the first kill at minute 24.1, and the enemy side had a slight edge, at level 14.0 and about 11,273 gold against level 12.8 and about 9,601."},
+    {"refs": ["F8", "F17"], "text": "Ezreal dealt 784 damage to you and you dealt 0 to Ezreal, and in this fight's kill events you dealt 55 damage to enemy champions against 266 for Nunu & Willump, your lane opponent."}
+   ],
+   "verdict": "forced_fight",
+   "read": "With an inhibitor already lost, this may have been a defence your side could not skip, and dying first to Ezreal may have left the rest of your side without their jungler.",
+   "advice": ["You could have stayed closer to Zac and Galio before the first kill, since the enemy side held a slight edge."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Ezreal reached you?"],
+   "encouragement": "You still helped kill Senna in the middle of the defence."
+  }
+ },
+ {
+  "n": 382,
+  "note": {
+   "headline": "Your side won this team fight, 3 kills to 2, and you got a kill and an assist before dying in the bottom lane on the enemy side.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 3 kills against 2 in a team fight of 4 against 3, and you had 1 kill, 1 assist and 1 death."},
+    {"refs": ["F2", "F15"], "text": "You killed Lulu with help from Hecarim and Blitzcrank at minute 15.3, and a non-champion source killed you in the same minute."},
+    {"refs": ["F16", "F19"], "text": "You died in the bottom lane on the enemy side of the map, and in this fight's kill events you dealt 727 damage to enemy champions against 889 for Ezreal, your lane opponent."},
+    {"refs": ["F7", "F18"], "text": "Your items were worth about 5,850 gold against about 3,450 for Lulu, and before the first kill your side had a slight edge on levels and gold."}
+   ],
+   "verdict": "even_trade",
+   "read": "Winning with a slight edge may have come from taking Lulu and then Ezreal, and dying to a non-champion source on the enemy side may mean you stayed deep after your kill, though the trade still favoured your side.",
+   "advice": ["You could have backed away after the kill on Lulu, since you died to a non-champion source on the enemy side of the bottom lane."],
+   "check": ["Who engaged first, and on whom?", "What non-champion source killed you in the bottom lane?"],
+   "encouragement": "You killed Lulu and helped kill Ezreal."
+  }
+ },
+ {
+  "n": 383,
+  "note": {
+   "headline": "Your side won this team fight, 2 kills to 1, but you died alone to Tahm Kench in the top lane after getting a kill and an assist.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 2 kills against 1 in a team fight of 3 against 4, and you had 1 kill, 1 assist and 1 death."},
+    {"refs": ["F2", "F10", "F15"], "text": "Sylas killed Aphelios with an assist from you, and you killed Thresh with help from Sylas and Leona, dealing 960 damage to Thresh in his last seconds."},
+    {"refs": ["F3", "F16"], "text": "No teammate was within 2,500 map units of you when you died in the top lane."},
+    {"refs": ["F4", "F9"], "text": "Yasuo was level 11 and Tahm Kench was level 12, and Tahm Kench dealt 764 damage to you while you dealt 1,082."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Winning the opening exchange with Sylas and Leona may have been strong, but walking into the top lane alone and meeting Tahm Kench may mean you went too far after the kills.",
+   "advice": ["You may have been out of position, and you could have stayed with Sylas and Leona after the kill on Thresh."],
+   "check": ["Who engaged first, and on whom?", "Was Flash ready when Tahm Kench and Neeko reached you?"],
+   "encouragement": "You killed Thresh and helped kill Aphelios with strong damage."
+  }
+ },
+ {
+  "n": 384,
+  "note": {
+   "headline": "Your side lost this small fight, 0 kills to 2, and you died alone to Lux 11 seconds after Xayah was killed.",
+   "factors": [
+    {"refs": ["F1", "F13"], "text": "Your side got 0 kills against 2 in a small fight of 2 against 2, and you had 0 kills, 0 assists and 1 death."},
+    {"refs": ["F3", "F4"], "text": "Your death at minute 2.1 came 11 seconds after Xayah was killed, and no teammate was within 2,500 map units of you."},
+    {"refs": ["F10", "F18"], "text": "Lux dealt 479 damage to you and you dealt 0 to Lux, and in this fight's kill events you dealt 270 damage to enemy champions against 684 for Lux, your lane opponent."},
+    {"refs": ["F5", "F7"], "text": "Xerath was level 2 and Lux was level 2, and you had about 706 gold against about 1,053."}
+   ],
+   "verdict": "caught_out_of_position",
+   "read": "Staying in the bottom lane after Xayah fell may mean you were caught by Lux and Samira with no way to trade, and moving back toward Evelynn may have kept you alive.",
+   "advice": ["You may have been out of position, and you could have backed away toward Evelynn after Xayah fell."],
+   "check": ["Who engaged first, and on whom?", "Was Heal or Flash ready when Lux reached you?"],
+   "encouragement": ""
+  }
+ }
+]
