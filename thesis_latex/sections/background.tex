@@ -1,0 +1,36 @@
+\chapter{Background}\label{chap:background}
+
+% DRAFT NOTE (not printed): sources are cited by registry ID (CLAUDE.md section 14).
+% Only sources read at abstract level or better are used for findings.
+% Chapter~\ref{chap:litreview} reviews related work; this chapter gives the concepts it relies on.
+
+This chapter introduces the game, the data that Riot Games makes available about it, the rules that limit what a third-party tool may do, the way player experience is defined and measured, and the properties of language models that matter for generating feedback from data. Related studies are reviewed separately in Chapter~\ref{chap:litreview}.
+
+\section{League of Legends and the Riot Games Data} \label{sec:bg-riot}
+\ac{lol} is a competitive team game of the \ac{moba} genre published by Riot Games. Riot exposes the records of finished matches through a public developer \ac{api} \cite{S03}.
+
+\subsection{Match and timeline data}
+The Match-V5 interface returns, for a finished match, a summary of every participant and a separate timeline \cite{S03}. Hojaji et al.\ report that the timeline describes the game state at one-minute intervals, including one position per player per minute, while events (for example deaths with position, destroyed structures, epic-monster kills and ward events) carry millisecond timestamps \cite{R01}. They also report that the timeline frames contain no vision features (only events and the end-of-match summary do) and list the one-minute position resolution as a limitation, because it underestimates true movement \cite{R01}. Behaviour below this resolution, such as mechanical execution, is therefore outside the reach of the data.
+
+We checked the public \ac{api} index and the League of Legends documentation for chat or ping fields on 7 October 2026 and found none in the match, timeline, live-client or any other documented interface \cite{S03,S05}. This describes the documented interfaces on that date only.
+
+\subsection{Local interfaces}
+Besides the web \ac{api}, the game documentation describes interfaces that run on the player's own computer. The Live Client Data \ac{api} is served by the game client during a match and is available locally to native applications; the League Client interface is described as not officially supported, and a Replay \ac{api}, disabled by default, can be enabled in the game configuration \cite{S03}. These interfaces are relevant to the in-game and frame-based parts of the planned work (Chapter~\ref{chap:method}).
+
+\subsection{Access and policies}
+Riot distinguishes development, personal and production keys \cite{S01}. A development key deactivates every 24 hours. A personal key is obtained by registering a product, is intended for the developer or a small private group, and may not be used for public consumption; Riot lists personal sites, school projects and proofs of concept among approved personal-key uses \cite{S01,S03}. Rate limits are applied per region \cite{S01}. Riot's policies require products that serve players to be registered, and state that a product may highlight important decisions and offer choices but must not remove decisions \cite{S02}. Apps that dictate player decisions and game-session information that was previously unknown to the player are listed as unapproved use cases \cite{S03}. A coach that runs after a match, on Match-V5 data, avoids the live-information and dictation restrictions; this is our design reasoning and not a statement by Riot, which has to judge individual products. Features that operate during a match, or that analyse the screen, need separate clarification with Riot before any player uses them.
+
+\section{Player Experience: Concepts and Measurement} \label{sec:bg-px}
+We use \emph{player experience} (\ac{px}) for the player's subjective enjoyment, frustration, tension, perceived challenge and related need satisfaction while playing, as captured by validated questionnaires.
+
+\subsection{Instruments}
+There is no single agreed instrument. The \ac{imi} scales for enjoyment and tension, the \ac{corgis} challenge scales and the \ac{sus} were used by Lee et al.\ in \ac{lol} \cite{R03}. \ac{corgis} was developed and validated in three studies with 1,390 players and has four subscales (cognitive, performative, emotional and decision-making challenge) \cite{R21}. The \ac{geq} was used by Koli{\c{c}}i \cite{R37}; the name must not be confused with the Game \emph{Engagement} Questionnaire, a different instrument. Br{\"u}hlmann and Schmid analysed two questionnaires with 447 players across two games and found the factor structure of the \ac{pens} scales consistent across games, while the \ac{geq} showed weaknesses in meeting the same requirements \cite{R60}. The \ac{pxi} measures ten constructs, five functional and five psychosocial, with three items each \cite{R64}. The \ac{bangs} measures the satisfaction \emph{and frustration} of autonomy, competence and relatedness and was developed over five studies with 1,246 participants \cite{R69}. Two reviews call for clearer operationalisation and for standardised, multidimensional measures of enjoyment \cite{R71,R72}, and engagement can also be estimated from physiological signals, observable behaviour and gameplay data, which still require subjective ground truth \cite{R75}. Questionnaires therefore remain the primary measurement approach for a study of this size.
+
+\subsection{Theory}
+Self-determination theory links the satisfaction of autonomy and competence in games to enjoyment \cite{R22}. In education research, Hattie and Timperley show that the effect of feedback depends on its type and delivery and can be positive or negative \cite{R23}. Both ideas guide the wording of the coaching text: it should support competence and leave the player in control, and it should be tested and not assumed to help.
+
+\section{Grounded Text Generation} \label{sec:bg-llm}
+Language models can generate text that is not supported by their input; surveys describe this as hallucination and review mitigation measures \cite{R24}. The form of the input matters: in summaries of basketball play-by-play data, structured JSON input reduced annotated factual errors by 69\,\% and 65\,\% for two open models compared with unstructured input \cite{R25}. This motivates a design in which program code computes every number and the language model only phrases findings it is given, and an automated check compares the numbers in the generated text with the supplied data (Chapter~\ref{chap:method}).
+
+\section{Vision-Language Models as Perception Components} \label{sec:bg-vlm}
+A \ac{vlm} takes an image and a text question and returns text. In this thesis a \ac{vlm} is considered only as a \emph{sensor}: it answers closed questions about a game frame (for example whether an ally is visible, with the answers yes, no or cannot tell), and rules written as code reason over the answers. The related studies in Section~\ref{sec:lr-vision} report that such models can misperceive game state, which is why this design separates perception from reasoning and why its accuracy has to be measured before any visual statement is shown to a player.

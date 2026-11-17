@@ -4,7 +4,7 @@ This folder holds a copy of the thesis source from Overleaf, so it can be read, 
 
 - Overleaf project: `[Template] Bachelor Thesis (3)`, https://www.overleaf.com/project/6aae8a940840f40b3eb09e09
 - File map, quirks and editing rules: `CLAUDE.md` section 27.
-- **Last synced from Overleaf: not yet.** The folder is empty until the first download below. Update this line every time you sync.
+- **Last synced from Overleaf: 2026-11-17 22:52 (the owner's Source zip, unpacked here on 2026-11-18).** 12 files; compared with the 2026-10-13 push (CLAUDE.md S-030) it has a new `sections/literature_review.tex` and a changed `background.tex`, `introduction.tex`, `references.bib` and `bachelor.tex` (the chapters were not read or edited by Claude in this step). Update this line every time you sync.
 
 ## Which copy is current
 

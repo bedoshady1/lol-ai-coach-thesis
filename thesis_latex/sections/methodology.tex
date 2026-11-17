@@ -1,0 +1,36 @@
+\chapter{Planned System and Evaluation Design}\label{chap:method}
+
+% DRAFT NOTE (not printed): design proposals from CLAUDE.md sections 8, 9 and 24 (objectives O0-O6).
+% Nothing in this chapter has been run. Sample sizes and thresholds are proposals to be justified
+% by a power analysis and by the supervisors; they are not findings.
+
+This chapter describes what is planned. At the time of writing no data have been collected, no model has been trained and no user study has been run; the design may change after supervisor feedback, the first data collection and ethics review.
+
+\section{System Overview} \label{sec:sys}
+The coach is planned as a pipeline of five layers.
+\begin{enumerate}
+  \item \textbf{Data layer.} A collector requests match records and timelines for the participating players from the Riot \ac{api} after the matches have finished, within the published rate limits \cite{S01,S03}, and stores the raw responses unchanged.
+  \item \textbf{Feature layer.} Indicators already used in the literature are derived from the records: a win-probability signal over time, map positioning and movement, vision control and standard combat statistics \cite{R01,R02}.
+  \item \textbf{Compaction layer.} The match is condensed into a compact structured summary of key moments for the language model, following the approach of \cite{R11}, since structured input reduced factual errors in generated summaries \cite{R25}.
+  \item \textbf{Feedback layer.} A language model writes the coaching text only from the supplied structured data. The text contains advice on the player's own play, encouragement, and data-grounded team context, where each statement about the team cites a data field and is paired with an actionable point about the player's own play. The text is concise, since verbosity was a problem in \cite{R03}.
+  \item \textbf{Quality-assurance gate.} Numeric statements in the generated text are checked automatically against the supplied data before any text is shown to a participant. This guards against hallucination \cite{R24}; it is an engineering safeguard and not a research contribution.
+\end{enumerate}
+Whether outcome and benchmark models (RQ2) are used inside the feature layer, or only evaluated separately, is not yet decided. If used, they are evaluated with a time-based split across game patches, calibration reported, and a claim of improvement over a logistic-regression baseline is made only if a paired bootstrap interval excludes zero. This precaution is motivated by the near-equal performance of boosted trees and logistic regression in \cite{R02}.
+
+\section{Data Collection and Compliance} \label{sec:data}
+The thesis is to be registered as a product on the Riot Developer Portal and use a personal key, which Riot lists as suitable for school projects and forbids for public use, including open beta \cite{S01,S03}. Riot's policies, in particular the rules on registration, on not dictating decisions and on not providing session-specific information unknown to the player \cite{S02,S03}, are to be turned into a checklist before any participant uses the system. Whether a small closed user study fits these rules is to be confirmed with Riot in writing. The documented interfaces contain no chat or ping data \cite{S03,S05}, and the design does not depend on such data.
+
+\section{Evaluation Design} \label{sec:eval}
+\paragraph{Design.} A counterbalanced within-subjects comparison of post-match coaching against no coaching with \ac{lol} players, following the design of the closest earlier study \cite{R03}. Because that study and the study of \cite{R37} both used a single session, and because the authors of \cite{R03} call for longitudinal work, a longer or pre/post component is to be considered.
+
+\paragraph{Participants.} A minimum of 20 participants is proposed; the final number is to follow from a power analysis (the comparison study used 33 participants \cite{R03}). Recruitment and ethics approval are still to be arranged.
+
+\paragraph{Instruments.} The planned core set is the Intrinsic Motivation Inventory scales for enjoyment and tension, the \ac{corgis} challenge scales and the \ac{sus}, which \cite{R03} used and which permit a like-for-like comparison, supplemented by items on perceived usefulness and trust and by semi-structured interviews. One further theory-based instrument is to be added; the candidates are the \ac{bangs} \cite{R69}, the \ac{pxi} \cite{R64} and the \ac{geq}, which was used by \cite{R37} but whose factor structure raises concerns \cite{R60}. The choice, and which single measure will be the pre-registered primary outcome, is still open. Intention to play again is recorded as a behavioural secondary measure.
+
+\paragraph{Analysis.} Effect sizes with 95\,\% confidence intervals are reported for every measure. No claim of improvement is made unless the interval excludes zero, and null results are reported. Because several instruments are used, the primary measure is fixed in advance to limit multiple comparisons. Win rate and \ac{kda} are reported as secondary outcomes only.
+
+\section{Expected Threats to Validity}
+Single-session studies cannot show lasting effects \cite{R03}. The experience of players who volunteer for a coaching study may differ from other players. Language-model output varies between runs, so generated texts are stored and the model version and settings are recorded. The Riot timeline has one-minute resolution \cite{R01}, so the coach cannot comment on mechanics below that resolution. These threats will be revisited when the study is run.
+
+\section{Results}
+No results are available yet. This section will report the data-quality summary of the collected matches, the outcome of the quality-assurance gate, and the questionnaire and interview results once the study has been carried out.
