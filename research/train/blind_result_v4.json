@@ -1,0 +1,20 @@
+{
+ "rule": "research/train/keep_or_drop_rule_v4.json",
+ "date": "2026-11-17",
+ "sheet": "research/train/blind_sheet_v4.md (tuned coach-fight-v4 vs stock qwen3:8b, shown=final, 20 fights where both passed the gate)",
+ "marks_opened_key_after_all_marked": true,
+ "tuned_preferred": 9,
+ "stock_preferred": 10,
+ "tie": 1,
+ "non_tie_pairs": 19,
+ "share_tuned_of_non_tie": 0.474,
+ "rule_needs": "at least 15 non-tie pairs and tuned preferred in at least 60%",
+ "automatic_part": "KEEP (comparison_v4.json)",
+ "owner_part": "FAIL (47.4% < 60%)",
+ "verdict": "DROP (rule v4, as committed before training)",
+ "caveats": [
+  "20 pairs is a small sample; 9 of 19 is not statistically different from 10 of 19 (sign test p = 1).",
+  "Only fights where both models passed the gate are on the sheet; stock passed 44 of 100 first/after retries, so the sheet is the easy subset for stock.",
+  "14 of 40 notes on the sheet carry the verdict 'caught out of position' (7 of 20 fights, both notes); the tuned model uses that verdict on 18 of the 19 test fights with a lonely death, as the training notes do (71 of 94)."
+ ]
+}

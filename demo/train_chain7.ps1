@@ -1,8 +1,8 @@
-# NOT RUN, NOT SCHEDULED: the owner said (2026-11-17) to hold the training step until they say so. Do not start this script or register the task before then.
+# Started on the owner's go (2026-11-16 machine date, after they said to delete the unneeded models and start training).
 # Plan C chain v4 (fight notes with verdicts, facts v4): train Qwen3-4B on the 400 Claude-written notes, merge, convert to GGUF Q8_0, import into Ollama as coach-fight-v4,
 # then run the frozen 100-sheet v4 test for stock, few-shot and tuned, apply the committed rule (research/train/keep_or_drop_rule_v4.json), and build the two blinded sheets for the owner.
 # Scheduled task coach-train-chain7 (survives the Claude session). Logs: dataset\train\v4\chain7.log and one log per step. chain7.done marks the end.
-# Config (committed with this script): QLoRA rank 16, lr 2e-4, 3 epochs, batch 1 x 8, max_seq 2560, base = the local Qwen3-4B nf4 copy, data = all 400 notes (the v4 export).
+# Config (committed with this script): QLoRA rank 16, lr 2e-4, 3 epochs, batch 1 x 8, max_seq 4096, base = the local Qwen3-4B nf4 copy, data = all 400 notes (the v4 export).
 $ErrorActionPreference = "Continue"
 Set-Location C:\Users\Bedon\Desktop\bachproj
 $py = "C:\Users\Bedon\venvs\coach-train\Scripts\python.exe"
@@ -24,7 +24,7 @@ Get-Process ollama* -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAc
 Start-Sleep 5
 
 # 0. smoke (20 steps on the 50 longest examples at the longer sequence length): the examples are about 1,000 tokens longer than in v3, so check the memory first
-if (-not (Test-Path "$Vun7\summary.json")) {
+if (-not (Test-Path "$V\run7\summary.json")) {
 Remove-Item "$V\smoke" -Recurse -Force -ErrorAction SilentlyContinue
 & $py demo\train_qlora.py --out "$V\smoke" --smoke --max-seq $MAXSEQ --base "$V1\qwen3-4b-bnb4" --data $DATA --epochs 3 *> "$V\smoke7.log"
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path "$V\smoke\summary.json")) { Log "STOP: smoke run failed (exit $LASTEXITCODE), see $V\smoke7.log"; exit 1 }

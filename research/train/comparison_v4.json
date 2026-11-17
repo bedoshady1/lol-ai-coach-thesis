@@ -1,0 +1,92 @@
+{
+ "rule": "research\\train\\keep_or_drop_rule_v4.json",
+ "verdict": "KEEP",
+ "reasons": [],
+ "secondary": {
+  "p7_stock": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 15,
+    "final_ok": 44,
+    "numbers_verified": "511/531",
+    "names_verified": "493/499",
+    "output_tokens_mean": 328,
+    "words_mean": 170,
+    "seconds_first_mean": 7.55,
+    "verdicts": {
+     "caught_out_of_position": 14,
+     "good_fight": 19,
+     "even_trade": 11
+    }
+   }
+  },
+  "p7_tuned": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 91,
+    "final_ok": 98,
+    "numbers_verified": "1591/1597",
+    "names_verified": "1060/1060",
+    "output_tokens_mean": 410,
+    "words_mean": 181,
+    "seconds_first_mean": 9.46,
+    "verdicts": {
+     "even_trade": 16,
+     "good_fight": 41,
+     "caught_out_of_position": 18,
+     "should_have_skipped": 15,
+     "not_your_fight": 2,
+     "forced_fight": 6
+    }
+   }
+  },
+  "p7_fewshot": {
+   "fight2": {
+    "n": 100,
+    "first_ok": 11,
+    "final_ok": 29,
+    "numbers_verified": "1170/1228",
+    "names_verified": "1115/1138",
+    "output_tokens_mean": 450,
+    "words_mean": 211,
+    "seconds_first_mean": 10.36,
+    "verdicts": {
+     "even_trade": 10,
+     "should_have_skipped": 16,
+     "not_your_fight": 1,
+     "good_fight": 2
+    }
+   }
+  }
+ },
+ "pairwise": {},
+ "tasks": {
+  "fight2": {
+   "n": 100,
+   "first_ok_diff": 0.76,
+   "first_ok_range": [
+    0.67,
+    0.85
+   ],
+   "numbers_diff": 0.037046972635207925,
+   "numbers_range": [
+    0.011354341736694674,
+    0.06787330316742081
+   ],
+   "slowdown": 1.2524824573017344
+  }
+ },
+ "pooled": {
+  "n": 100,
+  "first_ok_diff": 0.76,
+  "first_ok_range": [
+   0.67,
+   0.85
+  ],
+  "numbers_diff": 0.037046972635207925,
+  "numbers_range": [
+   0.011354341736694674,
+   0.06787330316742081
+  ]
+ }
+}
