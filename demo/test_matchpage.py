@@ -1,0 +1,155 @@
+"""Tests for demo/matchpage.py: fight cards for one match page (synthetic world, fake chat, no model, no dataset)."""
+import copy, pathlib, sys
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "vision"))
+import coach, fightfacts2, fightnote4, fightsheet, fights, fixture_fight as fx, matchpage, testkit
+
+VOCAB = coach.Vocab({}, {c: c for c in fx.CHAMPS})
+EV1 = [fx.levelup(500, 1, 3), fx.levelup(500, 6, 4), fx.item(300, 6, 3031), fx.kill(580, 6, 2), fx.kill(600, 6, 1, assists=[7], received=[(6, 220), (6, 77)], dealt=[(6, 74)])]
+EV2 = [fx.kill(1300, 7, 2), fx.kill(1310, 6, 1, assists=[7])]
+EV3 = [fx.kill(1900, 8, 2), fx.kill(1905, 6, 1, assists=[7])]
+GOLD = {"total_gold": {1: 1245, 2: 1245, 6: 1418, 7: 1418, 8: 1418}}
+PUUID = "puuid-1"
+
+
+def world(events):
+    match, tl = fx.make_world(events=events, **GOLD)
+    for p in match["info"]["participants"]:
+        p["puuid"] = f"puuid-{p['participantId']}"
+    return match, tl
+
+
+def sheets(match, tl):
+    out = []
+    for w in fights.fight_windows(match, tl, 1):
+        f = fightfacts2.fight_facts2(match, tl, 1, w, fx.ITEMS, spell_names={})
+        if fightfacts2.keep_fight(f):
+            out.append(fightsheet.build_sheet(f, VOCAB))
+    return out
+
+
+def good_note(sheet):
+    """A note that passes the real v4 gate for this sheet: two factors from the first two facts and the first verdict the gate accepts."""
+    its = sheet["items"]
+    for verdict in sorted(fightnote4.VERDICTS):
+        n = {"headline": "Your side lost this fight, and the enemy took you down after your teammate had already fallen.",
+             "factors": [{"refs": [its[0]["id"]], "text": its[0]["text"]}, {"refs": [its[1]["id"]], "text": its[1]["text"]}], "verdict": verdict,
+             "read": "Fighting a lane opponent who may already be stronger could hand them a bigger lead, so farming and keeping the wave safe might have been the calmer plan.",
+             "advice": ["You could have farmed under your turret and waited for your jungler before trading."], "check": ["Were you and the enemy both low on health before you committed?"],
+             "encouragement": ""}
+        if verdict == "good_fight":
+            n["advice"] = []
+        if fightnote4.check_note4(n, sheet, VOCAB)["ok"]:
+            return n
+    raise AssertionError("no verdict passes the gate for this sheet; adjust the test world")
+
+
+def fake_chat_for(match, tl):
+    notes = [good_note(s) for s in sheets(match, tl)]
+    state = {"i": 0}
+
+    def chat(model, system, user, schema, temperature=0.2, seed=7):
+        # fight notes arrive in time order, one call each (the first attempt passes)
+        n = notes[min(state["i"], len(notes) - 1)]
+        state["i"] += 1
+        return copy.deepcopy(n), "raw", {"seconds": 0.5}
+    return chat
+
+
+def run(events, **kw):
+    match, tl = world(events)
+    chat = kw.pop("chat", None) or fake_chat_for(match, tl)
+    return matchpage.fight_cards(match, tl, PUUID, fx.ITEMS, VOCAB, kw.pop("model", "fake"), chat=chat, spell_names={}, **kw)
+
+
+def test_a_card_has_the_note_the_facts_and_the_counts():
+    r = run(EV1)
+    assert len(r["cards"]) == 1 and r["extra"] == []
+    c = r["cards"][0]
+    assert c["note"] and c["reason"] is None and c["attempts"][0]["ok"]
+    assert c["note"]["verdict_label"] == c["note"]["verdict"].replace("_", " ")
+    assert c["facts"][0]["id"] == "F1" and c["facts"][0]["label"]
+    assert all(ref in {f["id"] for f in c["facts"]} for f in c["note"]["factors"] for ref in f["refs"])
+    assert c["minute"] == 9.7 and c["shape"] in ("duel", "small fight", "team fight") and c["fight_id"].endswith("_F01")
+    assert r["counts"][c["outcome"]] == 1 and sum(r["counts"]["verdicts"].values()) == 1
+
+
+def test_a_note_that_never_passes_gives_a_card_with_facts_and_no_note():
+    r = run(EV1, chat=lambda *a, **k: ({}, "raw", {"seconds": 0.1}))
+    c = r["cards"][0]
+    assert c["note"] is None and c["reason"] == "rejected" and len(c["attempts"]) == 3 and not any(a["ok"] for a in c["attempts"])
+    assert c["facts"] and r["counts"]["verdicts"] == {}
+
+
+def test_without_a_model_the_cards_have_facts_only():
+    r = run(EV1, model=None, chat=lambda *a, **k: (_ for _ in ()).throw(AssertionError("the model must not be called")))
+    c = r["cards"][0]
+    assert c["note"] is None and c["reason"] == "no_model" and c["facts"] and r["model"] is None
+
+
+def test_fights_beyond_the_cap_are_listed_without_a_note():
+    r = run(EV1 + EV2 + EV3, cap=2)
+    assert [c["note"] is not None for c in r["cards"]] == [True, True]
+    assert len(r["extra"]) == 1 and "note" not in r["extra"][0] and r["extra"][0]["minute"] > r["cards"][1]["minute"]
+    assert sum(r["counts"][o] for o in matchpage.OUTCOME_ORDER) == 3
+
+
+def test_a_card_carries_the_window_and_the_data_for_the_vlm_check():
+    r = run(EV1)
+    c = r["cards"][0]
+    v = c["vlm_ctx"]
+    assert c["window"]["end_s"] > c["window"]["start_s"] and v["fight_id"] == c["fight_id"]
+    assert v["died"] and v["key_kind"] == "death" and v["t_key"] == 600.0 and isinstance(v["allies_near"], int) and isinstance(v["zone_where"], str)
+    assert v["player"] == "Lux" and v["player_team"] == "100" and set(v["teams"]) == {"100", "200"} and "Lux" in v["took_part"]
+    assert v["questions"] == ["Were you and the enemy both low on health before you committed?"]    # the note's own check questions, unescaped
+    assert run(EV1, chat=lambda *a, **k: ({}, "raw", {"seconds": 0.1}))["cards"][0]["vlm_ctx"]["questions"] == []   # no note, no questions
+
+
+def test_a_manual_clip_extension_is_used_for_the_clip_path():
+    r = run(EV1, clip_exists=lambda fid: f"{fid}.mp4")
+    assert r["cards"][0]["clip"].endswith(".mp4")
+
+
+def test_an_objective_window_that_repeats_the_same_kills_is_not_a_second_fight():
+    match, tl = world(EV1 + [fx.elite(640, 1, 100)])
+    assert len(fights.fight_windows(match, tl, 1)) >= 2      # the objective is its own window...
+    r = run(EV1 + [fx.elite(640, 1, 100)])
+    assert len(r["cards"]) + len(r["extra"]) == 1             # ...but it describes the same kills, so it gets no card
+
+
+def test_model_text_is_html_escaped():
+    match, tl = world(EV1)
+    note = good_note(sheets(match, tl)[0])
+    note["headline"] = "Your side lost <b>this</b> fight, and the enemy took you down after your teammate had already fallen."
+    r = run(EV1, chat=lambda *a, **k: (copy.deepcopy(note), "raw", {"seconds": 0.1}))
+    c = r["cards"][0]
+    if c["note"]:   # the gate may refuse the markup; if it accepts, nothing unescaped reaches the page
+        assert "<b>" not in c["note"]["headline"] and "&lt;b&gt;" in c["note"]["headline"]
+    assert all("<" not in f["text"] for f in c["facts"])
+
+
+def test_the_clip_slot_follows_clip_exists():
+    r = run(EV1, clip_exists=lambda fid: fid.endswith("_F01"))
+    assert r["cards"][0]["clip"] == f"/clips/{r['cards'][0]['fight_id']}.webm"
+    assert run(EV1)["cards"][0]["clip"] is None
+
+
+def test_an_unreachable_model_stops_further_calls_and_marks_the_cards():
+    calls = []
+
+    def chat(*a, **k):
+        calls.append(1)
+        raise ConnectionRefusedError("ollama is down")
+    r = run(EV1 + EV2, chat=chat)
+    assert r["unreachable"] and len(calls) == 1
+    assert [c["reason"] for c in r["cards"]] == ["unreachable", "unreachable"] and all(c["facts"] for c in r["cards"])
+
+
+def test_stage_callback_reports_progress():
+    seen = []
+    run(EV1 + EV2, stage=seen.append)
+    assert seen == ["Writing fight notes (1 of 2)", "Writing fight notes (2 of 2)"]
+
+
+testkit.run(globals())

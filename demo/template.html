@@ -97,7 +97,18 @@ table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;
 .stack{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 4px}
 .stack div{display:grid;place-items:center;font-size:11px;color:#fff;font-weight:700;min-width:2px}
 .resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
-.llm .lead{font-size:16px;margin:0 0 12px}.llmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}.llmgrid h3{margin:0 0 6px;font-size:14px}.llmgrid ul{margin:0;padding-left:18px}.llmgrid li{margin:6px 0}.appbar{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}.appbar a{color:var(--accent);text-decoration:none;font-weight:600}.warnbox{background:var(--chip);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
+.llm .lead{font-size:16px;margin:0 0 12px}.llmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}.llmgrid h3{margin:0 0 6px;font-size:14px}.llmgrid ul{margin:0;padding-left:18px}.llmgrid li{margin:6px 0}.appbar{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}.appbar a{color:var(--accent);text-decoration:none;font-weight:600}.fstrip{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chip{display:inline-block;border:1px solid var(--line);background:var(--chip);color:var(--ink2);border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600}
+.chip.won{background:var(--bandwin);color:var(--good);border-color:transparent}.chip.lost{background:var(--bandloss);color:var(--bad);border-color:transparent}.chip.verdict{background:var(--card);color:var(--ink);text-transform:capitalize}
+.fcard{margin-bottom:14px;padding:16px 18px}.fhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:2px}.fmut{color:var(--muted);font-size:13px}.fctx{color:var(--muted);font-size:13px;margin:0 0 10px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.fgrid.clip{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.fgrid video{width:100%;border-radius:10px;background:#000}
+.fhl{font-size:16px;font-weight:600;margin:0 0 8px}.fcard h4{margin:12px 0 4px;font-size:13px;color:var(--ink2)}.fcard ul{margin:0;padding-left:18px}.fcard li{margin:4px 0}.fenc{background:var(--bandwin);border-radius:9px;padding:6px 10px;margin:10px 0 0}
+.ref{font:inherit;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--chip);color:var(--accent);border-radius:6px;padding:0 6px;margin-left:3px;cursor:pointer}.fcard li.hl{background:var(--chip);border-radius:6px}
+.noclip{color:var(--muted);font-size:12.5px;margin-top:10px}.fcard details{margin-top:10px}.fcard details ol{padding-left:26px;font-size:13.5px}
+.addclip{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px}.addclip b{display:block;margin-bottom:4px}.addclip .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.addclip input[type=text]{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 8px;width:7.5em}.btn{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);background:var(--chip);color:var(--accent);border-radius:8px;padding:4px 12px;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.lnk{font:inherit;font-size:12.5px;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;margin-right:10px}
+.vlmans{margin:3px 0 6px;font-size:13px;color:var(--ink2)}.vchip{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;background:var(--chip);color:var(--ink);margin-right:6px}.vchip.consistent{background:var(--bandwin);color:var(--good)}.vchip.contradicts{background:var(--bandloss);color:var(--bad)}
+.vpos{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.vpos table{border-collapse:collapse;width:100%;font-size:13px}.vpos td{padding:3px 8px 3px 0;vertical-align:top}.vstat{color:var(--muted);font-size:12.5px;margin-left:6px}
+.warnbox{background:var(--chip);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
 footer{margin-top:36px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
@@ -185,6 +196,14 @@ __APPBAR__
   </div>
   </div>
 
+  <div id="fightsec" hidden>
+  <h2>Fights <span style="text-transform:none;letter-spacing:0;font-weight:500">- <span id="fightmodel"></span></span></h2>
+  <div class="fstrip" id="fstrip"></div>
+  <div id="fcards"></div>
+  <div id="fextra"></div>
+  <p class="note" id="ffoot"></p>
+  </div>
+
   <h2 id="rulehead">Coach's report</h2>
   <div class="report">
     <div class="card enc"><h3>What you did well</h3><ul id="enc"></ul></div>
@@ -219,6 +238,7 @@ __APPBAR__
 
 <script>
 const DATA = __DATA__;
+const REPORT_ID = "__RID__";
 const $ = s => document.querySelector(s);
 const fmt = n => (n<0?"-":"")+Math.abs(Math.round(n)).toLocaleString("en-US");
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -257,6 +277,137 @@ function drawLlm(D){
   $("#llmhow").innerHTML = "Code selects the findings and computes every number. The model only rewords them. Then a checker verifies each sentence: every number must belong to the finding it cites, no champion or item name may appear that is not in that finding, no blaming or ordering words, and every finding must be covered. If a rule is broken the model gets the exact problem and one more try; after that the fixed-wording version is shown. Hover a dotted number to see which finding backs it."
     + `<div style="margin-top:6px">Attempts: ${L.attempts.map((a,i)=>`#${i+1} ${a.ok?"passed":a.violations+" problem"+(a.violations===1?"":"s")} (${a.seconds}s${a.tps?", "+a.tps+" tokens/s":""})`).join(" · ")}</div>`;
 }
+const OUTW = {won:"Your side won", lost:"Your side lost", even:"Even"};
+const REASON = {rejected:"No note passed the checks for this fight, so only the facts are shown.", no_model:"No AI model was used, so only the facts are shown.", unreachable:"The model could not be reached, so only the facts are shown."};
+const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const mmss = t => { t = Math.max(0, Math.round(t)); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0"); };
+const ANS = a => a==="cant_tell" ? "can't tell" : a;
+function vlmCheckin(k, i){
+  const it = k.vlm && k.vlm.checkin && k.vlm.checkin.items[i];
+  if(!it) return "";
+  let h = "";
+  if(it.code) h += `<div class="vlmans"><span class="vchip consistent">read by code</span>${esc(it.code.answer)} <span class="fmut">(${esc(it.code.source)})</span></div>`;
+  if(it.asked) h += `<div class="vlmans"><span class="vchip">VLM: ${esc(ANS(it.answer))}</span>${it.usable ? esc(it.evidence) : `<span class="fmut">no usable answer (${esc(it.reason)})</span>`}</div>`;
+  return h;
+}
+const SL = {ready:"ready", cooldown:"on cooldown", unclear:"unclear"};
+function measuredBlock(k){
+  const v = k.vlm; if(!v) return "";
+  const m = v.measured, c = v.checkin;
+  let h = `<div class="vpos"><h4 style="margin-top:0">Measured in the clip <span class="vstat">image code, no AI model${v.seconds!=null?", "+v.seconds+" s in total":""}</span></h4>`;
+  if(v.measured_error) h += `<p class="note">The measurements failed (${esc(v.measured_error)}).</p>`;
+  if(m){
+    const t = x => mmss(x);
+    const rows = [];
+    const p = m.position;
+    if(p){
+      const when = m.game_times && m.game_times.position!=null ? " at game time "+t(m.game_times.position) : "";
+      if(p.verdict==="consistent") rows.push(["Camera", `The clip's camera${when} was on your death spot (${p.distance} map units away, ${esc(p.camera_zone)}).`, "consistent"]);
+      else if(p.verdict==="elsewhere") rows.push(["Camera", `The clip's camera${when} was ${p.distance} map units from your death spot, looking at ${esc(p.camera_zone)}. This clip does not show where the data says you died (${esc(p.data_zone||"")}).`, "elsewhere"]);
+      else rows.push(["Camera", esc(p.note||"could not be read"), "cant_tell"]);
+    }
+    const a = m.allies;
+    if(a){
+      if(a.verdict==="contradicts") rows.push(["Allies near", `The minimap shows ${a.found} ally icon${a.found===1?"":"s"} near your death spot, but the data counts none within 2,500 map units: check the clip.`, "contradicts"]);
+      else if(a.verdict==="consistent") rows.push(["Allies near", `${a.found} ally icon${a.found===1?"":"s"} found near your death spot; the data counts ${a.data}.`, "consistent"]);
+      else rows.push(["Allies near", `No ally icon found near your death spot (data: ${a.data} within 2,500 map units).${a.data>0?" The data counts allies there, so check the clip.":""} <span class="fmut">Icons can hide under each other (${a.icons_found} of 10 champion icons were found in this frame).</span>`, "none_found"]);
+    }
+    h += `<table>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="vchip ${r[2]}">${r[2]==="elsewhere"?"not the death spot":r[2]==="none_found"?"none found":r[2]==="cant_tell"?"can't tell":r[2]==="contradicts"?"check the clip":"consistent with the data"}</span></td></tr>`).join("")}</table>`;
+    if(m.health && m.health.length) h += `<p class="note" style="margin:8px 0 0"><b>Health</b> at game time ${t(m.game_times.start)} (side-panel bars): ${m.health.map(x=>`${esc(x.champion)} ${Math.round(x.health*100)}%`).join(", ")}.</p>`;
+    if(m.spells && m.spells.length) h += `<p class="note" style="margin:6px 0 0"><b>Summoner spells</b> at game time ${t(m.game_times.spells)} (side-panel icons): ${m.spells.map(x=>`${esc(x.champion)}: ${x.spells.map(s=>`${esc(s.name)} ${SL[s.state]}`).join(", ")}`).join("; ")}.</p>`;
+    h += (m.skipped||[]).map(x=>`<p class="note" style="margin:4px 0 0">Not read: ${esc(x)}.</p>`).join("");
+  }
+  if(c.error) h += `<p class="note" style="margin:6px 0 0">Vision model: the call failed (${esc(c.error)}).</p>`;
+  else if(c.skipped) h += `<p class="note" style="margin:6px 0 0">Vision model: ${esc(c.skipped)}.</p>`;
+  return h + `<p class="note" style="margin:8px 0 0">The data stays the authority. Checked on one recorded match (2026-11-18): the camera rectangle was found on 10 of 11 death frames and was within 1,500 map units of the death on 9 of those 10 (when it is not, the clip is looking somewhere else); health bars matched the timeline with a mean error of 0.007 over 103 readings; spell icons never showed "ready" inside a cooldown window (266 checks); at least one ally icon was found in 2 of the 4 deaths where the data counted allies, and no false ally in the 7 deaths where it counted none. The untuned vision model answered "can't tell" to every question it was asked.</p></div>`;
+}
+function clipBox(k){
+  const w = k.window ? `${mmss(k.window.start_s)} to ${mmss(k.window.end_s)}` : "";
+  const rec = w ? `Record game time ${w}. ` : "";
+  const status = `<span class="vstat" id="st-${k.fight_id}"></span>`;
+  if(k.clip){
+    const start = k.clip_start_s==null ? (k.window ? k.window.start_s : 0) : k.clip_start_s;
+    const ctl = `<div class="row" style="margin-top:6px"><button class="btn" data-vlm="${k.fight_id}">${k.vlm?"Run clip check again":"Run clip check"}</button>${status}</div>
+      <div style="margin-top:4px"><label class="lnk" for="rep-${k.fight_id}" style="cursor:pointer">replace clip</label><input type="file" id="rep-${k.fight_id}" data-add="${k.fight_id}" accept=".mp4,.webm,.mov,.mkv,video/*" hidden><button class="lnk" data-rmclip="${k.fight_id}">remove clip</button>
+      <span class="fmut" style="font-size:12.5px">clip starts at game time ${mmss(start)}</span></div>`;
+    return `<div><video controls preload="metadata" src="${esc(k.clip)}"></video>${ctl}</div>`;
+  }
+  return `<div class="addclip"><b>Add a clip</b>${rec}Choose a video of this fight. If it does not start where that range starts, enter the game time it starts at.
+    <div class="row"><input type="file" data-add="${k.fight_id}" accept=".mp4,.webm,.mov,.mkv,video/*"><label class="fmut">starts at <input type="text" id="start-${k.fight_id}" placeholder="${w?mmss(k.window.start_s):"m:ss"}"></label>${status}</div></div>`;
+}
+function fightCard(k){
+  const fm = Object.fromEntries(k.facts.map(f=>[f.id,f]));
+  const refs = rs => rs.map(r=>`<button class="ref" data-fight="${k.fight_id}" data-fact="${r}" title="${fm[r]?fm[r].text:""}">${r}</button>`).join("");
+  const n = k.note;
+  const body = n ? `<p class="fhl">${n.headline}</p>
+    <ul>${n.factors.map(f=>`<li>${f.text}${refs(f.refs)}</li>`).join("")}</ul>
+    <h4>Coach's read</h4><p style="margin:0">${n.read}</p>
+    ${n.advice.length?`<h4>${n.verdict==="good_fight"?"Worth repeating":"What you could do differently"}</h4><ul>${n.advice.map(a=>`<li>${a}</li>`).join("")}</ul>`:""}
+    <h4>Check in the clip</h4><ul>${n.check.map((c,i)=>`<li>${c}${vlmCheckin(k,i)}</li>`).join("")}</ul>
+    ${n.encouragement?`<p class="fenc">${n.encouragement}</p>`:""}`
+    : `<p class="note">${REASON[k.reason]||""}${k.reason==="rejected"?` (${k.attempts.length} tries)`:""}</p>`;
+  return `<section class="card fcard" id="${k.fight_id}"><div class="fhead"><b>Minute ${k.minute}</b><span class="fmut">${k.shape}</span><span class="chip ${k.outcome}">${OUTW[k.outcome]}</span>${n?`<span class="chip verdict">${n.verdict_label}</span>`:""}</div>
+    <p class="fctx">${k.context}</p>
+    <div class="fgrid clip"><div>${body}${measuredBlock(k)}</div>${clipBox(k)}</div>
+    <details id="facts-${k.fight_id}"><summary>Facts used (${k.facts.length})</summary><ol>${k.facts.map(f=>`<li data-id="${f.id}"><b>${f.id}</b> <span class="fmut">${f.label}</span> ${f.text}</li>`).join("")}</ol>
+    ${k.hints.length?`<p class="note">The rules thought these mattered most: ${k.hints.join(", ")}. The model may choose differently.</p>`:""}</details></section>`;
+}
+const findCard = fid => (DATA[cur].fights ? DATA[cur].fights.cards : []).find(c=>c.fight_id===fid);
+const say = (fid, t) => { const e = document.getElementById("st-"+fid); if(e) e.textContent = t; };
+async function addClip(fid, file){
+  if(!/\.(mp4|webm|mov|mkv)$/i.test(file.name)){ say(fid, "Only mp4, webm, mov or mkv files."); return; }
+  const startEl = document.getElementById("start-"+fid);
+  say(fid, "Uploading "+Math.round(file.size/1e6)+" MB ...");
+  try{
+    const q = new URLSearchParams({rid:REPORT_ID, fight:fid, start:startEl?startEl.value:""});
+    const r = await fetch("/api/clip?"+q, {method:"POST", headers:{"X-Filename":encodeURIComponent(file.name),"Content-Type":"application/octet-stream"}, body:file});
+    const j = await r.json();
+    if(!r.ok || j.error){ say(fid, j.error || "The upload failed."); return; }
+    const k = findCard(fid); k.clip = j.clip; k.clip_start_s = j.start_s; k.vlm = null; drawFights(DATA[cur]);
+  }catch(e){ say(fid, "The upload failed: "+e.message); }
+}
+async function removeClip(fid){
+  const r = await fetch("/api/clip/remove", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({rid:REPORT_ID, fight:fid})});
+  const j = await r.json(); if(j.error){ say(fid, j.error); return; }
+  const k = findCard(fid); k.clip = null; k.clip_start_s = null; k.vlm = null; drawFights(DATA[cur]);
+}
+async function runVlm(fid, btn){
+  btn.disabled = true; say(fid, "Starting ...");
+  try{
+    const r = await fetch("/api/vlm", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({rid:REPORT_ID, fight:fid})});
+    const j = await r.json(); if(j.error){ say(fid, j.error); btn.disabled = false; return; }
+    const t = setInterval(async()=>{
+      const s = await (await fetch("/api/job/"+j.job)).json();
+      say(fid, s.stage || "");
+      if(s.done){ clearInterval(t); if(s.error){ say(fid, s.error); btn.disabled = false; } else { const k = findCard(fid); k.vlm = s.result; drawFights(DATA[cur]); } }
+    }, 1500);
+  }catch(e){ say(fid, "Failed: "+e.message); btn.disabled = false; }
+}
+document.addEventListener("change", e=>{
+  const f = e.target.closest("input[data-add]"); if(f && f.files && f.files[0]) addClip(f.dataset.add, f.files[0]);
+});
+document.addEventListener("click", e=>{
+  const v = e.target.closest("button[data-vlm]"); if(v) runVlm(v.dataset.vlm, v);
+  const r = e.target.closest("button[data-rmclip]"); if(r && confirm("Remove this clip? The file is moved to vision_data/clips/replaced/, not deleted.")) removeClip(r.dataset.rmclip);
+});
+function drawFights(D){
+  const F = D.fights, sec = $("#fightsec");
+  if(!F || !(F.cards.length || F.extra.length)){ sec.hidden = true; return; }
+  sec.hidden = false;
+  $("#fightmodel").textContent = F.model ? "notes written by "+F.model+", checked against the match data" : "facts only (no AI model)";
+  const c = F.counts;
+  $("#fstrip").innerHTML = `<span class="chip won">won ${c.won}</span><span class="chip lost">lost ${c.lost}</span><span class="chip">even ${c.even}</span>`
+    + Object.entries(c.verdicts).map(([v,x])=>`<span class="chip verdict">${v} ${x}</span>`).join("");
+  $("#fcards").innerHTML = F.cards.map(fightCard).join("");
+  $("#fextra").innerHTML = F.extra.length ? `<details class="card fcard"><summary>${F.extra.length} more fight${F.extra.length===1?"":"s"} without a note</summary><ul>${F.extra.map(x=>`<li><b>Minute ${x.minute}</b> ${x.shape}, ${OUTW[x.outcome].toLowerCase()}. <span class="fmut">${x.context}</span></li>`).join("")}</ul></details>` : "";
+  $("#ffoot").textContent = "The verdict, the read and the advice are the model's opinion. The checker verifies numbers, champion and item names, tone, and that the verdict does not contradict the computed facts; it cannot tell whether the advice is right. Positions are estimated between minute snapshots. Click a fact id to see the fact it cites.";
+}
+document.addEventListener("click",e=>{
+  const b = e.target.closest(".ref"); if(!b) return;
+  const d = document.getElementById("facts-"+b.dataset.fight); if(!d) return;
+  d.open = true; d.querySelectorAll("li.hl").forEach(x=>x.classList.remove("hl"));
+  const li = d.querySelector(`li[data-id="${b.dataset.fact}"]`); if(li){ li.classList.add("hl"); li.scrollIntoView({block:"nearest"}); }
+});
 function render(){
   const D = DATA[cur], m = D.meta, p = m.player, C = D.chart, S = m.summary, supp = p.role==="UTILITY";
   document.querySelectorAll(".tab").forEach((b,i)=>b.setAttribute("aria-selected", i===cur));
@@ -273,7 +424,7 @@ function render(){
   $("#ctx").innerHTML = D.report.ctx.map(t=>`<li>${t}</li>`).join("");
   $("#adv").innerHTML = D.report.tips.length ? D.report.tips.map(a=>`<li><b>${a.title}</b>${a.body}</li>`).join("") : "<li>No rule found a clear pattern to work on in this match.</li>";
   $("#build").innerHTML = D.report.build.length ? D.report.build.map(b=>`<li class="${b.sign==="tip"?"warn":"good"}">${b.title?"<b>"+b.title+"</b>":""}${b.body}</li>`).join("") : "<li class='good'>No build issue stood out against your lane opponent or the damage you took.</li>";
-  drawLlm(D);
+  drawLlm(D); drawFights(D);
   $("#ground").textContent = `Grounding check passed: all ${m.claims} figures in this report resolve to ${m.unique} fields in the compact summary. Hover a dotted number to see its source.`;
   $("#compact").textContent = D.compact;
   $("#defs").innerHTML = defs(m.params, C.items);

@@ -3,11 +3,11 @@
 Pick a player (Riot ID live from Riot, or a saved game) -> rule engine selects findings -> local LLM writes the report ->
 grounding gate checks it -> report page. Everything runs on this machine (the LLM via Ollama); only the Riot ID lookup talks to Riot.
 Only bound to 127.0.0.1. Cached live games (demo/live_cache) contain player identifiers: keep private."""
-import gzip, html, json, pathlib, random, re, sqlite3, sys, threading, time, traceback, uuid, webbrowser
+import gzip, html, json, pathlib, random, re, sqlite3, sys, threading, time, traceback, urllib.error, urllib.parse, uuid, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import coach, llm, riot_live
+import clips, coach, llm, matchpage, riot_live, vlmcheck
 from analyze import load
 from engine import build_entry, pick, RAW, HERE
 from items import load_items
@@ -17,8 +17,13 @@ DS = ROOT / "dataset"
 PORT = 8800
 TEMPLATE = (HERE / "template.html").read_text(encoding="utf-8")
 REPORTS, JOBS = {}, {}
+STATE = {}            # report id -> {"ctx": {fight_id: data for the VLM check}, "vocab": gate vocabulary}; server-side only, never trusted from the browser
 LLM_LOCK = threading.Lock()
+CLIPS = clips.CLIPS
+VLM_MODEL = "gemma4:e4b"   # the untuned vision model (vlmcheck.SPEC = "ollama:gemma4:e4b"); Qwen3-VL-8B is too slow on the 8 GB card (S-043)
+TUNED, REPORT_TUNED, FIGHT_TUNED, STOCK = "__tuned__", "coach-qwen3-4b-v1", "coach-fight-v4", "qwen3:8b"   # the "Tuned coach" choice: the report and fight-note models (owner, 2026-11-17)
 _items, _vocab = {}, {}
+RECORDED = [("EUN1_4019803525", "eun1", "Kayn")]   # the owner's recorded match (clips in vision_data/clips, match data in demo/live_cache); the player is picked by champion
 ORIGINALS = [("EUW1_7703819561", "originals"), ("EUW1_7844667762", "originals"), ("EUW1_7866570035", "originals")]
 
 
@@ -52,6 +57,16 @@ def saved_games():
                         "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{me['kills']}/{me['deaths']}/{me['assists']}"})
     except (OSError, StopIteration, KeyError):
         pass
+    for mid, plat, champ in RECORDED:
+        try:
+            m = riot_live._load(f"{mid}.match.json.gz")   # cache only: no key needed, and nothing is fetched
+            if m is None:
+                continue
+            me = next(p for p in m["info"]["participants"] if p["championName"] == champ)
+            out.append({"source": "live", "platform": plat, "match_id": mid, "puuid": me["puuid"], "champion": champ, "role": me["teamPosition"], "won": me["win"],
+                        "minutes": round(m["info"]["gameDuration"] / 60, 1), "kda": f"{me['kills']}/{me['deaths']}/{me['assists']}", "recorded": True})
+        except (OSError, StopIteration, KeyError, ValueError):
+            pass
     try:
         db = sqlite3.connect(f"file:{DS / 'state.db'}?mode=ro", uri=True)
         ids = [r[0] for r in db.execute("select match_id from matches where status='done'")]
@@ -73,6 +88,39 @@ def load_game(req):
     if src == "dataset":
         return json.loads(gzip.open(DS / "raw" / f"{mid}.match.json.gz").read()), json.loads(gzip.open(DS / "raw" / f"{mid}.timeline.json.gz").read())
     return riot_live.load_match(mid, req.get("platform", "euw1"))
+
+
+def resolve_models(choice, available):
+    """(report_model, fight_model) for the dropdown value. Tuned = coach-qwen3-4b-v1 for the report and coach-fight-v4 for the fights; a tuned
+    model missing from Ollama falls back to stock qwen3:8b, and to None when that is missing too. Any other value is used for both. Empty = no AI."""
+    if not choice:
+        return None, None
+    if choice != TUNED:
+        return choice, choice
+    have = set(available or [])
+    ok = lambda m: m in have or f"{m}:latest" in have
+    pick_model = lambda m: m if ok(m) else (STOCK if ok(STOCK) else None)
+    return pick_model(REPORT_TUNED), pick_model(FIGHT_TUNED)
+
+
+def clip_exists(fight_id):
+    """File name of the clip for this fight (recorded or added by hand), or None."""
+    p = clips.clip_path(fight_id)
+    return p.name if p else None
+
+
+def attach_clip_state(card, ctx):
+    """The clip start and the saved VLM result of one card (both only when a clip exists)."""
+    card["clip_start_s"], card["vlm"] = None, None
+    p = clips.clip_path(card["fight_id"])
+    if p:
+        card["clip_start_s"] = clips.clip_start(card["fight_id"], ctx["window"]["start_s"])
+        card["vlm"] = vlmcheck.load_result(card["fight_id"], vlmcheck.signature(p, card["clip_start_s"]))
+
+
+def vlm_models_ok():
+    have = llm.available() or []
+    return VLM_MODEL in have or f"{VLM_MODEL}:latest" in have
 
 
 # ------------------------------------------------------------------ report assembly
@@ -104,25 +152,68 @@ def make_report(req, stage):
     idb, ddver = items_for(ver)
     stage("Analysing the game")
     entry, facts, insights = build_entry(req["match_id"], match, tl, req["puuid"], idb, ddver)
-    model = req.get("model")
-    notice = None
-    if model:
-        vocab = vocab_for(ver)
+    report_model, fight_model = resolve_models(req.get("model"), llm.available())
+    notices = []
+    vocab = vocab_for(ver)
+    if report_model:
         brief = coach.make_brief(facts, insights, vocab, pick)
-        stage(f"{model} is writing the report (this takes a minute)")
+        stage(f"{report_model} is writing the report (this takes a minute)")
         try:
             with LLM_LOCK:
-                res = coach.generate(brief, vocab, model, retries=2)
-            entry["llm"] = llm_view(res, brief, model)
+                res = coach.generate(brief, vocab, report_model, retries=2)
+            entry["llm"] = llm_view(res, brief, report_model)
+        except urllib.error.HTTPError as e:
+            notices.append(f"Ollama refused the model {report_model} (HTTP {e.code}: is it installed and intact?), so this is the rule-based report only.")
         except OSError:
-            notice = "The AI model could not be reached (is Ollama running?), so this is the rule-based report only."
+            notices.append("The AI model could not be reached (is Ollama running?), so this is the rule-based report only.")
+            fight_model = None
     else:
-        notice = "No AI model is running, so this is the rule-based report only."
+        notices.append("No AI model is running, so this is the rule-based report only.")
+    stage("Finding the fights")
+    try:
+        with LLM_LOCK:
+            entry["fights"] = matchpage.fight_cards(match, tl, req["puuid"], idb, vocab, fight_model, chat=llm.chat, stage=stage, clip_exists=clip_exists)
+        if entry["fights"]["unreachable"]:
+            notices.append("The fight-note model could not be reached or was refused by Ollama, so the fights show their facts only.")
+    except Exception as e:
+        traceback.print_exc()
+        notices.append(f"The fight analysis failed ({type(e).__name__}); the rest of the report is shown.")
     rid = uuid.uuid4().hex[:10]
-    bar = '<div class="appbar"><a href="/">&larr; New report</a></div>' + (f'<div class="warnbox">{notice}</div>' if notice else "")
-    page = TEMPLATE.replace("__APPBAR__", bar).replace("__DATA__", json.dumps([entry]).replace("</", "<\\/"))
+    ctxs = {}
+    for card in (entry.get("fights") or {}).get("cards", []):
+        ctxs[card["fight_id"]] = card.pop("vlm_ctx")     # kept on the server; the page only gets the fight id
+        attach_clip_state(card, ctxs[card["fight_id"]])
+    STATE[rid] = {"ctx": ctxs, "vocab": vocab}
+    bar = '<div class="appbar"><a href="/">&larr; New report</a></div>' + "".join(f'<div class="warnbox">{html.escape(n)}</div>' for n in notices)
+    page = TEMPLATE.replace("__APPBAR__", bar).replace("__RID__", rid).replace("__DATA__", json.dumps([entry]).replace("</", "<\\/"))
     REPORTS[rid] = page
     return rid
+
+
+def run_vlm_job(jid, rid, fight_id):
+    """Background job: the VLM check for one fight of one report. The result goes into JOBS[jid]['result'] and to vision_data/app_vlm/."""
+    def stage(s):
+        JOBS[jid]["stage"] = s
+    try:
+        st = STATE.get(rid)
+        if not st or fight_id not in st["ctx"]:
+            raise ValueError("unknown report or fight (was the app restarted? open the report again)")
+        ctx = st["ctx"][fight_id]
+        clip = clips.clip_path(fight_id)
+        if clip is None:
+            raise ValueError("this fight has no clip")
+        start = clips.clip_start(fight_id, ctx["window"]["start_s"])
+        ask = None
+        if not vlm_models_ok():      # the measurements still run; only the model's part reports the problem
+            ask = lambda spec, q, seed=7: {"answer": None, "raw": "", "seconds": 0, "error": f"the vision model {VLM_MODEL} is not installed in Ollama"}
+        stage("Waiting for the GPU")
+        with LLM_LOCK:
+            res = vlmcheck.run_check(ctx, clip, start, vocab=st["vocab"], stage=stage, ask=ask)
+        vlmcheck.save_result(fight_id, vlmcheck.signature(clip, start), res)
+        JOBS[jid].update(done=True, result=res, stage="")
+    except Exception as e:
+        traceback.print_exc()
+        JOBS[jid].update(done=True, error=f"{type(e).__name__}: {str(e)[:200]}")
 
 
 def run_job(jid, req):
@@ -163,7 +254,7 @@ const row=g=>`<div class=game><div><b>${g.champion}</b> <span class=mut>${g.role
 async function j(u,o){const r=await fetch(u,o);return r.json();}
 async function init(){
   const m=await j("/api/models"); const sel=$("#model");
-  sel.innerHTML=(m.models.length?m.models.map(x=>`<option>${x}</option>`).join(""):"")+`<option value="">No AI model (rule-based report only)</option>`;
+  sel.innerHTML=(m.tuned?`<option value="__tuned__">Tuned coach (report + fight notes)</option>`:"")+(m.models.length?m.models.map(x=>`<option>${x}</option>`).join(""):"")+`<option value="">No AI model (rule-based report only)</option>`;
   $("#modelnote").textContent=m.models.length?"Runs locally via Ollama. Nothing is sent to the internet.":"No local model found. Start Ollama and pull a model to enable the AI text.";
   const s=await j("/api/saved"); $("#saved").innerHTML=s.games.length?s.games.map(row).join(""):"<p class=mut>No saved games on this computer. Use the Riot ID lookup above (needs internet and a Riot key in .riot_key), or open the ready-made pages in the examples folder.</p>";
 }
@@ -199,6 +290,41 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def send_clip(self, name):
+        """Serve vision_data/clips/<name> with Range support (the browser seeks with it), streamed in chunks because clips can be large.
+        Only plain names ending in .webm, .mp4, .mov or .mkv."""
+        f = CLIPS / name
+        if not re.fullmatch(r"[A-Za-z0-9_]+\.(?:webm|mp4|mov|mkv)", name) or not f.is_file():
+            return self.send(404, "no such clip", "text/plain")
+        n, start, end, code = f.stat().st_size, 0, None, 200
+        m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        if m and (m.group(1) or m.group(2)) and n > 0:
+            start = int(m.group(1)) if m.group(1) else max(0, n - int(m.group(2)))
+            end = min(int(m.group(2)), n - 1) if m.group(1) and m.group(2) else n - 1
+            code = 206
+            if start > end or start >= n:
+                return self.send(416, "bad range", "text/plain")
+        end = n - 1 if end is None else end
+        left = end - start + 1
+        self.send_response(code)
+        self.send_header("Content-Type", clips.MIME[f.suffix.lower()])
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(left))
+        if code == 206:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{n}")
+        self.end_headers()
+        try:
+            with open(f, "rb") as fh:
+                fh.seek(start)
+                while left > 0:
+                    chunk = fh.read(min(1 << 20, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass     # the browser closed the connection while seeking
+
     def body(self):
         n = int(self.headers.get("Content-Length", 0))
         return json.loads(self.rfile.read(n) or b"{}")
@@ -208,20 +334,62 @@ class H(BaseHTTPRequestHandler):
         if p == "/":
             return self.send(200, INDEX, "text/html")
         if p == "/api/models":
-            return self.send(200, {"models": llm.available() or []})
+            models = llm.available() or []
+            return self.send(200, {"models": models, "tuned": bool(models)})
         if p == "/api/saved":
             return self.send(200, {"games": saved_games()})
         if p.startswith("/api/job/"):
             return self.send(200, JOBS.get(p.split("/")[-1], {"done": True, "error": "unknown job"}))
+        if p.startswith("/clips/"):
+            return self.send_clip(p.split("/")[-1])
         if p.startswith("/report/"):
             page = REPORTS.get(p.split("/")[-1])
             return self.send(200 if page else 404, page or "Report not found (the app was restarted?)", "text/html")
         self.send(404, "not found", "text/plain")
 
+    def upload_clip(self):
+        """POST /api/clip?rid=&fight=&start= with the raw video as the body and the file name in X-Filename (url-encoded)."""
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
+        one = lambda k: (q.get(k) or [""])[0]
+        rid, fight = one("rid"), one("fight")
+        st = STATE.get(rid)
+        length = int(self.headers.get("Content-Length", 0) or 0)
+        try:
+            if not st or fight not in st["ctx"]:
+                raise clips.ClipError("unknown report or fight (was the app restarted? open the report again)")
+            start = clips.parse_start(one("start"))
+            name = urllib.parse.unquote(self.headers.get("X-Filename", ""))
+            r = clips.save_clip(fight, name, self.rfile, length, start_s=start)
+        except clips.ClipError as e:
+            self.close_connection = True      # the body may be unread: do not reuse the connection
+            return self.send(400, {"error": str(e)})
+        eff = clips.clip_start(fight, st["ctx"][fight]["window"]["start_s"])
+        return self.send(200, {"ok": True, "clip": f"/clips/{r['path'].name}", "start_s": eff})
+
     def do_POST(self):
         p = self.path
+        if p.split("?")[0] == "/api/clip":
+            try:
+                return self.upload_clip()
+            except Exception as e:
+                traceback.print_exc()
+                self.close_connection = True
+                return self.send(500, {"error": f"{type(e).__name__}: {e}"})
         try:
             req = self.body()
+            if p == "/api/clip/remove":
+                st = STATE.get(req.get("rid"))
+                if not st or req.get("fight") not in st["ctx"]:
+                    return self.send(200, {"error": "unknown report or fight (was the app restarted? open the report again)"})
+                return self.send(200, {"ok": True, "had_clip": clips.remove_clip(req["fight"])})
+            if p == "/api/vlm":
+                st = STATE.get(req.get("rid"))
+                if not st or req.get("fight") not in st["ctx"]:
+                    return self.send(200, {"error": "unknown report or fight (was the app restarted? open the report again)"})
+                jid = uuid.uuid4().hex[:8]
+                JOBS[jid] = {"done": False, "stage": "Queued"}
+                threading.Thread(target=run_vlm_job, args=(jid, req["rid"], req["fight"]), daemon=True).start()
+                return self.send(200, {"job": jid})
             if p == "/api/find":
                 pu = riot_live.puuid_for(req["riot_id"], req["platform"])
                 games = riot_live.recent_matches(pu, req["platform"], count=8)
