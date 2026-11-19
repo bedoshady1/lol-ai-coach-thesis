@@ -1,0 +1,154 @@
+\chapter{Design}\label{chap:design}
+
+% DRAFT NOTE (not printed): written by an AI session from the project record (CLAUDE.md, sessions S-006 to S-044, the specs under docs/superpowers/specs/)
+% for the owner to review and rewrite in their own words. The title-page certification says AI tools were used only for language refinement, so the owner must
+% decide how this draft is used (CLAUDE.md OQ-19a). Every "% SRC:" line names where a claim comes from. Figures: export the pages of report2/workflows.drawio
+% as PNG into the Overleaf folder images/ with the file names used below.
+
+This chapter describes the solution that was designed and built: its goals and constraints, the architecture, and the workflow of each part, with the design choices that shaped them and the alternatives that were rejected. Chapter~\ref{chap:impl} gives the technical details of the implementation, and Chapter~\ref{chap:results} reports what was measured. The workflows are drawn as six pages of one draw.io file; Figures~\ref{fig:wf-system} to~\ref{fig:wf-clip} are those pages.
+
+\section{Goals and Constraints}\label{sec:design-goals}
+
+The system is a post-match coach for \emph{League of Legends}. After a ranked game it reads the match record, finds what is worth telling the player, and writes it as short, personal text with encouragement and data-grounded team context. The thesis is defended on the player's experience, not on win rate or on the text itself, so the study of that experience is the primary outcome, and everything built before it exists to make that study possible with a coach that does not fabricate facts.
+% SRC: CLAUDE.md D-005, D-008, section 24.
+
+Four goals follow from this and from what the earlier chapters established.
+\begin{enumerate}
+  \item \textbf{Grounded text.} Every number, champion name and item name in the text shown to a player must come from the match data. Language models reported to hallucinate items and numbers in this setting \cite{R03,R24}, and a study of experience on text that contains invented facts would not be meaningful.
+  \item \textbf{Post-match only.} The coach runs after the game. Riot's policy restricts live applications that provide information the player did not have or that dictate decisions \cite{S03}; a post-match tool avoids that, and the closest study of live support found no significant effect on enjoyment, win rate or decision-making challenge, although it lowered tension and perceived challenge \cite{R03}. An in-game encouragement module was part of the scope for a time and was removed on 2026-11-16.
+  % SRC: CLAUDE.md D-009, D-021, section 6.4-6.5.
+  \item \textbf{Local and measurable.} The language models run on one consumer machine with an 8~GB graphics card (Section~\ref{sec:hw}), so that the thesis does not depend on a paid service, the match data never leave the machine, and every model can be compared on the same test items.
+  \item \textbf{Honest evaluation.} Statistics are built without leakage between the matches they describe and the matches they are applied to, test sets and decision rules are fixed before a model is trained, and anything that is only a proposal or an association is labelled as such.
+\end{enumerate}
+
+Two constraints shaped the data layer. A Riot development key allows 20 requests per second and 100 per two minutes and expires after 24 hours \cite{S01}; a collection of tens of thousands of matches therefore has to be resumable and has to survive key changes. And the documented Riot interfaces expose no chat text and no ping locations, only ping counts per match, and the timeline gives one position per player per minute \cite{R01,S03}. The coach therefore never claims to know what was said or where a player stood between two snapshots.
+% SRC: CLAUDE.md sections 6.1, 6.6, S-032.
+
+\section{Architecture}\label{sec:design-arch}
+
+The architecture rests on one idea: \emph{rules find, a model words, a gate checks}. Code decides what is worth saying and computes every number; a language model turns the selected facts into text in the style of a coach; and a checker, which is also code, rejects any text that contains something the facts do not support. Figure~\ref{fig:wf-system} shows the parts.
+
+\begin{landscape}
+\includefig{0.85}{wf1_system.png}{System overview. Boxes marked ``planned'' are designed but not built.}{fig:wf-system}
+\end{landscape}
+
+The alternative that was considered and rejected is to let the model apply a rulebook itself and judge the match. Untuned language models break even simple rules \cite{R117}, and a judgement made inside a model cannot be verified by code. The middle course that was chosen keeps the rules in code as the reasoning layer and lets the model explain and phrase them, while the checker verifies facts and tone. An earlier direction made a vision-language model the main tool, reading frames of the game; it was set aside on 2026-11-07 after a pilot in which the chosen model found none of 19 deaths (Section~\ref{sec:res-vision}), and the vision step now only adds measurements to a clip and is optional.
+% SRC: CLAUDE.md D-010, D-017, D-018, OQ-22, S-038, S-043.
+
+The system has five parts that are described in the next sections: the data collection and the tables built from it (Section~\ref{sec:design-data}), report generation (Section~\ref{sec:design-report}), fight notes (Section~\ref{sec:design-fights}), the training and selection of the models (Section~\ref{sec:design-train}), and the clip check (Section~\ref{sec:design-clip}). Section~\ref{sec:design-page} describes the report page and Section~\ref{sec:design-eval} the planned user study.
+
+\section{Data Collection and Tables}\label{sec:design-data}
+
+\begin{landscape}
+\includefig{0.85}{wf2_data_collection.png}{Data collection workflow for Dataset v1.}{fig:wf-data}
+\end{landscape}
+
+\paragraph{Sampling.} Dataset v1 is a sample of ranked solo-queue matches from one platform (EUW), drawn so that the rank groups are balanced: players are seeded from the ranked ladder into eight groups (Iron, Bronze, Silver, Gold, Platinum, Emerald, Diamond and Master and above), five recent ranked games are sampled per player, and matches are downloaded round-robin over the groups until each group holds 2,500 usable matches. The target of 20,000 matches is between the sizes of the two public datasets the literature uses \cite{R01,R02}. Equal group sizes are a design choice and do not reflect the real ladder, which is concentrated in Silver and Gold.
+% SRC: CLAUDE.md S-034, S-019/S-020 (size comparison), section 6.7.
+
+\paragraph{Time window.} Only games from the last 90 days (about six patches) are sampled. A pilot without a window spread over 12 patches, and a model or statistic built across patches mixes versions of the game that differ in items and balance; the window limits this concept drift.
+% SRC: CLAUDE.md S-034 pilot findings, R-05.
+
+\paragraph{Robustness.} A match is usable only if it is a classic ranked solo game of at least five minutes and both the match record and the timeline were downloaded. The collector respects the key's rate limits with a safety margin, honours the server's retry instruction, waits for a fresh key when one is rejected, and stores its state in a small database so that a stopped run continues where it stopped.
+
+\paragraph{Tables.} Dataset v1 is used for three things, none of which is training data for coaching text: benchmark tables per champion and role, with rank bands, that the rules compare a player with; lessons from higher ranks, which compare winners with losers of the same matchup; and the test items of Chapter~\ref{chap:results}. To avoid leakage every match belongs to exactly one of two sets by a fixed hash of its identifier: about a quarter (the brief set) is used only to build the briefs that models are trained and tested on, and the rest (the table set) is the only source of the statistics. A report is therefore never compared with statistics that contain its own match. A hash split was chosen over a split by patch because only a few hundred Master-and-above matches fall into the earlier patches.
+% SRC: CLAUDE.md S-043 Plan 2, P2-1.
+
+\section{Report Generation}\label{sec:design-report}
+
+\begin{landscape}
+\includefig{0.85}{wf3_report_generation.png}{Report generation: rules find, a model words, a gate checks.}{fig:wf-report}
+\end{landscape}
+
+\paragraph{Findings.} From the match and its timeline the analysis computes facts about gold, creep score, deaths, team fights, objectives, vision and items. A rule engine turns facts into \emph{findings}. A rule has a condition and a text with placeholders for numbers; it fires only if its condition holds in that match, so nothing is tuned per match. Thresholds are not hand-set where Dataset v1 can supply them: a build rule fires only if the player is in the worse or better quarter of players of the same champion in the same role, and quotes the middle value of that group. The comparison group follows a ladder, from champion, role and rank band down to the role alone, and uses the first group with at least 100 players. Lessons from higher ranks compare winners and losers of the same lane matchup, then of the same opponent class, then of the champion in the role, only when a group has at least 30 winners and 30 losers and the difference is large enough; the text of a lesson never says that the behaviour caused the win, because the data only show an association.
+% SRC: CLAUDE.md S-036 (Option C), S-043 Plan 2, spec 2026-10-20.
+
+\paragraph{Brief.} The selected findings are numbered by section: went well (G), team context (C), things to work on (T), build checks (B) and lessons (H), at most a handful per section, so that the model sees a short list (a median of about 900 tokens) rather than the match. The brief also lists, for each finding, the numbers and names it may be quoted with. Structured input of this kind reduced factual errors in language-model summaries of sports data by about two thirds in an earlier study \cite{R25}, and compact structured summaries of League matches were used for the same reason \cite{R11}.
+
+\paragraph{Generation and gate.} The model must return a JSON report in which every entry cites the finding it rephrases. A checker then verifies that every number is a number of the cited finding, that every champion, item, rune or spell name appears in that finding, that no wording blames teammates or gives orders, that lengths are within limits, and that every finding is covered; lessons must be worded as ``at or above your rank'' and without causal words. If a rule is broken, the model receives the exact violations and one more try, up to twice; after that the fixed-wording text of the rule engine is shown instead, so a player never sees an unchecked text. A section without findings is given a schema that allows no entry, a change that was added after the first measurements showed that the model otherwise wrote entries for findings that did not exist (Section~\ref{sec:impl-gate}).
+
+\paragraph{Why not train the model on facts?} The model's task is wording and selection of emphasis, not knowledge of the game, so the match data are not used as training data for it. Where a model is tuned, it is tuned on examples of the task itself (Section~\ref{sec:design-train}).
+
+\section{Fight Notes}\label{sec:design-fights}
+
+\begin{landscape}
+\includefig{0.85}{wf4_fight_notes.png}{Fight notes: from timeline events to a checked note on a fight card.}{fig:wf-fight}
+\end{landscape}
+
+A report about the whole match cannot say why a particular fight was lost, and the player's own questions are usually about specific fights. Fight notes address this with the same split of work.
+
+\paragraph{From events to a fact sheet.} Fights are found in the timeline by clustering kills around the player's own kills, deaths and assists and around objectives the player was near, with a look-back before the first kill so that the start of the fight is included. For each fight the code computes: the sequence of kills with killers and assists, the levels of those involved, items owned from the purchase events, the damage lists carried by the kill events, the damage of ultimate abilities, who took part, the roles of all ten players, the fight's shape (duel, small fight or team fight), where the player died, and the edge each side had in levels and gold before the fight. The facts are written as a numbered sheet with a label for each fact. A fight in which the player took no part is kept only if the player's lane opponent took part, because early versions produced notes about fights far away from the player.
+
+\paragraph{The note.} The model writes a short note: a headline, factors that each cite one to three facts, a hedged ``coach's read'' with a verdict from a closed set (good fight, even trade, should have skipped, caught out of position, forced fight, not your fight), advice on what could have been done differently (none for a good fight), questions to check in the clip, and an encouragement only when the facts support one. The verdict and the advice are the model's opinion, which the rules assist but do not dictate: the rules provide facts and hints, the model chooses what mattered. The gate checks numbers, names, events, tone and hedging, and that the verdict does not contradict the computed facts: for example a player who took no part and was far away must receive ``not your fight'', and ``caught out of position'' needs a lonely death in the facts. It cannot check that an opinion is right; this limitation is stated on the page and in Chapter~\ref{chap:results}.
+% SRC: CLAUDE.md D-018, D-019, D-020, S-043 v4 verdict notes.
+
+\paragraph{Why this design.} The first version used rules that selected and ranked a few findings per fight, and the model only phrased them. Reading the notes with the owner showed that they were nearly identical across fights, that some rules pointed against their own label, and that rules forced the model to restate obvious facts. The design was changed to an assistive one: richer facts, no forced ranking, an explicit verdict, and an owner-driven loop in which every error the owner found was traced to missing or wrong facts and fixed there (Section~\ref{sec:impl-fights}).
+% SRC: CLAUDE.md S-043 (spot check stopped, D-019).
+
+\section{Training and Selection of the Models}\label{sec:design-train}
+
+\begin{landscape}
+\includefig{0.85}{wf5_training.png}{Training a tuned model and deciding whether to keep it.}{fig:wf-train}
+\end{landscape}
+
+Language models are used stock where that is enough and tuned where reliability or speed demands it. A tuned model is a smaller model trained with a low-rank adapter on examples of the task, which are the briefs or fact sheets of table-set matches and notes that passed the gate on the first attempt. For reports the examples were written by the stock model itself and filtered by the gate (self-distillation); for fight notes they were written by Claude from the fact sheets, 400 notes in the final version, and the gate filtered them too. Self-distillation does not teach the model new facts; it makes the model produce gate-passing text on the first try and faster, which is a claim about reliability and speed and not about judgement. The notes written by an AI carry that AI's opinions and general League knowledge, which the gate cannot verify; the thesis states this wherever the notes are used.
+
+Every comparison is fixed before it is run. A frozen test set of items from matches that are in neither the training data nor the note pool is written first, a \emph{keep-or-drop} rule is committed before training, and the tuned model is compared with the stock model and with the stock model given worked examples in its prompt on the same items. The rule has an automatic part (first-attempt gate pass, share of numbers verified, speed) and, for the fight notes, a blind read in which the owner chooses between two unlabelled notes for the same fight in 20 pairs; the tuned model is kept only if it is preferred in at least 60\,\% of the pairs that are not ties. A model that passes the automatic part but fails the blind read is dropped under the rule.
+
+\paragraph{Choice of base model.} Qwen3-8B was compared with Gemma 4 E4B on the same 200 reports and 200 fight notes before the choice was made; Gemma was not clearly better on either task, and almost all of its report failures were numbers written as words. A tuned model must also fit the training hardware: Section~\ref{sec:impl-train} reports that Qwen3-8B did not fit in 8~GB for training, which is why the tuned model is the 4-billion-parameter Qwen3-4B and is compared with the stock 8-billion-parameter model it would replace.
+% SRC: CLAUDE.md S-043 Task 8 (N10), training-environment paragraphs.
+
+\section{Clip Check}\label{sec:design-clip}
+
+\begin{landscape}
+\includefig{0.85}{wf6_clip_check.png}{Clip check: what image code reads, and what an untuned vision model may add.}{fig:wf-clip}
+\end{landscape}
+
+A fight card can hold a video clip of the fight, recorded from the game's replay or uploaded by the player. The clip check compares what the clip shows with the data. The design follows the lesson of the vision pilot: a general vision-language model was unreliable on League's interface (Section~\ref{sec:res-vision}), whereas fixed parts of the screen can be read by plain image code. The check therefore reads, by image code, where the camera is on the minimap, how many champion icons of each team are near the player's death spot, the health bars in the side panels, and whether summoner spells look ready or on cooldown, and it answers the note's questions about spells and health from those readings. Only the questions the code cannot answer, such as who engaged first, go to an untuned vision model on frames with names blurred, with closed answers, a ``can't tell'' option, and its own answer gate. Whatever the clip check reports, the data remain the authority: a disagreement only asks the player to look at the clip, and never changes a fact or a note.
+
+\section{The Report Page}\label{sec:design-page}
+
+The report is one local web page. The \emph{player view}, which is what a study participant sees, shows the match header, a Top-3 summary (a best moment, a biggest lesson and one thing to try, each chosen by code from text that has already passed its gate), the coach's report, at most five key fights with their notes and clips, and two charts. Key fights are those in which the player took part and which were not even, ranked by shape, by whether the player died and by whether the side lost; the rank formula and the limit of five are proposals, not findings. A second \emph{how it works} view adds the pipeline, the definitions, the remaining charts and the limits of the system, so the same page serves the study and the defence. Numbers in the report link to the field they came from.
+% SRC: docs/superpowers/specs/2026-11-18-report-layout-and-enhancements-design.md.
+
+\section{Planned Evaluation}\label{sec:design-eval}
+
+The evaluation of the thesis is a user study that has not started; everything reported in Chapter~\ref{chap:results} is therefore a technical evaluation of the system and not a result about experience. The plan below is kept from the earlier design chapter and is still a proposal.
+% SRC: the earlier Methodology chapter (S-029/S-030), CLAUDE.md OQ-20, OQ-6, OQ-7, section 24.
+
+\paragraph{Compliance.} The thesis is to be registered as a product on the Riot Developer Portal and use a personal key, which Riot lists as suitable for school projects and forbids for public use, including open beta \cite{S01,S03}. Riot's policies, in particular the rules on registration, on not dictating decisions and on not providing session-specific information unknown to the player \cite{S02,S03}, are to be turned into a checklist before any participant uses the system. Whether a small closed user study fits these rules is to be confirmed with Riot in writing. The documented interfaces contain no chat or ping data \cite{S03,S05}, and the design does not depend on such data.
+
+\paragraph{Design.} A counterbalanced within-subjects comparison of post-match coaching against no coaching with \ac{lol} players, following the design of the closest earlier study \cite{R03}. Because that study and the study of \cite{R37} both used a single session, and because the authors of \cite{R03} call for longitudinal work, a longer or pre/post component is to be considered. The order of conditions is tested explicitly, because \cite{R37} found an order effect.
+
+\paragraph{Participants.} A minimum of 20 participants is proposed; the final number is to follow from a power analysis (the comparison study used 33 participants \cite{R03}). Recruitment and ethics approval are still to be arranged.
+
+\paragraph{Instruments.} The planned core set is the Intrinsic Motivation Inventory scales for enjoyment and tension, the \ac{corgis} challenge scales and the \ac{sus}, which \cite{R03} used and which permit a like-for-like comparison, supplemented by items on perceived usefulness and trust and by semi-structured interviews. One further theory-based instrument is to be added; the candidates are the \ac{bangs} \cite{R69}, the \ac{pxi} \cite{R64} and the \ac{geq}, which was used by \cite{R37} but whose factor structure raises concerns \cite{R60}. The choice, and which single measure will be the pre-registered primary outcome, is still open. Intention to play again is recorded as a behavioural secondary measure.
+
+\paragraph{Analysis.} Effect sizes with 95\,\% confidence intervals are reported for every measure. No claim of improvement is made unless the interval excludes zero, and null results are reported. Because several instruments are used, the primary measure is fixed in advance to limit multiple comparisons. Win rate and \ac{kda} are reported as secondary outcomes only.
+
+\paragraph{Threats to validity.} Single-session studies cannot show lasting effects \cite{R03}. The experience of players who volunteer for a coaching study may differ from other players. Language-model output varies between runs, so generated texts are stored and the model version and settings are recorded. The Riot timeline has one-minute resolution \cite{R01}, so the coach cannot comment on mechanics below that resolution, and positions between snapshots are estimates. The coach's notes and advice are an AI's opinions that the gate cannot check, which the study must not present as verified advice.
+
+Two extensions have been designed and are not built: advice on items that fits the matchup and the enemy team, based on what winners and losers of the same champion and role bought and when (a specification and an implementation plan exist), and champion suggestions after the match.
+
+\section{Summary of Design Decisions}\label{sec:design-table}
+
+Table~\ref{tab:decisions} lists the main decisions, the alternative that was rejected and the reason, with the evidence in Chapter~\ref{chap:results} where there is any.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{3.3cm}p{3.7cm}p{6.2cm}}
+\toprule
+\textbf{Decision} & \textbf{Rejected alternative} & \textbf{Reason} \\
+\midrule
+Post-match coach & Live in-game coach & Riot policy on live information; one live study found no benefit; in-game encouragement removed from scope \\
+Rules in code, model words, gate checks & Model applies a rulebook and judges & Judgement inside a model cannot be verified; untuned models break simple rules \\
+Local models on one 8~GB GPU & Hosted model & No cost or data leaving the machine; every model testable on the same items \\
+Statistics from a table set, briefs from a brief set (hash split) & Split by patch; use of all matches & No leakage between a report and statistics containing its own match; enough Master+ games \\
+Per-brief JSON schema & Prompt rule only & A prompt rule did not stop invented entries; the schema did (Section~\ref{sec:impl-gate}) \\
+Tuned Qwen3-4B compared with stock Qwen3-8B & Tuning Qwen3-8B & Qwen3-8B did not fit 8~GB for QLoRA \\
+Rule and test set fixed before training, plus a blind read & Decide after seeing results & Avoids choosing the thresholds to fit the result \\
+Image code for clip measurements & Vision model as main tool & Vision model found 0 of 19 deaths; image code could read the fixed parts of the interface \\
+\bottomrule
+\end{tabular}
+\caption{Main design decisions.}\label{tab:decisions}
+\end{table}

@@ -20,6 +20,7 @@
 \usepackage{algorithmic}
 \usepackage{algorithm}
 \usepackage{ifpdf}
+\usepackage{pdflscape}
 % \setlength{\parindent}{0pt}
 
 \newcommand{\submissionDay}{XX}
@@ -38,7 +39,7 @@
 \newcommand{\includefig}[4]{
     \begin{figure}[ht]
      \centering
-      \includegraphics[width=#1\textwidth]{images/#2}
+      \includegraphics[width=#1\textwidth]{figures/#2}
       \caption{#3}
       \label{#4}
     \end{figure}
@@ -47,7 +48,7 @@
 \newcommand{\includefigWSC}[5]{
     \begin{figure}[ht]
      \centering
-      \includegraphics[width=#1\textwidth]{images/#2}
+      \includegraphics[width=#1\textwidth]{figures/#2}
       \caption[#3]{#4}
       \label{#5}
     \end{figure}
@@ -96,9 +97,10 @@
 
 
 \include{sections/introduction}
-\include{sections/background}
-\include{sections/literature_review}
-\include{sections/methodology}
+\include{sections/background}   % Chapter 2; it \input{}s sections/literature_review
+\include{sections/design}
+\include{sections/implementation}
+\include{sections/results}
 
 % add more chapters here
 

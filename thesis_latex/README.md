@@ -6,6 +6,8 @@ This folder holds a copy of the thesis source from Overleaf, so it can be read, 
 - File map, quirks and editing rules: `CLAUDE.md` section 27.
 - **Last synced from Overleaf: 2026-11-17 22:52 (the owner's Source zip, unpacked here on 2026-11-18).** 12 files; compared with the 2026-10-13 push (CLAUDE.md S-030) it has a new `sections/literature_review.tex` and a changed `background.tex`, `introduction.tex`, `references.bib` and `bachelor.tex` (the chapters were not read or edited by Claude in this step). Update this line every time you sync.
 
+**Local changes not yet in Overleaf (2026-11-19):** new chapter drafts `sections/design.tex`, `implementation.tex`, `results.tex`; the literature review is now a section of Chapter 2 (`sections/background.tex` `\input`s it); `bachelor.tex`, `abstract.tex`, `sections/conclusion.tex`, `sections/introduction.tex` changed; new figures in `figures/`. Details and the upload list: `report2/README.md`. The drafts have not been compiled.
+
 ## Which copy is current
 
 Overleaf is the main copy, because that is where the thesis compiles and where the supervisors can see it. Keep the two in step:

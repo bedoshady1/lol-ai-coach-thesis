@@ -1,10 +1,10 @@
-\chapter{Background}\label{chap:background}
+\chapter{Background and Literature Review}\label{chap:background}
 
 % DRAFT NOTE (not printed): sources are cited by registry ID (CLAUDE.md section 14).
 % Only sources read at abstract level or better are used for findings.
-% Chapter~\ref{chap:litreview} reviews related work; this chapter gives the concepts it relies on.
+% Section~\ref{sec:litreview} reviews related work; this chapter gives the concepts it relies on.
 
-This chapter introduces the game, the data that Riot Games makes available about it, the rules that limit what a third-party tool may do, the way player experience is defined and measured, and the properties of language models that matter for generating feedback from data. Related studies are reviewed separately in Chapter~\ref{chap:litreview}.
+This chapter introduces the game, the data that Riot Games makes available about it, the rules that limit what a third-party tool may do, the way player experience is defined and measured, and the properties of language models that matter for generating feedback from data. Related studies are reviewed in Section~\ref{sec:litreview} of this chapter.
 
 \section{League of Legends and the Riot Games Data} \label{sec:bg-riot}
 \ac{lol} is a competitive team game of the \ac{moba} genre published by Riot Games. Riot exposes the records of finished matches through a public developer \ac{api} \cite{S03}.
@@ -34,3 +34,6 @@ Language models can generate text that is not supported by their input; surveys 
 
 \section{Vision-Language Models as Perception Components} \label{sec:bg-vlm}
 A \ac{vlm} takes an image and a text question and returns text. In this thesis a \ac{vlm} is considered only as a \emph{sensor}: it answers closed questions about a game frame (for example whether an ally is visible, with the answers yes, no or cannot tell), and rules written as code reason over the answers. The related studies in Section~\ref{sec:lr-vision} report that such models can misperceive game state, which is why this design separates perception from reasoning and why its accuracy has to be measured before any visual statement is shown to a player.
+
+% The literature review is part of this chapter (supervisor's chapter numbering, 2026-11-19); it is a section of its own file.
+\input{sections/literature_review}

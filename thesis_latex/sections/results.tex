@@ -1,0 +1,225 @@
+\chapter{Results}\label{chap:results}
+
+% DRAFT NOTE (not printed): written by an AI session from the project record (CLAUDE.md, the evaluation records under research/llm_eval/, research/train/
+% comparison_v*.json, blind_result_v4.json and the logs) for the owner to review and rewrite. See the note at the top of design.tex about the AI-use
+% certification (OQ-19a). Figures fig_gate_pass.png and fig_training_loss.png are produced by report2/make_figures.py from the logs; copy them to images/.
+% Every number below was observed in our own runs on the hardware of Section 5.1 unless a source is cited; "% SRC:" lines name the session.
+
+This chapter reports what was measured on the implemented system. It contains no result about players' experience: the user study of Section~\ref{sec:design-eval} has not started, so nothing in this chapter shows that the coach improves anyone's experience. What it shows is whether the data pipeline works, whether the rules agree with the data they were built on, whether the generated text passes the checks, how tuned models compare with stock models under rules fixed in advance, what did not work, and what a complete run looks like.
+
+\section{Hardware and Software}\label{sec:hw}
+
+All data collection, analysis, training and inference ran on one desktop machine (Table~\ref{tab:hw}). The graphics card has 8\,GB of memory, of which about 6.4 to 7.1\,GB were free for models while the desktop was running; this limit decided which models could be tuned. A laptop (Apple M2, 16\,GB) was used only for design and documentation, with no models.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.2cm}p{9cm}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Processor & AMD Ryzen 5 3600, 6 cores, 12 threads, up to 4.2\,GHz \\
+Memory & 16\,GB \\
+Graphics card & NVIDIA GeForce RTX 3070, 8\,GB, driver 621.01 \\
+Storage & system disk 930\,GB, 28\,GB free at the time of writing (Dataset v1: 1.53\,GB) \\
+Operating system & Windows 11 Pro (build 10.0.26300) \\
+Python & 3.13.2 (application and tests), 3.12.10 (training environment) \\
+Model server & Ollama 0.40.5 \\
+Training & PyTorch 2.14.1 with CUDA 13, Unsloth 2026.11.3, TRL 1.15.0, Transformers 5.17.0, PEFT 0.21.2, bitsandbytes 0.50.2 \\
+Models & Qwen3-8B (Q4\_K\_M), Qwen3-4B tuned (Q8\_0), Gemma 4 E4B, Qwen3-VL-8B \\
+\bottomrule
+\end{tabular}
+\caption{Hardware and software of the machine used for all experiments.}\label{tab:hw}
+\end{table}
+
+Speed on this machine: stock Qwen3-8B generated about 68 tokens per second and wrote a report in about 10 to 13 seconds; the tuned Qwen3-4B needed 0.91 times the stock model's time per first attempt on reports and fight notes in the first comparison and 1.25 times in the last; Gemma 4 E4B was about 2.4 times faster than Qwen3-8B. A complete page for one match, with a report and up to twelve fight notes, took about 2.5 minutes (Section~\ref{sec:res-case}). Training Qwen3-4B took 4,898 seconds for 500 steps (first version) and 4,438 seconds for 150 steps (final version) at a peak of 4.8\,GB of graphics memory.
+% SRC: CLAUDE.md S-035, S-036, S-043.
+
+\section{Evaluation of the Implemented System}
+
+\subsection{Dataset v1}\label{sec:res-data}
+
+The collection of Section~\ref{sec:impl-collector} produced Dataset v1 (Table~\ref{tab:data}). A script that opens every file confirmed that all 20,000 matches are unique, both files exist for every match, no file is unreadable, every match has ten participants and at least five timeline frames, and there is no game of the wrong queue or under five minutes. The match and timeline were still returned by Riot for games about 19 months old, longer than the one year that community documentation gives for timelines.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{6cm}p{7cm}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Usable matches & 20,000 (match and timeline for each) \\
+Rank groups & 8, 2,500 matches each \\
+Patches & 16.14 to 16.20 (1,921, 2,052, 2,297, 2,445, 2,640, 4,263 and 4,382 matches) \\
+Game dates & 2026-07-17 to 2026-10-16 \\
+Median game length & 29.4 minutes \\
+Size on disk & 1.53\,GB (about 80\,KB per match compressed) \\
+API calls & 48,430 \\
+Sampled games skipped by the filters & 652 (3.2\,\%) \\
+Integrity check & 609 seconds, 0 unreadable files \\
+\bottomrule
+\end{tabular}
+\caption{Dataset v1.}\label{tab:data}
+\end{table}
+
+\noindent Observed collection speed after the first burst was 19 to 22 matches per minute. The dataset describes one platform and recent patches; it is a sample of players and not a census.
+% SRC: CLAUDE.md S-034.
+
+\subsection{Pipeline Robustness}
+
+The analysis and rule engine were run on 1,500 random matches of the dataset (one random player each): 99.9\,\% succeeded, at 0.04 seconds per match, across all five roles and 170 champions. The single failure was a match in which the player had no opponent in the same role. This test found and fixed one bug (a crash when a player bought no boots).
+% SRC: CLAUDE.md S-035.
+
+\subsection{Agreement of the Rules with the Data}\label{sec:res-rules}
+
+The build rules were checked against winning, holding champion and role fixed. The metric is the difference in win rate, in percentage points, between players in the better and the worse quarter of the measure (Table~\ref{tab:rules}). These are associations: final armor and items by minute 20 largely track gold, which winners earn more of, so they overstate any effect, and the boots rule shows the smallest association.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{7.5cm}p{4cm}}
+\toprule
+\textbf{Rule measure} & \textbf{Better minus worse quarter, win-rate points} \\
+\midrule
+Creep score at minute 10 & +11.4 \\
+First completed item time & +15.4 \\
+Completed items by minute 20 & +17.5 \\
+Resistance matches the damage taken & +13.7 \\
+Support control wards & +9.5 \\
+Boots time & +2.9 \\
+Anti-heal against enemy healing above the 75th percentile & +3.5 (95\,\% range 1.8 to 5.2) \\
+Anti-heal against enemy healing above the 90th percentile & +1.7 (range $-0.9$ to 4.6) \\
+\bottomrule
+\end{tabular}
+\caption{Association of the build rules with winning in Dataset v1 (champion and role held fixed).}\label{tab:rules}
+\end{table}
+
+The fight rules were checked on 25,060 decided fights from 2,000 matches (one random player each). Rules about gold and level moved the way their labels say: a player's team that was behind in gold won 45.4\,\% of its fights against 66.1\,\% when the rule did not fire, and a team ahead won 72.6\,\% against 53.9\,\%; the enemy side being higher in level gave 48.1\,\% against 62.2\,\%, and the own side higher 70.1\,\% against 57.6\,\%. Two rules moved against their labels, ``outnumbered'' (the side won 63.0\,\% when it fired against 58.2\,\% when it did not) and ``unspent gold'' (65.7\,\% against 59.3\,\%); both were relabelled as neutral context instead of ``possible factor against your side''. Several rules overlap the outcome by construction (for example the tally of kills) and are marked so.
+% SRC: CLAUDE.md S-036 Option C; research/rule_validity_2026-10-20.md; research/fight_rule_validity_2026-11-07.md.
+
+\subsection{Reports: the Gate and the Tuned Model}\label{sec:res-reports}
+
+Stock Qwen3-8B, without tuning, wrote reports for 200 random matches from the brief findings (Table~\ref{tab:gate-stock}). Replacing hand-set thresholds with thresholds from Dataset v1 and three fixes to the gate raised the first-attempt pass from 84.0\,\% to 91.0\,\%; the gain is not attributable to the rules alone because the gate was changed at the same time. In none of the runs did the model write a champion or item name that was not in its finding, and 3 of the 200 reports in the last run were still rejected after two retries and fell back to the rule-based text.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.6cm}ccp{2.6cm}}
+\toprule
+\textbf{Run (200 matches)} & \textbf{First attempt} & \textbf{After retries} & \textbf{Numbers verified} \\
+\midrule
+Hand-set rules & 168 (84.0\,\%) & 181 (90.5\,\%) & 99.23\,\% \\
+Rules from Dataset v1 and gate fixes & 182 (91.0\,\%) & 197 (98.5\,\%) & 99.81\,\% \\
+\bottomrule
+\end{tabular}
+\caption{Stock Qwen3-8B on 200 random matches (October 2026).}\label{tab:gate-stock}
+\end{table}
+
+Before the model was chosen it was compared with Gemma 4 E4B on 200 reports and 200 fight notes. Qwen3-8B passed the gate on the first attempt for 179 reports (89.5\,\%) and 188 fight notes (94.0\,\%); Gemma passed 65 reports (32.5\,\%) and 183 fight notes (91.5\,\%), but 132 of its 135 failed first attempts on reports were only numbers written as words (its digits were all correct), and it was about 2.4 times faster. The base model therefore stayed Qwen3-8B.
+
+The tuned report model was then compared with stock Qwen3-8B and with stock Qwen3-8B given worked examples, on 300 report briefs and 300 fight-note briefs that were frozen before training and come from matches that were never used for training (Table~\ref{tab:tuned-v1}). The decision rule that was committed before training said KEEP.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{3.6cm}p{2.1cm}p{2.1cm}p{2.1cm}p{2.2cm}}
+\toprule
+ & \textbf{Tuned 4B} & \textbf{Stock 8B} & \textbf{Few-shot 8B} & \textbf{Tuned minus stock} \\
+\midrule
+Reports, first attempt & 295/300 (98.3\,\%) & 231/300 (77.0\,\%) & 269/300 & +21.3 points (16.3 to 26.3) \\
+Fight notes, first attempt & 299/300 & 288/300 & 295/300 & +3.7 (1.7 to 6.0) \\
+Pooled & & & & +12.5 (9.7 to 15.3) \\
+Numbers verified, reports & 11,509/11,511 & 11,210/11,309 & & \\
+Numbers verified, fight notes & 692/693 & 750/763 & & \\
+Time per first attempt & 0.91 of stock & 1 & & \\
+\bottomrule
+\end{tabular}
+\caption{First comparison of the tuned model with stock models (frozen test of 300 + 300 items, 95\,\% ranges in brackets).}\label{tab:tuned-v1}
+\end{table}
+
+Three cautions apply. The tuned model is a smaller model at a higher quantisation than the stock model, so tuning, size and quantisation are confounded. The stock pass rate (77.0\,\%) is lower than in the earlier run (89.5\,\%) because these briefs include the lesson section and the per-brief schema, so numbers are comparable only within this test. And the tuned model wrote three names that were not in its findings (1,498 of 1,501 verified, against 1,405 of 1,405 for the stock model); the rule checks numbers, not names, so the claim is limited to reliability and speed.
+% SRC: CLAUDE.md S-043 (Task 8, Plan C results), S-036.
+
+\subsection{Fight Notes: Three Rounds and a Blind Read}\label{sec:res-fights}
+
+The fight notes were evaluated on frozen sets of 100 fact sheets in three rounds, each with new facts, new notes and a new test set, and the keep-or-drop rule committed before each training. Figure~\ref{fig:gate-pass} shows the first-attempt gate pass of the three models in each round.
+
+\includefig{1}{fig_gate_pass.png}{First attempt passes the gate, by experiment and model (computed from the evaluation records).}{fig:gate-pass}
+
+In every round the automatic part of the rule said KEEP: the tuned model passed the gate on the first attempt in 72 (v2), 83 (v3) and 91 (v4) of 100 items against 18, 24 and 15 for stock Qwen3-8B. Reading the failures shows that most of the gap measures obedience to the style rules: stock models failed mainly on the banned causal wording (``because'', ``due to'': 118 violations in v2) and, in v4, by writing advice for fights that went well (134 times) and using ``because'' (31 times), which the training notes teach by example. Giving the stock model worked examples closed about half of the gap in v3 (52 against 83 and 24) but not in v4 (11).
+
+The second part of the rule is the owner's blind read of 20 pairs of notes for the same fight, tuned against stock, in random order with no labels. In v3 the owner marked only two pairs and then judged the notes not up to standard (one fight was one the player took no part in, and the read pointed out obvious facts and sometimes invented a cause), so the round has no verdict under the rule and led to the v4 design. The result was a drop in the two rounds that were marked completely. In v2 the stock note was preferred in 12 pairs and the tuned in 8; the owner's written feedback was more informative than the count: the notes called an ADC a jungler, claimed ``outnumbered'' in a one-against-one, wrote ``first kill'' for the only kill and described duels as team fights, all because of missing facts that were then added (Section~\ref{sec:impl-fights}). In v4, after the verdict design, the tuned note was preferred in 9 pairs, the stock note in 10 and one was a tie, so the tuned share of the pairs that were not ties was 47.4\,\% against the 60\,\% the rule required; with 19 pairs the difference from an even split is not significant (sign test $p=1$). The verdict under the pre-committed rule is DROP. The owner decided to keep the tuned model for now, and the page says that the notes are an AI's opinions; the verdict of the rule and the owner's decision are both on record.
+
+An observation from the blind read: many notes said ``caught out of position''. The cause lies in the facts, not the model: the verdict follows the fact that no teammate was within 2,500 map units at the player's death, the tuned model used it in 18 of the 19 test fights that carried it, 71 of 94 training notes with that fact used it, and 7 of the 20 blind pairs came from such fights.
+% SRC: CLAUDE.md S-043 (Plan C, v3 result, v4 verdict), S-044 (v4 training and verdict).
+
+\subsection{Training Curves}
+
+Figure~\ref{fig:loss} shows the training loss of the four runs. The first version, whose notes largely restate the findings, reached a loss of 0.044; the fight-note runs, whose notes are not restatements, stayed at 0.41 to 0.42 (v2 and v3) and 0.25 (v4). A low loss therefore says little about quality here: the first version's loss shows that the task is easy to imitate, not that the notes are good.
+
+\includefig{1}{fig_training_loss.png}{Training loss of the four QLoRA runs (logarithmic scale).}{fig:loss}
+
+\subsection{Clip Measurements and the Vision Model}\label{sec:res-vision}
+
+The decision to make the vision model a late, optional step rests on two measurements. In the pilot, Gemma 4 E4B was asked closed questions about 11 labelled fights; it found none of the 19 deaths and answered ``can't tell'' to 78.9\,\% of the questions about positioning, at about five minutes per fight. Qwen3-VL-8B, the other candidate, was run on one fight: only 5.5\,GB fitted on the graphics card and the rest ran on the processor, which took 10,307 seconds for 70 questions (about 147 seconds per question against about 3 for Gemma) with 6 failing, so it was stopped; running 11 fights would have taken about 30 hours.
+
+When the same Gemma model was built into the page, on one recorded match, it answered ``can't tell'' to all six check questions, read the map area correctly in one of six deaths, contradicted the data in two of the three comparable ally counts, and named almost every champion of the match as visible in all six deaths, so such an answer is now counted as ``can't tell''. The image-code measurements of Section~\ref{sec:impl-vision} on the same match did better (Table~\ref{tab:clip}). They were developed and thresholded on this one match, so they show that fixed interface elements can be read, not that the thresholds generalise.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{5.2cm}p{8cm}}
+\toprule
+\textbf{Measurement} & \textbf{Result on one recorded match} \\
+\midrule
+Camera rectangle on the minimap & found on 10 of 11 death frames; within 1,500 map units of the death on 9 of those 10 (median error 632 units); when it is not, the clip looks somewhere else \\
+Health bars against the timeline & mean error 0.007 over 103 readings (largest 0.077) \\
+Summoner spells & never ``ready'' inside a known cooldown window (266 checks; a consistency check, there is no labelled truth for ``was Flash ready'') \\
+Ally icons near the death & at least one found in 2 of the 4 deaths where the data counted allies; no false ally in the 7 deaths where it counted none \\
+Questions answered by the untuned vision model & ``can't tell'' for all 5 ``who engaged first'' questions \\
+Time per fight & 7 to 18 seconds \\
+\bottomrule
+\end{tabular}
+\caption{Clip measurements by image code.}\label{tab:clip}
+\end{table}
+% SRC: CLAUDE.md S-043 Task 9, S-044 (VLM check, clip measurements).
+
+\section{Use Cases}\label{sec:res-case}
+
+\paragraph{A complete run.} The owner's recorded match (a jungle game, patch 16.21, 29.5 minutes, a defeat) was run twice with the tuned models. On 2026-11-17 the report passed the gate on its first attempt (about 10 seconds), notes were generated for 12 fights (11 passed the gate on the first try and all 12 were accepted) and the page took 155 seconds; the verdicts were 7 ``caught out of position'', 3 ``good fight'' and 2 ``should have skipped''. On 2026-11-18, after the player view was added, the page found 14 fights, generated 12 notes, showed the five most relevant in the player view and was ready in about 135 seconds, with the report again passing on its first attempt. One report item reads: \emph{Every death hands the enemy gold. Your 10 deaths gave the enemy 3,360 gold in kill bounties}; the fight card of the first fight reads, in part, \emph{Your side lost this small fight, 0 kills to 2, and you died alone 24 seconds after your teammate was killed}, with the coach's read that dying alone after a teammate fell may mean the player was caught while chasing, and the check question ``Was Flash ready when the enemy reached you?'', which image code answered from the spell icon (``your Flash looked on cooldown'') while the camera measurement found the clip's camera on the death spot, 198 map units away.
+
+\paragraph{When the gate rejects.} Three of 200 reports (1.5\,\%) in the last stock run were still rejected after two retries; in that case the page shows the rule-based text, which says that the AI text did not pass the checks, and nothing unverified is shown. The same happens when the model produces nothing valid for a fight: the card shows the facts only.
+
+\paragraph{No model.} Without a running language model the application still produces a page: the rule-based report and the fight facts, with a notice. This path was verified from a clean copy of the repository without the dataset and without a model.
+
+\paragraph{A model that cannot be loaded.} After three tuned models were broken by the deletion of files (Section~\ref{sec:impl-train}) the first page run showed facts only for every fight and the application reported the failure as ``could not be reached''. The fix was to tell a refused model (status 404 or 500) from an unreachable server, and to recreate the report model from the saved file; two older experimental models were not rebuilt.
+
+\paragraph{A clip that does not show the fight.} The camera measurement found the camera away from the death spot in one of the 11 death frames; the page then says that the clip does not show where the data places the death, instead of reporting a failure of the data. The tests cover the case where the clip starts after the death (position and ally counts are skipped, health is still read) and the case where the clip ends before the fight.
+
+\paragraph{A live lookup that looked like an expired key.} A request to Riot with a valid key returned status 403 because the edge rejected Python's default user agent, and the application reported ``key expired''; this was found when the live path was first tested with a real Riot identifier and corrected.
+% SRC: CLAUDE.md S-036, S-044; recorded match EUN1_4019803525 (page run 2026-11-17 and 2026-11-18).
+
+\section{What Did Not Work}\label{sec:res-failed}
+
+Table~\ref{tab:failed} collects the experiments and steps that failed or were reversed, because the thesis should show them with the successes.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.7cm}p{8.5cm}}
+\toprule
+\textbf{What} & \textbf{Outcome and consequence} \\
+\midrule
+Vision model as the main tool & Found 0 of 19 deaths; made a late optional step (2026-11-07) \\
+Qwen3-VL-8B on the 8\,GB card & 147 seconds per question; stopped; not scored \\
+QLoRA of Qwen3-8B & Did not fit in memory; Qwen3-4B tuned instead \\
+Unsloth merge from a 4-bit base & Refused; merge done with PEFT on the processor \\
+Ollama 4-bit quantisation of the tuned model & Not possible on Windows; tuned model is 8-bit, a confound \\
+CPU-only PyTorch from the package index & Training would have run on the processor; CUDA build installed \\
+Prompt rule against invented lesson entries & The same 6 invented entries on 16 test briefs remained; a per-brief schema removed them \\
+First fight-note version (rules rank, model restates) & Notes were generic; the owner stopped the spot check; redesigned \\
+Fight-note round v2 & Blind read: tuned 8, stock 12; facts missing (roles, shape, assists) \\
+Fight-note round v4 & Blind read: tuned 9, stock 10, 1 tie; rule says DROP; tuned model kept by the owner's decision \\
+Background runs & Stopped without an error after about 16 hours; a scheduled task died; the keep-awake call was wrong \\
+Deleting seemingly unused model files & Broke three tuned models; one rebuilt \\
+\bottomrule
+\end{tabular}
+\caption{Failed or reversed steps.}\label{tab:failed}
+\end{table}
+
+\section{Limits of These Results}\label{sec:res-limits}
+
+The results above are technical. First, there is no result about experience: no participant has used the coach and no questionnaire has been collected. Second, the gate verifies numbers, names, tone and the consistency of a verdict with the computed facts; it cannot verify that advice is good, and the fight notes and their advice are an AI's opinions learned from notes written by an AI. Third, the rules are checked against winning, which is an association, and their thresholds, like the edge thresholds and the rank formula of the page, are proposals. Fourth, the comparisons of tuned and stock models confound tuning with model size and quantisation, the blind reads have 20 pairs from a single reader, and the evaluation sets are small. Fifth, the clip measurements were developed and tested on one match. Sixth, the dataset is one platform and about three months, so statements about players and patches outside it are not supported.
