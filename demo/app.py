@@ -178,6 +178,7 @@ def make_report(req, stage):
     except Exception as e:
         traceback.print_exc()
         notices.append(f"The fight analysis failed ({type(e).__name__}); the rest of the report is shown.")
+    entry["top3"] = matchpage.top3(entry)
     rid = uuid.uuid4().hex[:10]
     ctxs = {}
     for card in (entry.get("fights") or {}).get("cards", []):

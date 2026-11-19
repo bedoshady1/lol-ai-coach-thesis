@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Post-Match Coach - Demo</title>
+<title>AI Post-Match Coach</title>
 <style>
 :root{
   --bg:#f6f5f2; --card:#fff; --ink:#1c1b19; --ink2:#55524c; --muted:#8a867d; --line:#e3e0d8; --grid:#ece9e2;
@@ -109,15 +109,41 @@ table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;
 .vlmans{margin:3px 0 6px;font-size:13px;color:var(--ink2)}.vchip{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;background:var(--chip);color:var(--ink);margin-right:6px}.vchip.consistent{background:var(--bandwin);color:var(--good)}.vchip.contradicts{background:var(--bandloss);color:var(--bad)}
 .vpos{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.vpos table{border-collapse:collapse;width:100%;font-size:13px}.vpos td{padding:3px 8px 3px 0;vertical-align:top}.vstat{color:var(--muted);font-size:12.5px;margin-left:6px}
 .warnbox{background:var(--chip);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
+html:not([data-view="dev"]) .dev-only{display:none!important}
+.tabs[hidden]{display:none}
+.viewbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.trust{color:var(--ink2);margin:0 0 6px;font-size:14px}
+.top3{margin-top:18px}
+.top3 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.top3 li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 12px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px}
+.top3 li b.lab{color:var(--ink2);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.top3 .from{grid-column:2;font-size:12.5px;color:var(--accent);text-decoration:none}
+.top3 .from:hover{text-decoration:underline}
+.gl{border-bottom:1.5px dotted var(--muted);cursor:help;position:relative}
+.gl:hover::after,.gl:focus::after{content:attr(data-tip);position:absolute;left:0;top:100%;margin-top:4px;width:max-content;max-width:min(260px,80vw);white-space:normal;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:400;line-height:1.4;padding:6px 9px;border-radius:8px;z-index:6;text-align:left;text-transform:none;letter-spacing:0}
+@media(max-width:640px){
+  body{font-size:16px}
+  h2{margin-top:26px}
+  .top3 li{grid-template-columns:minmax(0,1fr)}.top3 .from{grid-column:1}
+  .fgrid.clip{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewbar{justify-content:flex-start}
+}
+@media print{
+  .appbar,.viewbar,.btn,.lnk,.addclip,.vpos,video,#src,.warnbox,.dev-only{display:none!important}
+  body{background:#fff;padding:0}
+  .card,.fcard,.top3 li{break-inside:avoid}
+}
 footer{margin-top:36px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
 <body>
 <main>
 __APPBAR__
-  <h1>AI Post-Match Coach <span style="color:var(--muted);font-weight:500">- demo</span></h1>
-  <p class="sub">Three real ranked games pulled from the Riot Match-V5 API. Each is turned into data-driven coaching, team context and encouragement.</p>
-  <div class="banner"><b>Honest status:</b> a prototype of the pipeline on <b>three</b> matches, not a result. Insights are <b>selected by rules from each match's own data</b> and worded with fixed templates. Every number is filled in from the data by code and checked automatically. An LLM would rephrase these facts in the thesis system, and whether this style of feedback improves players' experience is what the thesis study will measure. Player names are removed.</div>
+  <div class="viewbar"><button class="btn" id="viewbtn" type="button" aria-pressed="false">Show how it works</button></div>
+  <h1>AI Post-Match Coach</h1>
+  <p class="trust">Written by an AI and checked against your match data. These are suggestions, not verdicts.</p>
+  <div class="banner dev-only"><b>Status:</b> a research prototype. Findings are selected by rules from the match's own data. The report and the fight notes are written by local models and then checked by code: every number, champion and item name must match the data, and the tone rules must hold. The checks cannot tell whether the advice is right. Whether this kind of feedback improves players' experience is what the thesis study will measure; no result exists yet. Player names are removed.</div>
   <div class="tabs" id="tabs" role="tablist"></div>
 
   <div id="view">
@@ -125,16 +151,51 @@ __APPBAR__
   <div class="card" id="head"></div>
   <div class="stats" id="stats"></div>
 
-  <h2>How it works</h2>
-  <div class="pipeline">
-    <div class="step"><b>1 · Riot API</b>Match summary + minute-by-minute timeline<br><em>about 150 fields per player</em></div>
-    <div class="step"><b>2 · Signals</b>Gold, CS, deaths, objectives, team fights, positions<br><em>computed in code</em></div>
-    <div class="step"><b>3 · Rules pick insights</b>Only those the data supports<br><em>no per-match tuning</em></div>
-    <div class="step"><b>4 · Grounded text</b>Numbers are placeholders<br><em>an LLM rephrases next</em></div>
-    <div class="step"><b>5 · Grounding check</b>Every figure traced to a field<br><em>hover a dotted number</em></div>
+  <section class="top3" id="top3" hidden>
+    <h2>Top 3 for this match</h2>
+    <ol id="top3list"></ol>
+  </section>
+
+  <div id="llmsec" hidden>
+  <h2>Coach report <span style="text-transform:none;letter-spacing:0;font-weight:500">- written by <span id="llmmodel"></span>, checked against your match data</span></h2>
+  <div class="card llm">
+    <p id="llmopen" class="lead"></p>
+    <div class="llmgrid">
+      <div id="llmgood"><h3>What went well</h3><ul></ul></div>
+      <div id="llmctx"><h3>Team context</h3><ul></ul></div>
+      <div id="llmtips"><h3>Things to work on</h3><ol class="advice"></ol></div>
+      <div id="llmbuild"><h3>Build checks</h3><ul></ul></div>
+    </div>
+    <p id="llmclose" class="lead" style="margin-top:12px"></p>
+    <div><span class="badge" id="llmgate"></span></div>
+    <details><summary>How this text is checked</summary><div class="note" id="llmhow"></div></details>
+  </div>
   </div>
 
-  <h2>What the data shows</h2>
+  <div id="rulesec">
+  <h2 id="rulehead">Coach's report</h2>
+  <div class="report">
+    <div class="card enc"><h3>What you did well</h3><ul id="enc"></ul></div>
+    <div class="col">
+      <div class="card ctx"><h3>Team context</h3><ul id="ctx"></ul>
+        <p class="note" style="margin-top:10px">Context is limited to measurable team data, and always paired with advice about what you control.</p></div>
+      <div class="card adv"><h3>Things to work on</h3><ol class="advice" id="adv"></ol></div>
+    </div>
+    <div class="card bld"><h3>Build checks</h3><ul class="checks" id="build"></ul>
+      <p class="note" style="margin-top:8px">Compared with your lane opponent and the damage you actually took. The full timelines are in "Your build" below.</p></div>
+    <div><span class="badge">&#10003; <span id="ground"></span></span></div>
+  </div>
+  </div>
+
+  <div id="fightsec" hidden>
+  <h2>Key fights <span style="text-transform:none;letter-spacing:0;font-weight:500">- <span id="fightmodel"></span></span></h2>
+  <div class="fstrip" id="fstrip"></div>
+  <div id="fcards"></div>
+  <div id="fextra"></div>
+  <p class="note" id="ffoot"></p>
+  </div>
+
+  <h2>How the game went</h2>
   <div class="charts">
     <div class="card">
       <p class="title">Team gold lead, team fights and key moments</p>
@@ -142,6 +203,22 @@ __APPBAR__
       <div class="chartwrap" id="c1"></div>
       <div class="legend" id="l1"></div>
     </div>
+  </div>
+
+  <h2>Your build</h2>
+  <div class="card">
+    <p class="title">Build timeline: you vs your lane opponent</p>
+    <p class="note">Each marker is a completed item or boots purchase, from the match timeline. Hover a marker for its name.</p>
+    <div class="chartwrap" id="citem"></div>
+    <div class="legend" id="litem"></div>
+    <div class="itemgrid" id="itemlists"></div>
+    <p class="title" style="margin-top:16px">Damage you took vs your resistances</p>
+    <div id="resist"></div>
+  </div>
+
+  <div class="dev-only" id="devsec">
+  <h2>More charts</h2>
+  <div class="charts">
     <div class="card">
       <p class="title" id="t2"></p><p class="note" id="n2"></p>
       <div class="chartwrap" id="c2"></div><div class="legend" id="l2"></div>
@@ -153,17 +230,6 @@ __APPBAR__
     </div>
   </div>
   <details><summary>Table view of the chart data</summary><div class="tablewrap" id="table"></div></details>
-
-  <h2>Item build checks</h2>
-  <div class="card">
-    <p class="title">Build timeline: you vs your lane opponent</p>
-    <p class="note">Each marker is a completed item or boots purchase, from the match timeline. Hover a marker for its name.</p>
-    <div class="chartwrap" id="citem"></div>
-    <div class="legend" id="litem"></div>
-    <div class="itemgrid" id="itemlists"></div>
-    <p class="title" style="margin-top:16px">Damage you took vs your resistances</p>
-    <div id="resist"></div>
-  </div>
 
   <h2>Where was everyone? Objectives, fights and deaths</h2>
   <div class="card">
@@ -180,57 +246,32 @@ __APPBAR__
     </div>
   </div>
 
-  <div id="llmsec" hidden>
-  <h2>AI coach <span style="text-transform:none;letter-spacing:0;font-weight:500">- written by <span id="llmmodel"></span>, checked against the match data</span></h2>
-  <div class="card llm">
-    <p id="llmopen" class="lead"></p>
-    <div class="llmgrid">
-      <div id="llmgood"><h3>What went well</h3><ul></ul></div>
-      <div id="llmctx"><h3>Team context</h3><ul></ul></div>
-      <div id="llmtips"><h3>Things to work on</h3><ol class="advice"></ol></div>
-      <div id="llmbuild"><h3>Build checks</h3><ul></ul></div>
-    </div>
-    <p id="llmclose" class="lead" style="margin-top:12px"></p>
-    <div><span class="badge" id="llmgate"></span></div>
-    <details><summary>How this text is checked</summary><div class="note" id="llmhow"></div></details>
-  </div>
-  </div>
-
-  <div id="fightsec" hidden>
-  <h2>Fights <span style="text-transform:none;letter-spacing:0;font-weight:500">- <span id="fightmodel"></span></span></h2>
-  <div class="fstrip" id="fstrip"></div>
-  <div id="fcards"></div>
-  <div id="fextra"></div>
-  <p class="note" id="ffoot"></p>
-  </div>
-
-  <h2 id="rulehead">Coach's report</h2>
-  <div class="report">
-    <div class="card enc"><h3>What you did well</h3><ul id="enc"></ul></div>
-    <div class="col">
-      <div class="card ctx"><h3>Team context</h3><ul id="ctx"></ul>
-        <p class="note" style="margin-top:10px">Context is limited to measurable team data, and always paired with advice about what you control.</p></div>
-      <div class="card adv"><h3>Things to work on</h3><ol class="advice" id="adv"></ol></div>
-    </div>
-    <div class="card bld"><h3>Build checks</h3><ul class="checks" id="build"></ul>
-      <p class="note" style="margin-top:8px">Compared with your lane opponent and the damage you actually took. Full timelines are in the item section above.</p></div>
-    <div><span class="badge">&#10003; <span id="ground"></span></span></div>
+  <h2>How it works</h2>
+  <div class="pipeline">
+    <div class="step"><b>1 · Riot API</b>Match summary and minute-by-minute timeline<br><em>about 150 fields per player</em></div>
+    <div class="step"><b>2 · Signals</b>Gold, CS, deaths, objectives, fights, positions<br><em>computed in code</em></div>
+    <div class="step"><b>3 · Rules pick findings</b>Only those the data supports<br><em>report baselines from 20,000 ranked matches; fight thresholds are our own choices</em></div>
+    <div class="step"><b>4 · A local model writes</b>The report and the fight notes<br><em>from the findings and fact sheets</em></div>
+    <div class="step"><b>5 · Checks</b>Numbers and names traced to fields<br><em>hover a dotted number</em></div>
   </div>
 
   <h2>Definitions used</h2>
   <div class="card defs" id="defs"></div>
 
-  <h2>What the LLM would receive</h2>
-  <details><summary>Compact summary (facts only, no raw match data)</summary><pre id="compact"></pre></details>
+  <h2>Compact fact summary of the match</h2>
+  <details><summary>Facts only, no raw match data</summary><pre id="compact"></pre></details>
 
-  <h2>What this demo cannot do</h2>
+  <h2>What this report cannot do</h2>
   <ul class="limits card" style="padding-left:34px">
     <li><b>Positions are approximate.</b> The Timeline stores one position per player per minute. Positions at an objective, fight or death are interpolated between two snapshots, so "near" and "alone" are estimates. Exact positions exist only where the game records them (the victim at a kill, the monster at an objective).</li>
     <li>It cannot tell whether a decision was <i>correct</i>, only what happened around it. Advice is framed as suggestions, which is our reading of Riot's "highlight, don't dictate" rule (not confirmed by Riot).</li>
-    <li>No chat text, no ping locations and nothing about mechanical skill. Wards have no positions in the events we saw.</li>
-    <li>Benchmarks here are within one match (lane opponent, teammates). A rank-based benchmark needs the larger dataset we are about to collect.</li>
+    <li>No chat text and no ping locations (the match data has only ping counts per match). Nothing about mechanical skill. Wards have no positions in the events.</li>
+    <li>The verdict, read and advice in a fight note are a model's opinion, learned from notes written by an AI. The checker verifies numbers, names, tone and that the verdict does not contradict the computed facts. In the owner's blind read of 20 note pairs the tuned fight model was preferred in 9 and the stock model in 10 (1 tie), so the notes' quality is not established.</li>
+    <li>Clip measurements (camera, ally icons, health bars, summoner spells) are read by image code and were checked on one recorded match; the thresholds are our own choices.</li>
+    <li>Benchmarks come from 20,000 ranked matches pooled by champion and role, not by the player's own rank.</li>
     <li>Whether encouragement raises enjoyment is a hypothesis: earlier work found it was valued and reduced tension but did not raise enjoyment in one session. Measuring it is the thesis study.</li>
   </ul>
+  </div>
   </div>
   <footer>Data: Riot Games API, match <span id="mid"></span>. This product is not endorsed by Riot Games and does not reflect the views of Riot Games or anyone officially involved in producing or managing League of Legends.</footer>
 </main>
@@ -248,6 +289,24 @@ let cur = Math.min(Math.max(parseInt(location.hash.slice(1))||0,0),DATA.length-1
 /* tabs */
 $("#tabs").innerHTML = DATA.map((d,i)=>`<button class="tab" role="tab" data-i="${i}"><b>${d.meta.player.champion}</b><span>${d.meta.match.won?"Victory":"Defeat"} · ${d.meta.player.role==="UTILITY"?"support":d.meta.player.role.toLowerCase()} · ${d.meta.match.duration_min} min</span></button>`).join("");
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(b){cur=+b.dataset.i; selMoment=null; render();}});
+$("#tabs").hidden = DATA.length < 2;
+
+/* view: "player" (default) or "dev" (How it works). The query string wins; localStorage remembers the last choice. */
+const VIEW_KEY = "coachView";
+function getView(){
+  const q = new URLSearchParams(location.search).get("view");
+  if(q==="dev" || q==="player") return q;
+  try{ return localStorage.getItem(VIEW_KEY)==="dev" ? "dev" : "player"; }catch(e){ return "player"; }
+}
+const isDev = () => document.documentElement.dataset.view === "dev";
+function setView(v){
+  document.documentElement.dataset.view = v;
+  try{ localStorage.setItem(VIEW_KEY, v); }catch(e){}
+  $("#viewbtn").textContent = v==="dev" ? "Back to the player view" : "Show how it works";
+  $("#viewbtn").setAttribute("aria-pressed", v==="dev");
+}
+$("#viewbtn").addEventListener("click",()=>{ setView(isDev()?"player":"dev"); drawFights(DATA[cur]); });
+setView(getView());
 
 /* source tooltip for grounded numbers */
 const srcEl = $("#src");
@@ -258,7 +317,9 @@ document.addEventListener("focusin",e=>{const n=e.target.closest(".num"); if(n) 
 document.addEventListener("focusout",()=>srcEl.style.opacity=0);
 
 function drawLlm(D){
-  const L = D.llm, sec = $("#llmsec");
+  const L = D.llm, sec = $("#llmsec"), rule = $("#rulesec");
+  rule.classList.toggle("dev-only", !!(L && L.report));        // the rule-based text repeats the AI report, so only the How it works view shows both
+  sec.classList.toggle("dev-only", !!(L && !L.report));       // a rejected AI text is a developer detail; the player gets the rule-based report
   if(!L){ sec.hidden = true; $("#rulehead").textContent = "Coach's report"; return; }
   sec.hidden = false;
   $("#llmmodel").textContent = L.model;
@@ -277,6 +338,20 @@ function drawLlm(D){
   $("#llmhow").innerHTML = "Code selects the findings and computes every number. The model only rewords them. Then a checker verifies each sentence: every number must belong to the finding it cites, no champion or item name may appear that is not in that finding, no blaming or ordering words, and every finding must be covered. If a rule is broken the model gets the exact problem and one more try; after that the fixed-wording version is shown. Hover a dotted number to see which finding backs it."
     + `<div style="margin-top:6px">Attempts: ${L.attempts.map((a,i)=>`#${i+1} ${a.ok?"passed":a.violations+" problem"+(a.violations===1?"":"s")} (${a.seconds}s${a.tps?", "+a.tps+" tokens/s":""})`).join(" · ")}</div>`;
 }
+/* glossary: fixed page text only; model-written text is never touched */
+const GLOSS = {
+  "KDA": "Kills, deaths and assists.",
+  "CS": "Creep score: the minions and jungle monsters you killed. They give gold.",
+  "kill participation": "The share of your team's kills you took part in, as the killer or with an assist.",
+  "vision score": "Riot's score for wards you placed and enemy wards you destroyed.",
+  "out of position": "Standing where the enemy could reach you and no teammate was close enough to help.",
+  "forced fight": "A defence that could not reasonably be skipped, for example in your own base.",
+  "even trade": "Both sides lost about the same.",
+  "bounty": "Extra gold the enemy gets for killing a champion that is ahead."
+};
+const GL_KEYS = Object.keys(GLOSS).sort((a,b)=>b.length-a.length);
+const GL_RX = new RegExp("\\b(" + GL_KEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")\\b", "gi");
+const gl = t => String(t).replace(GL_RX, m => { const k = GL_KEYS.find(x=>x.toLowerCase()===m.toLowerCase()); return `<span class="gl" tabindex="0" data-tip="${GLOSS[k].replace(/"/g,"&quot;")}">${m}</span>`; });
 const OUTW = {won:"Your side won", lost:"Your side lost", even:"Even"};
 const REASON = {rejected:"No note passed the checks for this fight, so only the facts are shown.", no_model:"No AI model was used, so only the facts are shown.", unreachable:"The model could not be reached, so only the facts are shown."};
 const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -346,7 +421,7 @@ function fightCard(k){
     <h4>Check in the clip</h4><ul>${n.check.map((c,i)=>`<li>${c}${vlmCheckin(k,i)}</li>`).join("")}</ul>
     ${n.encouragement?`<p class="fenc">${n.encouragement}</p>`:""}`
     : `<p class="note">${REASON[k.reason]||""}${k.reason==="rejected"?` (${k.attempts.length} tries)`:""}</p>`;
-  return `<section class="card fcard" id="${k.fight_id}"><div class="fhead"><b>Minute ${k.minute}</b><span class="fmut">${k.shape}</span><span class="chip ${k.outcome}">${OUTW[k.outcome]}</span>${n?`<span class="chip verdict">${n.verdict_label}</span>`:""}</div>
+  return `<section class="card fcard" id="${k.fight_id}"><div class="fhead"><b>Minute ${k.minute}</b><span class="fmut">${k.shape}</span><span class="chip ${k.outcome}">${OUTW[k.outcome]}</span>${n?`<span class="chip verdict">${gl(n.verdict_label)}</span>`:""}</div>
     <p class="fctx">${k.context}</p>
     <div class="fgrid clip"><div>${body}${measuredBlock(k)}</div>${clipBox(k)}</div>
     <details id="facts-${k.fight_id}"><summary>Facts used (${k.facts.length})</summary><ol>${k.facts.map(f=>`<li data-id="${f.id}"><b>${f.id}</b> <span class="fmut">${f.label}</span> ${f.text}</li>`).join("")}</ol>
@@ -394,14 +469,38 @@ function drawFights(D){
   const F = D.fights, sec = $("#fightsec");
   if(!F || !(F.cards.length || F.extra.length)){ sec.hidden = true; return; }
   sec.hidden = false;
+  const dev = isDev();
+  const pids = F.player_ids || F.cards.map(c=>c.fight_id);      // data without player_ids (older pages): every card counts as key
+  const shown = dev ? F.cards : F.cards.filter(c=>pids.includes(c.fight_id));
+  if(!dev && !shown.length){ sec.hidden = true; return; }      // no fight in which you took part and which was not even: nothing key to show
+  const others = (dev ? [] : F.cards.filter(c=>!pids.includes(c.fight_id))).concat(F.extra);
   $("#fightmodel").textContent = F.model ? "notes written by "+F.model+", checked against the match data" : "facts only (no AI model)";
-  const c = F.counts;
-  $("#fstrip").innerHTML = `<span class="chip won">won ${c.won}</span><span class="chip lost">lost ${c.lost}</span><span class="chip">even ${c.even}</span>`
-    + Object.entries(c.verdicts).map(([v,x])=>`<span class="chip verdict">${v} ${x}</span>`).join("");
-  $("#fcards").innerHTML = F.cards.map(fightCard).join("");
-  $("#fextra").innerHTML = F.extra.length ? `<details class="card fcard"><summary>${F.extra.length} more fight${F.extra.length===1?"":"s"} without a note</summary><ul>${F.extra.map(x=>`<li><b>Minute ${x.minute}</b> ${x.shape}, ${OUTW[x.outcome].toLowerCase()}. <span class="fmut">${x.context}</span></li>`).join("")}</ul></details>` : "";
+  const c = F.counts, total = c.won + c.lost + c.even;
+  if(dev){
+    $("#fstrip").innerHTML = `<span class="chip won">won ${c.won}</span><span class="chip lost">lost ${c.lost}</span><span class="chip">even ${c.even}</span>`
+      + Object.entries(c.verdicts).map(([v,x])=>`<span class="chip verdict">${gl(v)} ${x}</span>`).join("");
+  } else {
+    const tally = o => shown.filter(k=>k.outcome===o).length;
+    const verdicts = {}; shown.forEach(k=>{ if(k.note) verdicts[k.note.verdict_label] = (verdicts[k.note.verdict_label]||0)+1; });
+    $("#fstrip").innerHTML = `<span class="chip">${shown.length} key fight${shown.length===1?"":"s"} of ${total}</span><span class="chip won">won ${tally("won")}</span><span class="chip lost">lost ${tally("lost")}</span>`
+      + Object.entries(verdicts).map(([v,x])=>`<span class="chip verdict">${gl(v)} ${x}</span>`).join("");
+  }
+  $("#fcards").innerHTML = shown.map(fightCard).join("");
+  $("#fextra").innerHTML = others.length ? `<details class="card fcard"><summary>${others.length} other fight${others.length===1?"":"s"}</summary><ul>${others.map(x=>`<li><b>Minute ${x.minute}</b> ${x.shape}, ${OUTW[x.outcome].toLowerCase()}. <span class="fmut">${x.context}</span></li>`).join("")}</ul></details>` : "";
   $("#ffoot").textContent = "The verdict, the read and the advice are the model's opinion. The checker verifies numbers, champion and item names, tone, and that the verdict does not contradict the computed facts; it cannot tell whether the advice is right. Positions are estimated between minute snapshots. Click a fact id to see the fact it cites.";
 }
+function drawTop3(D){
+  const T = D.top3 || [], sec = $("#top3");
+  sec.hidden = !T.length;
+  $("#top3list").innerHTML = T.map(t=>`<li><b class="lab">${esc(t.label)}</b><span>${t.html}</span><a class="from" href="#" data-target="${esc(t.target)}">${esc(t.from)}</a></li>`).join("");
+}
+document.addEventListener("click",e=>{
+  const a = e.target.closest("a[data-target]"); if(!a) return;
+  e.preventDefault();
+  let id = a.dataset.target;
+  if(id==="coach"){ const l = $("#llmsec"); id = (l && l.getClientRects().length) ? "llmsec" : "rulesec"; }
+  const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+});
 document.addEventListener("click",e=>{
   const b = e.target.closest(".ref"); if(!b) return;
   const d = document.getElementById("facts-"+b.dataset.fight); if(!d) return;
@@ -418,13 +517,13 @@ function render(){
     supp?[p.vision_score,`vision score (${p.wards_placed} wards placed)`]:[p.cs_total,`CS (${p.cs_per_min} per min)`],
     (supp&&p.heals_on_teammates+p.shields_on_teammates>0)?[(p.heals_on_teammates+p.shields_on_teammates).toLocaleString("en-US"),"healing + shielding on allies"]:[p.damage_to_champs.toLocaleString("en-US"),"damage to champions"],
     [S.fights_involved+" / "+S.fights_total,"team fights you were involved in"],[S.time_dead_pct+"%","of the game spent dead"]];
-  $("#stats").innerHTML = stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("#stats").innerHTML = stats.map(([v,l])=>`<div class="stat"><b>${v}</b><span>${gl(l)}</span></div>`).join("");
   $("#mid").textContent = m.match.id;
   $("#enc").innerHTML = D.report.good.map(t=>`<li>${t}</li>`).join("");
   $("#ctx").innerHTML = D.report.ctx.map(t=>`<li>${t}</li>`).join("");
   $("#adv").innerHTML = D.report.tips.length ? D.report.tips.map(a=>`<li><b>${a.title}</b>${a.body}</li>`).join("") : "<li>No rule found a clear pattern to work on in this match.</li>";
   $("#build").innerHTML = D.report.build.length ? D.report.build.map(b=>`<li class="${b.sign==="tip"?"warn":"good"}">${b.title?"<b>"+b.title+"</b>":""}${b.body}</li>`).join("") : "<li class='good'>No build issue stood out against your lane opponent or the damage you took.</li>";
-  drawLlm(D); drawFights(D);
+  drawLlm(D); drawFights(D); drawTop3(D);
   $("#ground").textContent = `Grounding check passed: all ${m.claims} figures in this report resolve to ${m.unique} fields in the compact summary. Hover a dotted number to see its source.`;
   $("#compact").textContent = D.compact;
   $("#defs").innerHTML = defs(m.params, C.items);
@@ -569,6 +668,7 @@ function drawMap(){
   $("#lmap").innerHTML=`<span><span class="sw" style="background:var(--blue)"></span>you and allies</span><span><span class="sw" style="background:var(--orange)"></span>enemies</span><span><svg viewBox="0 0 12 12"><path d="M6 1L11 6 6 11 1 6Z" fill="none" stroke="var(--bad)" stroke-width="2"/></svg> the moment</span><span>dashed circle = "near" (${R} units)</span>`;
   $("#mapnote").textContent=m?`Minute ${m.min.toFixed(1)}. ${m.kind==="death"?"Your position is exact (the kill event). Other players are interpolated between minute snapshots, so treat their dots as approximate.":"All positions are interpolated between minute snapshots (approximate); the diamond marks the event's recorded location."} Map is a schematic outline, not to scale.`:"";
 }
+window.addEventListener("beforeprint",()=>{ const d = document.querySelector("#fextra details"); if(d) d.open = true; });
 render(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
 </script>
 </body>

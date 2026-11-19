@@ -14,6 +14,51 @@ import fights, fightfacts2, fightnote4, fightsheet, llm
 CAP = 12
 VERDICT_LABEL = {k: k.replace("_", " ") for k in fightnote4.VERDICTS}
 OUTCOME_ORDER = ("won", "lost", "even")
+PLAYER_CARDS = 5                                  # PROPOSED (owner-approved starting point): how many full fight cards the player view shows
+SHAPE_POINTS = {"team fight": 2, "small fight": 1}   # a duel or an unknown shape scores 0
+
+
+def rank_fight(shape, outcome, involved, died):
+    """Score of a fight for the player view (PROPOSED, our choice, not a finding). None = not eligible: the player took no part, or the outcome was even."""
+    if not involved or outcome == "even":
+        return None
+    return SHAPE_POINTS.get(shape, 0) + (2 if died else 0) + (1 if outcome == "lost" else 0)
+
+
+def player_ids(cards, limit=PLAYER_CARDS):
+    """Ids of the cards the player view shows in full: the `limit` highest ranks (ties go to the earlier minute), returned in game order.
+    Only cards (the fights that got a note slot) are ranked; fights beyond the generation cap never get here."""
+    ranked = sorted((c for c in cards if c.get("rank") is not None), key=lambda c: (-c["rank"], c["minute"]))[:limit]
+    keep = {c["fight_id"] for c in ranked}
+    return [c["fight_id"] for c in cards if c["fight_id"] in keep]
+
+
+def top3(entry):
+    """The three lines above the coach report (spec section 4). Each line is chosen from text that already passed its gate; nothing is generated here.
+    A line with no source is left out. `target` is a fight id or "coach" (the page scrolls to the visible coach report)."""
+    F = entry.get("fights") or {}
+    shown = set(F.get("player_ids") or [])
+    ranked = sorted((c for c in F.get("cards", []) if c.get("note") and c.get("rank") is not None and c["fight_id"] in shown), key=lambda c: (-c["rank"], c["minute"]))
+    L = (entry.get("llm") or {}).get("report")
+    rep = entry.get("report") or {}
+    out = []
+    won = next((c for c in ranked if c["outcome"] == "won"), None)
+    if won:
+        out.append({"label": "Best moment", "html": won["note"]["headline"], "from": f"Fight at minute {won['minute']}", "target": won["fight_id"]})
+    else:
+        text = (L["went_well"][0] if L and L.get("went_well") else None) or ((rep.get("good") or [None])[0])
+        if text:
+            out.append({"label": "Best moment", "html": text, "from": "Coach report", "target": "coach"})
+    if L and L.get("work_on"):
+        w = L["work_on"][0]
+        out.append({"label": "Biggest lesson", "html": f"<b>{w['title']}</b> {w['html']}", "from": "Coach report", "target": "coach"})
+    elif rep.get("tips"):
+        t = rep["tips"][0]
+        out.append({"label": "Biggest lesson", "html": f"<b>{t['title']}</b> {t['body']}", "from": "Coach report", "target": "coach"})
+    lost = next((c for c in ranked if c["outcome"] == "lost" and c["note"].get("advice")), None)
+    if lost:
+        out.append({"label": "Try next game", "html": lost["note"]["advice"][0], "from": f"Fight at minute {lost['minute']}", "target": lost["fight_id"]})
+    return out
 
 
 def _e(text):
@@ -84,8 +129,10 @@ def fight_cards(match, timeline, puuid, items_db, vocab, fight_model, *, chat=ll
     todo = min(len(kept), cap)
     for n, (w, facts, sheet) in enumerate(kept, start=1):
         F = facts["fight"]
-        base = {"fight_id": w["fight_id"], "minute": round(F["first_kill_s"] / 60, 1), "outcome": sheet["outcome"], "shape": _shape(F["took_part"]),
-                "context": _e(sheet["context"])}
+        shape = _shape(F["took_part"])
+        base = {"fight_id": w["fight_id"], "minute": round(F["first_kill_s"] / 60, 1), "outcome": sheet["outcome"], "shape": shape,
+                "context": _e(sheet["context"]), "involved": bool(F["involved"]), "died": bool(F["died"]), "my_kills": int(F["my_kills"]), "my_assists": int(F["my_assists"]),
+                "rank": rank_fight(shape, sheet["outcome"], bool(F["involved"]), bool(F["died"]))}
         if n > cap:
             extra.append(base)
             continue
@@ -119,4 +166,4 @@ def fight_cards(match, timeline, puuid, items_db, vocab, fight_model, *, chat=ll
             verdicts[c["note"]["verdict_label"]] = verdicts.get(c["note"]["verdict_label"], 0) + 1
     counts = {o: sum(1 for x in cards + extra if x["outcome"] == o) for o in OUTCOME_ORDER}
     counts["verdicts"] = verdicts
-    return {"model": fight_model, "counts": counts, "cards": cards, "extra": extra, "unreachable": unreachable}
+    return {"model": fight_model, "counts": counts, "cards": cards, "extra": extra, "unreachable": unreachable, "player_ids": player_ids(cards)}

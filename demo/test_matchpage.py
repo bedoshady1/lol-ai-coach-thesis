@@ -152,4 +152,66 @@ def test_stage_callback_reports_progress():
     assert seen == ["Writing fight notes (1 of 2)", "Writing fight notes (2 of 2)"]
 
 
+def test_rank_fight_follows_the_spec_formula():
+    r = matchpage.rank_fight
+    assert r("team fight", "lost", True, True) == 5      # 2 shape + 2 death + 1 lost
+    assert r("team fight", "won", True, False) == 2
+    assert r("small fight", "lost", True, False) == 2
+    assert r("duel", "won", True, False) == 0
+    assert r("team fight", "even", True, True) is None   # an even outcome is never a key fight
+    assert r("team fight", "lost", False, False) is None  # the player took no part
+
+
+def test_player_ids_takes_the_top_ranked_in_game_order():
+    cards = [{"fight_id": f"F{i}", "minute": float(i), "rank": rk} for i, rk in enumerate([1, None, 4, 4, 0, 3, 2], start=1)]
+    assert matchpage.player_ids(cards, limit=3) == ["F3", "F4", "F6"]            # ranks 4, 4, 3; shown in game order
+    assert matchpage.player_ids(cards, limit=99) == ["F1", "F3", "F4", "F5", "F6", "F7"]   # F2 has no rank (not eligible)
+    assert matchpage.player_ids([]) == []
+    tie = [{"fight_id": "A", "minute": 9.0, "rank": 2}, {"fight_id": "B", "minute": 3.0, "rank": 2}]
+    assert matchpage.player_ids(tie, limit=1) == ["B"]                             # ties go to the earlier minute
+
+
+def test_cards_carry_involvement_and_rank():
+    r = run(EV1)
+    c = r["cards"][0]
+    assert c["involved"] is True and c["died"] is True and isinstance(c["my_kills"], int) and isinstance(c["my_assists"], int)
+    assert c["rank"] == matchpage.rank_fight(c["shape"], c["outcome"], True, True) and c["rank"] is not None
+    assert r["player_ids"] == [c["fight_id"]]
+
+
+def _c(fid, minute, outcome, rank, advice=("Try this.",), headline="H"):
+    return {"fight_id": fid, "minute": minute, "outcome": outcome, "rank": rank, "note": {"headline": headline, "advice": list(advice)}}
+
+
+LLM = {"report": {"went_well": ["good <b>x</b>"], "work_on": [{"title": "T", "html": "body"}]}}
+RULES = {"good": ["rule good"], "tips": [{"title": "RT", "body": "rule body"}]}
+
+
+def test_top3_picks_from_the_visible_fights_and_the_report():
+    cards = [_c("A", 3.0, "won", 3, headline="Won it"), _c("B", 6.0, "lost", 5, advice=("Do X.", "Do Y.")), _c("C", 9.0, "lost", 9)]
+    e = {"fights": {"cards": cards, "player_ids": ["A", "B"]}, "llm": LLM, "report": RULES}
+    t = matchpage.top3(e)
+    assert [x["label"] for x in t] == ["Best moment", "Biggest lesson", "Try next game"]
+    assert t[0]["html"] == "Won it" and t[0]["target"] == "A" and t[0]["from"] == "Fight at minute 3.0"
+    assert t[1]["html"] == "<b>T</b> body" and t[1]["target"] == "coach"
+    assert t[2]["html"] == "Do X." and t[2]["target"] == "B"       # C ranks higher but is not shown in the player view, so it is never chosen
+
+
+def test_top3_falls_back_and_leaves_out_what_it_cannot_source():
+    e = {"fights": {"cards": [_c("B", 6.0, "lost", 5)], "player_ids": ["B"]}, "llm": LLM, "report": RULES}
+    t = matchpage.top3(e)
+    assert [x["label"] for x in t] == ["Best moment", "Biggest lesson", "Try next game"] and t[0]["html"] == "good <b>x</b>" and t[0]["target"] == "coach"
+    t = matchpage.top3({"report": RULES})                                  # no fights, no AI report: the rule-based text fills the first two lines
+    assert [x["label"] for x in t] == ["Best moment", "Biggest lesson"] and t[0]["html"] == "rule good" and t[1]["html"] == "<b>RT</b> rule body"
+    assert matchpage.top3({}) == [] and matchpage.top3({"report": {"good": [], "tips": []}}) == []
+    noadvice = {"fights": {"cards": [_c("B", 6.0, "lost", 5, advice=())], "player_ids": ["B"]}}
+    assert matchpage.top3(noadvice) == []                                  # a lost fight with no advice line gives no third line
+
+
+def test_top3_ignores_cards_without_a_note():
+    c = _c("A", 3.0, "won", 3)
+    c["note"] = None
+    assert matchpage.top3({"fights": {"cards": [c], "player_ids": ["A"]}}) == []
+
+
 testkit.run(globals())
