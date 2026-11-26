@@ -25,11 +25,34 @@ def rank_fight(shape, outcome, involved, died):
     return SHAPE_POINTS.get(shape, 0) + (2 if died else 0) + (1 if outcome == "lost" else 0)
 
 
+def best_moment_score(c):
+    """How good a fight was for the player (PROPOSED, our choice): only won fights the player took part in with at least one kill or assist;
+    kills count double, surviving adds 2. The review rank above is about what to LEARN from (it rewards deaths and losses), so it cannot pick this."""
+    if not c.get("note") or not c.get("involved") or c.get("outcome") != "won":
+        return None
+    k, a = c.get("my_kills") or 0, c.get("my_assists") or 0
+    if k + a == 0:
+        return None
+    return 2 * k + a + (0 if c.get("died") else 2)
+
+
+def best_moment(cards):
+    """The card of the player's best fight (highest score, ties to the earlier minute), or None."""
+    scored = [(best_moment_score(c), c) for c in cards]
+    scored = [(s, c) for s, c in scored if s is not None]
+    return max(scored, key=lambda sc: (sc[0], -sc[1]["minute"]))[1] if scored else None
+
+
 def player_ids(cards, limit=PLAYER_CARDS):
-    """Ids of the cards the player view shows in full: the `limit` highest ranks (ties go to the earlier minute), returned in game order.
-    Only cards (the fights that got a note slot) are ranked; fights beyond the generation cap never get here."""
-    ranked = sorted((c for c in cards if c.get("rank") is not None), key=lambda c: (-c["rank"], c["minute"]))[:limit]
-    keep = {c["fight_id"] for c in ranked}
+    """Ids of the cards the player view shows in full: the best moment first (so the Top 3 can point at it), then the highest review ranks
+    (ties go to the earlier minute) up to `limit`, returned in game order. Only cards (the fights that got a note slot) are ranked; fights
+    beyond the generation cap never get here."""
+    best = best_moment(cards)
+    keep = {best["fight_id"]} if best else set()
+    for c in sorted((c for c in cards if c.get("rank") is not None), key=lambda c: (-c["rank"], c["minute"])):
+        if len(keep) >= limit:
+            break
+        keep.add(c["fight_id"])
     return [c["fight_id"] for c in cards if c["fight_id"] in keep]
 
 
@@ -42,9 +65,10 @@ def top3(entry):
     L = (entry.get("llm") or {}).get("report")
     rep = entry.get("report") or {}
     out = []
-    won = next((c for c in ranked if c["outcome"] == "won"), None)
+    won = best_moment([c for c in F.get("cards", []) if c["fight_id"] in shown])
     if won:
-        out.append({"label": "Best moment", "html": won["note"]["headline"], "from": f"Fight at minute {won['minute']}", "target": won["fight_id"]})
+        kills = won.get("my_kills") or 0
+        out.append({"label": "Best moment", "html": won["note"]["headline"], "from": f"Fight at minute {won['minute']}" + (f", {kills} kills" if kills >= 2 else ""), "target": won["fight_id"]})
     else:
         text = (L["went_well"][0] if L and L.get("went_well") else None) or ((rep.get("good") or [None])[0])
         if text:

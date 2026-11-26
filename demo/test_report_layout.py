@@ -25,6 +25,13 @@ PROBE = """<script>(function(){
   llmVisible: vis(document.querySelector("#llmsec")),
   ruleVisible: vis(document.querySelector("#rulesec")),
   gloss: document.querySelectorAll(".gl").length,
+  iaVisible: vis(document.querySelector("#itemadvice")),
+  iaRows: document.querySelectorAll("#iatable tr").length,
+  champSpans: document.querySelectorAll(".champ").length,
+  iaChips: document.querySelectorAll("#iaview .iitem").length,
+  iaImgs: document.querySelectorAll("#iaview .iitem img").length,
+  iaHave: document.querySelectorAll("#iaview .iitem.have").length,
+  champNames: [...new Set([...document.querySelectorAll(".champ")].map(e => e.dataset.champ))],
   view: document.documentElement.dataset.view || null,
   width: innerWidth, hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth,
   errors: window.__errors
@@ -126,6 +133,43 @@ def test_a_phone_width_page_does_not_scroll_sideways():
 def test_the_template_has_print_rules_for_the_developer_sections():
     block = TPL[TPL.index("@media print"):]
     assert ".dev-only" in block.split("}")[0] or ".dev-only" in block[:600]
+
+
+def test_the_item_advice_panel_shows_only_with_rows():
+    rows = [{"kind": "sustain", "situation": "Your lane opponent healed 14,156 over the game", "mine": "no anti-heal item",
+             "winners": "100% of winners vs 0% of losers had anti-heal within their first 3 completed items (80 Garen top games; an association, not proof)"}]
+    e = base_entry()
+    e["itemadvice"] = rows
+    p = run_page(e)
+    assert p["iaVisible"] and p["iaRows"] == 2 and p["errors"] == []          # header row plus one row
+    p = run_page(base_entry())
+    assert not p["iaVisible"] and p["errors"] == []
+
+
+def test_champion_names_get_a_hover_picture_only_when_the_report_carries_portraits():
+    png = "data:image/png;base64,iVBORw0KGgo="
+    e = base_entry()
+    name = e["meta"]["player"]["champion"]
+    e["champs"] = {name: png}
+    p = run_page(e)
+    assert p["champSpans"] > 0 and p["champNames"] == [name] and p["errors"] == [], p
+    p = run_page(base_entry())
+    assert p["champSpans"] == 0 and p["errors"] == []
+
+
+def test_the_item_picture_view_shows_icons_and_marks_items_you_built():
+    png = "data:image/png;base64,iVBORw0KGgo="
+    e = base_entry()
+    e["itemadvice_view"] = {"title": "Kayn (Rhaast) winners", "n": 218, "suggested": [{"item": "Alpha", "pct": 70, "have": True}, {"item": "Beta", "pct": 40, "have": False}],
+                            "boots": {"item": "Mercury's Treads", "label": "Magic resist boots", "pct": 40, "have": False}, "yours": ["Alpha", "Delta"], "yours_boots": "armor",
+                            "forms": {"Rhaast": [{"item": "Alpha", "pct": 66}], "Shadow Assassin": [{"item": "Gamma", "pct": 85}]}, "mine_form": "Rhaast", "win_pct": {"Rhaast": 49, "Shadow Assassin": 52}}
+    e["item_icons"] = {"Alpha": png, "Beta": png, "Mercury's Treads": png, "Plated Steelcaps": png, "Delta": png}
+    p = run_page(e)
+    assert p["iaVisible"] and p["errors"] == [], p
+    assert p["iaChips"] == 8, p            # suggested 2 + boots 1, yours: boots 1 + 2 items, forms 1 + 1
+    assert p["iaImgs"] == 7 and p["iaHave"] == 3, p      # Gamma has no picture; Alpha is marked in the suggestions, in yours and in the Rhaast strip
+    e2 = base_entry()
+    assert not run_page(e2)["iaVisible"]
 
 
 if CHROME is None:

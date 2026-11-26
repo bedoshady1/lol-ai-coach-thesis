@@ -179,8 +179,9 @@ def test_cards_carry_involvement_and_rank():
     assert r["player_ids"] == [c["fight_id"]]
 
 
-def _c(fid, minute, outcome, rank, advice=("Try this.",), headline="H"):
-    return {"fight_id": fid, "minute": minute, "outcome": outcome, "rank": rank, "note": {"headline": headline, "advice": list(advice)}}
+def _c(fid, minute, outcome, rank, advice=("Try this.",), headline="H", kills=1, assists=0, died=False, involved=True):
+    return {"fight_id": fid, "minute": minute, "outcome": outcome, "rank": rank, "note": {"headline": headline, "advice": list(advice)},
+            "involved": involved, "my_kills": kills, "my_assists": assists, "died": died}
 
 
 LLM = {"report": {"went_well": ["good <b>x</b>"], "work_on": [{"title": "T", "html": "body"}]}}
@@ -206,6 +207,26 @@ def test_top3_falls_back_and_leaves_out_what_it_cannot_source():
     assert matchpage.top3({}) == [] and matchpage.top3({"report": {"good": [], "tips": []}}) == []
     noadvice = {"fights": {"cards": [_c("B", 6.0, "lost", 5, advice=())], "player_ids": ["B"]}}
     assert matchpage.top3(noadvice) == []                                  # a lost fight with no advice line gives no third line
+
+
+def test_best_moment_is_the_fight_you_did_well_in_not_the_one_worth_reviewing():
+    quadra = _c("Q", 11.3, "won", 2, headline="Four kills", kills=4)          # a won team fight, four kills, no death: low REVIEW rank
+    death_win = _c("W", 7.7, "won", 4, headline="Won but died", kills=0, assists=2, died=True)
+    lost = _c("L", 20.0, "lost", 5)
+    cards = [death_win, quadra, lost]
+    assert matchpage.best_moment_score(quadra) == 10 and matchpage.best_moment_score(death_win) == 2 and matchpage.best_moment_score(lost) is None
+    assert matchpage.best_moment(cards)["fight_id"] == "Q"
+    assert matchpage.player_ids(cards, limit=2) == ["W", "Q"] or matchpage.player_ids(cards, limit=2) == ["Q", "L"]   # the best moment always gets a slot
+    assert "Q" in matchpage.player_ids(cards, limit=1) and matchpage.player_ids(cards, limit=1) == ["Q"]
+    ids = matchpage.player_ids(cards)
+    t = matchpage.top3({"fights": {"cards": cards, "player_ids": ids}})
+    assert t[0]["label"] == "Best moment" and t[0]["html"] == "Four kills" and t[0]["target"] == "Q" and t[0]["from"] == "Fight at minute 11.3, 4 kills"
+
+
+def test_a_won_fight_with_no_kill_or_assist_is_never_the_best_moment():
+    assert matchpage.best_moment([_c("A", 3.0, "won", 3, kills=0, assists=0)]) is None
+    assert matchpage.best_moment([_c("A", 3.0, "won", 3, involved=False)]) is None
+    assert matchpage.best_moment([_c("A", 3.0, "even", None)]) is None
 
 
 def test_top3_ignores_cards_without_a_note():

@@ -7,7 +7,7 @@ import gzip, html, json, pathlib, random, re, sqlite3, sys, threading, time, tra
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import clips, coach, llm, matchpage, riot_live, vlmcheck
+import champicons, clips, coach, ddnames, itemadvice, itemicons, llm, matchpage, riot_live, vlmcheck
 from analyze import load
 from engine import build_entry, pick, RAW, HERE
 from items import load_items
@@ -23,6 +23,17 @@ CLIPS = clips.CLIPS
 VLM_MODEL = "gemma4:e4b"   # the untuned vision model (vlmcheck.SPEC = "ollama:gemma4:e4b"); Qwen3-VL-8B is too slow on the 8 GB card (S-043)
 TUNED, REPORT_TUNED, FIGHT_TUNED, STOCK = "__tuned__", "coach-qwen3-4b-v1", "coach-fight-v4", "qwen3:8b"   # the "Tuned coach" choice: the report and fight-note models (owner, 2026-11-17)
 _items, _vocab = {}, {}
+_names = {}
+
+
+def names_for():
+    """Data Dragon names and champion attack ranges (cached files). None when they cannot be loaded: the item advice is then skipped."""
+    if "n" not in _names:
+        try:
+            _names["n"] = ddnames.Names.load()
+        except Exception:
+            _names["n"] = None
+    return _names["n"]
 RECORDED = [("EUN1_4019803525", "eun1", "Kayn")]   # the owner's recorded match (clips in vision_data/clips, match data in demo/live_cache); the player is picked by champion
 ORIGINALS = [("EUW1_7703819561", "originals"), ("EUW1_7844667762", "originals"), ("EUW1_7866570035", "originals")]
 
@@ -139,7 +150,7 @@ def llm_view(res, brief, model):
     v = {"model": model, "attempts": attempts, "attempt_ok": next((i + 1 for i, a in enumerate(attempts) if a["ok"]), None), "report": None}
     r = res["report"]
     if r:
-        sec = lambda key: [wrap(e["text"], e["ref"], lab(e["ref"])) for e in r[key]]
+        sec = lambda key: [wrap(e["text"], e["ref"], lab(e["ref"])) for e in r[key] if e["text"].strip(" -–—.")]    # a bare dash is the model's way of saying "nothing here"
         v["report"] = {"opening": html.escape(r["opening"]), "closing": html.escape(r["closing"]), "went_well": sec("went_well"), "team_context": sec("team_context"),
                        "build_checks": sec("build_checks"), "work_on": [{"title": html.escape(e["title"]), "html": wrap(e["text"], e["ref"], lab(e["ref"]))} for e in r["work_on"]]}
     return v
@@ -151,7 +162,9 @@ def make_report(req, stage):
     ver = match["info"]["gameVersion"]
     idb, ddver = items_for(ver)
     stage("Analysing the game")
-    entry, facts, insights = build_entry(req["match_id"], match, tl, req["puuid"], idb, ddver)
+    entry, facts, insights = build_entry(req["match_id"], match, tl, req["puuid"], idb, ddver, names=names_for())
+    entry["item_icons"] = itemicons.for_names(itemadvice.view_item_names(entry.get("itemadvice_view")), idb, ddver)    # pictures for the item advice view ({} when none could be loaded)
+    entry["champs"] = champicons.for_match(match, ddver)    # portraits for the hover on champion names ({} when none could be loaded)
     report_model, fight_model = resolve_models(req.get("model"), llm.available())
     notices = []
     vocab = vocab_for(ver)

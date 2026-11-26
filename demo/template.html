@@ -74,6 +74,20 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .limits li{margin:6px 0;color:var(--ink2)}
 table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right} th:first-child,td:first-child{text-align:left}
 .tablewrap{overflow-x:auto}
+#iatable th,#iatable td{text-align:left;vertical-align:top}
+.ilabel{font-size:12.5px;color:var(--ink2);margin:12px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.icap{font-size:13px;color:var(--ink2);margin:0 0 4px}
+.ibuild{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
+.iitem{width:80px;text-align:center;font-size:11.5px;line-height:1.25;color:var(--ink2)}
+.iitem img,.iitem .noimg{width:56px;height:56px;border-radius:10px;border:2px solid var(--line);display:block;margin:0 auto 3px;background:#000}
+.iitem .noimg{background:var(--card)}
+.iitem.have img,.iitem.have .noimg{border-color:var(--good)}
+.iitem b{display:block;color:var(--ink);font-weight:600}
+.iforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 24px}
+.champ{border-bottom:1px dotted var(--ink2);cursor:help}
+#champpop{position:fixed;display:none;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 6px;box-shadow:0 6px 24px #0003;z-index:20;pointer-events:none}
+#champpop img{width:64px;height:64px;border-radius:8px;display:block}
+#champpop b{font-size:14px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:760px){.mapgrid{grid-template-columns:1fr}}
 .mapbox{background:var(--map);border:1px solid var(--line);border-radius:12px}
@@ -130,7 +144,7 @@ html:not([data-view="dev"]) .dev-only{display:none!important}
   .viewbar{justify-content:flex-start}
 }
 @media print{
-  .appbar,.viewbar,.btn,.lnk,.addclip,.vpos,video,#src,.warnbox,.dev-only{display:none!important}
+  .appbar,.viewbar,.btn,.lnk,.addclip,.vpos,video,#src,#champpop,.warnbox,.dev-only{display:none!important}
   body{background:#fff;padding:0}
   .card,.fcard,.top3 li{break-inside:avoid}
 }
@@ -214,6 +228,15 @@ __APPBAR__
     <div class="itemgrid" id="itemlists"></div>
     <p class="title" style="margin-top:16px">Damage you took vs your resistances</p>
     <div id="resist"></div>
+    <div id="itemadvice" hidden>
+      <p class="title" style="margin-top:16px">Item advice for this matchup</p>
+      <div id="iaview"></div>
+      <details id="iadetails"><summary>Numbers and what was checked</summary>
+      <p class="note">Built from what winners and losers of the same champion and role built in similar games in our 20,000 ranked matches. An association, not proof; it is a suggestion to consider, not an instruction.</p>
+      <div class="tablewrap"><table id="iatable"></table></div>
+      <div id="iacheck"></div>
+      </details>
+    </div>
   </div>
 
   <div class="dev-only" id="devsec">
@@ -308,6 +331,45 @@ function setView(v){
 $("#viewbtn").addEventListener("click",()=>{ setView(isDev()?"player":"dev"); drawFights(DATA[cur]); });
 setView(getView());
 
+/* champion portraits: hover (or focus) a champion's name to see its picture; the pictures come with the report (D.champs, data URIs) */
+const champs = () => (DATA[cur] && DATA[cur].champs) || {};
+const champPop = document.createElement("div"); champPop.id = "champpop"; champPop.innerHTML = '<img alt=""><b></b>'; document.body.appendChild(champPop);
+function showChamp(el){
+  const n = el.dataset.champ, src = champs()[n]; if(!src) return;
+  champPop.querySelector("img").src = src; champPop.querySelector("b").textContent = n; champPop.style.display = "flex";
+  const r = el.getBoundingClientRect(), w = champPop.offsetWidth, h = champPop.offsetHeight;
+  champPop.style.left = Math.min(Math.max(r.left + r.width/2 - w/2, 8), Math.max(innerWidth - w - 8, 8)) + "px";
+  champPop.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
+}
+const hideChamp = () => { champPop.style.display = "none"; };
+document.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".champ"); if(c) showChamp(c); });
+document.addEventListener("mouseout", e => { if(e.target.closest && e.target.closest(".champ")) hideChamp(); });
+document.addEventListener("focusin", e => { const c = e.target.closest && e.target.closest(".champ"); if(c) showChamp(c); });
+document.addEventListener("focusout", hideChamp);
+const champObserver = new MutationObserver(() => setTimeout(decorateChamps, 0));
+function decorateChamps(){
+  const names = Object.keys(champs()), main = document.querySelector("main"); if(!names.length || !main) return;
+  champObserver.disconnect();
+  try{
+    const esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const rx = new RegExp("(?<!\\w)(" + names.sort((a,b)=>b.length-a.length).map(esc).join("|") + ")(?!\\w)", "g");
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {acceptNode: t =>
+      (t.parentElement && t.parentElement.closest("script,style,svg,button,input,textarea,select,pre,.champ,.num")) ? NodeFilter.FILTER_REJECT : (rx.lastIndex = 0, rx.test(t.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT)});
+    const todo = []; while(walker.nextNode()) todo.push(walker.currentNode);
+    for(const t of todo){
+      const frag = document.createDocumentFragment(); let last = 0; rx.lastIndex = 0; const s = t.nodeValue; let m;
+      while((m = rx.exec(s))){
+        if(m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        const sp = document.createElement("span"); sp.className = "champ"; sp.tabIndex = 0; sp.dataset.champ = m[1]; sp.textContent = m[1]; frag.appendChild(sp); last = m.index + m[1].length;
+      }
+      if(last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    }
+  } finally { champObserver.observe(main, {childList: true, subtree: true}); }
+}
+champObserver.observe(document.querySelector("main"), {childList: true, subtree: true});
+setTimeout(decorateChamps, 0);
+
 /* source tooltip for grounded numbers */
 const srcEl = $("#src");
 const showSrc = n => {srcEl.textContent="source: "+n.dataset.src; srcEl.style.opacity=1;};
@@ -326,7 +388,7 @@ function drawLlm(D){
   const fill = (sel, items) => { $(sel+" "+(sel==="#llmtips"?"ol":"ul")).innerHTML = items.map(x=>typeof x==="string"?`<li>${x}</li>`:`<li><b>${x.title}</b>${x.html}</li>`).join("") || "<li>-</li>"; };
   if(L.report){
     $("#llmopen").innerHTML = L.report.opening; $("#llmclose").innerHTML = L.report.closing;
-    fill("#llmgood", L.report.went_well); fill("#llmctx", L.report.team_context); fill("#llmtips", L.report.work_on); fill("#llmbuild", L.report.build_checks);
+    fill("#llmgood", L.report.went_well); fill("#llmctx", L.report.team_context); fill("#llmtips", L.report.work_on); fill("#llmbuild", L.report.build_checks); $("#llmbuild").style.display = L.report.build_checks.length ? "" : "none";
     $("#llmgate").textContent = `Checked: every number and name in this text matches the match data (passed on attempt ${L.attempt_ok} of ${L.attempts.length}).`;
     $("#rulehead").textContent = "Rule-based version (same facts, fixed wording)";
   } else {
@@ -527,7 +589,38 @@ function render(){
   $("#ground").textContent = `Grounding check passed: all ${m.claims} figures in this report resolve to ${m.unique} fields in the compact summary. Hover a dotted number to see its source.`;
   $("#compact").textContent = D.compact;
   $("#defs").innerHTML = defs(m.params, C.items);
-  drawCharts(); drawItems(); drawMoments();
+  drawCharts(); drawItems(); drawItemAdvice(D); drawMoments();
+}
+function itemChip(name, icons, pct, have, label){
+  const src = icons[name];
+  return `<div class="iitem${have?" have":""}" title="${esc(name)}">${src?`<img alt="" src="${src}">`:`<div class="noimg"></div>`}<b>${esc(label||name)}</b>${pct==null?"":pct+"%"}${have?" &#10003;":""}</div>`;
+}
+function itemView(V, icons){
+  const bootsOf = k => k==="armor" ? ["Plated Steelcaps","Armor boots"] : k==="mr" ? ["Mercury's Treads","Magic resist boots"] : null;
+  let h = "";
+  if(V.suggested && V.suggested.length){
+    h += `<div class="ilabel">What you should have built</div><p class="icap">${esc(V.title)} &middot; ${V.n} games &middot; a reference from winners' builds, not proof</p><div class="ibuild">`
+      + V.suggested.map(s=>itemChip(s.item, icons, s.pct, s.have)).join("")
+      + (V.boots ? itemChip(V.boots.item, icons, V.boots.pct, V.boots.have, V.boots.label) : "") + `</div>`;
+  }
+  const yb = bootsOf(V.yours_boots);
+  h += `<div class="ilabel">What you built</div><div class="ibuild">` + (yb ? itemChip(yb[0], icons, null, false, yb[1]) : "")
+    + V.yours.map(n=>itemChip(n, icons, null, (V.suggested||[]).some(s=>s.item===n))).join("") + `</div>`;
+  if(V.forms){
+    const w = V.win_pct || {};
+    h += `<div class="ilabel">Winners' builds by form</div><div class="iforms">` + Object.keys(V.forms).map(k=>`<div><p class="icap"><b>${esc(k)}</b>${k===V.mine_form?" (you)":""} &middot; ${w[k]==null?"":w[k]+"% of games won"}</p><div class="ibuild">`
+      + V.forms[k].map(s=>itemChip(s.item, icons, s.pct, k===V.mine_form && V.yours.includes(s.item))).join("") + `</div></div>`).join("") + `</div>`;
+  }
+  return h;
+}
+function drawItemAdvice(D){
+  const R = D.itemadvice || [], K = D.itemadvice_checked || [], V = D.itemadvice_view, box = $("#itemadvice");
+  box.hidden = !(R.length || K.length || V);
+  $("#iaview").innerHTML = V ? itemView(V, D.item_icons || {}) : "";
+  $("#iadetails").open = !V;
+  $("#iacheck").innerHTML = (R.length ? "" : `<p style="margin:8px 0">No item advice was backed by our data for this match.</p>`)
+    + (K.length ? `<details><summary>What was checked</summary><ul class="limits">${K.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>` : "");
+  $("#iatable").innerHTML = R.length ? "<tr><th>Situation</th><th>What you built</th><th>What you should have built (from winners' builds)</th></tr>" + R.map(r=>`<tr><td>${esc(r.situation)}</td><td>${esc(r.mine)}</td><td>${esc(r.winners)}</td></tr>`).join("") : "";
 }
 function drawItems(){
   const D=DATA[cur], C=D.chart, I=C.items, dur=D.meta.match.duration_min, W=720, H=130, ml=70, mr=16;
