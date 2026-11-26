@@ -24,8 +24,10 @@ def load_items(game_version):
     raw = json.loads(f.read_bytes().decode("utf-8"))
     db = {}
     for k, v in raw["data"].items():
+        st = v.get("stats", {})
         db[int(k)] = {"name": v["name"], "total": v["gold"]["total"], "into": v.get("into", []), "tags": v.get("tags", []),
-                      "grievous": "Wounds" in v.get("description", "")}  # wording varies: "Grievous Wounds" / "40% Wounds"
+                      "grievous": "Wounds" in v.get("description", ""),  # wording varies: "Grievous Wounds" / "40% Wounds"
+                      "armor": st.get("FlatArmorMod", 0) > 0, "mr": st.get("FlatSpellBlockMod", 0) > 0, "lifesteal": st.get("PercentLifeStealMod", 0) > 0}
     return db, ver
 
 

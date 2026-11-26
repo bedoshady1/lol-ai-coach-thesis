@@ -8,7 +8,7 @@ what is *selected and measured*, not LLM prose quality."""
 import json, re, html, pathlib
 from analyze import analyze, load
 from items import load_items
-import baseline_lookup, lessons, lessonrows, rankbands
+import baseline_lookup, itemadvice, itemrows, lessons, lessonrows, rankbands
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "probe_output" / "raw"
@@ -118,6 +118,7 @@ def rules(f):
         add("tip", "gold", 6, "At minute {summary.max_unspent_min} you were holding {summary.max_unspent_gold} unspent gold. Recalling to spend it turns that gold into item power for the next fight.", "Spend your gold")
     # ---------------- item build checks ----------------
     I = f["items"]; Me, Op, Cmp, Rs = I["me"], I["opp"], I["compare"], I["resist"]
+    IA = f.get("itemadvice") or {}
     # Data-driven: each check compares the player with what is typical for the same champion in the same role in Dataset v1 (see baselines.py),
     # instead of a threshold we picked by hand. Firing needs the player to be in the worse quarter (tips) or better quarter (strengths) of that group.
     fi, c20, bt, rz = (B["first_item"], B["comp20"], B["boots"], B["resist"]) if B else (None, None, None, None)
@@ -133,17 +134,18 @@ def rules(f):
         add("tip", "boots", 6, "You did not buy boots this game; only {baseline.no_boots_pct}% of {baseline.scope} in our ranked sample finished without them. Boots are cheap movement speed for every fight and rotation.", "Buy boots")
     elif bt and bt["pct_below"] >= 80:
         add("tip", "boots", 6, "Your first boots came at minute {items.me.boots_min}; the middle player among {baseline.scope} bought theirs at minute {baseline.boots.median}, and only {baseline.boots.pct_above}% were later than you. Boots are cheap movement speed for every fight.", "Buy boots earlier")
-    if rz and Rs["dominant_share_pct"] >= I["params"]["resist_share"]:
+    if rz and Rs["dominant_share_pct"] >= I["params"]["resist_share"] and not IA.get("resist"):
         if rz["pct_below"] <= 25:
             add("tip", "resist", 12, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}. You ended with {items.resist.dominant_resist_name} {baseline.resist.value}; the middle player among {baseline.scope} ended with {baseline.resist.median}, and only {baseline.resist.pct_below}% had less than you. Your {items.resist.other_resist_name} was {items.resist.other_resist_end}.", "Match your resistances to the damage you take")
         elif rz["pct_below"] >= 70:
             add("good", "resist", 6, "{items.resist.dominant_share_pct}% of the damage you took was {items.resist.dominant_label}, and you ended with {items.resist.dominant_resist_name} {baseline.resist.value}, more than {baseline.resist.pct_below}% of {baseline.scope} in our ranked sample (middle player: {baseline.resist.median}).")
     # threshold = the 75th percentile of enemy top-healing over Dataset v1; in that data, damage dealers who owned an anti-heal item against such healing won slightly more often (research/rule_validity_2026-10-20.md; association only)
-    if B and B["enemy_heal"]["pct_below"] >= 75 and not Me["final_has_grievous"] and P["heals_on_teammates"] + P["shields_on_teammates"] == 0:
+    if B and B["enemy_heal"]["pct_below"] >= 75 and not Me["final_has_grievous"] and P["heals_on_teammates"] + P["shields_on_teammates"] == 0 and not IA.get("sustain"):
         add("tip", "antiheal", 8, "{items.resist.enemy_top_heal_champion} healed for {items.resist.enemy_top_heal} over the game, more than {baseline.enemy_heal.pct_below}% of games in our ranked sample (middle game: {baseline.enemy_heal.median}), and none of your final items reduces healing (Grievous Wounds). Consider one when an enemy out-sustains your damage.", "Consider anti-heal")
     cw = B["control_wards"] if B else None
     if supp and cw and cw["pct_below"] <= 25:
         add("tip", "control", 7, "You placed {player.control_wards} control wards in a {match.duration_min}-minute game; the middle player among {baseline.scope} placed {baseline.control_wards.median}, and only {baseline.control_wards.pct_below}% placed fewer. Control wards reveal enemy wards and keep your team's vision safer.", "Place more control wards")
+    out.extend(itemadvice.insights(f))
     out.extend(lessons.insights(f))  # brief section H: only when lessons were attached to the facts (build_entry with a known rank)
     return out
 
@@ -162,7 +164,7 @@ def pick(items, kind, k, distinct=True):
 
 
 
-ITEM_THEMES = ("buildspeed", "boots", "resist", "antiheal")
+ITEM_THEMES = ("buildspeed", "boots", "resist", "antiheal") + itemadvice.THEMES
 
 
 def classify_items(insights):
@@ -179,6 +181,8 @@ def build_entry(mid, match, timeline, puuid, items_db, ddver, rank_group=None, n
     f = analyze(match, timeline, puuid, items_db)
     f["params"]["cp1b"] = 20  # second build checkpoint (minute), shown in item text
     rankbands.set_rank(f, rank_group)
+    if names is not None:
+        itemadvice.attach(f, itemrows.row_for(match, timeline, items_db, names, f["player"]["champion"]))
     if rank_group and names is not None:
         row = lessonrows.row_for(match, timeline, items_db, names, f["player"]["champion"], rank_group)
         if row:
@@ -202,4 +206,4 @@ def build_entry(mid, match, timeline, puuid, items_db, ddver, rank_group=None, n
              "items": f["items"], "moments": f["moments"], "champ": f["player"]["champion"], "opp": f["lane_opponent"]["champion"], "role": f["player"]["role"]}
     meta = {"match": f["match"], "player": f["player"], "opp": f["lane_opponent"], "summary": f["summary"], "claims": len(used), "unique": len(set(used)), "params": f["params"],
             "fired": [{"kind": i["kind"], "theme": i["theme"], "score": round(i["score"], 1)} for i in insights]}
-    return {"id": mid, "report": rep, "chart": chart, "meta": meta, "compact": json.dumps(compact, indent=1)}, f, insights
+    return {"id": mid, "report": rep, "chart": chart, "meta": meta, "compact": json.dumps(compact, indent=1), "itemadvice": (f.get("itemadvice") or {}).get("rows", []), "itemadvice_checked": (f.get("itemadvice") or {}).get("checked", []), "itemadvice_view": (f.get("itemadvice") or {}).get("view")}, f, insights

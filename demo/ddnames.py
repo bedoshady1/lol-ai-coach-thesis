@@ -21,18 +21,22 @@ def _load(kind, version):
 
 
 class Names:
-    """keystone {rune id: name}, spell {summoner spell id: name}, champ_class {champion id as in match data: first Data Dragon tag}."""
+    """keystone {rune id: name}, spell {summoner spell id: name}, champ_class {champion id as in match data: first Data Dragon tag},
+    champ_range {champion id: attack range} (optional; empty when not given)."""
 
-    def __init__(self, keystone, spell, champ_class):
+    def __init__(self, keystone, spell, champ_class, champ_range=None):
         self.keystone, self.spell, self.champ_class = keystone, spell, champ_class
+        self.champ_range = champ_range or {}
 
     @classmethod
     def load(cls, version=VERSION):
         runes = _load("runesReforged", version)
         keystone = {r["id"]: r["name"] for tree in runes for r in tree["slots"][0]["runes"]}
         spell = {int(v["key"]): v["name"] for v in _load("summoner", version)["data"].values() if "CLASSIC" in v["modes"]}
-        champ_class = {v["id"]: v["tags"][0] for v in _load("champion", version)["data"].values() if v.get("tags")}
-        return cls(keystone, spell, champ_class)
+        champs = _load("champion", version)["data"].values()
+        champ_class = {v["id"]: v["tags"][0] for v in champs if v.get("tags")}
+        champ_range = {v["id"]: v["stats"]["attackrange"] for v in champs if v.get("stats") and "attackrange" in v["stats"]}
+        return cls(keystone, spell, champ_class, champ_range)
 
     def spells(self, a, b):
         """A summoner-spell pair as one option, in a fixed (alphabetical) order: 'Flash and Ignite'.
