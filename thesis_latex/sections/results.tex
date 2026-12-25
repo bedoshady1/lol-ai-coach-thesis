@@ -34,6 +34,21 @@ Models & Qwen3-8B (Q4\_K\_M), Qwen3-4B tuned (Q8\_0), Gemma 4 E4B, Qwen3-VL-8B \
 Speed on this machine: stock Qwen3-8B generated about 68 tokens per second and wrote a report in about 10 to 13 seconds; the tuned Qwen3-4B needed 0.91 times the stock model's time per first attempt on reports and fight notes in the first comparison and 1.25 times in the last; Gemma 4 E4B was about 2.4 times faster than Qwen3-8B. A complete page for one match, with a report and up to twelve fight notes, took about 2.5 minutes (Section~\ref{sec:res-case}). Training Qwen3-4B took 4,898 seconds for 500 steps (first version) and 4,438 seconds for 150 steps (final version) at a peak of 4.8\,GB of graphics memory.
 % SRC: CLAUDE.md S-035, S-036, S-043.
 
+\section{Use Cases}\label{sec:res-case}
+
+\paragraph{A complete run.} The owner's recorded match (a jungle game, patch 16.21, 29.5 minutes, a defeat) was run twice with the tuned models. On 2026-11-17 the report passed the gate on its first attempt (about 10 seconds), notes were generated for 12 fights (11 passed the gate on the first try and all 12 were accepted) and the page took 155 seconds; the verdicts were 7 ``caught out of position'', 3 ``good fight'' and 2 ``should have skipped''. On 2026-11-18, after the player view was added, the page found 14 fights, generated 12 notes, showed the five most relevant in the player view and was ready in about 135 seconds, with the report again passing on its first attempt. One report item reads: \emph{Every death hands the enemy gold. Your 10 deaths gave the enemy 3,360 gold in kill bounties}; the fight card of the first fight reads, in part, \emph{Your side lost this small fight, 0 kills to 2, and you died alone 24 seconds after your teammate was killed}, with the coach's read that dying alone after a teammate fell may mean the player was caught while chasing, and the check question ``Was Flash ready when the enemy reached you?'', which image code answered from the spell icon (``your Flash looked on cooldown'') while the camera measurement found the clip's camera on the death spot, 198 map units away.
+
+\paragraph{When the gate rejects.} Three of 200 reports (1.5\,\%) in the last stock run were still rejected after two retries; in that case the page shows the rule-based text, which says that the AI text did not pass the checks, and nothing unverified is shown. The same happens when the model produces nothing valid for a fight: the card shows the facts only.
+
+\paragraph{No model.} Without a running language model the application still produces a page: the rule-based report and the fight facts, with a notice. This path was verified from a clean copy of the repository without the dataset and without a model.
+
+\paragraph{A model that cannot be loaded.} After three tuned models were broken by the deletion of files (Section~\ref{sec:impl-train}) the first page run showed facts only for every fight and the application reported the failure as ``could not be reached''. The fix was to tell a refused model (status 404 or 500) from an unreachable server, and to recreate the report model from the saved file; two older experimental models were not rebuilt.
+
+\paragraph{A clip that does not show the fight.} The camera measurement found the camera away from the death spot in one of the 11 death frames; the page then says that the clip does not show where the data places the death, instead of reporting a failure of the data. The tests cover the case where the clip starts after the death (position and ally counts are skipped, health is still read) and the case where the clip ends before the fight.
+
+\paragraph{A live lookup that looked like an expired key.} A request to Riot with a valid key returned status 403 because the edge rejected Python's default user agent, and the application reported ``key expired''; this was found when the live path was first tested with a real Riot identifier and corrected.
+% SRC: CLAUDE.md S-036, S-044; recorded match EUN1_4019803525 (page run 2026-11-17 and 2026-11-18).
+
 \section{Evaluation of the Implemented System}
 
 \subsection{Dataset v1}\label{sec:res-data}
@@ -177,21 +192,6 @@ Time per fight & 7 to 18 seconds \\
 \caption{Clip measurements by image code.}\label{tab:clip}
 \end{table}
 % SRC: CLAUDE.md S-043 Task 9, S-044 (VLM check, clip measurements).
-
-\section{Use Cases}\label{sec:res-case}
-
-\paragraph{A complete run.} The owner's recorded match (a jungle game, patch 16.21, 29.5 minutes, a defeat) was run twice with the tuned models. On 2026-11-17 the report passed the gate on its first attempt (about 10 seconds), notes were generated for 12 fights (11 passed the gate on the first try and all 12 were accepted) and the page took 155 seconds; the verdicts were 7 ``caught out of position'', 3 ``good fight'' and 2 ``should have skipped''. On 2026-11-18, after the player view was added, the page found 14 fights, generated 12 notes, showed the five most relevant in the player view and was ready in about 135 seconds, with the report again passing on its first attempt. One report item reads: \emph{Every death hands the enemy gold. Your 10 deaths gave the enemy 3,360 gold in kill bounties}; the fight card of the first fight reads, in part, \emph{Your side lost this small fight, 0 kills to 2, and you died alone 24 seconds after your teammate was killed}, with the coach's read that dying alone after a teammate fell may mean the player was caught while chasing, and the check question ``Was Flash ready when the enemy reached you?'', which image code answered from the spell icon (``your Flash looked on cooldown'') while the camera measurement found the clip's camera on the death spot, 198 map units away.
-
-\paragraph{When the gate rejects.} Three of 200 reports (1.5\,\%) in the last stock run were still rejected after two retries; in that case the page shows the rule-based text, which says that the AI text did not pass the checks, and nothing unverified is shown. The same happens when the model produces nothing valid for a fight: the card shows the facts only.
-
-\paragraph{No model.} Without a running language model the application still produces a page: the rule-based report and the fight facts, with a notice. This path was verified from a clean copy of the repository without the dataset and without a model.
-
-\paragraph{A model that cannot be loaded.} After three tuned models were broken by the deletion of files (Section~\ref{sec:impl-train}) the first page run showed facts only for every fight and the application reported the failure as ``could not be reached''. The fix was to tell a refused model (status 404 or 500) from an unreachable server, and to recreate the report model from the saved file; two older experimental models were not rebuilt.
-
-\paragraph{A clip that does not show the fight.} The camera measurement found the camera away from the death spot in one of the 11 death frames; the page then says that the clip does not show where the data places the death, instead of reporting a failure of the data. The tests cover the case where the clip starts after the death (position and ally counts are skipped, health is still read) and the case where the clip ends before the fight.
-
-\paragraph{A live lookup that looked like an expired key.} A request to Riot with a valid key returned status 403 because the edge rejected Python's default user agent, and the application reported ``key expired''; this was found when the live path was first tested with a real Riot identifier and corrected.
-% SRC: CLAUDE.md S-036, S-044; recorded match EUN1_4019803525 (page run 2026-11-17 and 2026-11-18).
 
 \section{What Did Not Work}\label{sec:res-failed}
 
