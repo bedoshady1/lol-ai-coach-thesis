@@ -6,7 +6,7 @@
 **File created:** 2026-09-19 (Session S-001) · **Last updated:** 2026-11-17 (S-044 — all 400 v4 fight notes written, v4 test set frozen, rule v4 committed, training ON HOLD by the owner; see the 'Progress 2026-11-17' paragraph at the end of S-044) · previously 2026-11-16 (S-044 — D-021: in-game encouragement out of scope; owner's marks on v4 batch 1 applied on the Mac: facts fix for teammates near your death, new per-fight damage fact, good-fight advice rule, items 1, 2, 4, 6, 9 rewritten; item 5 waits for a resheet on the PC) · previously 2026-11-11 (S-043 continued — v2 fight-note experiment finished with verdict DROP after the owner's blind read, facts v3 built from the owner's feedback, the 200 training notes being rewritten for them; see the 'STATE 2026-11-11' paragraph at the end of S-043) · previously 2026-11-07 (S-043 — **direction change, work IN PROGRESS**: the main system is again rules in code + a fine-tuned LLM + a gate; fight notes with clips; an untuned VLM last; design, Plan 1 built and reviewed, day-1 model checks running; see S-043 and D-018) · previously 2026-10-24 (S-042 — measured-proof plan for the vision layer written and approved, `EXECUTION_VLM_PLAN.md`, D-017; nothing built; S-041 — Mac clone pulled GitHub; the Mac's unpushed design commit was rebased on top and its clashing IDs renumbered, see S-041; S-037–S-039 — defence brief, vision layer committed as D-010, VLM/rulebook review, replay setup; S-040, 2026-10-20 — design agreed for a per-patch rulebook, higher-rank lessons, champion picks and a self-distilled fine-tuned coach; nothing built; see the spec below; S-030 — the S-029 draft was PUSHED into the live Overleaf project and compiled, see S-030; S-029 — attempt to fill the Overleaf template: full draft written and compile-tested locally, push to Overleaf blocked by a permission check, see S-029 and §29; S-028 — Scholar literature review on player-experience enhancement and measurement, §28; S-027 — Overleaf thesis template fully scanned in §27, adds OQ-19; S-024/S-025/S-026 — other session: D-009 in-game encouragement committed, PX instrument survey, metrics; S-023 — post-match committed, D-008; S-022 — owner's 4-part scope D-007; [R37] Koliçi read in full) · previously 2026-10-07 (S-021 — owner provided a real 24h dev key; this sandbox cannot reach Riot's API under any circumstance; the probe must run on the owner's machine)
 **Status:** Phase 0 — research + API feasibility + planning, with a working prototype pipeline (Dataset v1 collected, report coach with grounding gate, and since S-043 a fight-note pipeline with its own gate). **No user-study or player-experience result exists yet.** Model checks and the tuned-vs-stock comparison are not finished (see the live status in S-043). D-004 (game choice: League of Legends) is now treated as permanently closed per §24.
 **→ Current direction and LIVE STATUS (2026-11-07)? Read S-043 in §4 first, then `docs/superpowers/specs/2026-11-07-finetuned-coach-fight-notes-design.md` (decisions N1–N10 = D-018) and `docs/superpowers/plans/2026-11-07-fight-brief-note-and-model-checks.md` (Plan 1 of 5).** Work is on the git branch `fight-notes-week` (not merged, not pushed). This supersedes the VLM-first emphasis of D-010/D-017 and the older `NEXT_STEPS.md`.
-**→ Whole-system diagram (S-044, private artifact): https://claude.ai/artifact/67NZKSEFxsV2XqrhFAdCy1** — source `docs/system_map/coach_system_map.html`. To update it from another session: Artifact tool `action: "read"` with that URL, edit the source file, publish with the same `url` (a publish without `url` makes a new link).
+**→ Whole-system diagram (S-044, private artifact): https://claude.ai/artifact/67NZKSEFxsV2XqrhFAdCy1** — source `docs/system_map/coach_system_map.html`; the same diagram is drawn in Mermaid in **§30** of this file (keep both in step). To update it from another session: Artifact tool `action: "read"` with that URL, edit the source file, publish with the same `url` (a publish without `url` makes a new link).
 **→ Thesis LaTeX copy: `thesis_latex/`** (S-044; read its README: Overleaf stays the main copy, sync by Download → Source zip; empty until the first download).
 **→ Editing the Overleaf thesis? Read §27 first** (full file map, placeholders, quirks, editing method, and the AI-declaration constraint in §27.7).
 **→ Player-experience literature (how PX is measured / enhanced, instrument candidates, gaps): §28 (S-028).** Treat every `V-SNIP` entry among [R59]–[R111] as a lead only.
@@ -2181,3 +2181,90 @@ m1 `player experience questionnaire validation video games` · m2 `"game experie
 ## 29. Overleaf thesis draft (S-029, 2026-10-13) — pointer
 
 The complete draft thesis text (abstract, Introduction, Background, planned Methodology, Conclusion-status, acronyms, `references.bib` keyed by registry ID) is stored verbatim in the project doc **`claude/overleaf_draft_S029.md`** (one fenced block per file) and was compile-tested locally (33 pp., no errors). **It was pushed into the live Overleaf project later the same day (S-030)**; the history of why it was first blocked is in S-029 for why and for the five flags (AI declaration, D-008/D-009 scope conflict, unverified bib items, instrument choice, CLAUDE.md sync). Before pushing: re-read the live Overleaf files (§27.6), resolve OQ-19(a) and OQ-21, keep title page / certification / dates untouched.
+
+---
+
+## 30. System map (diagram, S-044, 2026-11-16)
+
+The same two figures as the artifact **https://claude.ai/artifact/67NZKSEFxsV2XqrhFAdCy1** (source `docs/system_map/coach_system_map.html`), drawn in Mermaid so they show in this file. GitHub renders them as pictures; in VS Code the Markdown preview needs a Mermaid extension. **Update this section and the artifact together** when the system changes.
+
+Status: green solid = works today; amber dashed = being built or tried, not working yet; grey dotted = not built. In-game encouragement is out of scope (D-021), so everything happens after the match.
+
+### 30.1 The whole system
+
+```mermaid
+flowchart LR
+  subgraph DATA["Data"]
+    RIOT["Riot API<br/>match + timeline after each game<br/>Data Dragon: item and champion names"]
+    REPLAY["Replay file (.rofl)<br/>downloaded by the player"]
+  end
+  subgraph CODE["Facts and rules (code)"]
+    RULES["Match facts + rules<br/>brief of numbered findings"]
+    BASE["Rank baselines<br/>+ lessons from higher ranks"]
+    SHEET["Fight finder + sheet<br/>numbered facts + hints"]
+    CLIP["Clip recorder<br/>Replay API to fight clips"]
+  end
+  subgraph WRITE["Writer (language model) + gate"]
+    REP["Report writer<br/>Qwen3-8B, stock, local<br/>gate: numbers, names, tone"]
+    FN["Fight-note writer<br/>Qwen3-4B, being tuned<br/>gate: + verdict vs facts"]
+  end
+  VLM["Vision model<br/>Gemma 4 E4B, untuned<br/>answers the note's clip questions<br/>pilot: 0 of 19 deaths found"]
+  subgraph SEE["What the player sees"]
+    PAGE["Report page<br/>charts + AI report"]
+    CARDS["Fight cards<br/>clip + note + highlights"]
+  end
+  subgraph TRAIN["Building the fight-note writer"]
+    NOTES["Training notes<br/>Claude writes, you mark"]
+    QLORA["QLoRA tuning<br/>Qwen3-4B on your GPU"]
+    KOD["Keep-or-drop test<br/>test set + your blind read"]
+  end
+  subgraph STUDY["Measuring player experience"]
+    US["User study<br/>with vs without the coach"]
+    QUEST["Questionnaires<br/>GEQ, IMI, SUS (to choose)"]
+    RES["Main thesis result<br/>did experience change?"]
+  end
+
+  RIOT -->|"match"| RULES
+  RIOT -->|"20k games"| BASE
+  BASE -->|"medians by rank"| RULES
+  RIOT -->|"timeline"| SHEET
+  REPLAY -->|"replay"| CLIP
+  RULES -->|"brief"| REP
+  SHEET -->|"sheet"| FN
+  REP -->|"checked report"| PAGE
+  FN -->|"note"| VLM
+  CLIP -->|"fight clips"| VLM
+  VLM -->|"highlights"| CARDS
+  NOTES -->|"400 notes"| QLORA
+  QLORA -->|"model"| KOD
+  KOD -->|"replaces it if it wins"| FN
+  PAGE -->|"players use it"| US
+  CARDS -->|"players use it"| US
+  US -->|"after each match"| QUEST
+  QUEST -->|"scores"| RES
+
+  classDef ok fill:#e8f4ee,stroke:#2c7a52,stroke-width:1.5px,color:#15202d
+  classDef prog fill:#fbf0e1,stroke:#a8650f,stroke-width:1.5px,stroke-dasharray:6 4,color:#15202d
+  classDef todo fill:#f4f6f9,stroke:#8a95a4,stroke-width:1.5px,stroke-dasharray:2 4,color:#586577
+  class RIOT,REPLAY,RULES,BASE,SHEET,CLIP,REP,PAGE,QLORA,KOD ok
+  class FN,VLM,NOTES prog
+  class CARDS,US,QUEST,RES todo
+```
+
+Every number the player sees is computed by code from Riot data. The language models word it and, for fight notes, give a judgement; a gate checks each answer against the facts before it is shown. The fight-note writer has 12 of its 400 training notes (2026-11-16). The tuned Qwen3-4B that passed its test on reports (v1) is not in the app yet. Whether report and fight notes go into one model is checked after both are finished (order of work, S-044).
+
+### 30.2 One language-model request
+
+```mermaid
+flowchart LR
+  SYS["System prompt<br/>role, job, hard rules"] --> LM
+  FACTS["Brief or fight sheet<br/>numbered facts, exact numbers"] --> LM
+  SCHEMA["JSON schema<br/>fields the answer must fill"] --> LM
+  LM["Language model<br/>local, through Ollama"] -->|"writes"| ANS["JSON answer<br/>cites the fact ids"]
+  ANS -->|"checked"| GATE{"Gate<br/>checks every part"}
+  GATE -->|"passes"| SHOW["Shown to the player<br/>report or fight note"]
+  GATE -->|"fails: the exact problems go back, retry up to 2 times"| LM
+  GATE -->|"still fails after 2 retries"| FALLBACK["Fallback<br/>rule text or facts only"]
+```
+
+The gate checks that every number and name appears in the facts an answer cites, that the wording is hedged and blames nobody, that a won fight is not called lost, and for fight notes that the verdict does not contradict the facts. It cannot check whether an opinion is right; the owner's marks and the user study do that. What each model receives (data, prompt, size) is in the artifact's table and in S-044.
