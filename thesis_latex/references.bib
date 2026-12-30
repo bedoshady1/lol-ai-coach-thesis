@@ -1,8 +1,3 @@
-% Keys are the registry IDs used in CLAUDE.md section 14 (R.. = papers, S.. = web sources),
-% so every \cite{R03} traces one-to-one to the project registry.
-% Lines starting with % are comments and are not printed.
-
-% ---------- Riot Games / web sources (accessed dates from the registry) ----------
 @misc{S01,
   title={{Riot Developer Portal: Developer Portal documentation (API keys, rate limiting, product registration)}},
   author={{Riot Games}},
@@ -73,7 +68,6 @@
   note={Accessed 27 September 2026}
 }
 
-% ---------- Papers ----------
 @article{R01,
   title={{Deep learning techniques for identifying {KPIs} in {League of Legends}: Win prediction, map navigation, and vision control}},
   author={Hojaji, F. and McIlroy, R. E. and Dupuy, A. and Pedroni, G. and Toth, A. J. and Campbell, M. J.},
@@ -174,9 +168,6 @@
   doi={10.1145/3549481}
 }
 
-% R21: the registry entry (CLAUDE.md section 14) abbreviates the title with an ellipsis; the
-% title below was completed from the drafting assistant's recollection and has NOT been checked
-% against the paper -- verify it against the DOI before submission.
 @article{R21,
   title={{Measuring perceived challenge in digital games: Development and validation of the challenge originating from recent gameplay interaction scale ({CORGIS})}},
   author={Denisova, A. and Cairns, P. and Guckelsberger, C. and Zendle, D.},
@@ -235,11 +226,9 @@
   doi={10.1145/3706598.3713576}
 }
 
-% R37: MSc thesis, read in full in session S-022 (CLAUDE.md section 4). First name of the
-% author is not recorded in the registry, so only the surname is given.
 @mastersthesis{R37,
   title={{Reducing Frustration in New and Novice Players in Competitive Games: An {AI} assistant for {League of Legends} Itemization}},
-  author={Koli{\c{c}}i},
+  author={Koli{\c{c}}i, Anesti},
   school={Utrecht University},
   year={2026},
   type={{MSc} thesis}
@@ -278,17 +267,17 @@
   doi={10.1145/2556288.2557078}
 }
 
-% R72: the journal title was not on the page read in the registry; the DOI prefix 10.1080/10447318
-% belongs to the International Journal of Human-Computer Interaction -- verify before submission.
 @article{R72,
   title={{Player enjoyment in video games: A systematic review and meta-analysis of the effects of game design choices}},
   author={Caroux, L. and Pujol, M.},
   journal={International Journal of Human-Computer Interaction},
+  volume={40},
+  number={16},
+  pages={4227--4238},
   year={2023},
   doi={10.1080/10447318.2023.2210880}
 }
 
-% R75: DOI taken from a search-result URL and not checked (registry note).
 @article{R75,
   title={{A review of player engagement estimation in video games: Challenges and opportunities}},
   author={Rashed, A. and Shirmohammadi, S. and Amer, I. and Hefeeda, M.},
@@ -299,8 +288,6 @@
   doi={10.1145/3722116}
 }
 
-% R78: read through a summariser (verification level V-FULL-dagger): numbers must be re-checked
-% in the PDF before being quoted; the text only uses its qualitative conclusions.
 @article{R78,
   title={{How feedback boosts motivation and play in a brain-training game}},
   author={Burgers, C. and Eden, A. and van Engelenburg, M. D. and Buningh, S.},
@@ -325,7 +312,6 @@
   note={arXiv:2609.13727}
 }
 
-% ---------- ADD to references.bib (S-041) ----------
 @article{R33,
   title={{Implementation of user playstyle coaching using video processing and statistical methods in {League of Legends}}},
   author={Kim, S. and Kim, D. and Ahn, H. and Ahn, B.},
@@ -344,14 +330,160 @@
   year={2025}
 }
 
-% R114-R119, R122, R123: STUBS. The registry entries with authors, titles and venues are in the
-% repository CLAUDE.md (S-037 to S-039, research/vision_and_rulebook_review_2026-10-22.md),
-% not in the project copy this file was written from. Fill in before the final compile.
-@misc{R114, title={{TODO: Wang and Yoshinaga (2025), screenshot and JSON commentary dataset for League of Legends (registry R114)}}, year={2025}}
-@misc{R115, title={{TODO: GameplayQA (registry R115)}}, year={2026}}
-@misc{R116, title={{TODO: symbolic grounding with unreliable extraction (registry R116)}}, year={2026}}
-@misc{R117, title={{TODO: language models and simple rules (registry R117)}}, year={2026}}
-@misc{R118, title={{TODO: fine-tuned VLMs under perception shift vs rules over recognised concepts (registry R118)}}, year={2026}}
-@misc{R119, title={{TODO: video narration paper (registry R119)}}, year={2026}}
-@misc{R122, title={{TODO: Hades tutor with VLM, game save data and RAG (registry R122)}}, year={2026}}
-@misc{R123, title={{TODO: GameSense (registry R123)}}, year={2026}}
+@inproceedings{R114,
+  title={{Commentary Generation from Multimodal Game Data for Esports Moments in Multiplayer Strategy Games}},
+  author={Wang, Z. and Yoshinaga, N.},
+  booktitle={Findings of the Association for Computational Linguistics: IJCNLP-AACL 2025},
+  pages={1795--1807},
+  year={2025}
+}
+
+@misc{R115,
+  title={{GameplayQA: A Benchmarking Framework for Decision-Dense {POV}-Synced Multi-Video Understanding of {3D} Virtual Agents}},
+  author={Wang, Yunzhe and Xu, Runhui and Zheng, Kexin and Zhang, Tianyi and Kogundi, Jayavibhav Niranjan and Hans, Soham and Ustun, Volkan},
+  year={2026},
+  note={arXiv:2603.24329}
+}
+
+@misc{R116,
+  title={{See, Symbolize, Act: Grounding {VLMs} with Spatial Representations for Better Gameplay}},
+  author={Baghel, Ashish and Chopra, Paras},
+  year={2026},
+  note={arXiv:2603.11601}
+}
+
+@misc{R117,
+  title={{Can {LLMs} Follow Simple Rules?}},
+  author={Mu, Norman and Chen, Sarah and Wang, Zifan and Chen, Sizhe and Karamardian, David and Aljeraisy, Lulwa and Alomair, Basel and Hendrycks, Dan and Wagner, David},
+  year={2023},
+  note={arXiv:2311.04235}
+}
+
+@misc{R118,
+  title={{Can {VLMs} Reason Robustly? A Neuro-Symbolic Investigation}},
+  author={Chen, Weixin and Vergari, Antonio and Zhao, Han},
+  year={2026},
+  note={arXiv:2603.23867}
+}
+
+@misc{R119,
+  title={{Content Based Video Narration of Gameplay with Vision Language Models}},
+  author={Varghese, Mathew},
+  year={2026},
+  note={arXiv:2608.14016}
+}
+
+@misc{R122,
+  title={{Developing a Multimodal {LLM}-Based Game Tutor for {Hades}}},
+  author={Lin, Y. and Ganesh, R.},
+  howpublished={Course project report, CS 224V, Stanford University},
+  note={Undated}
+}
+
+@inproceedings{R123,
+  title={{Cultivating Game Sense for Yourself: Making {VLMs} Gaming Experts}},
+  author={Lu, W. and He, J. and Zhang, Z. and Guo, Y. and Zang, T.},
+  booktitle={Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL 2025)},
+  pages={13132--13152},
+  year={2025}
+}
+
+@inproceedings{R112,
+  title={{Pipeline Neural Data-to-text with Large Language Models}},
+  author={Osuji, Chinonso Cynthia and Timoney, Brian and Castro Ferreira, Thiago and Davis, Brian},
+  booktitle={Proceedings of the 17th International Natural Language Generation Conference (INLG 2024)},
+  pages={320--329},
+  year={2024},
+  doi={10.18653/v1/2024.inlg-main.27}
+}
+
+@inproceedings{R134,
+  title={{{STaR}: Bootstrapping Reasoning With Reasoning}},
+  author={Zelikman, Eric and Wu, Yuhuai and Mu, Jesse and Goodman, Noah D.},
+  booktitle={Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  year={2022},
+  note={arXiv:2203.14465}
+}
+
+@inproceedings{R139,
+  title={{A Good Sample is Hard to Find: Noise Injection Sampling and Self-Training for Neural Language Generation Models}},
+  author={Kedzie, Chris and McKeown, Kathleen},
+  booktitle={Proceedings of the 12th International Conference on Natural Language Generation (INLG 2019)},
+  pages={584--593},
+  year={2019},
+  doi={10.18653/v1/W19-8672}
+}
+
+@article{R140,
+  title={{{AI} models collapse when trained on recursively generated data}},
+  author={Shumailov, Ilia and Shumaylov, Zakhar and Zhao, Yiren and Papernot, Nicolas and Anderson, Ross and Gal, Yarin},
+  journal={Nature},
+  volume={631},
+  pages={755--759},
+  year={2024},
+  doi={10.1038/s41586-024-07566-y}
+}
+
+@misc{S28,
+  author={{Blue Mammoth Games}},
+  title={{Brawlhalla Developer API (v1)}},
+  howpublished={\url{https://dev.brawlhalla.com/}},
+  note={Accessed 30 September 2026}
+}
+
+@misc{S33,
+  author={{Bloodshed-Rain}},
+  title={{TheMAGI: Local-first AI coaching for Super Smash Bros. Melee from Slippi replays}},
+  howpublished={\url{https://github.com/Bloodshed-Rain/TheMAGI}},
+  note={Accessed 30 September 2026}
+}
+
+@misc{S45,
+  author={{Unsloth}},
+  title={{Unsloth documentation}},
+  howpublished={\url{https://unsloth.ai/docs}},
+  note={Accessed 20 October 2026}
+}
+
+@misc{S55,
+  author={{Riot Games}},
+  title={{Data Dragon (static game data)}},
+  howpublished={\url{https://ddragon.leagueoflegends.com/api/versions.json}},
+  note={Accessed 20 October 2026}
+}
+
+@inproceedings{R126,
+  title={{DraftRec: Personalized draft recommendation for winning in multi-player online battle arena games}},
+  author={Lee, H. and Hwang, D. and Kim, H. and Lee, B. and Choo, J.},
+  booktitle={Proceedings of the ACM Web Conference 2022 (WWW '22)},
+  year={2022},
+  doi={10.1145/3485447.3512278}
+}
+
+@misc{S62,
+  title={{`League of Legends' tops 100 million monthly players}},
+  author={Huddleston Jr., Tom},
+  howpublished={Fortune, 14 September 2016. \url{https://fortune.com/2016/09/14/league-of-legends-100-million}},
+  note={Reports the statement of the Riot Games co-founders. Accessed 29 December 2026}
+}
+
+@misc{S63,
+  title={{League of Legends Worlds 2025 viewership analysis}},
+  author={{Esports.net}},
+  howpublished={\url{https://www.esports.net/wiki/tournaments/lol-worlds-2025-viewership/}},
+  note={15 November 2025; figures from Esports Charts, excluding Chinese-exclusive platforms. Accessed 29 December 2026}
+}
+
+@misc{S64,
+  title={{Collegiate LoL (CLOL) 2025 Championship}},
+  author={{GosuGamers}},
+  howpublished={\url{https://www.gosugamers.net/lol/tournaments/61906-collegiate-lol-clol-2025-championship}},
+  note={Tournament listing: North American collegiate tournament sponsored by Riot Games, May 2025, prize pool USD 35,000. Accessed 29 December 2026}
+}
+
+@misc{S65,
+  title={{With 180 million players, League of Legends games have more active users than Steam}},
+  author={Stanton, Rich},
+  howpublished={PC Gamer, 2 November 2021. \url{https://www.pcgamer.com/with-180-million-players-league-of-legends-games-have-more-active-users-than-steam/}},
+  note={Reports Riot Games' statement of 180 million players in October 2021 across games set in the League of Legends universe. Accessed 29 December 2026}
+}

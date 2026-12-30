@@ -57,7 +57,10 @@ def test_common_row_lists_what_winners_built_against_the_same_damage_lean():
     assert "80 games" in r[0]["winners"] and "100% of winners and 0% of losers had magic resist boots" in r[0]["winners"] and "Alpha 100%, Beta 100%" in r[0]["winners"]
     g = {}
     itemadvice.attach(g, player(phys_pct=45, magic_pct=45, opp_heal=100), tables_for(rows))
-    assert not [x for x in g["itemadvice"]["rows"] if x["kind"] == "common"]            # no lean: no common-build row
+    r2 = [x for x in g["itemadvice"]["rows"] if x["kind"] == "common"]                    # no lean: the plain reference build over any enemy damage mix instead
+    assert len(r2) == 1 and r2[0]["situation"].startswith("Any enemy damage mix (no single damage type reached 50%") and "boots" not in r2[0]["winners"]
+    assert [s["item"] for s in g["itemadvice"]["view"]["suggested"]] == ["Alpha", "Beta"] and g["itemadvice"]["view"]["boots"] is None
+    assert g["itemadvice"]["view"]["title"] == "Garen winners (any enemy damage mix)"
 
 
 def test_a_measure_where_losers_do_it_more_gives_no_advice():
@@ -70,7 +73,7 @@ def test_a_measure_where_losers_do_it_more_gives_no_advice():
 def test_no_situation_or_no_table_leaves_the_facts_alone():
     f = {}
     itemadvice.attach(f, player(opp_heal=100), tables_for(SUSTAIN))      # the synthetic rows all heal 1,000 = their 75th percentile, so a default player would count as healing
-    assert f["itemadvice"].get("sustain") is None and f["itemadvice"]["rows"] == []
+    assert f["itemadvice"].get("sustain") is None and [r for r in f["itemadvice"]["rows"] if r["kind"] != "common"] == []
     g = {}
     real = itemadvice.PATH
     itemadvice.use(HERE / "no_such_table.json")      # no table file on this machine: no advice, no crash (the real file exists once Task 3 has run)
@@ -111,7 +114,7 @@ def test_mismatch_and_rare_item_facts():
 def test_panel_rows_describe_what_was_found():
     f = {}
     itemadvice.attach(f, player(opp_lifesteal=1, opp_heal=14156, antiheal_early=0), tables_for(SUSTAIN))
-    rows = f["itemadvice"]["rows"]
+    rows = [r for r in f["itemadvice"]["rows"] if r["kind"] != "common"]       # the plain reference-build row is not a finding
     assert len(rows) == 1 and rows[0]["kind"] == "sustain"
     assert "14,156" in rows[0]["situation"] and "no anti-heal" in rows[0]["mine"] and "100% of winners" in rows[0]["winners"] and "association" in rows[0]["winners"]
 

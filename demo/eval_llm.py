@@ -10,6 +10,7 @@ from items import load_items
 from engine import rules, pick, classify_items
 import baseline_lookup
 import coach
+import itemadvice, itemrows, ddnames, rankbands
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
@@ -17,6 +18,9 @@ ap.add_argument("--n", type=int, default=100)
 ap.add_argument("--seed", type=int, default=11)
 ap.add_argument("--retries", type=int, default=2)
 ap.add_argument("--tag", default=None, help="file label (default: model name)")
+ap.add_argument("--split", choices=["all", "brief"], default="all", help="brief = only matches of the brief set (never in the item tables)")
+ap.add_argument("--item-advice", action="store_true", help="attach the item advice (needs demo/rulebook/tables/v1/itemadvice.json)")
+ap.add_argument("--pairs", default=None, help="file from item_pairs.py: run exactly these (match, player) pairs instead of a random sample")
 a = ap.parse_args()
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -29,8 +33,12 @@ done = {json.loads(l)["match"] for l in jf.read_text(encoding="utf-8").splitline
 
 db = sqlite3.connect(f"file:{DS / 'state.db'}?mode=ro", uri=True)
 ids = [r[0] for r in db.execute("select match_id from matches where status='done'")]
+if a.split == "brief":
+    ids = [m for m in ids if rankbands.split_of(m) == "brief"]
+NAMES = ddnames.Names.load() if a.item_advice else None
 rng = random.Random(a.seed)
-sample = rng.sample(ids, a.n)
+PAIRS = {x["match"]: x["puuid"] for x in json.loads(pathlib.Path(a.pairs).read_text(encoding="utf-8"))} if a.pairs else None
+sample = list(PAIRS)[:a.n] if PAIRS else rng.sample(ids, a.n)
 ddcache, vocab_cache = {}, {}
 
 
@@ -46,7 +54,7 @@ t_start = time.time()
 for idx, mid in enumerate(sample):
     # the participant is drawn for every sample slot so a resume stays deterministic
     m = json.loads(gzip.open(DS / "raw" / f"{mid}.match.json.gz").read())
-    p = rng.choice(m["info"]["participants"])
+    p = next(x for x in m["info"]["participants"] if x["puuid"] == PAIRS[mid]) if PAIRS else rng.choice(m["info"]["participants"])
     if mid in done:
         continue
     t = json.loads(gzip.open(DS / "raw" / f"{mid}.timeline.json.gz").read())
@@ -57,6 +65,8 @@ for idx, mid in enumerate(sample):
         f = analyze(m, t, p["puuid"], idb)
         f["params"]["cp1b"] = 20
         f["baseline"] = baseline_lookup.context(f)  # data-driven checks (since 2026-10-20); the first 200-match run used the older hand-set rules
+        if a.item_advice:
+            itemadvice.attach(f, itemrows.row_for(m, t, idb, NAMES, f["player"]["champion"]))
         ins = classify_items(rules(f))
         brief = coach.make_brief(f, ins, vocab, pick)
         res = coach.generate(brief, vocab, a.model, retries=a.retries, seed=a.seed + idx)
@@ -65,6 +75,7 @@ for idx, mid in enumerate(sample):
     else:
         first = res["attempts"][0]
         rec = {"match": mid, "champion": f["player"]["champion"], "role": f["player"]["role"], "items": len(brief["items"]),
+               "item_findings": sum(1 for i in ins if i["theme"] in itemadvice.THEMES),
                "first_ok": first["gate"]["ok"], "final_ok": not res["fallback"], "attempts": len(res["attempts"]),
                "first_stats": first["gate"]["stats"], "first_violations": [{k: v.get(k) for k in ("type", "where", "detail")} for v in first["gate"]["violations"]],
                "tokens_per_s": first["stats"].get("tokens_per_s"), "seconds_first": first["stats"]["seconds"],
@@ -90,6 +101,7 @@ if ok:
     print(f"names verified (first attempt): {names - nmbad}/{names} = {100 * (names - nmbad) / max(names, 1):.2f}%  (unsupported {100 * nmbad / max(names, 1):.2f}%)")
     print(f"first-attempt violation counts: {dict(vt)}")
     print(f"mean coverage of findings (first attempt): {statistics.mean(r['first_stats'].get('coverage', 0) for r in ok):.3f}")
+    print(f"matches with at least one item-advice finding: {sum(1 for r in ok if r.get('item_findings'))}/{n}")
     print(f"speed: {statistics.mean(r['tokens_per_s'] for r in ok if r['tokens_per_s']):.1f} tokens/s, {statistics.mean(r['seconds_first'] for r in ok):.1f} s per first attempt, "
           f"{statistics.mean(r['prompt_tokens'] or 0 for r in ok):.0f} prompt tokens")
     verdict = (100 * (nums - nbad) / max(nums, 1) >= 98) and (100 * nmbad / max(names, 1) <= 2)

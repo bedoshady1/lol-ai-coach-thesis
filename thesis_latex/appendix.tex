@@ -17,6 +17,8 @@
   \acro{kda}[KDA]{Kills, Deaths and Assists ratio}
   \acro{llm}[LLM]{Large Language Model}
   \acro{lol}[LoL]{League of Legends}
+  \acro{lora}[LoRA]{Low-Rank Adaptation}
+  \acro{qlora}[QLoRA]{Quantised Low-Rank Adaptation}
   \acro{moba}[MOBA]{Multiplayer Online Battle Arena}
   \acro{pens}[PENS]{Player Experience of Need Satisfaction}
   \acro{px}[PX]{Player Experience}
@@ -29,3 +31,92 @@
 \addcontentsline{toc}{section}{List of Figures}
 \listoftables
 \addcontentsline{toc}{section}{List of Tables}
+
+\chapter{Output Format and Evaluation Rules}\label{app:rules}
+
+\section*{What a match report holds}
+An opening without numbers; entries on what went well, team context, things to work on, build checks and higher-rank lessons, each citing the finding it rephrases (at most 60 words per entry); and a short closing.
+
+\section*{What a fight note holds}
+A headline; factors, each citing one to three numbered facts; a coach's read with one verdict from the set good fight, even trade, should have skipped, caught out of position, forced fight and not your fight; advice (none for a good fight); questions to check in the clip; and an encouragement only when the facts support one.
+
+\section*{Keep-or-drop rule for a tuned model}
+The test set is frozen and the rule committed before training. A tuned model is compared with the stock model it would replace on the same items.
+\begin{itemize}
+  \item Automatic part (final fight-note rule): at least 90 shared test items; the lower end of the 95\,\% range of the difference in first-attempt gate pass (tuned minus stock) above $-5$ points; the share of numbers verified not worse by more than 0.5 points; and a mean time per attempt of at most 1.5 times that of the stock model.
+  \item Blind part: 20 pairs of notes for the same fight, unlabelled and in random order. With at least 15 pairs that are not ties, the tuned note must be preferred in at least 60\,\% of them; with fewer, the test is inconclusive and the model is dropped.
+\end{itemize}
+
+\chapter{Study Instruments}\label{app:instruments}
+
+This appendix lists the questions that participants of the user study answer (Section~\ref{sec:design-eval}). They are given in one online form that begins with the information sheet and the consent, and participants are identified by a code. All scales run from 1 to 7 unless stated otherwise.
+
+\section*{Background (asked once, in session 1)}
+Age; how long the participant has played \ac{lol} (less than 1 year, 1 to 2, 3 to 5, more than 5); games per typical week (1 to 5, 6 to 15, 16 to 30, more than 30); usual rank (unranked, Iron to Diamond, Master or higher); main role (top, jungle, mid, bottom, support, none); whether a coaching app or site was used before, and which.
+
+\section*{Questions after the review (Q1, both conditions)}
+Answered from 1 (strongly disagree) to 7 (strongly agree); ``the review'' means what the participant just looked at, the AI report or the end screen and match history.
+\begin{enumerate}
+  \item The review helped me understand what happened in my match.
+  \item I know what to try in my next match.
+  \item I trust what the review told me.
+  \item The review made me feel encouraged.
+  \item The review made me feel frustrated or blamed.
+  \item The review was useful to me.
+  \item The review was easy to understand.
+\end{enumerate}
+
+\section*{Questions after match 2 (Q2, both conditions)}
+\paragraph{Enjoyment and tension.} Items of the \ac{imi}, reworded from ``this activity'' to ``that match'', from 1 (not at all true) to 7 (very true) and presented in mixed order. An item marked (R) is scored as 8 minus the answer; enjoyment is the mean of E1 to E7 and tension the mean of T1 to T5.
+\begin{center}\small
+\begin{tabular}{p{1.2cm}p{11cm}}
+\toprule
+\textbf{Code} & \textbf{Item} \\
+\midrule
+E1 & I enjoyed playing that match very much. \\
+E2 & That match was fun to play. \\
+E3 (R) & I thought it was a boring match. \\
+E4 (R) & That match did not hold my attention at all. \\
+E5 & I would describe that match as very interesting. \\
+E6 & I thought that match was quite enjoyable. \\
+E7 & While I was playing that match, I was thinking about how much I enjoyed it. \\
+T1 (R) & I did not feel nervous at all while playing. \\
+T2 & I felt very tense while playing. \\
+T3 (R) & I was very relaxed while playing. \\
+T4 & I was anxious while playing. \\
+T5 & I felt pressured while playing. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Challenge.} Thirteen of the 21 items of the cognitive, performative and decision-making subscales of \ac{corgis} \cite{R21}, worded as in the authors' data file, from 1 (strongly disagree) to 7 (strongly agree), with ``the game'' meaning the match just played. Each subscale is scored as a mean. Near-duplicate items were removed and the emotional subscale was left out, so the set is not validated and its scores are not compared with published scores.
+\begin{center}\small
+\begin{tabular}{p{1.4cm}p{11cm}}
+\toprule
+\textbf{Code} & \textbf{Item} \\
+\midrule
+CC1 & Succeeding in the game required much planning \\
+CC2 & I had to memorise a lot of different things when playing the game \\
+CC5 & Playing the game requires great effort \\
+CC6 & I felt challenged when playing the game \\
+CC7 & I had lots of different things to think about at once in the game \\
+CC9 & I had to constantly keep track of what was going on in the game \\
+CC10 & I had to think actively when playing the game \\
+PC1 & I had to react quickly when playing the game \\
+PC3 & Thinking fast was an important part of the game \\
+PC5 & I had to make snap decisions when playing the game \\
+DMC1 & There were some decisions in the game that I regretted \\
+DMC3 & I had to make difficult choices in the game \\
+DMC5 & The game made me think hard about my decisions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Wanting to play again.} ``I want to play another match now.''
+
+\section*{Usability (Q3, after the coach session)}
+The ten items of the \ac{sus} (Brooke, 1996), from 1 (strongly disagree) to 5 (strongly agree). Odd items score the answer minus 1, even items 5 minus the answer; the sum is multiplied by 2.5 to give a score from 0 to 100.
+
+\section*{Feedback (after session 2)}
+Usefulness of each of six parts of the report (main points to work on; what I did well and the encouragement; comments about my team; key fight notes and verdicts; item advice; charts and numbers), from not useful to very useful, or did not look at it. Open questions: which part was most useful and why; whether anything was wrong, unfair or annoying; how the comments about the team felt; how the two sessions felt different; whether anything was changed in the next match because of the report; whether the participant would use the coach after their own games, and why; and what should be changed or added.
+

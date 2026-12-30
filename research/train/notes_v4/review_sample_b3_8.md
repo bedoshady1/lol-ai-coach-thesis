@@ -44,7 +44,7 @@ FACTS:
 
 *Encouragement:* A kill and assists with no deaths, a strong fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -90,7 +90,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, and on whom? / Was Flash ready when Xayah reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -137,7 +137,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, and on whom? / Was Flash ready when Rengar reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -182,7 +182,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, Gwen or Veigar? / Where was your wave when Gwen was killed?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -229,7 +229,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, and on whom? / Was Guardian Angel available when Miss Fortune reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -274,7 +274,7 @@ FACTS:
 
 *Encouragement:* Your assists helped win the first trades of the fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -322,7 +322,7 @@ FACTS:
 
 *Encouragement:* You killed Vayne, a good trade.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -367,7 +367,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, you or Zed? / Was Flash ready when Zed reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -417,7 +417,7 @@ FACTS:
 
 *Encouragement:* Your assists helped win the opening kills.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -465,7 +465,7 @@ FACTS:
 
 *Encouragement:* Your assist helped take down Jax.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -515,7 +515,7 @@ FACTS:
 
 *Encouragement:* You out-damaged your lane opponent.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -561,6 +561,6 @@ FACTS:
 
 *Encouragement:* You killed Darius, the enemy carry, nicely done.
 
-**Mark:**
+**Mark:**ok
 
 ---

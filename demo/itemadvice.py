@@ -166,6 +166,18 @@ def attach(f, row, tables=None):
         ia["rows"].append({"kind": "common", "situation": f"Enemy damage leaned {lean} ({pct}%)", "mine": f"{BOOTS_LABEL[row['boots_type']]}; completed: {mine}",
                            "winners": f"{itemtable.champ_label(row)} {ROLE_NAME.get(row['role'], row['role'].lower())} winners in {cell['nw'] + cell['nl']} games against {lean}-leaning teams ({cell['nw']} wins) most often completed: {top}; "
                                       f"{cell['boots_w'][boots_kind]}% of winners and {cell['boots_l'][boots_kind]}% of losers had {boots_name}. Winners and losers often built alike; a reference, not proof."})
+    # No lean cell (mixed enemy damage, or too few games with this lean): the plain reference build of the champion and role over all enemy damage mixes.
+    allcell = ((tables.get("common") or {}).get("all") or {}).get(itemtable.KEYS["1"](row)) if not cell else None
+    if allcell:
+        mine_items = [x for x in str(row["done_items"]).split("|") if x]
+        share = {t["item"]: t["w"] for t in allcell["top"]}
+        mine = ", ".join(f"{x} ({share[x]}% of winners)" if x in share else f"{x} (not among the {len(allcell['top'])} most common)" for x in mine_items) or "no completed items"
+        top = ", ".join(f"{t['item']} {t['w']}%" for t in allcell["top"])
+        why = "no single damage type reached 50% of the enemy's damage" if not lean else f"too few {lean}-leaning games for this champion"
+        ia["common"] = {"lean": None, "n": allcell["nw"] + allcell["nl"], "nw": allcell["nw"]}
+        ia["rows"].append({"kind": "common", "situation": f"Any enemy damage mix ({why})", "mine": f"{BOOTS_LABEL[row['boots_type']]}; completed: {mine}",
+                           "winners": f"{itemtable.champ_label(row)} {ROLE_NAME.get(row['role'], row['role'].lower())} winners in {allcell['nw'] + allcell['nl']} games ({allcell['nw']} wins) most often completed: {top}. "
+                                      "Winners and losers often built alike; a reference, not proof."})
     # A plain-logic observation, NOT from the winner data: the enemy's damage leaned one way (at least 50% but under the 60% of a data-backed case)
     # and the player's boots and resist items were all of the other kind. Labelled as such on the page; it never reaches the model.
     if "resist" not in ia and "mismatch" not in ia:
@@ -193,9 +205,13 @@ def attach(f, row, tables=None):
         f"Winner-vs-loser table cells with a clear signal for {itemtable.champ_label(row)} in these situations: " + ("none" if not cells else str(cells)) + " (a cell needs 30 winners, 30 losers and a 15-point gap)",
     ]
     # The picture view for the page: what winners of this champion (and form) built in this situation next to what the player built. Items only, minimal text.
-    if cell or ia.get("form"):
+    if cell or allcell or ia.get("form"):
         have = [x for x in str(row["done_items"]).split("|") if x]
         view = {"title": "", "n": 0, "suggested": [], "boots": None, "yours": have, "yours_boots": row["boots_type"], "forms": None, "mine_form": row.get("form") or ""}
+        if allcell:
+            view["title"] = f"{itemtable.champ_label(row)} winners (any enemy damage mix)"
+            view["n"] = allcell["nw"] + allcell["nl"]
+            view["suggested"] = [{"item": t["item"], "pct": t["w"], "have": t["item"] in have} for t in allcell["top"]]
         if cell:
             boots_kind, boots_item = ("mr", "Mercury's Treads") if lean == "magic" else ("armor", "Plated Steelcaps")
             view["title"] = f"{itemtable.champ_label(row)} winners when the enemy's damage leaned {lean} ({_i(row['magic_pct'] if lean == 'magic' else row['phys_pct'])}% in your game)"

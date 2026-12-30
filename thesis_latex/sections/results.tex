@@ -1,15 +1,10 @@
 \chapter{Results}\label{chap:results}
 
-% DRAFT NOTE (not printed): written by an AI session from the project record (CLAUDE.md, the evaluation records under research/llm_eval/, research/train/
-% comparison_v*.json, blind_result_v4.json and the logs) for the owner to review and rewrite. See the note at the top of design.tex about the AI-use
-% certification (OQ-19a). Figures fig_gate_pass.png and fig_training_loss.png are produced by report2/make_figures.py from the logs; copy them to images/.
-% Every number below was observed in our own runs on the hardware of Section 5.1 unless a source is cited; "% SRC:" lines name the session.
-
-This chapter reports what was measured on the implemented system. It contains no result about players' experience: the user study of Section~\ref{sec:design-eval} has not started, so nothing in this chapter shows that the coach improves anyone's experience. What it shows is whether the data pipeline works, whether the rules agree with the data they were built on, whether the generated text passes the checks, how tuned models compare with stock models under rules fixed in advance, what did not work, and what a complete run looks like.
+This chapter reports what was measured on the implemented system. Except for Section~\ref{sec:res-user}, which reports the partial answers of the user study, it contains no result about players' experience, and Section~\ref{sec:res-user} itself contains no comparison between the conditions, so nothing here shows that the coach improves anyone's experience. What it shows is whether the data pipeline works, whether the rules agree with the data they were built on, whether the generated text passes the checks, how tuned models compare with stock models under rules fixed in advance, how often item advice applies, what did not work, and what complete runs look like. Every number was observed in our own runs on the hardware of Section~\ref{sec:hw} unless a source is cited.
 
 \section{Hardware and Software}\label{sec:hw}
 
-All data collection, analysis, training and inference ran on one desktop machine (Table~\ref{tab:hw}). The graphics card has 8\,GB of memory, of which about 6.4 to 7.1\,GB were free for models while the desktop was running; this limit decided which models could be tuned. A laptop (Apple M2, 16\,GB) was used only for design and documentation, with no models.
+All data collection, analysis, training and inference ran on one desktop machine (Table~\ref{tab:hw}). The graphics card has 8\,GB of memory, of which 6.4 to 7.1\,GB were free for models while the desktop was running; this limit decided which models could be tuned. A laptop (Apple M2, 16\,GB) was used only for design and documentation, with no models.
 
 \begin{table}[ht]
 \centering\small
@@ -20,7 +15,7 @@ All data collection, analysis, training and inference ran on one desktop machine
 Processor & AMD Ryzen 5 3600, 6 cores, 12 threads, up to 4.2\,GHz \\
 Memory & 16\,GB \\
 Graphics card & NVIDIA GeForce RTX 3070, 8\,GB, driver 621.01 \\
-Storage & system disk 930\,GB, 28\,GB free at the time of writing (Dataset v1: 1.53\,GB) \\
+Storage & system disk 930\,GB (Dataset~v1: 1.53\,GB) \\
 Operating system & Windows 11 Pro (build 10.0.26300) \\
 Python & 3.13.2 (application and tests), 3.12.10 (training environment) \\
 Model server & Ollama 0.40.5 \\
@@ -31,29 +26,25 @@ Models & Qwen3-8B (Q4\_K\_M), Qwen3-4B tuned (Q8\_0), Gemma 4 E4B, Qwen3-VL-8B \
 \caption{Hardware and software of the machine used for all experiments.}\label{tab:hw}
 \end{table}
 
-Speed on this machine: stock Qwen3-8B generated about 68 tokens per second and wrote a report in about 10 to 13 seconds; the tuned Qwen3-4B needed 0.91 times the stock model's time per first attempt on reports and fight notes in the first comparison and 1.25 times in the last; Gemma 4 E4B was about 2.4 times faster than Qwen3-8B. A complete page for one match, with a report and up to twelve fight notes, took about 2.5 minutes (Section~\ref{sec:res-case}). Training Qwen3-4B took 4,898 seconds for 500 steps (first version) and 4,438 seconds for 150 steps (final version) at a peak of 4.8\,GB of graphics memory.
-% SRC: CLAUDE.md S-035, S-036, S-043.
+Speed on this machine: stock Qwen3-8B generated about 68 tokens per second and wrote a report in about 10 to 13 seconds. The tuned Qwen3-4B needed 0.91 times the stock model's time per first attempt on reports and fight notes in the first comparison and 1.25 times in the last. Gemma 4 E4B was about 2.4 times faster than Qwen3-8B. A complete page for one match, with a report and up to twelve fight notes, took about 2.5 minutes (Section~\ref{sec:res-case}). Training Qwen3-4B took 4,898 seconds for 500 steps (first version) and 4,438 seconds for 150 steps (final version), at a peak of 4.8\,GB of graphics memory.
 
 \section{Use Cases}\label{sec:res-case}
 
-\paragraph{A complete run.} The owner's recorded match (a jungle game, patch 16.21, 29.5 minutes, a defeat) was run twice with the tuned models. On 2026-11-17 the report passed the gate on its first attempt (about 10 seconds), notes were generated for 12 fights (11 passed the gate on the first try and all 12 were accepted) and the page took 155 seconds; the verdicts were 7 ``caught out of position'', 3 ``good fight'' and 2 ``should have skipped''. On 2026-11-18, after the player view was added, the page found 14 fights, generated 12 notes, showed the five most relevant in the player view and was ready in about 135 seconds, with the report again passing on its first attempt. One report item reads: \emph{Every death hands the enemy gold. Your 10 deaths gave the enemy 3,360 gold in kill bounties}; the fight card of the first fight reads, in part, \emph{Your side lost this small fight, 0 kills to 2, and you died alone 24 seconds after your teammate was killed}, with the coach's read that dying alone after a teammate fell may mean the player was caught while chasing, and the check question ``Was Flash ready when the enemy reached you?'', which image code answered from the spell icon (``your Flash looked on cooldown'') while the camera measurement found the clip's camera on the death spot, 198 map units away.
+\paragraph{A complete run on a recorded match.} The author's recorded match (a jungle game, patch 16.21, 29.5 minutes, a defeat) was run twice with the tuned models. On 17 November the report passed the gate on its first attempt (about 10 seconds), notes were generated for 12 fights (11 passed the gate on the first try and all 12 were accepted) and the page took 155 seconds; the verdicts were 7 ``caught out of position'', 3 ``good fight'' and 2 ``should have skipped''. On 18 November, after the player view was added, the page found 14 fights, generated 12 notes, showed the five most relevant in the player view and was ready in about 135 seconds, with the report again passing on its first attempt. One report item reads: \emph{Every death hands the enemy gold. Your 10 deaths gave the enemy 3,360 gold in kill bounties}. The card of the first fight reads, in part, \emph{Your side lost this small fight, 0 kills to 2, and you died alone 24 seconds after your teammate was killed}, with the coach's read that dying alone after a teammate fell may mean the player was caught while chasing, and the check question ``Was Flash ready when the enemy reached you?''. Image code answered that question from the spell icon (``your Flash looked on cooldown''), and the camera measurement found the clip's camera on the death spot, 198 map units away.
 
-\paragraph{When the gate rejects.} Three of 200 reports (1.5\,\%) in the last stock run were still rejected after two retries; in that case the page shows the rule-based text, which says that the AI text did not pass the checks, and nothing unverified is shown. The same happens when the model produces nothing valid for a fight: the card shows the facts only.
+\paragraph{A match of a second player.} The application was run once for a volunteer other than the author, on that player's latest ranked game (patch 16.23, jungle, a win, 26.1 minutes), with the tuned models. The page took 160 seconds. The report passed the gate on the first attempt. Of 12 fight notes, 11 were accepted (verdicts: 7 good fight, 2 should have skipped, 1 not your fight, 1 even trade) and one was rejected after three attempts, so its card shows the facts only. No data-backed item advice applied. Three weaknesses were visible: the section on what went well never mentioned the player's 16 kills, which appear only in the opening; the build checks were empty; and the benchmark tables come from patches 16.14 to 16.20 while the game was on patch 16.23, so the comparison is with an older version of the game. No questionnaire was collected in this run.
 
-\paragraph{No model.} Without a running language model the application still produces a page: the rule-based report and the fight facts, with a notice. This path was verified from a clean copy of the repository without the dataset and without a model.
+\paragraph{When the gate rejects.} Three of 200 reports (1.5\,\%) in the last stock run were still rejected after two retries. In that case the page shows the rule-based text, which says that the AI text did not pass the checks, and nothing unverified is shown. The same happens when the model produces nothing valid for a fight, as in the second player's match: the card shows the facts only.
 
-\paragraph{A model that cannot be loaded.} After three tuned models were broken by the deletion of files (Section~\ref{sec:impl-train}) the first page run showed facts only for every fight and the application reported the failure as ``could not be reached''. The fix was to tell a refused model (status 404 or 500) from an unreachable server, and to recreate the report model from the saved file; two older experimental models were not rebuilt.
+\paragraph{No model.} Without a running language model the application still produces a page, with the rule-based report and the fight facts and a notice. This path was verified from a clean copy of the repository without the dataset and without a model. If a model is installed but refuses to load, the page now says so and does not report the server as unreachable.
 
-\paragraph{A clip that does not show the fight.} The camera measurement found the camera away from the death spot in one of the 11 death frames; the page then says that the clip does not show where the data places the death, instead of reporting a failure of the data. The tests cover the case where the clip starts after the death (position and ally counts are skipped, health is still read) and the case where the clip ends before the fight.
-
-\paragraph{A live lookup that looked like an expired key.} A request to Riot with a valid key returned status 403 because the edge rejected Python's default user agent, and the application reported ``key expired''; this was found when the live path was first tested with a real Riot identifier and corrected.
-% SRC: CLAUDE.md S-036, S-044; recorded match EUN1_4019803525 (page run 2026-11-17 and 2026-11-18).
+\paragraph{A clip that does not show the fight.} The camera measurement found the camera away from the death spot in one of the 11 death frames. The page then says that the clip does not show where the data places the death, instead of reporting a failure of the data. The tests cover the case where the clip starts after the death (position and ally counts are skipped, health is still read) and the case where the clip ends before the fight.
 
 \section{Evaluation of the Implemented System}
 
 \subsection{Dataset v1}\label{sec:res-data}
 
-The collection of Section~\ref{sec:impl-collector} produced Dataset v1 (Table~\ref{tab:data}). A script that opens every file confirmed that all 20,000 matches are unique, both files exist for every match, no file is unreadable, every match has ten participants and at least five timeline frames, and there is no game of the wrong queue or under five minutes. The match and timeline were still returned by Riot for games about 19 months old, longer than the one year that community documentation gives for timelines.
+The collection of Section~\ref{sec:impl-collector} produced Dataset~v1 (Table~\ref{tab:data}). A script that opens every file confirmed that all 20,000 matches are unique, both files exist for every match, no file is unreadable, every match has ten participants and at least five timeline frames, and no game is of the wrong queue or shorter than five minutes. The match and timeline were still returned by Riot for games about 19 months old, longer than the one year that community documentation gives for timelines.
 
 \begin{table}[ht]
 \centering\small
@@ -64,10 +55,10 @@ The collection of Section~\ref{sec:impl-collector} produced Dataset v1 (Table~\r
 Usable matches & 20,000 (match and timeline for each) \\
 Rank groups & 8, 2,500 matches each \\
 Patches & 16.14 to 16.20 (1,921, 2,052, 2,297, 2,445, 2,640, 4,263 and 4,382 matches) \\
-Game dates & 2026-07-17 to 2026-10-16 \\
+Game dates & 17 July to 16 October 2026 \\
 Median game length & 29.4 minutes \\
 Size on disk & 1.53\,GB (about 80\,KB per match compressed) \\
-API calls & 48,430 \\
+\ac{api} calls & 48,430 \\
 Sampled games skipped by the filters & 652 (3.2\,\%) \\
 Integrity check & 609 seconds, 0 unreadable files \\
 \bottomrule
@@ -75,13 +66,11 @@ Integrity check & 609 seconds, 0 unreadable files \\
 \caption{Dataset v1.}\label{tab:data}
 \end{table}
 
-\noindent Observed collection speed after the first burst was 19 to 22 matches per minute. The dataset describes one platform and recent patches; it is a sample of players and not a census.
-% SRC: CLAUDE.md S-034.
+\noindent The observed collection speed after the first burst was 19 to 22 matches per minute. The dataset describes one platform and recent patches; it is a sample of players and not a census.
 
 \subsection{Pipeline Robustness}
 
-The analysis and rule engine were run on 1,500 random matches of the dataset (one random player each): 99.9\,\% succeeded, at 0.04 seconds per match, across all five roles and 170 champions. The single failure was a match in which the player had no opponent in the same role. This test found and fixed one bug (a crash when a player bought no boots).
-% SRC: CLAUDE.md S-035.
+The analysis and rule engine were run on 1,500 random matches of the dataset (one random player each): 99.9\,\% succeeded, at 0.04 seconds per match, across all five roles and 170 champions. The single failure was a match in which the player had no opponent in the same role. The test found and fixed one bug (a crash when a player bought no boots).
 
 \subsection{Agreement of the Rules with the Data}\label{sec:res-rules}
 
@@ -103,15 +92,51 @@ Anti-heal against enemy healing above the 75th percentile & +3.5 (95\,\% range 1
 Anti-heal against enemy healing above the 90th percentile & +1.7 (range $-0.9$ to 4.6) \\
 \bottomrule
 \end{tabular}
-\caption{Association of the build rules with winning in Dataset v1 (champion and role held fixed).}\label{tab:rules}
+\caption{Association of the build rules with winning in Dataset~v1 (champion and role held fixed).}\label{tab:rules}
 \end{table}
 
-The fight rules were checked on 25,060 decided fights from 2,000 matches (one random player each). Rules about gold and level moved the way their labels say: a player's team that was behind in gold won 45.4\,\% of its fights against 66.1\,\% when the rule did not fire, and a team ahead won 72.6\,\% against 53.9\,\%; the enemy side being higher in level gave 48.1\,\% against 62.2\,\%, and the own side higher 70.1\,\% against 57.6\,\%. Two rules moved against their labels, ``outnumbered'' (the side won 63.0\,\% when it fired against 58.2\,\% when it did not) and ``unspent gold'' (65.7\,\% against 59.3\,\%); both were relabelled as neutral context instead of ``possible factor against your side''. Several rules overlap the outcome by construction (for example the tally of kills) and are marked so.
-% SRC: CLAUDE.md S-036 Option C; research/rule_validity_2026-10-20.md; research/fight_rule_validity_2026-11-07.md.
+The fight rules of the first version were checked on 25,060 decided fights from 2,000 matches (one random player each). Rules about gold and level moved the way their labels say. A player's team that was behind in gold won 45.4\,\% of its fights, against 66.1\,\% when the rule did not fire, and a team ahead won 72.6\,\% against 53.9\,\%. The enemy side being higher in level gave 48.1\,\% against 62.2\,\%, and the own side higher 70.1\,\% against 57.6\,\%. Two rules moved against their labels: ``outnumbered'' (the side won 63.0\,\% when it fired against 58.2\,\% when it did not) and ``unspent gold'' (65.7\,\% against 59.3\,\%). Both were relabelled as neutral context instead of ``possible factor against your side''. Several rules overlap the outcome by construction (for example the tally of kills) and are marked so.
+
+\subsection{Item Advice}\label{sec:res-items}
+
+The item tables were built from 151,531 player rows of the table set. Table~\ref{tab:items} shows how common each situation is, in how many champion-and-role cells a difference passes the rule of Section~\ref{sec:design-items}, and for what share of rows a measure is therefore available. No cell at the role-only level passed in any situation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.4cm}>{\centering\arraybackslash}p{2.2cm}>{\centering\arraybackslash}p{2.8cm}>{\centering\arraybackslash}p{2.8cm}}
+\toprule
+\textbf{Situation} & \textbf{Share of rows} & \textbf{Cells with a signal} & \textbf{Rows with a measure} \\
+\midrule
+Lane opponent sustain & 31.1\,\% & 103 & 0.3\,\% \\
+Enemy damage leans physical & 21.0\,\% & 94 & 6.6\,\% \\
+Enemy damage leans magic & 12.8\,\% & 54 & 3.7\,\% \\
+Ranged lane opponent & 48.5\,\% & 71 & 2.7\,\% \\
+Melee lane opponent & 51.2\,\% & 89 & 2.1\,\% \\
+\bottomrule
+\end{tabular}
+\caption{Coverage of data-backed item advice in the table set.}\label{tab:items}
+\end{table}
+
+\noindent On 400 random players of the brief set, only 16 (4.0\,\%) received any data-backed item advice (resistances 8, boots 9, a rarely built item 1; the mismatch rule none). The rule therefore fires rarely by design: loosening it would give more advice resting on weaker evidence. The recorded match of Section~\ref{sec:res-case} receives none, which is why the page shows a reference build instead. For Kayn in the jungle, the two forms differed clearly in what winners built. As Rhaast (730 games, 49\,\% won), winners most often completed Voltaic Cyclosword (66\,\%), Black Cleaver (58\,\%) and Death's Dance (50\,\%); as Shadow Assassin (558 games, 52\,\% won), Voltaic Cyclosword (85\,\%), Hubris (69\,\%) and Axiom Arc (49\,\%). Players choose a form according to the game they expect, so these are associations.
+
+Whether the tuned report model, which was not trained on item findings, can word them was measured on briefs chosen to contain at least one such finding. The run with item advice stopped after 70 of the planned 150 briefs, so Table~\ref{tab:item-gate} compares the same 70 players with and without the advice. The briefs carried 78 item findings. On this partial run the first-attempt pass fell by one report in 70, and nothing indicates that the findings cause the model difficulty; the sample is too small to show a small effect. Without item advice, all 150 briefs gave 146 first-attempt passes (97.3\,\%) with 5,407 of 5,410 numbers verified.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{5.5cm}cc}
+\toprule
+\textbf{Same 70 players, tuned model} & \textbf{First attempt} & \textbf{After retries} \\
+\midrule
+Without item findings & 69 & 70 \\
+With item findings & 68 & 69 \\
+\bottomrule
+\end{tabular}
+\caption{Gate results for report briefs with and without item findings.}\label{tab:item-gate}
+\end{table}
 
 \subsection{Reports: the Gate and the Tuned Model}\label{sec:res-reports}
 
-Stock Qwen3-8B, without tuning, wrote reports for 200 random matches from the brief findings (Table~\ref{tab:gate-stock}). Replacing hand-set thresholds with thresholds from Dataset v1 and three fixes to the gate raised the first-attempt pass from 84.0\,\% to 91.0\,\%; the gain is not attributable to the rules alone because the gate was changed at the same time. In none of the runs did the model write a champion or item name that was not in its finding, and 3 of the 200 reports in the last run were still rejected after two retries and fell back to the rule-based text.
+Stock Qwen3-8B, without tuning, wrote reports for 200 random matches from the brief findings (Table~\ref{tab:gate-stock}). Replacing hand-set thresholds with thresholds from Dataset~v1 and three fixes to the gate raised the first-attempt pass from 84.0\,\% to 91.0\,\%; the gain is not attributable to the rules alone because the gate was changed at the same time. In none of the runs did the model write a champion or item name that was not in its finding, and 3 of the 200 reports in the last run were still rejected after two retries and fell back to the rule-based text.
 
 \begin{table}[ht]
 \centering\small
@@ -120,15 +145,15 @@ Stock Qwen3-8B, without tuning, wrote reports for 200 random matches from the br
 \textbf{Run (200 matches)} & \textbf{First attempt} & \textbf{After retries} & \textbf{Numbers verified} \\
 \midrule
 Hand-set rules & 168 (84.0\,\%) & 181 (90.5\,\%) & 99.23\,\% \\
-Rules from Dataset v1 and gate fixes & 182 (91.0\,\%) & 197 (98.5\,\%) & 99.81\,\% \\
+Rules from Dataset~v1 and gate fixes & 182 (91.0\,\%) & 197 (98.5\,\%) & 99.81\,\% \\
 \bottomrule
 \end{tabular}
 \caption{Stock Qwen3-8B on 200 random matches (October 2026).}\label{tab:gate-stock}
 \end{table}
 
-Before the model was chosen it was compared with Gemma 4 E4B on 200 reports and 200 fight notes. Qwen3-8B passed the gate on the first attempt for 179 reports (89.5\,\%) and 188 fight notes (94.0\,\%); Gemma passed 65 reports (32.5\,\%) and 183 fight notes (91.5\,\%), but 132 of its 135 failed first attempts on reports were only numbers written as words (its digits were all correct), and it was about 2.4 times faster. The base model therefore stayed Qwen3-8B.
+Before the model was chosen, it was compared with Gemma 4 E4B on 200 reports and 200 fight notes. Qwen3-8B passed the gate on the first attempt for 179 reports (89.5\,\%) and 188 fight notes (94.0\,\%). Gemma passed 65 reports (32.5\,\%) and 183 fight notes (91.5\,\%), but 132 of its 135 failed first attempts on reports were only numbers written as words (its digits were all correct), and it was about 2.4 times faster. The base model therefore stayed Qwen3-8B.
 
-The tuned report model was then compared with stock Qwen3-8B and with stock Qwen3-8B given worked examples, on 300 report briefs and 300 fight-note briefs that were frozen before training and come from matches that were never used for training (Table~\ref{tab:tuned-v1}). The decision rule that was committed before training said KEEP.
+The tuned report model was then compared with stock Qwen3-8B and with stock Qwen3-8B given worked examples, on 300 report briefs and 300 fight-note briefs (version 1 of the notes) that were frozen before training and come from matches that were never used for training (Table~\ref{tab:tuned-v1}). The decision rule that was committed before training said KEEP.
 
 \begin{table}[ht]
 \centering\small
@@ -147,31 +172,31 @@ Time per first attempt & 0.91 of stock & 1 & & \\
 \caption{First comparison of the tuned model with stock models (frozen test of 300 + 300 items, 95\,\% ranges in brackets).}\label{tab:tuned-v1}
 \end{table}
 
-Three cautions apply. The tuned model is a smaller model at a higher quantisation than the stock model, so tuning, size and quantisation are confounded. The stock pass rate (77.0\,\%) is lower than in the earlier run (89.5\,\%) because these briefs include the lesson section and the per-brief schema, so numbers are comparable only within this test. And the tuned model wrote three names that were not in its findings (1,498 of 1,501 verified, against 1,405 of 1,405 for the stock model); the rule checks numbers, not names, so the claim is limited to reliability and speed.
-% SRC: CLAUDE.md S-043 (Task 8, Plan C results), S-036.
+Three cautions apply. The tuned model is a smaller model at a higher quantisation than the stock model, so tuning, size and quantisation are confounded. The stock pass rate (77.0\,\%) is lower than in the earlier run (89.5\,\%) because these briefs include the lesson section and the per-brief schema, so numbers are comparable only within this test. And the tuned model wrote three names that were not in its findings (1,498 of 1,501 verified, against 1,405 of 1,405 for the stock model); the rule checks numbers and not names, so the claim is limited to reliability and speed.
 
 \subsection{Fight Notes: Three Rounds and a Blind Read}\label{sec:res-fights}
 
-The fight notes were evaluated on frozen sets of 100 fact sheets in three rounds, each with new facts, new notes and a new test set, and the keep-or-drop rule committed before each training. Figure~\ref{fig:gate-pass} shows the first-attempt gate pass of the three models in each round.
+The fight notes were evaluated on frozen sets of 100 fact sheets in three rounds, for versions 2, 3 and 4 of the notes (Section~\ref{sec:terms-coach}). Each round had new facts, new notes and a new test set, and the keep-or-drop rule was committed before each training. Figure~\ref{fig:gate-pass} shows the first-attempt gate pass of the three models in each round.
 
 \includefig{1}{fig_gate_pass.png}{First attempt passes the gate, by experiment and model (computed from the evaluation records).}{fig:gate-pass}
 
-In every round the automatic part of the rule said KEEP: the tuned model passed the gate on the first attempt in 72 (v2), 83 (v3) and 91 (v4) of 100 items against 18, 24 and 15 for stock Qwen3-8B. Reading the failures shows that most of the gap measures obedience to the style rules: stock models failed mainly on the banned causal wording (``because'', ``due to'': 118 violations in v2) and, in v4, by writing advice for fights that went well (134 times) and using ``because'' (31 times), which the training notes teach by example. Giving the stock model worked examples closed about half of the gap in v3 (52 against 83 and 24) but not in v4 (11).
+In every round the automatic part of the rule said KEEP: the tuned model passed the gate on the first attempt in 72 (version 2), 83 (version 3) and 91 (version 4) of 100 items, against 18, 24 and 15 for stock Qwen3-8B. Reading the failures shows that most of the gap measures obedience to the style rules. Stock models failed mainly on the banned causal wording (``because'', ``due to'': 118 violations in version 2) and, in version 4, by writing advice for fights that went well (134 times) and using ``because'' (31 times), which the training notes teach by example. Giving the stock model worked examples closed about half of the gap in version 3 (52 against 83 and 24) but not in version 4 (11).
 
-The second part of the rule is the owner's blind read of 20 pairs of notes for the same fight, tuned against stock, in random order with no labels. In v3 the owner marked only two pairs and then judged the notes not up to standard (one fight was one the player took no part in, and the read pointed out obvious facts and sometimes invented a cause), so the round has no verdict under the rule and led to the v4 design. The result was a drop in the two rounds that were marked completely. In v2 the stock note was preferred in 12 pairs and the tuned in 8; the owner's written feedback was more informative than the count: the notes called an ADC a jungler, claimed ``outnumbered'' in a one-against-one, wrote ``first kill'' for the only kill and described duels as team fights, all because of missing facts that were then added (Section~\ref{sec:impl-fights}). In v4, after the verdict design, the tuned note was preferred in 9 pairs, the stock note in 10 and one was a tie, so the tuned share of the pairs that were not ties was 47.4\,\% against the 60\,\% the rule required; with 19 pairs the difference from an even split is not significant (sign test $p=1$). The verdict under the pre-committed rule is DROP. The owner decided to keep the tuned model for now, and the page says that the notes are an AI's opinions; the verdict of the rule and the owner's decision are both on record.
+The second part of the rule is the author's blind read of 20 pairs of notes for the same fight, tuned against stock, in random order with no labels. The reader is the author of the thesis, who also wrote the system, which is a limitation. The blinding also leaked, because stock notes often contain ``because'' or ``due to''.
 
-An observation from the blind read: many notes said ``caught out of position''. The cause lies in the facts, not the model: the verdict follows the fact that no teammate was within 2,500 map units at the player's death, the tuned model used it in 18 of the 19 test fights that carried it, 71 of 94 training notes with that fact used it, and 7 of the 20 blind pairs came from such fights.
-% SRC: CLAUDE.md S-043 (Plan C, v3 result, v4 verdict), S-044 (v4 training and verdict).
+In version 2 the stock note was preferred in 12 pairs and the tuned note in 8. The written comments were more informative than the count: the notes called an ADC a jungler, claimed ``outnumbered'' in a one-against-one, wrote ``first kill'' for the only kill and described duels as team fights, all because of missing facts that were then added (Section~\ref{sec:impl-fights}). In version 3 only two pairs were marked before the author judged the notes not up to standard (one fight was one in which the player took no part, and the read pointed out obvious facts and sometimes invented a cause), so that round has no verdict under the rule and led to the design of version 4. In version 4 the tuned note was preferred in 9 pairs, the stock note in 10 and one was a tie. The tuned share of the pairs that were not ties was 47.4\,\%, against the 60\,\% that the rule required; with 19 pairs the difference from an even split is not significant (sign test $p=1$). The verdict under the committed rule is DROP, for versions 2 and 4. The author decided to keep the tuned model for now, and the page states that the notes are an AI's opinions; the verdict of the rule and the decision are both on record.
+
+One observation from the blind read: many notes said ``caught out of position''. The cause lies in the facts and not in the model. The verdict follows the fact that no teammate was within 2,500 map units at the player's death; the tuned model used it in 18 of the 19 test fights that carried that fact, 71 of 94 training notes with that fact used it, and 7 of the 20 blind pairs came from such fights.
 
 \subsection{Training Curves}
 
-Figure~\ref{fig:loss} shows the training loss of the four runs. The first version, whose notes largely restate the findings, reached a loss of 0.044; the fight-note runs, whose notes are not restatements, stayed at 0.41 to 0.42 (v2 and v3) and 0.25 (v4). A low loss therefore says little about quality here: the first version's loss shows that the task is easy to imitate, not that the notes are good.
+Figure~\ref{fig:loss} shows the training loss of the four runs. The first version, whose notes largely restate the findings, reached a loss of 0.044; the fight-note runs, whose notes are not restatements, stayed at 0.41 to 0.42 (versions 2 and 3) and 0.25 (version 4). A low loss therefore says little about quality here: the loss of the first version shows that the task is easy to imitate, not that the notes are good.
 
 \includefig{1}{fig_training_loss.png}{Training loss of the four QLoRA runs (logarithmic scale).}{fig:loss}
 
 \subsection{Clip Measurements and the Vision Model}\label{sec:res-vision}
 
-The decision to make the vision model a late, optional step rests on two measurements. In the pilot, Gemma 4 E4B was asked closed questions about 11 labelled fights; it found none of the 19 deaths and answered ``can't tell'' to 78.9\,\% of the questions about positioning, at about five minutes per fight. Qwen3-VL-8B, the other candidate, was run on one fight: only 5.5\,GB fitted on the graphics card and the rest ran on the processor, which took 10,307 seconds for 70 questions (about 147 seconds per question against about 3 for Gemma) with 6 failing, so it was stopped; running 11 fights would have taken about 30 hours.
+The decision to make the vision model a late, optional step rests on two measurements. In the pilot, Gemma 4 E4B was asked closed questions about 11 labelled fights; it found none of the 19 deaths and answered ``can't tell'' to 78.9\,\% of the questions about positioning, at about five minutes per fight. Qwen3-VL-8B, the other candidate, was run on one fight. Only 5.5\,GB fitted on the graphics card and the rest ran on the processor, which took 10,307 seconds for 70 questions (about 147 seconds per question against about 3 for Gemma), with 6 failing; it was stopped, because 11 fights would have taken about 30 hours.
 
 When the same Gemma model was built into the page, on one recorded match, it answered ``can't tell'' to all six check questions, read the map area correctly in one of six deaths, contradicted the data in two of the three comparable ally counts, and named almost every champion of the match as visible in all six deaths, so such an answer is now counted as ``can't tell''. The image-code measurements of Section~\ref{sec:impl-vision} on the same match did better (Table~\ref{tab:clip}). They were developed and thresholded on this one match, so they show that fixed interface elements can be read, not that the thresholds generalise.
 
@@ -183,7 +208,7 @@ When the same Gemma model was built into the page, on one recorded match, it ans
 \midrule
 Camera rectangle on the minimap & found on 10 of 11 death frames; within 1,500 map units of the death on 9 of those 10 (median error 632 units); when it is not, the clip looks somewhere else \\
 Health bars against the timeline & mean error 0.007 over 103 readings (largest 0.077) \\
-Summoner spells & never ``ready'' inside a known cooldown window (266 checks; a consistency check, there is no labelled truth for ``was Flash ready'') \\
+Summoner spells & never ``ready'' inside a known cooldown window (266 checks; a consistency check, as there is no labelled truth for ``was Flash ready'') \\
 Ally icons near the death & at least one found in 2 of the 4 deaths where the data counted allies; no false ally in the 7 deaths where it counted none \\
 Questions answered by the untuned vision model & ``can't tell'' for all 5 ``who engaged first'' questions \\
 Time per fight & 7 to 18 seconds \\
@@ -191,7 +216,14 @@ Time per fight & 7 to 18 seconds \\
 \end{tabular}
 \caption{Clip measurements by image code.}\label{tab:clip}
 \end{table}
-% SRC: CLAUDE.md S-043 Task 9, S-044 (VLM check, clip measurements).
+
+\subsection{Detecting Ability Casts and Hits}\label{sec:res-casts}
+
+A coach would be more useful if it could say that an ability was used and missed. Match data give only totals of casts per match, so detection from clips was tried on one recorded match against 41 labelled casts in 11 fights (35 hit, 3 missed, 3 not aimed at a champion). The untuned vision model found 8 of the 41 casts (recall 0.195) while reporting 220 casts (precision 0.036). Plain code that watched for drops in the player's mana bar found 19 of 41 at one threshold (recall 0.46, precision 0.14) and 15 of 41 at another (precision 0.17). Deciding hit or miss from the enemy's health bar after a labelled cast time reached an accuracy of 0.79 to 0.87, below the 0.92 obtained by always answering ``hit''. The match data confirmed 10 of the 35 labelled hits, those followed by a kill within three seconds. The replay view shows no ability bar, and the side-panel bars are only about 41 pixels wide. No method was good enough, and the system therefore makes no claim about individual casts or misses.
+
+\subsection{Software Tests}\label{sec:res-tests}
+
+The 50 unit and layout test files of the application and the vision tools hold 451 tests, which all passed on 3 December 2026, as did the end-to-end test of the collector against a mock of the Riot interface. The tests use synthetic data and stand-in models: they show that the code behaves as written, not that the coaching is good.
 
 \section{What Did Not Work}\label{sec:res-failed}
 
@@ -203,23 +235,142 @@ Table~\ref{tab:failed} collects the experiments and steps that failed or were re
 \toprule
 \textbf{What} & \textbf{Outcome and consequence} \\
 \midrule
-Vision model as the main tool & Found 0 of 19 deaths; made a late optional step (2026-11-07) \\
+Vision model as the main tool & Found 0 of 19 deaths; made a late optional step \\
 Qwen3-VL-8B on the 8\,GB card & 147 seconds per question; stopped; not scored \\
-QLoRA of Qwen3-8B & Did not fit in memory; Qwen3-4B tuned instead \\
-Unsloth merge from a 4-bit base & Refused; merge done with PEFT on the processor \\
-Ollama 4-bit quantisation of the tuned model & Not possible on Windows; tuned model is 8-bit, a confound \\
-CPU-only PyTorch from the package index & Training would have run on the processor; CUDA build installed \\
+\ac{qlora} of Qwen3-8B & Did not fit in memory; Qwen3-4B tuned instead \\
+Ollama 4-bit quantisation of the tuned model & Not possible on Windows; the tuned model is 8-bit, which confounds the comparison \\
 Prompt rule against invented lesson entries & The same 6 invented entries on 16 test briefs remained; a per-brief schema removed them \\
-First fight-note version (rules rank, model restates) & Notes were generic; the owner stopped the spot check; redesigned \\
-Fight-note round v2 & Blind read: tuned 8, stock 12; facts missing (roles, shape, assists) \\
-Fight-note round v4 & Blind read: tuned 9, stock 10, 1 tie; rule says DROP; tuned model kept by the owner's decision \\
-Background runs & Stopped without an error after about 16 hours; a scheduled task died; the keep-awake call was wrong \\
-Deleting seemingly unused model files & Broke three tuned models; one rebuilt \\
+Fight notes, version 1 (rules rank, model restates) & Notes were generic; the spot check was stopped; redesigned \\
+Fight notes, version 2 & Blind read: tuned 8, stock 12; facts were missing (roles, shape, assists) \\
+Fight notes, version 4 & Blind read: tuned 9, stock 10, 1 tie; the rule says DROP; the tuned model is kept by the author's decision \\
+Ability casts and hits from clips & No method good enough; no claim made on the page \\
+Role-only item advice & No cell passed the rule \\
+Item advice gate run & Stopped after 70 of 150 briefs \\
 \bottomrule
 \end{tabular}
 \caption{Failed or reversed steps.}\label{tab:failed}
 \end{table}
 
+\section{User Study Results}\label{sec:res-user}
+
+This section reports the answers collected up to 27 December 2026, the final export of the response sheet. Seven participants (codes 1, 5, 6, 7, 8, 9 and 10) answered the experience questionnaire after both the match with the coach and the match without it, and the study is reported for these seven. Three further people (codes 2, 3 and 4) began the form but do not have a complete pair of sessions; their answers are not used anywhere below. The study did not reach its planned size of 20 (Section~\ref{sec:design-eval}) and was closed at seven. The form asks which part is being filled in, and the participants did not know that each part had to be submitted separately, so each of them submitted it several times and chose one part each time; this is why a participant can have several submissions. The values are scored by \texttt{study/analyse\_responses.py} from the exported response sheet.
+
+\subsection{Participants}
+All seven filled in the background part (Part~A). The age was 21 for six of them and 22 for one (median 21); participant~8 entered 40 in a first submission and 21 in a second one, and the later entry is used. Two reported more than five years of play, three three to five years and two one to two years; four play six to fifteen games a week, two 16 to 30 and one one to five. Their current ranks were Bronze and Gold (two each), Silver, Platinum and unranked (one each), and their main roles top, support and bottom (two each) and jungle (one). One of the seven had used a coaching app or site before. Participants are identified by code only.
+
+Three entries were assigned to a condition by the author because the label chosen in the form did not match what the participant did: the two first-session entries of participant~10 are labelled ``with the report'' and are counted as without it; participant~7 filled in Part~C for the coach session twice and the later entry is used; and the Part~C of participant~5 for the match without the coach is the entry labelled ``session 2, no report''. The coach entry of participant~5 lacks two answers (``I felt very tense'' and ``I thought it was a boring match''), so the enjoyment score of that entry is the mean of six items and the tension score the mean of four.
+
+\paragraph{Order of the conditions.} By the answer to the first question of the first form entry, all seven began with the match without the report, and the match with the coach was always the second. The design (Section~\ref{sec:design-eval}) asked for the order to be assigned by code, with odd codes starting with the coach; this did not happen, and the cause was not recorded. The coach condition is therefore completely confounded with order: any difference below can also come from having played one more match, from the second session being closer to the end of the study, or from a changed mood or opponent. An order effect cannot be examined in this sample. Timing adds a second concern: the form does not record when the matches were played, and for participants 1 and 5, and for the first coach entry of participant~7, the answers for the match without the coach were submitted after those for the coach session (by five days for participant~1), and for participant~6 only four minutes before them, so some ratings rest on the memory of an earlier match. Participant~8 submitted the questionnaires of both sessions within about six minutes of each other (between 01:18 and 01:24 on 27 December, after a first, partial submission on 23 December), so both of that participant's ratings were given together and not after each match.
+
+\subsection{Experience Measures}
+Table~\ref{tab:user-measures} gives, for the seven participants, the mean of each measure in the two conditions, the mean of the seven paired differences (coach minus no coach) with a 95\,\% interval from the $t$ distribution with six degrees of freedom, and in how many participants the score was higher, lower or equal with the coach. The interval is shown to make the uncertainty visible, not to test a hypothesis: with seven participants no significance test is run and no claim of an effect or of no effect is made.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{2.8cm}>{\centering\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{Measure (scale 1 to 7)} & \textbf{No coach} & \textbf{Coach} & \textbf{Mean difference} & \textbf{95\,\% interval} & \textbf{Higher / lower / equal} \\
+\midrule
+Enjoyment (\ac{imi}; main outcome) & 4.76 & 5.17 & $+0.42$ & $-0.14$ to $+0.97$ & 6 / 1 / 0 \\
+Tension (\ac{imi}) & 3.71 & 3.14 & $-0.58$ & $-1.66$ to $+0.50$ & 1 / 4 / 2 \\
+Cognitive challenge (\ac{corgis}) & 4.37 & 4.71 & $+0.35$ & $-0.40$ to $+1.09$ & 4 / 3 / 0 \\
+Performative challenge (\ac{corgis}) & 5.43 & 5.43 & $0.00$ & $-0.31$ to $+0.31$ & 2 / 1 / 4 \\
+Decision-making challenge (\ac{corgis}) & 5.00 & 4.86 & $-0.14$ & $-1.05$ to $+0.76$ & 2 / 4 / 1 \\
+Wanting to play another match now & 4.57 & 4.71 & $+0.14$ & $-0.85$ to $+1.13$ & 2 / 2 / 3 \\
+\bottomrule
+\end{tabular}
+\caption{Experience measures after the match without and with the coach, seven participants (paired). Enjoyment and tension are means of \ac{imi} items (reversed items scored as 8 minus the answer), the three challenge scores are means of the shortened \ac{corgis} items, and the last row is one item. Higher, lower and equal count the participants whose score with the coach was higher, lower or equal.}\label{tab:user-measures}
+\end{table}
+
+Enjoyment, the main outcome, was higher with the coach for six of the seven participants (largest difference $+1.71$, participant~9) and lower for one ($-0.14$); the mean difference is $+0.42$ and its interval includes zero. Tension was lower with the coach for four participants (by $0.05$, $0.40$, $2.20$ and $2.20$, the last two for participants~7 and~8), equal for two and higher for one ($+0.80$, participant~10). The three challenge scores do not move in a common direction. Table~\ref{tab:user-person} gives the two main measures for each participant, so that the spread behind the means can be seen: the participants differ more in their level of enjoyment and tension (for example tension from 1.60 to 4.60 without the coach) than the coach changes it for any of them except participants~7, 8 and~9. The drop of participant~8 depends on one reversed item that was answered in a way that disagrees with the other items of the scale (see below), and the mean tension difference should be read with that in mind.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Enjoyment}} & \multicolumn{2}{c}{\textbf{Tension}} \\
+\textbf{Participant} & No coach & Coach & No coach & Coach \\
+\midrule
+1  & 3.57 & 3.86 & 4.60 & 4.60 \\
+5  & 4.14 & 4.50 & 3.80 & 3.75 \\
+6  & 5.43 & 5.57 & 3.40 & 3.40 \\
+7  & 5.71 & 6.14 & 4.60 & 2.40 \\
+8  & 5.29 & 5.43 & 3.60 & 1.40 \\
+9  & 3.86 & 5.57 & 4.40 & 4.00 \\
+10 & 5.29 & 5.14 & 1.60 & 2.40 \\
+\bottomrule
+\end{tabular}
+\caption{Enjoyment and tension of each participant of the paired sample (scale 1 to 7). The coach values of participant~5 use six of seven enjoyment items and four of five tension items.}\label{tab:user-person}
+\end{table}
+
+The direction of the enjoyment and tension differences agrees with the hypothesis that the coach helps, but this cannot be read as support for it. The sample is seven people, all of whom played the coach match second (the confounding with order above), the intervals include zero and also differences of more than one scale point in either direction, and the scale is the one of \cite{R03}, whose group (33 novice players, enjoyment 5.21 with and 5.13 without the chatbot) is not comparable to this one in game mode, instrument wording, setting or participants. One answer pattern is inconsistent: participant~6 rated ``I thought it was a boring match'' with 6 for the coach session and ``I enjoyed playing that match very much'' with 7, which suggests that the reversed item was misread; the answer is kept as given, and if the first were 2 the enjoyment score of that entry would be 6.14 and not 5.57. Participant~8 shows two such patterns: in the coach entry ``That match did not hold my attention at all'' is 7 next to ``I enjoyed playing that match very much'' with 7 (if it were 1 the enjoyment score would be 6.29 and not 5.43), and in the entry without the coach ``I did not feel nervous at all'' is 1 next to ``I felt very tense'' with 1 (if it were 7 the tension score would be 2.4 and not 3.6, and the tension difference $-1.0$ and not $-2.2$). Both answers are kept as given; with either correction the direction of that participant's own difference stays the same (higher enjoyment and lower tension with the coach), but its size changes. The shortened \ac{corgis} scales are not validated and their values cannot be compared with published ones.
+
+\subsection{Review Items, Usability and Use of the Report}
+The seven review items of Part~B were answered, completely, in ten submissions; six of them describe a session with the report (participants 1, 6, 7, 8, 9 and 10) and four a session without it (participants 7, 8, 9 and 10); participant~5 did not answer this part. Table~\ref{tab:user-review} gives the means of the four participants who answered for both conditions, and the means of all six coach entries. In the session without the coach the participants reviewed their match in their own way, which the form does not record.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{6.2cm}ccc}
+\toprule
+\textbf{Review item (scale 1 to 7)} & \textbf{No coach (4)} & \textbf{Coach (same 4)} & \textbf{Coach (all 6)} \\
+\midrule
+Helped me understand what happened & 6.00 & 6.50 & 6.33 \\
+I know what to try next & 5.50 & 6.25 & 5.67 \\
+I trust what the review told me & 6.25 & 6.75 & 5.83 \\
+Made me feel encouraged & 5.50 & 6.50 & 6.00 \\
+Made me feel frustrated or blamed & 1.75 & 1.25 & 2.00 \\
+Was useful to me & 6.25 & 6.25 & 6.50 \\
+Was easy to understand & 6.25 & 6.25 & 5.83 \\
+\bottomrule
+\end{tabular}
+\caption{Means of the seven review items. The first two columns are the four participants (7, 8, 9 and 10) who answered the items after a session without and with the coach; the last column is all six coach entries.}\label{tab:user-review}
+\end{table}
+
+Among the four participants with both conditions the items are rated almost the same; the largest differences are in encouragement (5.50 against 6.50), in knowing what to try next (5.50 against 6.25) and in understanding what happened (6.00 against 6.50). The item ``made me feel frustrated or blamed'' is the one for which a high value is unfavourable. Among the six coach entries it was rated 1 three times, 2 twice and 5 once; the high rating is from participant~1, who wrote in the free-text answers that the comments about the team made them feel ``better'' and that nothing in the report was unfair. This item is the only one of the seven for which a high value is unfavourable, so the rating may come from a misread item, but that is not known; the form did not ask which part caused it.
+
+The usability questionnaire (\ac{sus}, Part~D) was answered completely by all seven participants, after the second session, so it describes the coach. The scores are 40.0, 47.5, 60.0, 65.0, 80.0, 90.0 and 100.0 (mean 68.9, median 65.0), against the value of 68 usually taken as the average and the 76.7 of \cite{R03}; three of the seven are above 68. The spread is wide and the sample small, so this is a description of seven people and not an estimate of how usable the page is for players in general. The outcome of the study tasks, the time to generate each report and the errors and fallbacks of the study runs were not recorded in the form; the generation of the report for one later player took 160 seconds and one of twelve fight notes fell back to the facts (Section~\ref{sec:res-case}).
+
+In the final part (Part~E) the rating grid was completed by six of the seven participants (participant~1 gave written answers only). Participant~8 filled it twice; the later, complete submission is counted, because the earlier one lacks the rating of the key fight notes. The written part came from all seven participants in eight submissions (participant~8 twice). Table~\ref{tab:user-grid} gives how useful each part of the report was rated by the six.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{4.6cm}ccc}
+\toprule
+\textbf{Report part} & \textbf{Very} & \textbf{Moderately} & \textbf{Slightly} \\
+\midrule
+Main points (top 3) & 3 & 3 & 0 \\
+What I did well (encouragement) & 3 & 2 & 1 \\
+Team comments & 3 & 2 & 1 \\
+Key fight notes & 5 & 1 & 0 \\
+Item advice & 4 & 0 & 2 \\
+Charts & 5 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{How useful each part of the report was rated by the six participants who completed the grid of Part~E (number of participants per rating; the options ``not useful'' and ``did not look at it'' were not chosen).}\label{tab:user-grid}
+\end{table}
+
+The key fight notes and the charts were rated very useful by five of the six participants and the item advice by four, but the item advice also has the most ``slightly useful'' ratings (two: participants 8 and 5). The main points, the part on what the player did well and the team comments were each rated very useful by three of the six. On whether they would use the coach after their own games, three of the seven participants said ``Yes'' and four ``Maybe''; none said ``No''. With six or seven people, one person weighs about one sixth of each row of the table.
+
+\subsection{Written Feedback}
+The written answers of Part~E come from eight submissions of the seven participants (participant~8 submitted twice). They are summarised by theme, with the number of participants who mention each; the quotes are used with the consent given in the form. The form allowed an audio interview, but none was recorded, so this is written feedback only.
+\begin{itemize}
+  \item \emph{Items were the part named as most useful} (4 of 7: participants 1, 8, 9, 10). One wrote that the item advice ``gives me new and different builds''; the others named ``items should buy'', ``build checks'' and ``items and charts''.
+  \item \emph{Fights and positioning} (4 of 7: participants 5, 6, 7, 8). One named ``the part that gives me feedback after the fight'', one the criticism of their spacing and of how they died in the first game, one the best moments, and one (in a second submission) the ``team fight info and when was best to attack or not''.
+  \item \emph{Participants say they changed something} (7 of 7). They named spacing and when to join or leave a fight, when to commit to a team fight and when to push or farm, engagement and team fights (``cause a lot of them were pointless losses''), positioning, fewer mistakes, following the report's feedback, and creep score; one answered only ``yes''. These are statements of intent and recall, not measured changes of play.
+  \item \emph{Length and density} (2 of 7). One found the report ``a bit chunky'' and asked that the useful parts be highlighted more and the rest made smaller; another is ``too lazy to read but it's nice to look at''.
+  \item \emph{Requests} (4 of 7: participants 1, 6, 8, 9): more concise direction on counter items against the enemy team and its builds, more detail such as vision score, more notes on team fights, and ``advanced features''. One participant asked twice for a more organised item advice that follows the champion, the enemy team and the own team. Two answered ``nothing''.
+  \item \emph{Encouragement and tone.} Asked what was wrong, unfair or annoying, five answered ``no'' or that the comments were fair (``everything seemed fair and accurate''); one (participant~8, in both submissions) found the item advice unclear or ``a lil unorganized'' and one the density of the page. Asked how the comments about their team made them feel, the answers were ``it made me feel good'', ``encouraged'', ``was great feedback'', ``motivated to improve and play better as a team'', ``better'' (twice), ``great, I was better'' and ``okay''. The item advice is thus rated very useful by four of six participants and is also the part for which the only complaints about clarity were made, all by participant~8.
+\end{itemize}
+The first-person answers are positive on the whole. This has to be weighed against who answered: they are players who agreed to take part and to finish the last part of a long form, answers of those who found the report less useful may be missing, and the participants are not a random sample of players.
+
+\subsection{Side Measures}
+Result, \ac{kda}, deaths, role and length of the two matches were not collected from the form, and the match identifiers of the participants were not stored in the response sheet. No side measure is reported.
+
+\subsection{What the Study Can and Cannot Show}
+\label{sec:res-study-status}
+What exists is a small paired sample of seven participants, the evidence that the report can be generated and read by real players, and the written statements of all seven that they changed something and, for most, that parts of it were useful. Enjoyment was higher with the coach in six of the seven pairs and tension lower in four, but the differences are small against the spread between people, the intervals include zero, the coach condition was always the second one, and some answers were given from memory days later; the study therefore does not answer RQ3, and it is not evidence that the coach has no effect either. The study was closed with seven participants, where 20 were planned. A study that could answer the question would need more participants with a complete pair, assigned to the order of conditions by code as designed so that half start with the coach, ratings given right after each match, and, if possible, the time at which each match was played.
+
 \section{Limits of These Results}\label{sec:res-limits}
 
-The results above are technical. First, there is no result about experience: no participant has used the coach and no questionnaire has been collected. Second, the gate verifies numbers, names, tone and the consistency of a verdict with the computed facts; it cannot verify that advice is good, and the fight notes and their advice are an AI's opinions learned from notes written by an AI. Third, the rules are checked against winning, which is an association, and their thresholds, like the edge thresholds and the rank formula of the page, are proposals. Fourth, the comparisons of tuned and stock models confound tuning with model size and quantisation, the blind reads have 20 pairs from a single reader, and the evaluation sets are small. Fifth, the clip measurements were developed and tested on one match. Sixth, the dataset is one platform and about three months, so statements about players and patches outside it are not supported.
+The results are mostly technical. First, there is no firm result about experience: seven participants completed the experience questionnaire after both conditions, but all seven played the coach match second, the intervals of the paired differences include zero, some answers were given days after the match, and the planned 20 participants were not reached; the review, usability and usefulness answers come from four to seven participants each, who are not a random sample. Second, the gate verifies numbers, names, tone and the consistency of a verdict with the computed facts. It cannot verify that advice is good, and the fight notes and their advice are an AI's opinions learned from notes written by an AI. Third, the rules are checked against winning, which is an association, and their thresholds, like the edge thresholds and the rank formula of the page, are proposals. Fourth, the comparisons of tuned and stock models confound tuning with model size and quantisation, the blind reads have 20 pairs from a single reader who is also the developer, and the evaluation sets are small. Fifth, the clip measurements were developed and tested on one match. Sixth, the dataset is one platform and about three months, and the benchmarks are built from ranked games of patches 16.14 to 16.20, so statements about other players, other queues and later patches are not supported; the run for a second player shows that a match of a later patch is already compared with older tables.

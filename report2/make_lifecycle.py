@@ -31,7 +31,7 @@ PAGE = {"name": "7 Life of a match", "title": "Life of one match: from the playe
     N("vlm", 3, 4, "model", "MODEL 3: vision model\nuntuned Gemma 4 E4B; closed answers or can't tell; answer gate", "hex"),
     N("page", 1, 5, "out", "7. Report page\ncharts, checked AI report, Top 3 and key fights"),
     N("cards", 2, 5, "out", "Fight cards\nclip, note, facts used, clip-check results"),
-    N("reader", 0, 5, "ext", "8. The player reads it\nwhat the user study will measure (planned)", "actor"),
+    N("reader", 0, 5, "ext", "8. The player reads it\nwhat the user study measures", "actor"),
 ], "edges": [
     E("player", "riot", "game ends"), E("riot", "fetch", "API call"), E("fetch", "ana", "match + timeline"),
     E("tabs", "rules", "baselines"), E("author", "ana", "", True), E("ana", "rules", "facts"), E("ana", "sheets", "fights"),

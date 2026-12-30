@@ -70,10 +70,14 @@ def _load(name):
     return json.loads(gzip.open(p).read()) if p.exists() else None
 
 
-def recent_matches(puuid, platform, count=10, queue=420):
-    """Returns a list of summaries for the player's last matches (fetches and caches match + timeline)."""
+def recent_matches(puuid, platform, count=10, queue=(420, 400)):
+    """Returns a list of summaries for the player's last matches (fetches and caches match + timeline).
+    Default queues: ranked solo/duo (420) and normal draft (400); newest first."""
     region = REGION[platform]
-    ids = _get(region, f"/lol/match/v5/matches/by-puuid/{puuid}/ids", {"queue": queue, "count": count})
+    queues = (queue,) if isinstance(queue, int) else tuple(queue)
+    ids = []
+    for q in queues:
+        ids += _get(region, f"/lol/match/v5/matches/by-puuid/{puuid}/ids", {"queue": q, "count": count})
     out = []
     for mid in ids:
         m = _load(f"{mid}.match.json.gz") or _get(region, f"/lol/match/v5/matches/{mid}")
@@ -83,7 +87,8 @@ def recent_matches(puuid, platform, count=10, queue=420):
             continue
         out.append({"match_id": mid, "champion": me["championName"], "role": me["teamPosition"], "won": me["win"], "minutes": round(m["info"]["gameDuration"] / 60, 1),
                     "kda": f"{me['kills']}/{me['deaths']}/{me['assists']}", "started": m["info"]["gameCreation"], "patch": ".".join(m["info"]["gameVersion"].split(".")[:2])})
-    return out
+    out.sort(key=lambda g: g["started"], reverse=True)
+    return out[:count]
 
 
 def load_match(match_id, platform):

@@ -42,7 +42,7 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Check in the clip:* Where were you when Wukong was killed? / Did you try to help Jhin or fall back?
 
-**Your mark:** OK / FIX / BAD, comment: 
+**Your mark:** OK / FIX / BAD, comment: ok
 
 
 ## Item 20 (support, PLATINUM, patch 16.17)
@@ -79,7 +79,7 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Check in the clip:* Did Blitzcrank's hook land before Caitlyn attacked? / Where was your ADC when you died?
 
-**Your mark:** OK / FIX / BAD, comment: 
+**Your mark:** OK / FIX / BAD, comment: ok
 
 
 ## Item 30 (bottom, IRON, patch 16.18)
@@ -120,7 +120,7 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Encouragement:* Adding your damage to the pick on Nunu & Willump and staying alive was what an ADC should do.
 
-**Your mark:** OK / FIX / BAD, comment: 
+**Your mark:** OK / FIX / BAD, comment: ok
 
 
 ## Item 40 (support, SILVER, patch 16.18)

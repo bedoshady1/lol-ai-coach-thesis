@@ -45,7 +45,7 @@ FACTS:
 
 *Encouragement:* A kill, an assist and no deaths, a strong fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -94,7 +94,7 @@ FACTS:
 
 *Encouragement:* Your assists helped win trades in a hard fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -143,7 +143,7 @@ FACTS:
 
 *Encouragement:* Your assists helped take down their marksman and support.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -190,7 +190,7 @@ FACTS:
 
 *Encouragement:* Your assist helped take down Gwen.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -238,7 +238,7 @@ FACTS:
 
 *Encouragement:* A kill, assists and no deaths in a team fight win, great work.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -281,7 +281,7 @@ FACTS:
 
 *Encouragement:* Your assist helped win the first kill.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -329,7 +329,7 @@ FACTS:
 
 *Encouragement:* Assists on every kill and no deaths, a clean fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -374,7 +374,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, you or Akshan? / Was Flash ready when Akshan reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -421,7 +421,7 @@ FACTS:
 
 *Encouragement:* You killed the most advanced enemy champion in the fight.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -468,7 +468,7 @@ FACTS:
 
 *Check in the clip:* Who engaged first, and on whom? / Were you ahead of your team when Kai'Sa reached you?
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -516,7 +516,7 @@ FACTS:
 
 *Encouragement:* A clean kill with no deaths, nicely done.
 
-**Mark:**
+**Mark:**ok
 
 ---
 
@@ -565,6 +565,6 @@ FACTS:
 
 *Encouragement:* Your assist helped win the trade on Locke.
 
-**Mark:**
+**Mark:**ok
 
 ---

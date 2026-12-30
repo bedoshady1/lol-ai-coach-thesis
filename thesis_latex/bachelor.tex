@@ -45,6 +45,16 @@
     \end{figure}
 }
 
+% Workflow diagram filling a landscape page: {file}{caption}{label}
+\newcommand{\wffig}[3]{
+    \begin{figure}[H]
+     \centering
+      \includegraphics[width=\linewidth]{figures/#1}
+      \caption{#2}
+      \label{#3}
+    \end{figure}
+}
+
 \newcommand{\includefigWSC}[5]{
     \begin{figure}[ht]
      \centering
@@ -97,13 +107,10 @@
 
 
 \include{sections/introduction}
-\include{sections/background}   % Chapter 2; it \input{}s sections/literature_review
+\include{sections/background}
 \include{sections/design}
 \include{sections/implementation}
 \include{sections/results}
-
-% add more chapters here
-
 \include{sections/conclusion}
 \include{appendix}
 

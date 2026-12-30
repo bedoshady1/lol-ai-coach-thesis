@@ -121,7 +121,7 @@ table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;
 .addclip{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px}.addclip b{display:block;margin-bottom:4px}.addclip .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 .addclip input[type=text]{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 8px;width:7.5em}.btn{font:inherit;font-size:13px;font-weight:650;border:1px solid var(--line);background:var(--chip);color:var(--accent);border-radius:8px;padding:4px 12px;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.lnk{font:inherit;font-size:12.5px;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;margin-right:10px}
 .vlmans{margin:3px 0 6px;font-size:13px;color:var(--ink2)}.vchip{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;background:var(--chip);color:var(--ink);margin-right:6px}.vchip.consistent{background:var(--bandwin);color:var(--good)}.vchip.contradicts{background:var(--bandloss);color:var(--bad)}
-.vpos{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.vpos table{border-collapse:collapse;width:100%;font-size:13px}.vpos td{padding:3px 8px 3px 0;vertical-align:top}.vstat{color:var(--muted);font-size:12.5px;margin-left:6px}
+.vpos{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.vpos table{border-collapse:collapse;width:100%;font-size:13px}.vpos td{padding:3px 8px 3px 0;vertical-align:top}.vstat{color:var(--muted);font-size:12.5px;margin-left:6px}details.vpos>summary{cursor:pointer;color:var(--muted);font-size:13.5px}details.vpos[open]>summary{margin-bottom:6px}
 .warnbox{background:var(--chip);border:1px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
 html:not([data-view="dev"]) .dev-only{display:none!important}
 .tabs[hidden]{display:none}
@@ -431,7 +431,8 @@ const SL = {ready:"ready", cooldown:"on cooldown", unclear:"unclear"};
 function measuredBlock(k){
   const v = k.vlm; if(!v) return "";
   const m = v.measured, c = v.checkin;
-  let h = `<div class="vpos"><h4 style="margin-top:0">Measured in the clip <span class="vstat">image code, no AI model${v.seconds!=null?", "+v.seconds+" s in total":""}</span></h4>`;
+  const dev = isDev();
+  let h = "";
   if(v.measured_error) h += `<p class="note">The measurements failed (${esc(v.measured_error)}).</p>`;
   if(m){
     const t = x => mmss(x);
@@ -456,7 +457,12 @@ function measuredBlock(k){
   }
   if(c.error) h += `<p class="note" style="margin:6px 0 0">Vision model: the call failed (${esc(c.error)}).</p>`;
   else if(c.skipped) h += `<p class="note" style="margin:6px 0 0">Vision model: ${esc(c.skipped)}.</p>`;
-  return h + `<p class="note" style="margin:8px 0 0">The data stays the authority. Checked on one recorded match (2026-11-18): the camera rectangle was found on 10 of 11 death frames and was within 1,500 map units of the death on 9 of those 10 (when it is not, the clip is looking somewhere else); health bars matched the timeline with a mean error of 0.007 over 103 readings; spell icons never showed "ready" inside a cooldown window (266 checks); at least one ally icon was found in 2 of the 4 deaths where the data counted allies, and no false ally in the 7 deaths where it counted none. The untuned vision model answered "can't tell" to every question it was asked.</p></div>`;
+  const nread = m ? ((m.position?1:0) + (m.allies?1:0) + ((m.health&&m.health.length)?1:0) + ((m.spells&&m.spells.length)?1:0)) : 0;
+  if(!dev){
+    const sum = m ? `Clip check: ${nread} reading${nread===1?"":"s"} from the clip` : "Clip check";
+    return `<details class="vpos"><summary>${sum}</summary>${h}<p class="note" style="margin:8px 0 0">The data stays the authority. These readings come from the picture and can miss things; "none found" does not mean nothing was there.</p></details>`;
+  }
+  return `<div class="vpos"><h4 style="margin-top:0">Measured in the clip <span class="vstat">image code, no AI model${v.seconds!=null?", "+v.seconds+" s in total":""}</span></h4>` + h + `<p class="note" style="margin:8px 0 0">The data stays the authority. Checked on one recorded match (2026-11-18): the camera rectangle was found on 10 of 11 death frames and was within 1,500 map units of the death on 9 of those 10 (when it is not, the clip is looking somewhere else); health bars matched the timeline with a mean error of 0.007 over 103 readings; spell icons never showed "ready" inside a cooldown window (266 checks); at least one ally icon was found in 2 of the 4 deaths where the data counted allies, and no false ally in the 7 deaths where it counted none. The untuned vision model answered "can't tell" to every question it was asked.</p></div>`;
 }
 function clipBox(k){
   const w = k.window ? `${mmss(k.window.start_s)} to ${mmss(k.window.end_s)}` : "";
@@ -618,7 +624,8 @@ function drawItemAdvice(D){
   box.hidden = !(R.length || K.length || V);
   $("#iaview").innerHTML = V ? itemView(V, D.item_icons || {}) : "";
   $("#iadetails").open = !V;
-  $("#iacheck").innerHTML = (R.length ? "" : `<p style="margin:8px 0">No item advice was backed by our data for this match.</p>`)
+  const FINDING = ["sustain","resist","boots","mismatch","rare"];
+  $("#iacheck").innerHTML = (R.some(r=>FINDING.includes(r.kind)) ? "" : `<p style="margin:8px 0">No item finding in this match was backed by our winner-vs-loser data.${V?" The builds above are a plain reference, not a finding.":""}</p>`)
     + (K.length ? `<details><summary>What was checked</summary><ul class="limits">${K.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>` : "");
   $("#iatable").innerHTML = R.length ? "<tr><th>Situation</th><th>What you built</th><th>What you should have built (from winners' builds)</th></tr>" + R.map(r=>`<tr><td>${esc(r.situation)}</td><td>${esc(r.mine)}</td><td>${esc(r.winners)}</td></tr>`).join("") : "";
 }

@@ -57,6 +57,7 @@ def test_common_builds_list_the_winners_items_when_the_enemy_leaned_to_one_damag
     assert (cell["nw"], cell["nl"]) == (40, 40) and cell["top"][0] == {"item": "Alpha", "w": 100, "l": 100} and cell["top"][1] == {"item": "Beta", "w": 100, "l": 0}
     assert cell["boots_w"]["mr"] == 100 and cell["boots_l"]["mr"] == 0 and cell["boots_l"]["armor"] == 100
     assert c["physical"] == {}                                           # only 10 winners and no losers: no cell
+    assert (c["all"]["Garen|TOP"]["nw"], c["all"]["Garen|TOP"]["nl"]) == (50, 40)           # 'all' counts every game of the champion, whatever the enemy's damage mix
     assert itemtable.lean_of(row(1, phys_pct=45, magic_pct=45)) is None and itemtable.lean_of(row(1, phys_pct=60, magic_pct=30)) == "physical"
 
 

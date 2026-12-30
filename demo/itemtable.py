@@ -184,9 +184,10 @@ def common_builds(rows, p):
     groups = collections.defaultdict(lambda: ([], []))
     for r in rows:
         lean = lean_of(r)
+        groups[("all", KEYS["1"](r))][0 if int(r["win"]) else 1].append(r)      # 'all' = any enemy damage mix: the plain reference build of the champion
         if lean:
             groups[(lean, KEYS["1"](r))][0 if int(r["win"]) else 1].append(r)
-    out = {"magic": {}, "physical": {}}
+    out = {"magic": {}, "physical": {}, "all": {}}
     names = lambda r: set(filter(None, str(r["done_items"]).split("|")))
     for (lean, key), (w, l) in groups.items():
         if len(w) < p["min_side"] or len(l) < p["min_side"]:

@@ -31,6 +31,7 @@ PROBE = """<script>(function(){
   iaChips: document.querySelectorAll("#iaview .iitem").length,
   iaImgs: document.querySelectorAll("#iaview .iitem img").length,
   iaHave: document.querySelectorAll("#iaview .iitem.have").length,
+  iaCheckText: (document.querySelector("#iacheck") || {}).textContent || "",
   champNames: [...new Set([...document.querySelectorAll(".champ")].map(e => e.dataset.champ))],
   view: document.documentElement.dataset.view || null,
   width: innerWidth, hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -170,6 +171,20 @@ def test_the_item_picture_view_shows_icons_and_marks_items_you_built():
     assert p["iaImgs"] == 7 and p["iaHave"] == 3, p      # Gamma has no picture; Alpha is marked in the suggestions, in yours and in the Rhaast strip
     e2 = base_entry()
     assert not run_page(e2)["iaVisible"]
+
+
+def test_a_reference_build_without_boots_and_without_a_finding_says_so_plainly():
+    png = "data:image/png;base64,iVBORw0KGgo="
+    e = base_entry()
+    e["itemadvice"] = [{"kind": "common", "situation": "Any enemy damage mix (no single damage type reached 50% of the enemy's damage)", "mine": "Armor boots; completed: Alpha", "winners": "Garen top winners ..."}]
+    e["itemadvice_checked"] = ["Enemy damage: 45% physical, 45% magic (mixed: neither reaches 60%)"]
+    e["itemadvice_view"] = {"title": "Garen winners (any enemy damage mix)", "n": 300, "suggested": [{"item": "Alpha", "pct": 70, "have": True}, {"item": "Beta", "pct": 40, "have": False}],
+                            "boots": None, "yours": ["Alpha"], "yours_boots": "armor", "forms": None, "mine_form": ""}
+    e["item_icons"] = {"Alpha": png, "Beta": png, "Plated Steelcaps": png}
+    p = run_page(e)
+    assert p["iaVisible"] and p["errors"] == [], p
+    assert p["iaChips"] == 4 and p["iaHave"] == 2, p                # suggested 2, yours: boots + 1 item; no boots chip among the suggestions
+    assert "No item finding in this match was backed" in p["iaCheckText"] and "plain reference" in p["iaCheckText"], p["iaCheckText"]
 
 
 if CHROME is None:

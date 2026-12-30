@@ -178,7 +178,7 @@ HINTS (what the rules think matters most, most important first; you may choose d
 
 *Encouragement:* Killing Malzahar and dealing a lot of damage on Thresh was a strong play.
 
-**Better: A / B / TIE**   comment:
+**Better: A / B / TIE**   comment:a
 
 
 ## Fight 4 (jungle)
