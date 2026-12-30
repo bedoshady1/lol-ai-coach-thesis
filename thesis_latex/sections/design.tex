@@ -20,13 +20,13 @@ Two constraints shaped the data layer. A Riot development key allows 20 requests
 
 The architecture rests on one idea: \emph{rules find, a model words, a gate checks}. Code decides what is worth saying and computes every number; a language model turns the selected facts into text in the style of a coach; and a checker, which is also code, rejects any text that contains something the facts do not support. Figure~\ref{fig:life} follows one match from the moment the game ends to the moment the player reads the report: the match is stored by Riot and fetched by the tool (steps 1 to 3), code analyses it into facts (step 4), two language models write the report and the fight notes and each text passes a gate, clips are recorded and checked against the data (steps 5 and 6), and everything is shown on one report page that the player reads (steps 7 and 8). In the figure, stick figures are people, purple boxes are code without a model, orange boxes are models, green boxes are checks and yellow boxes are what the player sees. A third, untuned vision model is only asked closed questions about the clips and cannot change a fact. The rule book that the rule engine applies was written by the author with the help of an AI and has not yet been reviewed by an experienced player or coach. Figure~\ref{fig:wf-system} shows the same parts as a system overview.
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf0_life_of_a_match.png}{The life of one match in the system, from the end of the game to the player reading the report.}{fig:life}
-\end{landscape}
+\end{landscape}}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf1_system.png}{System overview. The item advice of Section~\ref{sec:design-items} is part of the rule engine and the tables.}{fig:wf-system}
-\end{landscape}
+\end{landscape}}
 
 The alternative that was considered and rejected is to let the model apply a rulebook itself and judge the match. Untuned language models break even simple rules \cite{R117}, and a judgement made inside a model cannot be verified by code. The middle course that was chosen keeps the rules in code as the reasoning layer, lets the model explain and phrase them, and lets the gate verify facts and tone. An earlier direction made a vision-language model the main tool, reading frames of the game. It was set aside in November 2026 after a pilot in which the chosen model found none of 19 deaths (Section~\ref{sec:res-vision}); the vision step now only adds measurements to a clip and is optional.
 
@@ -54,9 +54,9 @@ The system has six parts, described in the next sections: the data collection an
 
 \section{Data Collection and Tables}\label{sec:design-data}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf2_data_collection.png}{Data collection workflow for Dataset v1.}{fig:wf-data}
-\end{landscape}
+\end{landscape}}
 
 \paragraph{Sampling.} Dataset~v1 is a sample of ranked solo-queue matches from one platform (EUW), drawn so that the rank groups are balanced. Players are seeded from the ranked ladder into eight rank groups, five recent ranked games are sampled per player, and matches are downloaded round-robin over the groups until each group holds 2,500 usable matches. The target of 20,000 matches lies between the sizes of the two public datasets used in the literature \cite{R01,R02}. Equal group sizes are a design choice and do not reflect the real ladder, which is concentrated in Silver and Gold.
 
@@ -68,9 +68,9 @@ The system has six parts, described in the next sections: the data collection an
 
 \section{Report Generation}\label{sec:design-report}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf3_report_generation.png}{Report generation: rules find, a model words, a gate checks.}{fig:wf-report}
-\end{landscape}
+\end{landscape}}
 
 \paragraph{Findings.} From the match and its timeline the analysis computes facts about gold, creep score, deaths, team fights, objectives, vision and items. A rule engine turns facts into \emph{findings}. A rule has a condition and a text with placeholders for numbers; it fires only if its condition holds in that match. Thresholds are not hand-set where Dataset~v1 can supply them: a build rule fires only if the player is in the worse or better quarter of players of the same champion in the same role, and quotes the middle value of that group. The comparison group follows a ladder, from champion, role and rank band down to the role alone, and uses the first group with at least 100 players. Lessons from higher ranks compare winners and losers of the same lane matchup, then of the same opponent class, then of the champion in the role. They are given only when a group has at least 30 winners and 30 losers and the difference is large enough. The text of a lesson never says that the behaviour caused the win, because the data only show an association.
 
@@ -92,9 +92,9 @@ The generic build rules compare a player with others on single measures. Item ad
 
 \section{Fight Notes}\label{sec:design-fights}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf4_fight_notes.png}{Fight notes: from timeline events to a checked note on a fight card.}{fig:wf-fight}
-\end{landscape}
+\end{landscape}}
 
 A report about the whole match cannot say why a particular fight was lost, and a player's own questions are usually about specific fights. Fight notes address this with the same split of work.
 
@@ -108,9 +108,9 @@ A report about the whole match cannot say why a particular fight was lost, and a
 
 \section{Training and Selection of the Models}\label{sec:design-train}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf5_training.png}{Training a tuned model and deciding whether to keep it.}{fig:wf-train}
-\end{landscape}
+\end{landscape}}
 
 Language models are used stock where that is enough and tuned where reliability or speed demands it. A tuned model is a smaller model trained with a low-rank adapter on examples of the task: the briefs or fact sheets of table-set matches, with notes that passed the gate. For reports, the examples were written by the stock model itself and filtered by the gate (self-distillation). For fight notes they were written by Claude, a large language model of Anthropic, from the fact sheets (400 notes in the final version), and the gate filtered them too. Self-distillation does not teach the model new facts; it makes the model produce gate-passing text on the first try and faster, which is a claim about reliability and speed and not about judgement. The notes written by an AI carry that AI's opinions and general League knowledge, which the gate cannot verify, and the thesis states this wherever the notes are used.
 
@@ -120,9 +120,9 @@ Every comparison is fixed before it is run. A frozen test set of items from matc
 
 \section{Clip Check}\label{sec:design-clip}
 
-\begin{landscape}
+\afterpage{\begin{landscape}
 \wffig{wf6_clip_check.png}{Clip check: what image code reads, and what an untuned vision model may add.}{fig:wf-clip}
-\end{landscape}
+\end{landscape}}
 
 A fight card can hold a video clip of the fight, recorded from the game's replay or uploaded by the player. The clip check compares what the clip shows with the data. The design follows the lesson of the vision pilot: a general vision-language model was unreliable on the interface of \ac{lol} (Section~\ref{sec:res-vision}), whereas fixed parts of the screen can be read by image code. The check therefore reads, by image code, where the camera is on the minimap, how many champion icons of each team are near the player's death spot, the health bars in the side panels, and whether summoner spells look ready or on cooldown, and it answers the note's questions about spells and health from those readings. Only the questions that the code cannot answer, such as who engaged first, go to an untuned vision model, on frames with names blurred, with closed answers, a ``can't tell'' option and its own answer gate. Whatever the clip check reports, the data remain the authority: a disagreement only asks the player to look at the clip, and never changes a fact or a note.
 
@@ -170,7 +170,7 @@ Feedback & Open questions, interview & After session 2 & Themes with counts \\
 \caption{Measures of the user study.}\label{tab:measures}
 \end{table}
 
-\paragraph{Participants.} Participants are aged 18 or over, so that no parental consent is needed, play \ac{lol}, have played in the last month, have an account on a server that the tool supports (EUW or EU Nordic and East; the Middle East server is not yet supported), and read English. The target is at least 20 participants who complete both sessions. With 20 participants a paired $t$-test with 80\,\% power can reliably detect only fairly large effects, about $d = 0.66$ by our estimate; an effect as small as the tension effect of the closest study ($d = 0.37$) \cite{R03} would need about 60.
+\paragraph{Participants.} Participants are aged 18 or over, so that no parental consent is needed, play \ac{lol}, have played in the last month, have an account on a server that the tool supports (EUW or EU Nordic and East; the Middle East server is not yet supported), and read English. The planned sample was at least 20 participants who complete both sessions; seven did (Section~\ref{sec:res-user}). With 20 participants a paired $t$-test with 80\,\% power can reliably detect only fairly large effects, about $d = 0.66$ by our estimate; an effect as small as the tension effect of the closest study ($d = 0.37$) \cite{R03} would need about 60. With seven participants only a very large effect, about $d = 1.3$, could be detected reliably, so the results are reported descriptively and no significance test is run.
 
 \paragraph{Compliance and ethics.} The tool uses a Riot personal key, which Riot lists as suitable for school projects and forbids for public use, including open beta \cite{S01,S03}. Because of this, the application is run by the researcher for a closed group of participants and is not offered publicly. Riot's rules on registration, on not dictating decisions and on not providing session-specific information unknown to the player \cite{S02,S03} shaped the design (Section~\ref{sec:design-goals}); a written confirmation from Riot that a small closed study fits them, and university ethics approval, are conditions for a study of this kind. Participants receive an information sheet and give written consent in the first part of the questionnaire form; they are identified by a code and not by name, the form asks for no Riot ID, and the names, contacts and Riot identifiers kept by the tool, including its saved match files, are deleted by a date that is promised in the consent form. The design does not depend on chat or ping data.
 

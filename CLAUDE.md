@@ -912,6 +912,11 @@ Built via pandoc markdown→docx (not docx-js, since the content is prose/headin
 **Added later 2026-12-29:** introduction (Scope, Game) now gives reach evidence for choosing LoL with sources [S62]–[S64]; owner's wording of the claim ("thousands of users" at Worlds, "schools for teaching it") was corrected to what the sources say (millions of concurrent viewers; universities with LoL varsity teams and scholarships). Dates corrected the same day (owner: no 2016 figure in 2026): the player-count sentence now states Riot's 2016 and 2021 figures with their dates and says no current official figure was found; the UC Irvine source was replaced by the Riot-sponsored CLOL 2025 championship [S64], and the 2021 franchise figure [S65] was added. Abstract: the owner asked it to say the tuned fight-note model was preferred in the blind read; that contradicts the record, so it now states the accurate result (tuned 9, stock 10, one tie, rule verdict DROP, kept by the author's decision).
 **Next free IDs after this entry:** session S-055, decision D-022, open question OQ-26, paper [R150], source [S66].
 
+### S-055 — 2026-12-30 — Thesis layout: duplicate cover and blank pages removed
+
+**Owner request:** remove the repeated GIU/title page and the empty pages, recompile. **Changed (`thesis_latex/`, layout only, no wording; not committed):** second `\titlePage` and the blank page removed (supersedes the "do not fix" note in §27.4 item 5), `oneside` in `bachelor.tex`, the seven Chapter 3 diagrams wrapped in `\afterpage` so text fills the pages before them, `\appendixpage` divider removed (the contents entry stays). **Check (`V-OBS`):** Tectonic 0.17.0, 99 → 90 pages, no blank page, no unresolved reference, all 30 captions present; not compiled in Overleaf. PDF `thesis_draft_2026-12-30.pdf`, package `Desktop/thesis_overleaf_2026-12-30.zip`.
+**Next free IDs after this entry:** session S-056, decision D-022, open question OQ-27, paper [R150], source [S66].
+
 ## 5. Research findings (topic)
 
 ### 5.1 What the peer-reviewed / primary literature shows (with data)
@@ -2359,3 +2364,21 @@ flowchart LR
 ```
 
 The gate checks that every number and name appears in the facts an answer cites, that the wording is hedged and blames nobody, that a won fight is not called lost, and for fight notes that the verdict does not contradict the facts. It cannot check whether an opinion is right; the owner's marks and the user study do that. What each model receives (data, prompt, size) is in the artifact's table and in S-044.
+
+---
+
+## 31. Open questions on the thesis text (owner's review, started 2026-12-30)
+
+Questions the owner raises while reading the thesis. Project-level questions stay in §11 (same OQ numbering). Next free: OQ-27.
+
+### OQ-26 — Why "at least 20 participants" and not the 7 we used? (`thesis_latex/sections/design.tex`, Section 3.10, "Participants")
+
+**Passage:**
+
+> Participants. Participants are aged 18 or over, so that no parental consent is needed, play LoL, have played in the last month, have an account on a server that the tool supports (EUW or EU Nordic and East; the Middle East server is not yet supported), and read English. The target is at least 20 participants who complete both sessions. With 20 participants a paired t-test with 80 % power can reliably detect only fairly large effects, about d = 0.66 by our estimate; an effect as small as the tension effect of the closest study (d = 0.37) [29] would need about 60.
+
+**Answer:** 20 was the target set before the data were collected (O5, §9, "N ≥ 20", PROPOSED); 7 is how many completed both sessions. Writing 7 as the target would report a plan that did not exist. The figures were re-checked by simulation on 2026-12-30 (`V-CALC`): n = 20 at d = 0.66 and n = 60 at d = 0.37 both give 80 % power; n = 7 needs about d = 1.3. The basis for 20 itself is feasibility plus the effect it can detect, not a power analysis for an expected effect.
+
+**Wording (approved by the owner and applied 2026-12-30), replacing "The target is at least 20 ...":** "The planned sample was at least 20 participants who complete both sessions; seven did (Section~\ref{sec:res-user})." Then keep the power sentences and add: "With seven participants only a very large effect, about $d = 1.3$, could be detected reliably, so the results are reported descriptively and no significance test is run."
+
+**Status:** RESOLVED 2026-12-30; the passage quoted above is the old text.
